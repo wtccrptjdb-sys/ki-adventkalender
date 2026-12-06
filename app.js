@@ -393,6 +393,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "feedback") feedbackCheck($("#spezial"));
   if (t.spezial === "mythos") mythosCheck($("#spezial"));
   if (t.spezial === "baustelle") baustellenCheck($("#spezial"));
+  if (t.spezial === "musik") musikCheck($("#spezial"));
   videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
@@ -1338,6 +1339,113 @@ function baustellenCheck(box) {
     box.querySelector("[data-weiter]")?.addEventListener("click", () => { rn++; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
   }
   zeige();
+}
+
+// ---------- Musik-Mischpult (Türchen 20): Style oder Lyrics? und Style-Baukasten
+function musikCheck(box) {
+  const ART = { style: "🎛️ Style-Feld", lyrics: "📝 Lyrics-Feld", raus: "🚫 Gehört nicht hinein" };
+  const TEILE = [
+    { t: "energetic pop punk, fast tempo, distorted electric guitars", u: "style",
+      e: "Genre, Tempo und Instrumente beschreiben, wie es klingen soll. Das gehört ins Style-Feld." },
+    { t: "[Chorus] Wir sind die 5C, wir halten zusammen, auch wenn der Montag kommt", u: "lyrics",
+      e: "Das soll gesungen werden, und die Abschnittsmarke [Chorus] zeigt: Das ist der Refrain." },
+    { t: "Felix Brunner ist der Schlechteste in Mathe", u: "raus",
+      e: "Ein vollständiger Name und eine Bloßstellung. Das landet auf fremden Servern und kann jemanden verletzen. Das gehört in keinen Prompt." },
+    { t: "warm female vocals, soft piano, melancholic mood", u: "style",
+      e: "Stimme, Instrument und Wirkung: Das ist eine Klangbeschreibung, also Style." },
+    { t: "Mach einfach ein cooles Lied", u: "raus",
+      e: "Zu ungenau: Dann entscheidet die KI alles für dich. Sag lieber, welches Genre, welche Wirkung und welche Instrumente du willst." },
+    { t: "[Verse 1] Halb acht, der Bus ist wieder voll, Vokabeltest in Französisch, na toll", u: "lyrics",
+      e: "Eine Strophe mit Abschnittsmarke. Sie gehört ins Lyrics-Feld." },
+    { t: "Die Stimme soll genau wie Billie Eilish klingen", u: "raus",
+      e: "Beschreib lieber, wie die Stimme klingen soll, zum Beispiel hauchig, leise, tief. So entsteht ein eigener Sound, und du ahmst niemanden nach." },
+    { t: "slow build-up, 85 BPM, choir in the final chorus", u: "style",
+      e: "Aufbau, Tempo und Chor beschreiben den Klang. Das ist Style, auch wenn das Wort „chorus“ darin vorkommt." },
+    { t: "[Bridge] Und wenn wir uns im Juni trennen, bleibt uns dieses Lied", u: "lyrics",
+      e: "Die Bridge ist eine Überleitung vor dem letzten Refrain. Sie wird gesungen, also Lyrics." }
+  ];
+  const REGLER = [
+    { id: "genre", l: "Genre", o: [["Pop", "pop"], ["Rock", "rock"], ["Hip-Hop", "hip hop"], ["Indie-Folk", "indie folk"], ["Elektro", "electronic dance"], ["Chanson", "french chanson"], ["Reggae", "reggae"], ["Filmmusik", "cinematic orchestral"]] },
+    { id: "wirkung", l: "Wirkung", o: [["fröhlich", "joyful, upbeat"], ["nachdenklich", "melancholic, reflective"], ["kraftvoll", "powerful, anthemic"], ["entspannt", "relaxed, chill"], ["spannend", "tense, dramatic"], ["feierlich", "festive, warm"]] },
+    { id: "tempo", l: "Tempo", o: [["langsam", "slow tempo, 70 BPM"], ["mittel", "medium tempo, 100 BPM"], ["schnell", "fast tempo, 130 BPM"]] },
+    { id: "stimme", l: "Stimme", o: [["weiblich", "female vocals"], ["männlich", "male vocals"], ["Duett", "male and female duet"], ["Chor", "choir vocals"], ["ohne Gesang", "instrumental"]] }
+  ];
+  const INSTR = [["Klavier", "piano"], ["akustische Gitarre", "acoustic guitar"], ["E-Gitarre", "electric guitar"], ["Schlagzeug", "drums"], ["Bass", "bass"], ["Synthesizer", "synthesizer"], ["Streicher", "strings"], ["Blechbläser", "brass"], ["Akkordeon", "accordion"], ["Ukulele", "ukulele"]];
+  const VORLAGE = "[Verse 1]\n(4 Zeilen: Wo seid ihr? Was erlebt ihr im Schulalltag?)\n\n[Chorus]\n(2–4 Zeilen: Was macht eure Klasse aus? Der Refrain wiederholt sich.)\n\n[Verse 2]\n(4 Zeilen: Ein Erlebnis, das nur ihr kennt, ohne Namen)\n\n[Chorus]\n\n[Bridge]\n(2 Zeilen: Ein Blick nach vorn)\n\n[Chorus]";
+  let nr = 0, richtig = 0, wahl = {}, instr = [];
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt musik"><h3>🎚️ ${t}</h3>${h}</div>`; };
+  function kopiere(text, knopf) {
+    const fertig = () => { knopf.textContent = "✔ Kopiert"; setTimeout(() => { knopf.textContent = "📋 Kopieren"; }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(fertig, () => {});
+    else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); fertig(); } catch (e) {} ta.remove(); }
+  }
+  function sortieren() {
+    if (nr >= TEILE.length) {
+      rahmen("Mischpult · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${TEILE.length}</b> Prompt-Teile richtig zugeordnet.</p>
+        <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
+        <p><b>Lyrics</b> sagen, <b>was</b> gesungen wird. <b>Style</b> sagt, <b>wie</b> es klingen und wirken soll. Wer beides trennt, behält die Kontrolle.</p>
+        <p class="fazit">Was du nicht entscheidest, entscheidet die KI für dich.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Dein Style</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; sortieren(); });
+      box.querySelector("[data-weiter]").addEventListener("click", mischpult);
+      return;
+    }
+    const f = TEILE[nr];
+    rahmen(`Mischpult · ${nr + 1} von ${TEILE.length}`, `<p class="anleitung">Wohin gehört dieser Teil im Custom-Modus von Suno?</p>
+      <div class="ki-antwort"><code>${f.t}</code></div>
+      <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < TEILE.length - 1 ? "Nächster Teil" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; sortieren(); });
+    }));
+  }
+  function mischpult() {
+    rahmen("Dein Style-Mischpult", `<p class="anleitung">Stell ein, wie dein Klassen-Song klingen und wirken soll. Wähle in jeder Reihe eine Option und 1 bis 3 Instrumente.</p>
+      ${REGLER.map(r => `<fieldset class="regler"><legend>${r.l}</legend>${r.o.map(([d, en]) => `<button type="button" class="knopf zweit" data-r="${r.id}" data-v="${en}" aria-pressed="false">${d}</button>`).join("")}</fieldset>`).join("")}
+      <fieldset class="regler"><legend>Instrumente (1–3)</legend>${INSTR.map(([d, en]) => `<button type="button" class="knopf zweit" data-i="${en}" aria-pressed="false">${d}</button>`).join("")}</fieldset>
+      <div class="ausgabe" aria-live="polite"></div>
+      <details class="vorlage"><summary>Vorlage für deinen Liedtext (Lyrics-Feld)</summary><pre>${VORLAGE}</pre>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-kopie-text>📋 Kopieren</button></div></details>
+      <div class="spiel-knoepfe"><button class="knopf zweit" data-zurueck>Zurück zum Sortieren</button></div>`);
+    box.querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => {
+      wahl[b.dataset.r] = b.dataset.v;
+      box.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      zeigeStyle();
+    }));
+    box.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => {
+      const v = b.dataset.i;
+      if (instr.includes(v)) instr = instr.filter(x => x !== v); else if (instr.length < 3) instr.push(v);
+      box.querySelectorAll("[data-i]").forEach(x => x.setAttribute("aria-pressed", instr.includes(x.dataset.i) ? "true" : "false"));
+      zeigeStyle();
+    }));
+    box.querySelector("[data-kopie-text]").addEventListener("click", e => kopiere(VORLAGE, e.currentTarget));
+    box.querySelector("[data-zurueck]").addEventListener("click", () => { nr = 0; richtig = 0; sortieren(); });
+    // vorhandene Wahl wiederherstellen
+    Object.entries(wahl).forEach(([k, v]) => { const b = box.querySelector(`[data-r="${k}"][data-v="${v}"]`); if (b) b.setAttribute("aria-pressed", "true"); });
+    instr.forEach(v => { const b = box.querySelector(`[data-i="${v}"]`); if (b) b.setAttribute("aria-pressed", "true"); });
+    zeigeStyle();
+  }
+  function zeigeStyle() {
+    const aus = box.querySelector(".ausgabe");
+    const fehlt = REGLER.filter(r => !wahl[r.id]).map(r => r.l);
+    if (!instr.length) fehlt.push("Instrumente");
+    if (fehlt.length) { aus.innerHTML = `<p class="spiel-status">Noch offen: <b>${fehlt.join(", ")}</b></p>`; return; }
+    const style = [wahl.genre, wahl.wirkung, wahl.tempo, wahl.stimme, ...instr].join(", ");
+    const ohne = wahl.stimme === "instrumental";
+    aus.innerHTML = `<p class="spiel-status">Dein Style für das Style-Feld:</p>
+      <div class="ki-antwort"><code>${style}</code></div>
+      <div class="spiel-knoepfe"><button class="knopf" data-kopie-style>📋 Kopieren</button></div>
+      <div class="erklaerbox"><h4>Bevor du auf „Create“ drückst</h4>
+      <p>${ohne ? "Du hast „ohne Gesang“ gewählt. Schalte dann in Suno auch <b>Instrumental</b> ein, sonst wird dein Text nicht gebraucht." : "Kopiere deinen eigenen Liedtext ins <b>Lyrics-Feld</b> und diesen Style ins <b>Style-Feld</b>."}</p>
+      <p class="fazit">Hör danach genau hin: Wirkt der Song wirklich ${box.querySelector(`[data-r="wirkung"][aria-pressed="true"]`).textContent}? Wenn nicht: Ändere nur eine Angabe und vergleiche.</p></div>`;
+    aus.querySelector("[data-kopie-style]").addEventListener("click", e => kopiere(style, e.currentTarget));
+  }
+  sortieren();
 }
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer

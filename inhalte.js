@@ -1189,23 +1189,84 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>McKinsey Global Institute. (2017). <cite>Reinventing construction: A route to higher productivity</cite>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution" target="_blank" rel="noopener">https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution</a></p>
 <p>National Oceanic and Atmospheric Administration. (o.&nbsp;J.). <cite>What is lidar?</cite> National Ocean Service. Abgerufen am 7. Dezember 2026, von <a href="https://oceanservice.noaa.gov/facts/lidar.html" target="_blank" rel="noopener">https://oceanservice.noaa.gov/facts/lidar.html</a></p>` },
 // ---------------------------------------------------------- 20
-{ nr: 20, phase: 3, titel: "Was lerne ich, wenn die KI es macht?",
+{ nr: 20, phase: 3, spezial: "musik", titel: "Dein Klassen-Soundtrack: Wie KI Musik macht und wem der Song gehört",
   text: `
-<p>Stell dir vor, du gehst ins Fitnessstudio und lässt einen Roboter die Gewichte heben. Das Gewicht ist oben, aber deine Muskeln sind nicht stärker geworden.</p>
-<p>Mit KI und Lernen ist es ähnlich: Wenn die KI genau das übernimmt, was du <b>üben</b> sollst, lernst du nichts. Wenn sie dir dagegen hilft, <b>selbst</b> besser zu denken, kann sie ein starkes Werkzeug sein.</p>
-<p>Eine Ampel hilft beim Entscheiden:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>🟢 <b>Grün:</b> KI erklärt etwas in anderen Worten, fragt dich ab, gibt Feedback, hilft beim Ideensammeln.</li>
-<li>🟡 <b>Gelb:</b> KI schreibt einen Entwurf, den du stark überarbeitest. Nur wenn erlaubt und gekennzeichnet.</li>
-<li>🔴 <b>Rot:</b> KI erledigt die ganze Aufgabe und du gibst sie als deine aus.</li>
+<li>erklären, wie ein KI-Modell aus Text und Stilangaben einen Song erzeugt, und dabei die Begriffe Trainingsdaten, Token und Prompt richtig verwenden.</li>
+<li>einen Musik-Prompt so formulieren, dass er getrennt angibt, <b>was</b> gesungen wird (Lyrics) und <b>wie</b> es klingen und wirken soll (Style).</li>
+<li>beurteilen, wem ein KI-Song gehört und warum Musikfirmen und Verwertungsgesellschaften gegen KI-Anbieter vor Gericht gehen.</li>
 </ul>
-<p><b>Kennzeichnen</b> heißt: angeben, mit welchem Werkzeug und wofür du KI benutzt hast.</p>`,
+<h3>Die Band, die es nicht gab</h3>
+<p>Im Sommer 2025 hatte die Band <b>The Velvet Sundown</b> auf Spotify Hunderttausende Hörer:innen pro Monat. Nur gab es diese Band nicht. Nachdem Fans misstrauisch geworden waren, stand in der Spotify-Beschreibung plötzlich, das Projekt sei eine „künstlerische Provokation“ und mit Hilfe von KI entstanden. Ein Sprecher nannte als Werkzeug den KI-Musikgenerator <b>Suno</b> (Rolling Stone, 2025).</p>
+<p>Wäre dir das aufgefallen? In einer Umfrage im Auftrag des Streamingdienstes Deezer hörten rund 9&nbsp;000 Menschen in acht Ländern drei kurze Musikstücke, zwei davon komplett mit KI erzeugt. <b>97&nbsp;%</b> konnten nicht zuverlässig sagen, welche Stücke von Menschen stammen (NME, 2025). Achtung: Deezer entwickelt selbst Werkzeuge, die KI-Musik erkennen und kennzeichnen, und hat also ein Interesse an diesem Ergebnis.</p>
+<p>Laut Deezer stammten im Juni 2026 erstmals <b>mehr als die Hälfte</b> aller neu hochgeladenen Songs von einer KI, im Monatsschnitt rund 90&nbsp;000 Stücke pro Tag. Gehört werden sie viel seltener: Nur 1 bis 3&nbsp;% aller Streams entfallen auf solche Songs (Deezer, 2026).</p>
+<h3>Wie macht eine KI Musik?</h3>
+<p>Wie Suno genau funktioniert, hat die Firma nicht veröffentlicht. Es gibt aber offen beschriebene Modelle, zum Beispiel <b>MusicGen</b> von Meta (Copet et al., 2023). Daran sieht man das Prinzip:</p>
+<ul>
+<li><b>Trainingsdaten:</b> Das Modell lernt aus sehr vielen Musikstücken (Türchen 2).</li>
+<li><b>Klang-Tokens:</b> Ein Programm zerlegt die Tonspur in kleine, durchnummerierte Klangbausteine. Das funktioniert ähnlich wie bei Text, der in Tokens zerlegt wird (Türchen 3).</li>
+<li><b>Vorhersage:</b> Ein Sprachmodell sagt Baustein für Baustein voraus, was als Nächstes kommt. Gesteuert wird es durch eine <b>Textbeschreibung</b>, also deinen Prompt. Am Ende wird aus den Bausteinen wieder hörbarer Klang (Copet et al., 2023).</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="ki-song.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Training – Sehr viele Songs als Beispiele“. Drei Karten mit Tonspuren, darunter „Tonspur in kleine Klang-Bausteine“ und eine Reihe bunter Kästchen. Unterschrift: „Klang wird in Tokens zerlegt, wie Text in Türchen 3.“ Mitte: „2 · Prompt – Was gesungen wird und wie es klingt“. Eine Karte „Lyrics (Text)“ mit „[Chorus] Wir sind die 5C, wir halten zusammen …“ und eine Karte „Style (Klang)“ mit „indie folk, joyful, 100 BPM, female vocals, acoustic guitar, piano“. Unterschrift: „Du bestimmst Text und Wirkung, die KI den Klang.“ Rechts: „3 · Song – Baustein für Baustein vorhergesagt“. Eine Reihe bunter Kästchen endet mit einem Fragezeichen: „Welcher Baustein kommt als Nächstes?“. Darunter eine Tonspur: „Am Ende: eine neue Tonspur“. Unterschrift: „Aus den Bausteinen wird wieder Klang.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Prompten wie ein Musikproduzent</h3>
+<p>Im <b>Custom-Modus</b> von Suno gibst du getrennt ein: <b>Lyrics</b> (den Liedtext), <b>Styles</b> (wie es klingen soll) und einen <b>Titel</b>. Mit dem Schalter <b>Instrumental</b> entsteht ein Stück ohne Gesang (Suno, o.&nbsp;J.-a).</p>
+<p>Wer nur „Mach ein Lied über meine Klasse“ eintippt, überlässt alle Entscheidungen der KI. Eine Produzentin oder ein Produzent entscheidet dagegen bewusst:</p>
+<ul>
+<li><b>Genre:</b> die Musikrichtung, zum Beispiel Pop, Rock, Hip-Hop, Chanson.</li>
+<li><b>Wirkung</b> (englisch <i>mood</i>): Soll der Song fröhlich, nachdenklich, kraftvoll oder entspannt wirken?</li>
+<li><b>Tempo:</b> angegeben in <b>BPM</b> (<i>beats per minute</i>, Schläge pro Minute). Wenige BPM wirken ruhig, viele BPM treiben an.</li>
+<li><b>Stimme:</b> zum Beispiel weiblich, männlich, Chor, Duett. Beschreibe, wie sie klingen soll (hell, rau, hauchig), statt einen Star zu nennen.</li>
+<li><b>Instrumente:</b> Klavier, Gitarre, Streicher, Synthesizer … Wenige gut gewählte Instrumente sind oft besser als zehn.</li>
+<li><b>Aufbau:</b> Im Liedtext markieren Abschnittsmarken in eckigen Klammern wie <code>[Verse]</code> (Strophe), <code>[Chorus]</code> (Refrain) und <code>[Bridge]</code> (Überleitung), welcher Teil was ist. Anleitungen empfehlen das, weil Suno daraus den Aufbau des Songs ableitet (Crosley, o.&nbsp;J.).</li>
+</ul>
+<h3>Woher kennt die KI all die Musik?</h3>
+<p>2024 verklagten die großen Musikkonzerne Universal, Sony und Warner die Firmen Suno und Udio wegen Urheberrechtsverletzung. In seiner Antwort an das Gericht gab Suno zu, mit Aufnahmen trainiert zu haben, die so gut wie alle Musikdateien in brauchbarer Qualität umfassen, die frei im Internet zugänglich sind. Das sei aber erlaubt, als sogenannter <i>fair use</i> (404 Media, 2024).</p>
+<p>Ende 2025 einigte sich Warner mit Suno: Die Klage wurde beendet, Suno soll neue, lizenzierte Modelle entwickeln, und Downloads gibt es nur noch für zahlende Nutzer:innen (Engadget, 2025).</p>
+<p>In Deutschland klagte die <b>GEMA</b>, die Verwertungsgesellschaft, die Geld für Komponist:innen und Textdichter:innen einsammelt. Am 31. Juli 2026 entschied das Landgericht München I großteils zu ihren Gunsten: Suno habe mit dem Training an fremden Werken und deren Wiedergabe das Urheberrecht verletzt. Es ging unter anderem um „Atemlos durch die Nacht“ und „Daddy Cool“. Das Urteil ist noch nicht rechtskräftig (Legal Tribune Online, 2026).</p>
+<h3>Wem gehört dein Song?</h3>
+<ul>
+<li><b>Im Gratis-Plan:</b> Laut Suno gehören Songs, die du im kostenlosen Basic-Plan erstellst, <b>Suno</b>. Du darfst sie nur nicht-kommerziell nutzen, also zum Beispiel nicht verkaufen oder auf Spotify veröffentlichen (Suno, o.&nbsp;J.-b).</li>
+<li><b>Und rechtlich?</b> Das US Copyright Office kam 2025 zu dem Schluss, dass ein Prompt allein nicht ausreicht, um Urheber:in des KI-Ergebnisses zu sein, auch nicht nach vielen Verbesserungen. Wer aber selbst etwas Kreatives beiträgt, zum Beispiel einen eigenen Text, kann für diesen Teil geschützt sein (U.S. Copyright Office, 2025).</li>
+<li><b>Für dich heißt das:</b> Deinen selbst geschriebenen Liedtext hast du gemacht. Die Musik dazu hat die KI erzeugt.</li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Die KI kann nur Klänge erzeugen, die ihren Trainingsdaten ähneln. Ein wirklich neuer Musikstil entsteht so kaum (Türchen 2).</li>
+<li>Du steuerst nur über Worte. Ob die Musik am Ende so wirkt, wie du wolltest, musst du selbst hören und beurteilen.</li>
+<li>Laut den Nutzungsbedingungen von Suno dürfen Personen unter 18 Jahren Suno nur mit ausdrücklicher Zustimmung ihrer Eltern nutzen, unter 13 gar nicht (Suno, 2026).</li>
+<li>Alles, was du eingibst, landet auf den Servern einer US-Firma. Schreib keine vollständigen Namen und nichts Peinliches über andere in deinen Text.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Sammelt in der Klasse Situationen aus dem Schulalltag (Hausübung, Referat, Test-Vorbereitung …) und ordnet sie der Ampel zu.</li>
-<li>Frag Copilot: <code>Nenne je 3 Argumente dafür und dagegen, dass Schüler*innen KI für Hausübungen nutzen.</code> Welches Argument überzeugt dich am meisten?</li>
-<li>Formuliert gemeinsam <b>5 KI-Regeln für eure Klasse</b>.</li>
-</ol>` },
+<li>Löse unten das <b>Mischpult</b>: Sortiere zuerst, was ins Style-Feld, was ins Lyrics-Feld und was gar nicht in den Prompt gehört.</li>
+<li>Leg <b>mit deiner Schul-E-Mailadresse</b> ein Konto bei <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> an. Wenn du unter 18 bist, brauchst du laut Suno die Zustimmung deiner Eltern.</li>
+<li><b>Schreib einen Liedtext über eure Klasse:</b> mindestens zwei Strophen und einen Refrain, mit den Abschnittsmarken <code>[Verse]</code> und <code>[Chorus]</code>. Was macht eure Klasse aus? Was erlebt ihr zusammen? Ohne vollständige Namen, ohne jemanden bloßzustellen. Du darfst dir von einer KI Ideen oder Reime vorschlagen lassen, aber der Text soll nach euch klingen.</li>
+<li><b>Entscheide, wie dein Song wirken soll.</b> Stell im Mischpult unten Genre, Wirkung, Tempo, Stimme und Instrumente ein. Kopiere den Style in das Style-Feld von Suno und deinen Text in das Lyrics-Feld (Custom-Modus).</li>
+<li>Hör dir das Ergebnis an: Wirkt der Song so, wie du es wolltest? Ändere <b>eine</b> Angabe im Style (zum Beispiel Tempo oder Instrumente) und erzeuge ihn noch einmal. Was hat sich verändert?</li>
+<li>Notiere in 3–4 Sätzen: Was hast du entschieden, was hat die KI entschieden?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>404 Media. (2024). <cite>AI music generator Suno admits it was trained on ‘essentially all music files on the internet’</cite>. <a href="https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/" target="_blank" rel="noopener">https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/</a></p>
+<p>Copet, J., Kreuk, F., Gat, I., Remez, T., Kant, D., Synnaeve, G., Adi, Y., &amp; Défossez, A. (2023). Simple and controllable music generation. <cite>Advances in Neural Information Processing Systems, 36</cite>. <a href="https://doi.org/10.48550/arXiv.2306.05284" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2306.05284</a></p>
+<p>Crosley, B. (o.&nbsp;J.). <cite>Suno guide: Tags, meta tags &amp; prompts</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://blakecrosley.com/guides/suno" target="_blank" rel="noopener">https://blakecrosley.com/guides/suno</a></p>
+<p>Deezer. (2026, 21. Juli). <cite>AI music has surpassed 50% of new music uploads for the first time</cite> [Pressemitteilung]. <a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/" target="_blank" rel="noopener">https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/</a></p>
+<p>Engadget. (2025). <cite>Warner Music drops lawsuit against AI music platform Suno in exchange for licensing agreement</cite>. <a href="https://www.engadget.com/entertainment/music/warner-music-drops-lawsuit-against-ai-music-platform-suno-in-exchange-for-licensing-agreement-224619025.html" target="_blank" rel="noopener">https://www.engadget.com/entertainment/music/warner-music-drops-lawsuit-against-ai-music-platform-suno-in-exchange-for-licensing-agreement-224619025.html</a></p>
+<p>Legal Tribune Online. (2026). <cite>Gema siegt gegen Suno: KI-Unternehmen darf Songs nicht ungefragt nutzen</cite>. <a href="https://www.lto.de/recht/hintergruende/h/landgericht-muenchen-i-gema-suno-ki-modell-training-songs-musikkomposition-urheberrechte" target="_blank" rel="noopener">https://www.lto.de/recht/hintergruende/h/landgericht-muenchen-i-gema-suno-ki-modell-training-songs-musikkomposition-urheberrechte</a></p>
+<p>NME. (2025). <cite>New study finds 97 per cent of people “can’t tell the difference” between real and AI music</cite>. <a href="https://www.nme.com/news/music/new-study-finds-97-per-cent-of-people-cant-tell-the-difference-between-real-and-ai-music-3908402" target="_blank" rel="noopener">https://www.nme.com/news/music/new-study-finds-97-per-cent-of-people-cant-tell-the-difference-between-real-and-ai-music-3908402</a></p>
+<p>Rolling Stone. (2025). <cite>AI ‘band’ the Velvet Sundown officially confirm they’re AI — and a ‘provocation’</cite>. <a href="https://www.rollingstone.com/music/music-features/ai-band-the-velvet-sundown-confirm-ai-1235379354/" target="_blank" rel="noopener">https://www.rollingstone.com/music/music-features/ai-band-the-velvet-sundown-confirm-ai-1235379354/</a></p>
+<p>Suno. (o.&nbsp;J.-a). <cite>Android create: Custom mode</cite>. Suno Help Center. Abgerufen am 6. Dezember 2026, von <a href="https://help.suno.com/en/articles/3726721" target="_blank" rel="noopener">https://help.suno.com/en/articles/3726721</a></p>
+<p>Suno. (o.&nbsp;J.-b). <cite>Does Suno own the music I make?</cite> Suno Help Center. Abgerufen am 6. Dezember 2026, von <a href="https://help.suno.com/en/articles/2416769" target="_blank" rel="noopener">https://help.suno.com/en/articles/2416769</a></p>
+<p>Suno. (2026). <cite>Terms of service</cite> [Stand: 10. August 2026, gültig ab 3. September 2026]. Abgerufen am 6. Dezember 2026, von <a href="https://suno.com/legal/terms" target="_blank" rel="noopener">https://suno.com/legal/terms</a></p>
+<p>U.S. Copyright Office. (2025, 29. Januar). <cite>Copyright Office releases Part 2 of Artificial Intelligence report</cite> [Pressemitteilung]. <a href="https://www.copyright.gov/newsnet/2025/1060.html" target="_blank" rel="noopener">https://www.copyright.gov/newsnet/2025/1060.html</a></p>` },
 // ---------------------------------------------------------- 21
 { nr: 21, phase: 3, titel: "Bau dir ein eigenes Werkzeug",
   text: `
