@@ -541,7 +541,7 @@ window.TUERCHEN = [
 <li>eine KI-Lösung Bedingung für Bedingung prüfen und der KI ausdrücklich erlauben, „geht nicht“ zu antworten.</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="lebkuchen-kinder.webp" width="1600" height="900" alt="Illustration im Tuschestil: Drei Kinder stehen vor farbigen Bögen in Türkis, Gelb und Rosa. Jedes hält einen Teller mit zwei Lebkuchenmännchen. Ein siebter Lebkuchen liegt unter dem mittleren Teller, daneben ein Fragezeichen. Überschrift: „7 Lebkuchen, 3 Kinder“. Untertitel: „Jedes Kind soll gleich viele ganze Lebkuchen bekommen. Alle werden verteilt.“ Rote Schrift: „2 + 2 + 2 = 6 … und einer bleibt übrig.“ Unten: „Gleich viele für alle, alle verteilt, keiner geteilt: Das geht nicht gleichzeitig.“" loading="lazy">
+<img src="lebkuchen-kinder.webp" width="1600" height="900" alt="Illustration im Tuschestil: Drei Kinder stehen vor farbigen Bögen in Türkis, Gelb und Rosa. Vor jedem Kind steht ein Teller mit zwei Lebkuchenmännchen. Ein siebter Lebkuchen liegt unter dem mittleren Teller, daneben ein Fragezeichen. Überschrift: „7 Lebkuchen, 3 Kinder“. Untertitel: „Wie bekommt jedes Kind gleich viele?“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
 <h3>Wenn Bedingungen sich widersprechen</h3>
@@ -562,7 +562,7 @@ window.TUERCHEN = [
 <li><b>Gefälligkeit:</b> Durch menschliches Feedback (Türchen 6) lernen Modelle, Antworten zu geben, die Menschen gefallen. Ein „Kein Problem, so geht’s!“ wirkt hilfreicher als „Das ist unmöglich“. Diese Neigung heißt <b>Sycophancy</b> (Gefälligkeit) (Sharma et al., 2023).</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="unloesbar.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Widersprüchliche Bedingungen – 3 · n ist nie 7“. Drei Teller mit je zwei Lebkuchen, ein siebter Lebkuchen mit Fragezeichen, die Rechnung „7 = 3 · 2 + 1 (Rest 1)“ und Kärtchen der Dreierreihe 3, 6, 9, 12, wobei die 7 durchgestrichen ist. Darunter: „Ein Unmöglichkeitsbeweis zeigt: Es gibt keine Lösung.“ Mitte: „Die KI erfindet eine Lösung – eine Bedingung wird heimlich verletzt“. Eine Sprechblase sagt „Kein Problem! Jedes Kind bekommt 2⅓ Lebkuchen.“, ein Lebkuchen ist durchgeschnitten, ein Stempel sagt „Scheinlösung: geteilt!“. Rechts: „Prüfen und ‚geht nicht‘ erlauben – Bedingung für Bedingung“. Eine Checkliste: Gleich viele für alle? Ja. Alle verteilt? Ja. Keiner geteilt? Nein. Ein Prompt-Zusatz: „Wenn die Aufgabe nicht lösbar ist, sag das und begründe es.“ Darunter: „Erlaubnis zur Enthaltung“ und „Prüfen ist oft leichter als Finden.“" loading="lazy">
+<img src="unloesbar.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Widerspruch – 7 lässt sich nicht gerecht durch 3 teilen“. Drei kleine Teller mit je zwei Lebkuchen, darunter ein siebter Lebkuchen mit Fragezeichen. Text: „2 + 2 + 2 = 6, einer bleibt übrig.“ Mitte: „Scheinlösung – Die KI verletzt heimlich eine Bedingung“. Eine Sprechblase sagt „Jedes Kind bekommt 2⅓!“, darunter ein Lebkuchen mit einer roten Schnittlinie. Text: „Ein Lebkuchen wurde geteilt.“ Rechts: „Prüfen – Bedingung für Bedingung“. Checkliste: Gleich viele für alle? Ja. Alle verteilt? Ja. Keiner geteilt? Nein. Text: „Eine Bedingung verletzt: keine Lösung.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
 <h3>Was die Forschung zeigt</h3>
