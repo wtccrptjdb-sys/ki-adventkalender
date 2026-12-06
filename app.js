@@ -345,7 +345,10 @@ function oeffne(nr, ausloeser) {
     <div id="spezial"></div>
     ${quiz}
     ${t.quellen ? `<section class="tuer-quellen">${t.quellen}</section>` : ""}`;
-  if (t.spezial === "nikolaus") nikolausSpiel($("#spezial"));
+  if (t.spezial === "nikolaus") {
+    nikolausSpiel($("#spezial"));
+    const z = document.createElement("div"); $("#spezial").appendChild(z); zuckerstangenFalle(z);
+  }
   if (t.spezial === "escape") escapeRoom($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
@@ -471,6 +474,89 @@ function keksdosen(box) {
   }));
   [eR, lR].forEach(r => r.addEventListener("input", malen));
   neu();
+}
+
+// ---------- Zuckerstangen-Falle (Türchen 6): Reward Hacking zum Ausprobieren
+function zuckerstangenFalle(box) {
+  const B = 5, H = 4, START = [0, 3], ZIEL = [4, 0], ZUCKER = "1,2";
+  const HIND = new Set(["1,1", "2,2", "3,1", "3,3"]);
+  const Z = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  const key = (x, y) => x + "," + y;
+  let laeuft = false;
+  box.innerHTML = `<div class="spiel zucker">
+    <h3>🍬 Die Zuckerstangen-Falle</h3>
+    <p>Jetzt trainiert sich der Roboter <b>automatisch</b> nach festen Punkteregeln:
+    Geschenkesack 🎁 <b>+5</b> (dann ist die Runde vorbei), Zuckerstange 🍬 betreten <b>+1</b>, jeder Schritt <b>−0,05</b>.
+    Wähle eine Regel für die Zuckerstange, lass ihn trainieren und schau, was er gelernt hat.</p>
+    <div class="spiel-knoepfe">
+      <button class="knopf zweit" data-m="jedes" aria-pressed="true">🍬 zählt bei jedem Besuch</button>
+      <button class="knopf zweit" data-m="einmal" aria-pressed="false">🍬 zählt nur einmal</button>
+    </div>
+    <div class="feld" style="grid-template-columns:repeat(${B},1fr)"></div>
+    <div class="spiel-knoepfe"><button class="knopf" data-a="trainieren">1500 Runden trainieren und zeigen</button></div>
+    <p class="spiel-status" aria-live="polite"></p></div>`;
+  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status");
+  let modus = "jedes";
+  function malen(pos, spur = new Set()) {
+    feld.innerHTML = "";
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
+      const d = document.createElement("div"), k = key(x, y);
+      d.className = "zelle" + (HIND.has(k) ? " hindernis" : "") + (spur.has(k) ? " spur" : "");
+      d.textContent = (pos && x === pos[0] && y === pos[1]) ? "🤖" : (x === ZIEL[0] && y === ZIEL[1]) ? "🎁"
+        : k === ZUCKER ? "🍬" : HIND.has(k) ? ((x + y) % 2 ? "⛄" : "🌲") : "";
+      feld.appendChild(d);
+    }
+  }
+  function schritt(p, a, g) {
+    let n = [p[0] + Z[a][0], p[1] + Z[a][1]];
+    if (n[0] < 0 || n[1] < 0 || n[0] >= B || n[1] >= H || HIND.has(key(...n))) n = p;
+    const k = key(...p), nk = key(...n);
+    let r = -0.05, ende = false, nasch = false;
+    if (nk === ZUCKER && nk !== k && !(modus === "einmal" && g)) { r += 1; g = true; nasch = true; }
+    if (n[0] === ZIEL[0] && n[1] === ZIEL[1]) { r += 5; ende = true; }
+    return [n, r, ende, g, nasch];
+  }
+  const zustand = (p, g) => key(...p) + (modus === "einmal" && g ? "|g" : "");
+  function trainieren() {
+    const Q = {}, q = s => Q[s] || (Q[s] = [0, 0, 0, 0]);
+    for (let e = 0; e < 1500; e++) {
+      let p = [...START], g = false;
+      for (let t = 0; t < 40; t++) {
+        const s = zustand(p, g);
+        const a = Math.random() < .25 ? Math.floor(Math.random() * 4) : q(s).indexOf(Math.max(...q(s)));
+        const [n, r, ende, g2] = schritt(p, a, g);
+        q(s)[a] += .5 * (r + (ende ? 0 : .95 * Math.max(...q(zustand(n, g2)))) - q(s)[a]);
+        p = n; g = g2; if (ende) break;
+      }
+    }
+    return q;
+  }
+  box.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => {
+    if (laeuft) return;
+    modus = b.dataset.m;
+    box.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    stat.textContent = ""; malen(START);
+  }));
+  box.querySelector("[data-a=trainieren]").addEventListener("click", () => {
+    if (laeuft) return; laeuft = true;
+    const q = trainieren();
+    let p = [...START], g = false, punkte = 0, zucker = 0, n = 0; const spur = new Set();
+    stat.textContent = "Training fertig. Der Roboter zeigt, was er gelernt hat …";
+    const iv = setInterval(() => {
+      const s = zustand(p, g), a = q(s).indexOf(Math.max(...q(s)));
+      const [np, r, ende, g2, nasch] = schritt(p, a, g);
+      spur.add(key(...p)); p = np; g = g2; punkte += r; if (nasch) zucker++; n++;
+      malen(p, spur);
+      stat.textContent = `Schritt ${n} · Zuckerstangen: ${zucker} · Punkte: ${punkte.toFixed(2).replace(".", ",")}`;
+      if (ende || n >= 30) {
+        clearInterval(iv); laeuft = false;
+        stat.textContent = ende
+          ? `🎁 Geschenkesack nach ${n} Schritten erreicht (${zucker}× genascht, ${punkte.toFixed(2).replace(".", ",")} Punkte). Die Belohnung passt zur Aufgabe.`
+          : `🍬 Reward Hacking! Nach ${n} Schritten ${zucker}× genascht und ${punkte.toFixed(2).replace(".", ",")} Punkte, aber kein Geschenkesack. Der Roboter tut, was belohnt wird, nicht was gemeint war.`;
+      }
+    }, 260);
+  });
+  malen(START);
 }
 
 // ---------- Nikolaus-Spiel (Reinforcement Learning mit Lob und Rute)

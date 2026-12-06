@@ -164,3 +164,7 @@ footer a{color:inherit}
 .dose .bahn{display:block;margin:.4rem auto;width:90%}
 .dose small{display:block;color:var(--grau);font-size:.82rem}
 .dose .echt{color:#b5473a;font-weight:700}
+
+/* Zuckerstangen-Falle (Türchen 6) */
+.zucker{background:#f4f8f1}
+.zucker [aria-pressed=true]{background:var(--orange);color:#fff}
