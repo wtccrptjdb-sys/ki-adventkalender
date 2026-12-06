@@ -172,7 +172,8 @@ footer a{color:inherit}
 /* Bild-Detektiv (Türchen 8) */
 .detektiv .post{max-width:420px;margin:.6rem auto;background:#fff;border:2px solid #d9d2c0;border-radius:14px;padding:.7rem .9rem}
 .detektiv .post p{margin:.3rem 0 .5rem}
-.detektiv .post-bild svg{display:block;width:100%;border-radius:8px}
+.detektiv .post-bild svg,.detektiv .post-bild img{display:block;width:100%;height:auto;border-radius:8px}
+.detektiv .bildnachweis{font-size:.75rem;color:#5b544b;margin:.4rem 0 0;line-height:1.35}
 .detektiv .schritte .knopf{font-size:.92rem;padding:.5rem .8rem}
 .detektiv .hinweise{max-width:620px;margin:.4rem auto;padding-left:1.2rem}
 .detektiv .hinweise li{margin:.35rem 0}

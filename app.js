@@ -572,15 +572,18 @@ function bildDetektiv(box) {
     <circle cx="42" cy="72" r="4" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/><circle cx="44" cy="81" r="1.8" fill="#2b2622"/><circle cx="36" cy="85" r="2.2" fill="#2b2622"/>
     ${[60, 74, 92, 106].map(x => `<rect x="${x}" y="104" width="9" height="12" rx="3" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/>`).join("")}</svg>`;
   const FAELLE = [
-    { konto: "@schneeflocke_eilmeldung", text: "Schneechaos am Linzer Hauptplatz – HEUTE! 😱 Teilt das, bevor es gelöscht wird!", bild: MARKT,
+    { konto: "@schneeflocke_eilmeldung", text: "Schneechaos am Linzer Hauptplatz – HEUTE! 😱 Teilt das, bevor es gelöscht wird!",
+      bild: `<img src="christkindlmarkt-schnee.webp" width="1200" height="680" alt="Nachtaufnahme des Christkindlmarkts am Linzer Hauptplatz: beleuchtete Marktstände mit Lichterpyramiden, ein Christbaum, viele Menschen. Es schneit dicht, das Pflaster ist mit Schnee bedeckt." loading="lazy">`,
+      kurznachweis: `Foto: Christian Wirth, LinzWiki, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Der vollständige Bildnachweis erscheint nach deinem Urteil und steht in den Quellen.`,
+      bildnachweis: `Foto: Christian Wirth, <a href="https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg" target="_blank" rel="noopener">„Christkindlmarkt 2009 nachts“</a>, LinzWiki, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Bearbeitet: Schneefall nachträglich hinzugefügt, erstellt mit Claude. Die Bearbeitung steht ebenfalls unter CC BY-SA 3.0.`,
       hinweise: {
         quelle: "Der Account wurde vor drei Wochen erstellt und hat zwölf Beiträge. Er nennt weder Fotograf*in noch Aufnahmedatum.",
-        rueck: "Dasselbe Bild erscheint schon im Jänner 2021 auf einem Reiseblog, dort mit der Beschriftung „Christkindlmarkt in Salzburg“.",
+        rueck: "Die Rückwärtssuche findet dasselbe Foto im LinzWiki. Es wurde am 7. Dezember 2009 aufgenommen, und dort liegt kein einziges Schneeflöckchen.",
         medien: "Lokale Medien berichten heute über leichten Schneefall in Linz, aber nicht über ein Schneechaos am Hauptplatz.",
         nachweis: "Das Bild enthält keine Inhaltsnachweise. Das ist häufig, weil solche Angaben beim Teilen oft verloren gehen. Es beweist weder „echt“ noch „KI“.",
-        fehler: "Du findest keine auffälligen Bildfehler. Das sagt allerdings wenig über die Herkunft aus." },
+        fehler: "Der Schnee wirkt auf den ersten Blick echt. Wer genau hinsieht, merkt aber: Auf Köpfen, Mützen und Schultern der Menschen liegt kein Schnee." },
       richtig: "alt",
-      erklaerung: "Das Foto ist echt, aber alt und stammt aus Salzburg. Es wurde aus dem Zusammenhang gerissen. Verraten hat es die Rückwärtssuche, bestätigt haben es die Medien." },
+      erklaerung: "Das Foto ist echt, aber von 2009, und der Schnee wurde nachträglich hineinbearbeitet. Verraten hat es die Rückwärtssuche: Das Original im LinzWiki zeigt keinen Schnee. Die Medien bestätigen, dass es heute kein Schneechaos gibt." },
     { konto: "@tierwunder_daily", text: "Unglaublich! Eisbär heute Früh am Pöstlingberg gesichtet! 🐻‍❄️", bild: BAER,
       hinweise: {
         quelle: "Der Account postet jeden Tag spektakuläre Tierbilder. In der Beschreibung steht klein „digital art“.",
@@ -589,17 +592,17 @@ function bildDetektiv(box) {
         nachweis: "Das Bild enthält einen Inhaltsnachweis: „Erstellt mit einem KI-Bildgenerator“.",
         fehler: "Die Pfoten wirken etwas seltsam, aber das könnte auch an der Bildqualität liegen." },
       richtig: "ki",
-      erklaerung: "Das Bild wurde mit KI erzeugt. Am deutlichsten zeigt das der Inhaltsnachweis. Auch die Quelle („digital art“) und das Fehlen jeder Berichterstattung sprechen dafür." }
+      erklaerung: "Das Bild wurde komplett mit KI erzeugt. Am deutlichsten zeigt das der Inhaltsnachweis. Auch die Quelle („digital art“) und das Fehlen jeder Berichterstattung sprechen dafür." }
   ];
   const SCHRITTE = [["quelle", "👤 Quelle ansehen"], ["rueck", "🔎 Rückwärtssuche"], ["medien", "📰 Medien prüfen"], ["nachweis", "🏷️ Inhaltsnachweis"], ["fehler", "🖐️ Nach Bildfehlern suchen"]];
-  const URTEIL = [["echt", "Echt und aktuell"], ["alt", "Echt, aber alt oder aus dem Zusammenhang gerissen"], ["ki", "Mit KI erzeugt"]];
+  const URTEIL = [["echt", "Echt und aktuell"], ["alt", "Echtes Foto, aber alt, verändert oder aus dem Zusammenhang gerissen"], ["ki", "Komplett mit KI erzeugt"]];
   let fall = 0, geprueft;
   function zeige() {
     const f = FAELLE[fall]; geprueft = new Set();
     box.innerHTML = `<div class="spiel werkstatt detektiv">
       <h3>🕵️ Der Bild-Detektiv · Fall ${fall + 1} von ${FAELLE.length}</h3>
-      <p>Dieser Beitrag geht gerade herum. Prüfe ihn, bevor du entscheidest. (Erfundenes Beispiel.)</p>
-      <div class="post"><b>${f.konto}</b><p>${f.text}</p><div class="post-bild">${f.bild}</div></div>
+      <p>Dieser Beitrag geht gerade herum. Prüfe ihn, bevor du entscheidest. (Erfundener Beitrag zum Üben.)</p>
+      <div class="post"><b>${f.konto}</b><p>${f.text}</p><div class="post-bild">${f.bild}</div>${f.kurznachweis ? `<p class="bildnachweis">${f.kurznachweis}</p>` : ""}</div>
       <div class="spiel-knoepfe schritte">${SCHRITTE.map(([k, l]) => `<button class="knopf zweit" data-s="${k}">${l}</button>`).join("")}</div>
       <ul class="hinweise" aria-live="polite"></ul>
       <p><b>Dein Urteil:</b></p>
@@ -614,6 +617,7 @@ function bildDetektiv(box) {
     box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
       const ok = b.dataset.u === f.richtig, n = geprueft.size;
       stat.innerHTML = (ok ? "✅ Richtig! " : "❌ Nicht ganz. ") + f.erklaerung +
+        (f.bildnachweis ? `<br><small class="bildnachweis">${f.bildnachweis}</small>` : "") +
         `<br><small>Du hast ${n} von ${SCHRITTE.length} Prüfschritten genutzt.${n < 2 ? " Ein Urteil nach so wenigen Prüfungen ist riskant." : ""}</small>` +
         (fall < FAELLE.length - 1 ? `<br><button class="knopf zweit" data-a="weiter">Nächster Fall</button>` : `<br><button class="knopf zweit" data-a="neu">Noch einmal von vorn</button>`);
       stat.querySelector("button").addEventListener("click", () => { fall = fall < FAELLE.length - 1 ? fall + 1 : 0; zeige(); });
