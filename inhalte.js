@@ -20,9 +20,9 @@ window.TUERCHEN = [
 <p>Wichtig: Heutige KI ist meist auf bestimmte Aufgaben <b>spezialisiert</b>. Sie hat keine Gefühle und kein Bewusstsein, auch wenn sie manchmal so klingt.</p>`,
   aufgabe: `
 <ol>
-<li><b>Ohne KI:</b> Schreib 5 Dinge aus deinem Alltag auf, in denen du KI vermutest, und 2 Dinge, die nur festen Regeln folgen (z. B. eine Ampel mit fixem Zeitplan).</li>
-<li><b>Mit Copilot:</b> Gib ein:<br><code>Ich bin 15 und wohne in Linz. Nenne 5 Stellen in meinem Alltag, an denen KI eingesetzt wird. Erkläre bei jeder in einem Satz, aus welchen Beispielen sie gelernt hat.</code></li>
-<li>Vergleiche mit deiner Liste: Welche Beispiele hattest du nicht? Stimmt jede Erklärung von Copilot?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich mit deiner Schul-E-Mailadresse ein.</li>
+<li>Notiere dir das Codewort nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>` },
 // ---------------------------------------------------------- 2
 { nr: 2, phase: 1, titel: "Trainingsdaten: Woher weiß die KI das?",

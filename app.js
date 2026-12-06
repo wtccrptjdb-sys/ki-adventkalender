@@ -327,8 +327,11 @@ function oeffne(nr, ausloeser) {
   const vorbei = HEUTE > FRIST;
   let quiz = "";
   if (nr !== 24) {
-    quiz = `<div class="quiz"><p><b>Quiz zu Türchen ${nr}</b> · zählt zur Mitarbeit · bis ${fristText}<br>
-      Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!</p>
+    const quizHinweis = nr === 1
+      ? `zählt zur Abgabe der Projektarbeit KI · bis ${fristText}`
+      : `zählt zur Mitarbeit · bis ${fristText}<br>
+      Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!`;
+    quiz = `<div class="quiz"><p><b>Quiz zu Türchen ${nr}</b> · ${quizHinweis}</p>
       ${vorbei ? `<span class="knopf" aria-disabled="true">Abgabe beendet</span>`
         : link ? `<a class="knopf" href="${link}" target="_blank" rel="noopener">Zum Quiz (Microsoft Forms)</a>`
         : `<span class="knopf" aria-disabled="true">Quiz-Link folgt</span>`}</div>`;
