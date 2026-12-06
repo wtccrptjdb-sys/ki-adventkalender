@@ -578,18 +578,76 @@ window.TUERCHEN = [
 <p>Sun, Y., Yin, Z., Guo, Q., Wu, J., Qiu, X., &amp; Zhao, H. (2024). Benchmarking hallucination in large language models based on unanswerable math word problem. In <cite>Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)</cite> (S. 2178–2188). ELRA and ICCL. <a href="https://aclanthology.org/2024.lrec-main.196" target="_blank" rel="noopener">https://aclanthology.org/2024.lrec-main.196</a></p>
 <p>Wen, B., Yao, J., Feng, S., Xu, C., Tsvetkov, Y., Howe, B., &amp; Wang, L. L. (2025). Know your limits: A survey of abstention in large language models. <cite>Transactions of the Association for Computational Linguistics, 13</cite>, 529–556. <a href="https://doi.org/10.1162/tacl_a_00754" target="_blank" rel="noopener">https://doi.org/10.1162/tacl_a_00754</a></p>` },
 // ---------------------------------------------------------- 13
-{ nr: 13, phase: 2, titel: "Interview mit Johannes Kepler",
+{ nr: 13, phase: 2, spezial: "kepler", titel: "Interview mit Johannes Kepler: Wenn die KI Geschichte spielt",
   text: `
-<p>Der berühmte Astronom <b>Johannes Kepler</b> lebte und arbeitete von 1612 bis 1626 in <b>Linz</b>. Hier veröffentlichte er 1619 sein Werk „Harmonices Mundi“ mit dem dritten Keplerschen Gesetz. Die Johannes Kepler Universität ist nach ihm benannt.</p>
-<p>Mit KI kannst du ein „Interview“ mit Kepler führen: Die KI schlüpft in seine Rolle und antwortet. Das macht Geschichte lebendig, hat aber eine Falle: Damit die Figur echt wirkt, <b>erfindet die KI Details</b>, etwa Gefühle, Gespräche oder Erlebnisse, die nirgends überliefert sind.</p>
-<p>Darum gehört zu jedem Rollenspiel ein <b>Faktencheck</b>: Prüfe wichtige Aussagen in einer verlässlichen Quelle (Lexikon, Fachbuch, seriöse Website).</p>
-<p>Guter Trick im Prompt: <b>„Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).“</b></p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, warum eine KI in der Rolle einer historischen Person Belegtes, Falsches und Erfundenes vermischt.</li>
+<li>Anachronismen und andere typische Fehler in einem KI-Rollenspiel erkennen.</li>
+<li>Aussagen mit Primär- und Sekundärquellen prüfen und als belegt, falsch oder nicht überprüfbar einordnen.</li>
+</ul>
+<h3>Kepler in Linz: Was belegt ist</h3>
+<p>Der Astronom <b>Johannes Kepler</b> (1571–1630) kam 1612 nach Linz. Er wurde Mathematiker der oberösterreichischen <b>Landstände</b> (der Vertretung von Adel, Geistlichkeit und Städten des Landes) und unterrichtete an ihrer Schule (Di Liscia, 2015; List, 1977).</p>
+<ul>
+<li>1619 erschien in Linz sein Werk <cite>Harmonices mundi</cite> („Weltharmonik“). Darin steht sein <b>drittes Gesetz</b> der Planetenbewegung, das die Umlaufzeit eines Planeten mit seinem Abstand zur Sonne verbindet (Di Liscia, 2015; Kepler, 1619).</li>
+<li>Seine ersten beiden Gesetze hatte er schon 1609 veröffentlicht. Das erste besagt: Die Planeten bewegen sich auf <b>Ellipsen</b> (gestreckten Kreisen), nicht auf Kreisen (Di Liscia, 2015).</li>
+<li>Ab 1615 wurde seine Mutter Katharina in Württemberg der Hexerei angeklagt. Kepler übernahm selbst ihre Verteidigung. 1621 kam sie frei (Rublack, 2015).</li>
+<li>1626 erschütterte ein Bauernaufstand Oberösterreich, aufständische Bauern belagerten auch Linz. Im selben Jahr verließ Kepler die Stadt. In Ulm ließ er 1627 die <cite>Rudolfinischen Tafeln</cite> drucken, Tabellen zur Berechnung der Planetenpositionen (Bayerische Akademie der Wissenschaften, o. D.).</li>
+</ul>
+<p>Nicht alles ist so klar: Das heutige <b>Keplerhaus</b> in der Rathausgasse 5 erinnert daran, dass Kepler dort wohnte. Als Beginn nennen manche Angaben 1621, andere 1622 (Oberösterreich Tourismus, o. D.). Auch das gehört zum Faktencheck: Quellen können sich widersprechen.</p>
+<h3>Was beim Rollenspiel passiert</h3>
+<p>Wenn du schreibst „Du bist Johannes Kepler“, übernimmt die KI eine <b>Persona</b> (eine Rolle, die sie im Gespräch spielt). Forschende beschreiben solche Chatbots am besten als Rollenspieler: Das Sprachmodell <b>simuliert</b> eine Figur (ahmt sie nach). Es ist nicht Kepler, hat keine Erinnerungen und keine eigenen Erlebnisse (Shanahan et al., 2023). Es setzt den Text so fort, wie es zu dieser Rolle wahrscheinlich passt (Türchen 2).</p>
+<p>Über Kepler ist vieles überliefert, aber längst nicht alles: Was er an einem bestimmten Tag gegessen, gedacht oder gesagt hat, wissen wir meist nicht. Solche Lücken füllt die KI mit Details, die plausibel klingen, aber erfunden sind (Türchen 7).</p>
+<figure class="tuer-illustration">
+<img src="kepler-rollenspiel.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Rollenspiel – Die KI spielt Johannes Kepler“. Ein Bildschirm mit der Aufschrift KI, darüber eine Sprechblase: „Ich bin Johannes Kepler, Linz, im Jahr 1620.“ Darunter: „Sie erinnert sich an nichts, sie setzt Text fort.“ Mitte: „Mischung – Belegtes, Falsches und Erfundenes“. Drei Karten: grün mit Häkchen „Harmonices mundi, Linz 1619“, rot mit Kreuz „Planeten ziehen auf Kreisen“, grau mit Fragezeichen „Lieblingsessen: Linzer Torte“. Darunter: „Alles klingt gleich überzeugend.“ Rechts: „Faktencheck – In anderen Quellen nachprüfen“. Ein Fenster mit den Reitern Lexikon, Primärquelle und Fachbuch und einer Lupe. Darunter: „Urteil: belegt, falsch oder nicht überprüfbar.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Typische Fehler im KI-Rollenspiel</h3>
+<ul>
+<li><b>Sachfehler:</b> „Die Planeten ziehen auf vollkommenen Kreisen.“ Ausgerechnet Kepler hat gezeigt, dass das nicht stimmt.</li>
+<li><b>Anachronismus</b> (von griechisch <i>ana</i> „zurück“ und <i>chronos</i> „Zeit“: etwas wird in eine Zeit versetzt, in die es nicht gehört): „Ich habe den Uranus beobachtet.“ Der Planet Uranus wurde erst 1781 entdeckt, 151 Jahre nach Keplers Tod (NASA, 2021).</li>
+<li><b>Erfundene Details:</b> „Mein Lieblingsessen ist Linzer Torte.“ Dafür gibt es keinen Beleg. Das älteste bekannte Rezept einer Linzer Torte stammt von 1653 (Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft, o. D.). Ganz ausschließen lässt es sich trotzdem nicht, denn ältere Rezepte könnten verloren sein. Ein fehlender Beleg ist kein Beweis für das Gegenteil.</li>
+</ul>
+<p>Dass KI-Figuren Dinge wissen, die die echte Person nicht wissen konnte, ist ein bekanntes Problem. In einer Studie beantwortete ein Modell in der Rolle Beethovens sogar Fragen zur Programmiersprache Python. Erst ein gezieltes Zusatztraining brachte es dazu, solche Fragen abzulehnen (Shao et al., 2023). Ein Test mit fast 11&nbsp;000 Aufgaben zeigte deutliche Probleme bei allen geprüften Modellen, auch bei GPT-4o: Sie verrieten in der Rolle Wissen, das die Figur zu diesem Zeitpunkt noch gar nicht haben konnte (Ahn et al., 2024).</p>
+<h3>Faktencheck wie die Profis</h3>
+<ul>
+<li><b>Primärquelle:</b> eine Quelle aus der Zeit selbst, zum Beispiel Keplers Bücher, Briefe oder Gerichtsakten. Das Original der <cite>Harmonices mundi</cite> kannst du online durchblättern (Kepler, 1619). Auf dem Titelblatt steht der Druckort Linz, lateinisch <i>Lincii Austriae</i>.</li>
+<li><b>Sekundärquelle:</b> eine spätere Darstellung von Fachleuten, die Primärquellen auswerten, zum Beispiel ein Fachlexikon oder eine Biografie.</li>
+<li><b>Laterales Lesen</b> (seitliches Lesen): Professionelle Faktenchecker*innen bleiben nicht auf einer Seite. Sie öffnen neue Tabs und prüfen, was andere Quellen sagen. In einer Studie kamen sie so schneller zu gut begründeten Urteilen als Historiker*innen mit Doktortitel und als Studierende (Wineburg &amp; McGrew, 2019).</li>
+</ul>
+<p>Am Ende ordnest du jede Aussage ein: <b>belegt</b> (eine verlässliche Quelle bestätigt sie), <b>falsch</b> (eine verlässliche Quelle widerlegt sie) oder <b>nicht überprüfbar</b> (keine Quelle sagt etwas dazu).</p>
+<p>Hilfreich ist der Zusatz im Prompt: „Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).“ Verlass dich aber nicht darauf: Die Markierung stammt ebenfalls von der KI und kann genauso falsch sein wie der Rest.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Ein KI-Interview kann Geschichte lebendig machen. Es ist aber <b>keine Quelle</b>: Zitiere nie „Kepler“, wenn eigentlich die KI gesprochen hat.</li>
+<li>Gib erfundene Aussagen echter Menschen nicht als echt weiter, auch nicht als Spaß in sozialen Medien.</li>
+<li>Viele Fragen über die Vergangenheit lassen sich gar nicht beantworten. „Nicht überprüfbar“ ist dann die ehrlichste Antwort.</li>
+</ul>`,
   aufgabe: `
 <ol>
 <li>Gib Copilot ein: <code>Du bist Johannes Kepler im Jahr 1620 in Linz. Ich bin Schüler*in und interviewe dich. Antworte kurz und verständlich. Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).</code></li>
-<li>Stell mindestens 5 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie.</li>
-<li>Wähle 3 Aussagen und prüfe sie in einer anderen Quelle. Notiere: belegt, falsch oder nicht überprüfbar?</li>
-</ol>` },
+<li>Stell mindestens 5 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie. Stell auch eine Fangfrage, etwa: <code>Was weißt du über den Planeten Uranus?</code> Fällt die KI aus der Rolle oder verrät sie Wissen, das Kepler nicht haben konnte?</li>
+<li>Wähle 3 Aussagen und prüfe sie durch laterales Lesen in mindestens einer verlässlichen Quelle. Notiere jeweils: belegt, falsch oder nicht überprüfbar, und die Quelle.</li>
+<li>Probiere unten den <b>Kepler-Faktencheck</b> aus.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Ahn, J., Lee, T., Lim, J., Kim, J.-H., Yun, S., Lee, H., &amp; Kim, G. (2024). TimeChara: Evaluating point-in-time character hallucination of role-playing large language models. In <cite>Findings of the Association for Computational Linguistics: ACL 2024</cite> (S. 3291–3325). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.findings-acl.197" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.findings-acl.197</a></p>
+<p>Bayerische Akademie der Wissenschaften. (o. D.). <cite>On Johannes Kepler</cite>. Kepler-Kommission. <a href="https://kepler.badw.de/en/on-johannes-kepler.html" target="_blank" rel="noopener">https://kepler.badw.de/en/on-johannes-kepler.html</a></p>
+<p>Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft. (o. D.). <cite>Linzer Torte</cite>. Traditionelle Lebensmittel in Österreich. <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/backerzeugnisse/linzer_torte.html" target="_blank" rel="noopener">https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/backerzeugnisse/linzer_torte.html</a></p>
+<p>Di Liscia, D. A. (2015). Johannes Kepler. In E. N. Zalta (Hrsg.), <cite>The Stanford encyclopedia of philosophy</cite> (Summer 2015 ed.). <a href="https://plato.stanford.edu/archives/sum2015/entries/kepler/" target="_blank" rel="noopener">https://plato.stanford.edu/archives/sum2015/entries/kepler/</a></p>
+<p>Kepler, J. (1619). <cite>Harmonices mundi libri V</cite>. Gottfried Tampach. <a href="https://archive.org/details/ioanniskepplerih00kepl" target="_blank" rel="noopener">https://archive.org/details/ioanniskepplerih00kepl</a></p>
+<p>List, M. (1977). Kepler, Johannes. In <cite>Neue Deutsche Biographie</cite> (Bd. 11, S. 494–508). Duncker &amp; Humblot. <a href="https://www.deutsche-biographie.de/118561448.html" target="_blank" rel="noopener">https://www.deutsche-biographie.de/118561448.html</a></p>
+<p>NASA. (2021). <cite>240 years ago: Astronomer William Herschel identifies Uranus as the seventh planet</cite>. <a href="https://www.nasa.gov/history/240-years-ago-astronomer-william-herschel-identifies-uranus-as-the-seventh-planet/" target="_blank" rel="noopener">https://www.nasa.gov/history/240-years-ago-astronomer-william-herschel-identifies-uranus-as-the-seventh-planet/</a></p>
+<p>Oberösterreich Tourismus. (o. D.). <cite>Kepler Salon im Keplerhaus</cite>. <a href="https://www.oberoesterreich.at/oesterreich-poi/detail/400952/kepler-salon-im-keplerhaus.html" target="_blank" rel="noopener">https://www.oberoesterreich.at/oesterreich-poi/detail/400952/kepler-salon-im-keplerhaus.html</a></p>
+<p>Rublack, U. (2015). <cite>The astronomer and the witch: Johannes Kepler’s fight for his mother</cite>. Oxford University Press.</p>
+<p>Shanahan, M., McDonell, K., &amp; Reynolds, L. (2023). Role play with large language models. <cite>Nature, 623</cite>(7987), 493–498. <a href="https://doi.org/10.1038/s41586-023-06647-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06647-8</a></p>
+<p>Shao, Y., Li, L., Dai, J., &amp; Qiu, X. (2023). Character-LLM: A trainable agent for role-playing. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 13153–13187). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.814" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.814</a></p>
+<p>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <cite>Teachers College Record, 121</cite>(11), 1–40. <a href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">https://doi.org/10.1177/016146811912101102</a></p>` },
 // ---------------------------------------------------------- 14
 { nr: 14, phase: 2, titel: "Finde die Falle",
   text: `

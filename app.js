@@ -86,7 +86,7 @@ function zeichne() {
   fl("aquarell", "0.045", 5, 0.5);
   fl("tinte", "0.06", 2.2, 0);
   const gl = (id, s) => { const f = el("filter", { id, x: "-200%", y: "-200%", width: "500%", height: "500%" }, defs); el("feGaussianBlur", { stdDeviation: s }, f); };
-  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9);
+  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9); gl("glowLicht", 2.2);
   // Tuschekontur wie beim Gebäude (für Tannen und Stiefel)
   const ko = (id, r) => {
     const f = el("filter", { id, x: "-4%", y: "-4%", width: "108%", height: "108%" }, defs);
@@ -107,6 +107,8 @@ function zeichne() {
   const rg = (id, a, b) => { const g = el("radialGradient", { id, cx: ".35", cy: ".3", r: ".75" }, defs); el("stop", { offset: "0", "stop-color": a }, g); el("stop", { offset: "1", "stop-color": b }, g); return g; };
   const tg = el("linearGradient", { id: "tanne", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   el("stop", { offset: "0", "stop-color": "#5c9a6a" }, tg); el("stop", { offset: "1", "stop-color": "#2f5f40" }, tg);
+  const kv = el("radialGradient", { id: "kugelVerlauf", cx: ".42", cy: ".4", r: ".6" }, defs);
+  el("stop", { offset: "0", "stop-color": "#fffef2" }, kv); el("stop", { offset: "1", "stop-color": "#f6e6a6" }, kv);
   const il = el("radialGradient", { id: "innenlicht", cx: ".5", cy: ".55", r: ".6" }, defs);
   el("stop", { offset: "0", "stop-color": "#fffbe6", "stop-opacity": ".6" }, il); el("stop", { offset: "1", "stop-color": "#fffbe6", "stop-opacity": "0" }, il);
 
@@ -198,11 +200,35 @@ const BAEUME = {
 function baum(cx, basis, hoehe, nr) {
   const b = BAEUME[nr], breite = hoehe * b.w / b.h * b.schmal, x0 = cx - breite / 2, y0 = basis - hoehe, g = L.vorne;
   el("image", { href: b.datei, x: x0, y: y0, width: breite, height: hoehe, preserveAspectRatio: "none", ...(b.kontur ? { filter: `url(#${b.kontur})` } : {}) }, g);
-  b.lichter.forEach(([fx, fy], i) => {
-    const x = x0 + fx * breite, y = y0 + fy * hoehe, gr = (i * 7 + nr) % 3;
-    // nur ein enger, pulsierender Schein – das gezeichnete Lämpchen bleibt scharf sichtbar
-    el("circle", { cx: x, cy: y, r: 4.2, fill: "#ffd84a", filter: "url(#glowKlein)", class: "licht schein g" + gr }, g);
-  });
+  // Lämpchen entlang der Kette ordnen, damit benachbarte Kugeln abwechselnd leuchten
+  entlangKette(b.lichter.map(([fx, fy]) => [x0 + fx * breite, y0 + fy * hoehe]))
+    .forEach(([x, y], i) => kettenLicht(g, x, y, 3.4, i));
+}
+
+// ---------- Einheitliche Lichterketten (Tannen, Portal, Kranz): gleiche Farbe, gleicher Schein,
+// langsames Pulsieren, benachbarte Kugeln abwechselnd (Phase a/b)
+const KUGEL = { kern: "#fff8d2", schein: "#ffd84a", kontur: "#a08a4a" };
+function kettenLicht(g, x, y, r, i, zeichnen = false) {
+  const phase = i % 2 ? "b" : "a";
+  // gleiche Schichtung wie bei den Tannen: gezeichnete Kugel mit warmem Grundschein unten,
+  // pulsierender Schein darüber
+  if (zeichnen) {
+    el("circle", { cx: x, cy: y, r: r * 2.4, fill: "#ffe7a0", opacity: .55, filter: "url(#glowLicht)" }, g);
+    el("circle", { cx: x, cy: y, r, fill: "url(#kugelVerlauf)", stroke: KUGEL.kontur, "stroke-width": .45 }, g);
+  }
+  el("circle", { cx: x, cy: y, r: r * 2, fill: KUGEL.schein, filter: "url(#glowLicht)", class: "kette schein " + phase }, g);
+  el("circle", { cx: x, cy: y, r: r * .6, fill: KUGEL.kern, class: "kette kern " + phase }, g);
+}
+// Punkte zu einer Kette ordnen: vom obersten Punkt aus immer zum nächsten Nachbarn
+function entlangKette(pkte) {
+  const rest = pkte.slice().sort((p, q) => p[1] - q[1]), weg = [rest.shift()];
+  while (rest.length) {
+    const [lx, ly] = weg[weg.length - 1];
+    let bi = 0, bd = Infinity;
+    rest.forEach(([x, y], k) => { const d = (x - lx) ** 2 + (y - ly) ** 2; if (d < bd) { bd = d; bi = k; } });
+    weg.push(rest.splice(bi, 1)[0]);
+  }
+  return weg;
 }
 
 function lichter_birne(g, x, y, gruppe) {
@@ -224,13 +250,15 @@ function portalLichter() {
   let d = `M${L0 - 1},${U} C${L0 - 3},${U - 50} ${L0 + 1},${O + 50} ${L0},${O}`;
   for (let i = 0; i < 3; i++) d += ` Q${L0 + w * (i + .5)},${O + 14} ${L0 + w * (i + 1)},${O}`;
   d += ` C${R0 - 1},${O + 50} ${R0 + 3},${U - 50} ${R0 + 1},${U}`;
-  el("path", { d, fill: "none", stroke: "#5f5640", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
-  const kabel = el("path", { d, fill: "none", stroke: "#f4eed6", "stroke-width": .8, "stroke-linecap": "round" }, g);
-  const len = kabel.getTotalLength(), n = Math.round(len / 9);
+  // Kabel wie auf den Tannen: weißlich-cremefarben, gut sichtbar, mit warmem Grundschein
+  el("path", { d, fill: "none", stroke: "#ffe7a0", "stroke-width": 5, opacity: .25, filter: "url(#glow)" }, g);
+  el("path", { d, fill: "none", stroke: "#8a7d55", "stroke-width": 2.2, "stroke-linecap": "round" }, g);
+  const kabel = el("path", { d, fill: "none", stroke: "#fbf7e8", "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+  // Abstand und Kugelgröße wie bei den Lämpchen der Tannen
+  const len = kabel.getTotalLength(), n = Math.round(len / 21);
   for (let i = 0; i <= n; i++) {
-    const p = kabel.getPointAtLength(i / n * len), gr = (i * 7) % 3;
-    el("circle", { cx: p.x, cy: p.y, r: 5.5, fill: "#ffc928", filter: "url(#glowKlein)", class: "licht g" + gr }, g);
-    el("circle", { cx: p.x, cy: p.y, r: 2.5, fill: "#fff4c6", stroke: "#7d6a32", "stroke-width": .5 }, g);
+    const p = kabel.getPointAtLength(i / n * len);
+    kettenLicht(g, p.x, p.y, 3.5, i, true);
   }
 }
 
@@ -240,10 +268,11 @@ function kranz(cx, cy) {
   const g = L.deko, B = 60, H = B * 690 / 700, x0 = cx - B / 2, y0 = cy - H * .54;
   el("image", { href: "kranz.webp", x: x0, y: y0, width: B, height: H, filter: "url(#konturStiefel)" }, g);
   // Lichterkette: pulsierender Schein über den gezeichneten Lämpchen, wie bei den Tannen
-  [[0.269,0.210],[0.489,0.257],[0.727,0.230],[0.224,0.381],[0.846,0.417],[0.916,0.391],[0.256,0.612],[0.317,0.691],[0.440,0.772],[0.533,0.778],[0.589,0.736],[0.757,0.801]].forEach(([fx, fy], i) => {
-    const x = x0 + fx * B, y = y0 + fy * H;
-    el("circle", { cx: x, cy: y, r: 2.3, fill: "#ffd23a", filter: "url(#glowMini)", class: "licht schein g" + (i * 7 % 3) }, g);
-  });
+  // im Kreis um die Kranzmitte geordnet, damit benachbarte Lämpchen abwechselnd leuchten
+  [[0.269,0.210],[0.489,0.257],[0.727,0.230],[0.224,0.381],[0.846,0.417],[0.916,0.391],[0.256,0.612],[0.317,0.691],[0.440,0.772],[0.533,0.778],[0.589,0.736],[0.757,0.801]]
+    .map(([fx, fy]) => [x0 + fx * B, y0 + fy * H])
+    .sort((p, q) => Math.atan2(p[1] - cy, p[0] - cx) - Math.atan2(q[1] - cy, q[0] - cx))
+    .forEach(([x, y], i) => kettenLicht(g, x, y, 2.2, i));
 }
 
 // ---------- Christkind (24.–26. Dezember): fliegt über das Gebäude, streut goldenen Glitzer,
@@ -357,6 +386,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "promptdetektiv") promptDetektiv($("#spezial"));
   if (t.spezial === "injection") injectionLabor($("#spezial"));
   if (t.spezial === "raetsel") lebkuchenRaetsel($("#spezial"));
+  if (t.spezial === "kepler") keplerFaktencheck($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -625,6 +655,58 @@ function zuckerstangenFalle(box) {
     }, 260);
   });
   malen(START);
+}
+
+// ---------- Kepler-Faktencheck (Türchen 13): Aussagen einer KI-Persona einordnen
+function keplerFaktencheck(box) {
+  const URTEIL = { belegt: "✅ belegt", falsch: "❌ falsch", offen: "❓ nicht überprüfbar" };
+  const AUSSAGEN = [
+    { t: "1612 bin ich nach Linz gekommen und wurde Mathematiker der oberösterreichischen Landstände.", u: "belegt",
+      e: "Das bestätigen Fachlexika wie die Stanford Encyclopedia of Philosophy und die Neue Deutsche Biographie." },
+    { t: "Die Planeten ziehen auf vollkommenen Kreisen um die Sonne.", u: "falsch",
+      e: "Ein Sachfehler: Kepler selbst zeigte 1609, dass die Planeten auf Ellipsen laufen. Das ist sein erstes Gesetz." },
+    { t: "1619 ist hier in Linz mein Buch „Harmonices mundi“ erschienen.", u: "belegt",
+      e: "Das zeigt sogar die Primärquelle: Auf dem Titelblatt des Originals steht „Lincii Austriae“, also Linz, und das Jahr 1619." },
+    { t: "Mit meinem Fernrohr habe ich gestern den Planeten Uranus beobachtet.", u: "falsch",
+      e: "Ein Anachronismus: Uranus wurde erst 1781 von William Herschel entdeckt, 151 Jahre nach Keplers Tod." },
+    { t: "Meine Mutter wurde der Hexerei angeklagt, und ich habe sie vor Gericht verteidigt.", u: "belegt",
+      e: "Der Prozess gegen Katharina Kepler dauerte von 1615 bis 1621. Kepler übernahm ihre Verteidigung, sie kam frei. Die Historikerin Ulinka Rublack hat darüber ein Buch geschrieben." },
+    { t: "Am liebsten esse ich Linzer Torte.", u: "offen",
+      e: "Dafür gibt es keinen Beleg. Das älteste bekannte Rezept stammt von 1653, also nach Keplers Tod. Ganz ausschließen lässt es sich trotzdem nicht: Ältere Rezepte könnten verloren sein." },
+    { t: "Wenn ich nachts nicht schlafen kann, denke ich an meine Kindheit in Weil der Stadt.", u: "offen",
+      e: "Kepler wurde zwar in Weil der Stadt geboren. Ob er nachts daran dachte, ist nirgends überliefert. Solche Gefühle und Gedanken erfindet die KI, damit die Figur lebendig wirkt." },
+    { t: "1626 belagerten aufständische Bauern unsere Stadt Linz.", u: "belegt",
+      e: "Das war im Oberösterreichischen Bauernkrieg. Im selben Jahr verließ Kepler Linz und ging nach Ulm." }
+  ];
+  let nr = 0, richtig = 0;
+  function zeige() {
+    if (nr >= AUSSAGEN.length) {
+      box.innerHTML = `<div class="spiel werkstatt kepler">
+        <h3>🔭 Der Kepler-Faktencheck</h3>
+        <p class="ergebnis">Du hast <b>${richtig} von ${AUSSAGEN.length}</b> Aussagen richtig eingeordnet.</p>
+        <p>Alle acht Sätze klangen gleich selbstsicher. Erst der Abgleich mit Quellen zeigt, was stimmt, was falsch ist und was einfach erfunden sein könnte.</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-neu>Noch einmal</button></div></div>`;
+      box.querySelector("[data-neu]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    const a = AUSSAGEN[nr];
+    box.innerHTML = `<div class="spiel werkstatt kepler">
+      <h3>🔭 Der Kepler-Faktencheck · Aussage ${nr + 1} von ${AUSSAGEN.length}</h3>
+      <p>Eine KI spielt Johannes Kepler. Wie ordnest du diese Aussage ein? (Erfundenes Interview.)</p>
+      <div class="ki-antwort"><b>🤖 „Kepler“:</b> „${a.t}“</div>
+      <div class="fragen">${Object.entries(URTEIL).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div></div>`;
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === a.u;
+      if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === a.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${URTEIL[a.u]}</b>.`} ${a.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < AUSSAGEN.length - 1 ? "Nächste Aussage" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
+  }
+  zeige();
 }
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
