@@ -348,6 +348,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "nikolaus") nikolausSpiel($("#spezial"));
   if (t.spezial === "escape") escapeRoom($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
+  if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -414,6 +415,62 @@ function sprachWerkstatt(box) {
   box.querySelector("[data-a=ziehen]").addEventListener("click", ziehen);
   box.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => girlande(b.dataset.e)));
   zeige(); girlande("gross");
+}
+
+// ---------- Keksdosen-Versuch (Türchen 4): Erkunden, Ausnutzen, Lernrate
+function keksdosen(box) {
+  let echt, schaetz, gezogen, kekse, runden;
+  box.innerHTML = `<div class="spiel werkstatt dosen">
+    <h3>🍪 Der Keksdosen-Versuch</h3>
+    <p>Ein Agent darf in jeder Runde aus einer von drei Dosen greifen. Jede Dose gibt mit einer anderen, geheimen Wahrscheinlichkeit einen Keks (Belohnung +1). Der Agent weiß das nicht. Er lernt aus jedem Griff und schätzt, wie gut jede Dose ist.</p>
+    <label class="regler">Erkunden: <b class="ew"></b> <input type="range" min="0" max="0.5" step="0.05" value="0.1" aria-label="Erkunden"></label>
+    <label class="regler">Lernrate: <b class="lw"></b> <input type="range" min="0.05" max="1" step="0.05" value="0.2" aria-label="Lernrate"></label>
+    <div class="dosen-reihe"></div>
+    <div class="spiel-knoepfe">
+      <button class="knopf" data-a="1">1 Runde</button>
+      <button class="knopf" data-a="50">50 Runden</button>
+      <button class="knopf zweit" data-a="aufloesen">Auflösen</button>
+      <button class="knopf zweit" data-a="neu">Neu mischen</button>
+    </div>
+    <p class="spiel-status" aria-live="polite"></p></div>`;
+  const [eR, lR] = box.querySelectorAll("input"), reihe = box.querySelector(".dosen-reihe"), stat = box.querySelector(".spiel-status");
+  let zeigeEcht = false;
+  const pz = x => Math.round(x * 100) + " %";
+  function neu() {
+    echt = [.3, .5, .7].sort(() => Math.random() - .5);
+    schaetz = [0, 0, 0]; gezogen = [0, 0, 0]; kekse = 0; runden = 0; zeigeEcht = false;
+    stat.textContent = "Der Agent weiß noch nichts. Alle Schätzungen stehen auf 0.";
+    malen();
+  }
+  function malen() {
+    box.querySelector(".ew").textContent = pz(+eR.value) + " der Griffe zufällig";
+    box.querySelector(".lw").textContent = String(lR.value).replace(".", ",");
+    const best = schaetz.indexOf(Math.max(...schaetz));
+    reihe.innerHTML = schaetz.map((s, i) => `<div class="dose${runden && i === best ? " beste" : ""}">
+      <div class="dose-bild" aria-hidden="true">🫙</div><b>Dose ${"ABC"[i]}</b>
+      <div class="bahn" title="Schätzung"><span style="width:${s * 100}%"></span></div>
+      <small>Schätzung ${pz(s)} · ${gezogen[i]}-mal gewählt</small>
+      ${zeigeEcht ? `<small class="echt">in Wahrheit: ${pz(echt[i])}</small>` : ""}</div>`).join("");
+  }
+  function runde() {
+    const eps = +eR.value, alpha = +lR.value;
+    let a;
+    if (Math.random() < eps) a = Math.floor(Math.random() * 3);
+    else { const m = Math.max(...schaetz), kand = [0, 1, 2].filter(i => schaetz[i] === m); a = kand[Math.floor(Math.random() * kand.length)]; }
+    const r = Math.random() < echt[a] ? 1 : 0;
+    schaetz[a] += alpha * (r - schaetz[a]); gezogen[a]++; kekse += r; runden++;
+    return [a, r];
+  }
+  box.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
+    const x = b.dataset.a;
+    if (x === "neu") return neu();
+    if (x === "aufloesen") { zeigeEcht = true; malen(); return; }
+    let letzte; for (let i = 0; i < +x; i++) letzte = runde();
+    stat.textContent = `Runde ${runden}: Dose ${"ABC"[letzte[0]]} – ${letzte[1] ? "🍪 Keks!" : "leer"} · Kekse insgesamt: ${kekse}`;
+    malen();
+  }));
+  [eR, lR].forEach(r => r.addEventListener("input", malen));
+  neu();
 }
 
 // ---------- Nikolaus-Spiel (Reinforcement Learning mit Lob und Rute)

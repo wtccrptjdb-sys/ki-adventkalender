@@ -120,24 +120,54 @@ window.TUERCHEN = [
 <p>Google. (2026, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>
 <p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <cite>Attention is all you need</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1706.03762</a></p>` },
 // ---------------------------------------------------------- 4
-{ nr: 4, phase: 1, titel: "Echt oder KI?",
+{ nr: 4, phase: 1, spezial: "keksdosen", titel: "Lernen durch Belohnung",
   text: `
-<p>KI kann heute Fotos, Stimmen und Videos erzeugen, die echt aussehen. Früher verrieten sich KI-Bilder oft durch Fehler: sechs Finger, verschmierte Schrift, seltsame Schatten. Neue Programme machen solche Fehler immer seltener. <b>Auf Bildfehler allein kannst du dich nicht mehr verlassen.</b></p>
-<p>Besser ist es, wie ein*e Detektiv*in die <b>Quelle</b> zu prüfen:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li><b>Wer</b> hat das Bild zuerst veröffentlicht? Ein bekanntes Medium oder ein unbekannter Account?</li>
-<li><b>Berichten</b> seriöse Medien darüber?</li>
-<li><b>Rückwärtssuche:</b> Mit einer Bildersuche (z. B. Google Lens oder Bing) findest du, wo das Bild sonst noch vorkommt.</li>
-<li><b>Gefühl prüfen:</b> Macht dich das Bild sofort wütend oder staunend? Genau dann solltest du besonders vorsichtig sein, bevor du teilst.</li>
-</ul>`,
+<li>erklären, wie ein Schachprogramm mit einem Spielbaum Züge vorausberechnet und wo diese Methode an Grenzen stößt.</li>
+<li>erklären, was Reinforcement Learning ist, und die Begriffe Agent, Umgebung, Zustand, Aktion und Belohnung an einem Beispiel anwenden.</li>
+<li>beschreiben, wie Erkunden, Ausnutzen und die Lernrate das Lernen beeinflussen.</li>
+</ul>
+<h3>Wie rechnet ein Computer beim Schach voraus?</h3>
+<p>Beim Schach überlegst du vielleicht: „Wenn ich mit dem Springer hierhin ziehe, antwortet mein Gegner so, und dann ziehe ich …“ Schachprogramme machen das systematisch mit einem <b>Spielbaum</b> (einer Darstellung möglicher Zugfolgen als Verzweigungen). Jeder Ast steht für einen Zug, jede Verzweigung für die möglichen Antworten darauf. Das Programm nimmt dabei an, dass beide Seiten jeweils den für sie besten Zug wählen. Dieses Suchverfahren heißt <b>Minimax</b> (Russell &amp; Norvig, 2021).</p>
+<p>Den ganzen Spielbaum kann kein Computer durchrechnen. Claude Shannon schätzte, dass es beim Schach rund 10<sup>120</sup> mögliche Partien gibt. Das sind mehr als Atome im beobachtbaren Universum (Shannon, 1950). Schachprogramme rechnen deshalb nur einige Züge voraus. Danach schätzen sie die Stellung mit einer <b>Bewertungsfunktion</b> (einer Regel, die eine Stellung mit einer Zahl bewertet, etwa nach Figuren und Sicherheit des Königs). Mit Suche und solchen von Menschen festgelegten Regeln besiegte das Programm Deep Blue 1997 den Schachweltmeister Garri Kasparow (Campbell et al., 2002). Beim Brettspiel <b>Go</b> gibt es noch viel mehr Möglichkeiten, und gute Stellungen lassen sich schwer mit festen Regeln bewerten. Dafür brauchte es einen anderen Weg.</p>
+<figure class="tuer-illustration">
+<img src="belohnung.webp" width="2048" height="683" alt="Links ein Spielbaum: Von einer Schachstellung verzweigen drei mögliche Züge, darunter je zwei weitere, am Ende stehen Bewertungen wie plus 1, minus 1 und 0. In der Mitte der Kreislauf des Reinforcement Learning: Ein Roboter als Agent führt eine Aktion auf einem Go-Brett aus, der Umgebung. Zurück kommen Zustand und Belohnung, dargestellt als Stern mit plus 1. Rechts drei Keksdosen: zwei mit Fragezeichen, nie oder selten probiert, eine mit Haken, bisher am besten.">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Was ist Reinforcement Learning?</h3>
+<p><b>Reinforcement Learning</b> (kurz RL, deutsch: bestärkendes Lernen) ist ein Teilgebiet des maschinellen Lernens. Dabei schreibt niemand vor, welche Handlung richtig ist. Ein Programm lernt durch Ausprobieren, welche Handlungen sich lohnen, weil es dafür Belohnungen erhält. Dabei werden diese Begriffe verwendet (Sutton &amp; Barto, 2018):</p>
+<ul>
+<li><b>Agent</b> (das lernende Programm), zum Beispiel ein Go-Programm.</li>
+<li><b>Umgebung</b> (die Welt, in der der Agent handelt), zum Beispiel das Spielbrett mit dem Gegner.</li>
+<li><b>Zustand</b> (die aktuelle Situation), zum Beispiel die Stellung der Steine.</li>
+<li><b>Aktion</b> (was der Agent tut), zum Beispiel einen Stein setzen.</li>
+<li><b>Belohnung</b> (eine Zahl als Rückmeldung), zum Beispiel +1 für einen Sieg und −1 für eine Niederlage.</li>
+</ul>
+<p>Der Agent soll auf lange Sicht möglichst viel Belohnung sammeln. Was er dabei lernt, heißt <b>Strategie</b> (eine Regel, welche Aktion er in welchem Zustand wählt). Schwierig ist, dass die Belohnung oft erst spät kommt. Beim Go erfährt das Programm erst am Ende einer Partie, ob es gewonnen hat. Es muss herausfinden, welche der vielen Züge davor dazu beigetragen haben. Ähnlich geht es dir bei einem neuen Handyspiel ohne Anleitung: Du probierst aus, bekommst Punkte oder verlierst ein Leben, und nach vielen Runden weißt du, was sich lohnt.</p>
+<h3>Wie wurde AlphaGo so stark?</h3>
+<p>Die Firma DeepMind entwickelte das Go-Programm <b>AlphaGo</b>. Es lernte zuerst aus rund 30 Millionen Stellungen aus Partien von Menschen. Danach spielte es sehr oft gegen sich selbst und verbesserte sich durch Reinforcement Learning. Zwei <b>neuronale Netze</b> (Rechenmodelle, die aus Beispielen lernen) schätzten gute Züge und die Gewinnchancen einer Stellung ein. Damit lenkten sie eine Suche im Spielbaum auf die vielversprechenden Äste (Silver et al., 2016). Im März 2016 gewann AlphaGo mit 4 : 1 gegen Lee Sedol, einen der weltbesten Go-Spieler.</p>
+<p>Das Nachfolgeprogramm <b>AlphaGo Zero</b> bekam nur noch die Spielregeln. Es lernte ausschließlich durch Partien gegen sich selbst und spielte anfangs zufällig. Nach drei Tagen Training besiegte es die Version, die gegen Lee Sedol gewonnen hatte, in 100 von 100 Partien (Silver et al., 2017).</p>
+<h3>Neues ausprobieren oder Bewährtes nutzen?</h3>
+<p>Ein Agent steht ständig vor einer Wahl: Soll er etwas Neues ausprobieren (<b>Erkunden</b>, englisch: <i>exploration</i>) oder die Aktion wählen, die bisher am meisten gebracht hat (<b>Ausnutzen</b>, englisch: <i>exploitation</i>)? Wer nur ausnutzt, findet vielleicht nie die bessere Lösung. Wer nur erkundet, nutzt sein Wissen nie. Du kennst das vom Mittagessen: Bestellst du immer dein Lieblingsgericht, oder probierst du auch einmal etwas Neues?</p>
+<p>Eine zweite Einstellung ist die <b>Lernrate</b> (wie stark eine neue Erfahrung das bisher Gelernte verändert). Ist sie hoch, reagiert der Agent stark auf einzelne Glücks- oder Pechfälle. Ist sie niedrig, lernt er stabiler, aber langsamer (Sutton &amp; Barto, 2018). Solche Einstellungen legen Menschen vor dem Training fest. Sie heißen <b>Hyperparameter</b>. Im Keksdosen-Versuch unten kannst du beide ausprobieren.</p>
+<p>Ein Agent lernt genau das, was belohnt wird. Ob er dabei auch das tut, was Menschen eigentlich gemeint haben, lässt sich an der Belohnung allein nicht ablesen. Mehr dazu erfährst du in Türchen 6.</p>`,
   aufgabe: `
 <ol>
-<li>Spiele 10 Runden auf <a href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">whichfaceisreal.com</a>: Welches Gesicht ist echt? Notiere, wie viele du richtig hattest und woran du dich orientiert hast.</li>
-<li>Frag Copilot: <code>Welche 5 Fragen sollte ich mir stellen, bevor ich ein überraschendes Foto in sozialen Medien teile?</code></li>
+<li><b>Keksdosen-Versuch unten:</b> Stell „Erkunden“ auf 0 % und lass den Agenten 50 Runden lernen. Klicke auf „Auflösen“. Hat er die beste Dose gefunden? Mische neu und wiederhole das mit 20 % Erkunden.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>` },
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Campbell, M., Hoane, A. J., Jr., &amp; Hsu, F.-h. (2002). Deep Blue. <cite>Artificial Intelligence, 134</cite>(1–2), 57–83. <a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank" rel="noopener">https://doi.org/10.1016/S0004-3702(01)00129-1</a></p>
+<p>Russell, S., &amp; Norvig, P. (2021). <cite>Artificial intelligence: A modern approach</cite> (4. Aufl.). Pearson.</p>
+<p>Shannon, C. E. (1950). Programming a computer for playing chess. <cite>Philosophical Magazine, 41</cite>(314), 256–275. <a href="https://doi.org/10.1080/14786445008521796" target="_blank" rel="noopener">https://doi.org/10.1080/14786445008521796</a></p>
+<p>Silver, D., Huang, A., Maddison, C. J., Guez, A., Sifre, L., van den Driessche, G., Schrittwieser, J., Antonoglou, I., Panneershelvam, V., Lanctot, M., Dieleman, S., Grewe, D., Nham, J., Kalchbrenner, N., Sutskever, I., Lillicrap, T., Leach, M., Kavukcuoglu, K., Graepel, T., &amp; Hassabis, D. (2016). Mastering the game of Go with deep neural networks and tree search. <cite>Nature, 529</cite>(7587), 484–489. <a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener">https://doi.org/10.1038/nature16961</a></p>
+<p>Silver, D., Schrittwieser, J., Simonyan, K., Antonoglou, I., Huang, A., Guez, A., Hubert, T., Baker, L., Lai, M., Bolton, A., Chen, Y., Lillicrap, T., Hui, F., Sifre, L., van den Driessche, G., Graepel, T., &amp; Hassabis, D. (2017). Mastering the game of Go without human knowledge. <cite>Nature, 550</cite>(7676), 354–359. <a href="https://doi.org/10.1038/nature24270" target="_blank" rel="noopener">https://doi.org/10.1038/nature24270</a></p>
+<p>Sutton, R. S., &amp; Barto, A. G. (2018). <cite>Reinforcement learning: An introduction</cite> (2. Aufl.). MIT Press.</p>` },
 // ---------------------------------------------------------- 5
 { nr: 5, phase: 1, titel: "Schnell oder gründlich denken?",
   text: `
