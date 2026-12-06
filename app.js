@@ -356,6 +356,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "akinator") wichtelAkinator($("#spezial"));
   if (t.spezial === "promptdetektiv") promptDetektiv($("#spezial"));
   if (t.spezial === "injection") injectionLabor($("#spezial"));
+  if (t.spezial === "raetsel") lebkuchenRaetsel($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -561,6 +562,89 @@ function zuckerstangenFalle(box) {
     }, 260);
   });
   malen(START);
+}
+
+// ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
+function lebkuchenRaetsel(box) {
+  const KINDER = ["Kind 1", "Kind 2", "Kind 3"];
+  let teller = [0, 0, 0], geteilt = false, zuege = 0, beweis = false;
+  const FAELLE = [
+    { titel: "Sitzordnung im Bus",
+      aufgabe: "Mia, Ben, Cem und Dana sitzen beim Wandertag in einer Viererreihe nebeneinander. Mia möchte neben Ben, neben Cem und neben Dana sitzen.",
+      ki: "Kein Problem! So passt es: <b>Dana – Mia – Ben – Cem</b>. Mia sitzt neben allen ihren Freund*innen. 😊",
+      bed: [["Alle vier sitzen in einer Reihe", true], ["Mia sitzt neben Ben", true], ["Mia sitzt neben Cem", false], ["Mia sitzt neben Dana", true]],
+      beweis: "In einer Reihe hat jede Person höchstens zwei Nachbar*innen, links und rechts. Mia bräuchte aber drei." },
+    { titel: "Stundenplan am Montag",
+      aufgabe: "Am Montag gibt es genau 3 Unterrichtsstunden. Mathematik, Deutsch, Englisch und Biologie sollen jeweils genau eine Stunde am Montag haben.",
+      ki: "Hier ist dein Montag: <b>1. Mathematik · 2. Deutsch · 3. Englisch</b>. Biologie passt gut in die 4. Stunde. ✅",
+      bed: [["Jedes Fach hat genau eine Stunde", true], ["Höchstens 3 Unterrichtsstunden", false], ["Kein Fach kommt doppelt vor", true]],
+      beweis: "4 Fächer mit je einer Stunde brauchen 4 Stunden. Es gibt aber nur 3." },
+    { titel: "Wichteln zu fünft",
+      aufgabe: "Fünf Freund*innen wichteln. Alle werden in Zweierpaare eingeteilt, die sich gegenseitig beschenken. Niemand bleibt übrig.",
+      ki: "Super Idee! Die Paare: <b>Mia ↔ Ben, Cem ↔ Dana, Emil ↔ Mia</b>. Alle bekommen ein Geschenk. 🎁",
+      bed: [["Es sind fünf Personen", true], ["Alle bekommen ein Geschenk", true], ["Jede Person ist in genau einem Paar", false]],
+      beweis: "Paare bestehen aus zwei Personen. Die Anzahl der eingeteilten Personen ist also immer gerade. 5 ist ungerade, eine Person bleibt übrig." }
+  ];
+  let fall = 0;
+  const lk = n => "🍪".repeat(n) || "–";
+  function verteiler() {
+    const imKorb = 7 - teller.reduce((a, b) => a + b, 0) - (geteilt ? 1 : 0);
+    const gleich = teller.every(x => x === teller[0]), alle = imKorb === 0, ganz = !geteilt;
+    const ok = (b, t) => `<li class="${b ? "erfuellt" : "verletzt"}">${b ? "✅" : "❌"} ${t}</li>`;
+    let status = "";
+    if (gleich && alle && ganz) status = "🎉 Unmöglich! (Das kann gar nicht passieren.)";
+    else if (gleich && alle && !ganz) status = "✂️ <b>Scheinlösung!</b> Gleich viele und alle verteilt, aber nur, weil ein Lebkuchen geteilt wurde. Genau das machen KI-Chatbots oft, ohne es dazuzusagen.";
+    else if (zuege >= 6 && !beweis) status = "Noch kein Erfolg? Vielleicht liegt es nicht an dir.";
+    return `<div class="verteiler">
+      <p class="korb"><b>Korb:</b> ${imKorb} ${imKorb === 1 ? "Lebkuchen" : "Lebkuchen"} <span aria-hidden="true">${"🍪".repeat(imKorb)}</span></p>
+      <div class="teller-reihe">${KINDER.map((k, i) => `<div class="teller-box"><b>${k}</b><div class="teller-inhalt" aria-label="${teller[i]} Lebkuchen${geteilt ? " und ein Drittel" : ""}">${lk(teller[i])}${geteilt ? " <span class='drittel'>⅓</span>" : ""}</div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-minus="${i}" ${teller[i] ? "" : "disabled"} aria-label="${k} einen Lebkuchen wegnehmen">−</button><button class="knopf zweit" data-plus="${i}" ${imKorb ? "" : "disabled"} aria-label="${k} einen Lebkuchen geben">+</button></div></div>`).join("")}</div>
+      <ul class="bedingungen">${ok(gleich, "Jedes Kind hat gleich viele")}${ok(alle, "Alle Lebkuchen sind verteilt")}${ok(ganz, "Kein Lebkuchen ist geteilt")}</ul>
+      ${status ? `<p class="spiel-status" aria-live="polite">${status}</p>` : ""}
+      <div class="spiel-knoepfe">${geteilt ? `<button class="knopf zweit" data-heil>↩️ Teilen rückgängig</button>` : `<button class="knopf zweit" data-teilen ${imKorb ? "" : "disabled"}>✂️ Einen Lebkuchen dritteln (schummeln)</button>`}<button class="knopf zweit" data-reset>Neu verteilen</button><button class="knopf" data-beweis>💡 Beweis zeigen</button></div>
+      ${beweis ? `<div class="beweis"><b>Unmöglichkeitsbeweis:</b> Bekommt jedes Kind <i>n</i> ganze Lebkuchen, sind es zusammen 3 · <i>n</i>, also 0, 3, 6, 9, … Die 7 ist nicht dabei, denn <span style="white-space:nowrap">7 = 3 · 2 + 1</span>. Egal wie du verteilst: Alle drei Bedingungen gleichzeitig gehen nie.</div>` : ""}
+    </div>`;
+  }
+  function pruefer() {
+    const f = FAELLE[fall];
+    return `<div class="pruefer">
+      <h4>Lösungs-Prüfer · Fall ${fall + 1} von ${FAELLE.length}: ${f.titel}</h4>
+      <p><b>Aufgabe:</b> ${f.aufgabe}</p>
+      <div class="ki-antwort"><b>🤖 Antwort der KI (erfunden):</b> ${f.ki}</div>
+      <p>Welche Bedingung ist verletzt? Prüfe eine nach der anderen.</p>
+      <div class="fragen">${f.bed.map(([t], i) => `<button class="knopf zweit" data-b="${i}">${t}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div></div>`;
+  }
+  function zeichne() {
+    box.innerHTML = `<div class="spiel werkstatt lebraetsel">
+      <h3>🍪 Der Lebkuchen-Verteiler</h3>
+      <p>Verteile die 7 Lebkuchen mit + und − auf die drei Teller. Schaffst du es, dass alle drei Bedingungen grün sind?</p>
+      ${verteiler()}
+      <hr>
+      ${pruefer()}</div>`;
+    box.querySelectorAll("[data-plus]").forEach(b => b.addEventListener("click", () => { teller[+b.dataset.plus]++; zuege++; zeichne(); }));
+    box.querySelectorAll("[data-minus]").forEach(b => b.addEventListener("click", () => { teller[+b.dataset.minus]--; zuege++; zeichne(); }));
+    box.querySelector("[data-teilen]")?.addEventListener("click", () => { geteilt = true; zuege++; zeichne(); });
+    box.querySelector("[data-heil]")?.addEventListener("click", () => { geteilt = false; zeichne(); });
+    box.querySelector("[data-reset]").addEventListener("click", () => { teller = [0, 0, 0]; geteilt = false; zeichne(); });
+    box.querySelector("[data-beweis]").addEventListener("click", () => { beweis = true; zeichne(); });
+    const f = FAELLE[fall];
+    box.querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => {
+      const [text, erfuellt] = f.bed[+b.dataset.b], aus = box.querySelector(".auswertung");
+      if (erfuellt) {
+        b.classList.add("geprueft"); b.disabled = true; b.textContent = "✅ " + text;
+        aus.innerHTML = `<p class="spiel-status">Diese Bedingung ist erfüllt. Prüfe die nächste!</p>`;
+        return;
+      }
+      box.querySelectorAll("[data-b]").forEach(x => x.disabled = true);
+      b.classList.add("falsch"); b.textContent = "❌ " + text;
+      aus.innerHTML = `<p class="spiel-status">🔍 <b>Erwischt!</b> „${text}“ ist verletzt. Die KI hat eine Scheinlösung geliefert, statt „geht nicht“ zu sagen.</p>
+        <div class="beweis"><b>Warum es gar keine Lösung gibt:</b> ${f.beweis}</div>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${fall < FAELLE.length - 1 ? "Nächster Fall" : "Noch einmal von vorn"}</button></div>`;
+      aus.querySelector("[data-weiter]").addEventListener("click", () => { fall = (fall + 1) % FAELLE.length; zeichne(); box.querySelector(".pruefer").scrollIntoView({ block: "nearest" }); });
+    }));
+  }
+  zeichne();
 }
 
 // ---------- Injection-Labor (Türchen 11): simulierter E-Mail-Assistent

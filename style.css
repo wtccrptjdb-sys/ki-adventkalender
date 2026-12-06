@@ -212,3 +212,22 @@ footer a{color:inherit}
 .injlabor .ki-antwort,.injlabor .rueckfrage{max-width:620px;margin:.6rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem}
 .injlabor .rueckfrage{background:#fff4d6}
 .injlabor .spiel-status{font-weight:400}
+
+/* Lebkuchen-Rätsel (Türchen 12) */
+.lebraetsel .korb{text-align:center;font-size:1.05rem}
+.lebraetsel .teller-reihe{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:.6rem auto}
+.lebraetsel .teller-box{background:#fff;border:2px solid #d9d2c0;border-radius:50% / 30%;padding:.7rem 1.2rem;text-align:center;min-width:150px}
+.lebraetsel .teller-inhalt{font-size:1.5rem;min-height:2.2rem;letter-spacing:.05em}
+.lebraetsel .drittel{display:inline-block;background:#f7d9db;color:#b5473a;border-radius:6px;padding:0 .3rem;font-size:1rem;font-weight:700;vertical-align:middle}
+.lebraetsel .bedingungen{max-width:420px;margin:.6rem auto;list-style:none;padding:0}
+.lebraetsel .bedingungen li{padding:.3rem .7rem;margin:.25rem 0;border-radius:8px;border:2px solid #d9d2c0}
+.lebraetsel .bedingungen .erfuellt{background:#e4efd8;border-color:#a0b686}
+.lebraetsel .bedingungen .verletzt{background:#f7d9db;border-color:#d28b91}
+.lebraetsel .beweis,.lebraetsel .ki-antwort{max-width:620px;margin:.6rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem}
+.lebraetsel .beweis{background:#fff4d6}
+.lebraetsel hr{border:0;border-top:2px dashed #d9d2c0;margin:1.2rem 0}
+.lebraetsel h4{text-align:center;margin:.4rem 0}
+.lebraetsel .pruefer>p{max-width:620px;margin:.5rem auto}
+.lebraetsel .knopf.geprueft{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.lebraetsel .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.lebraetsel .spiel-status{font-weight:400}
