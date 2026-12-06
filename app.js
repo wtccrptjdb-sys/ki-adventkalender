@@ -86,7 +86,7 @@ function zeichne() {
   fl("aquarell", "0.045", 5, 0.5);
   fl("tinte", "0.06", 2.2, 0);
   const gl = (id, s) => { const f = el("filter", { id, x: "-200%", y: "-200%", width: "500%", height: "500%" }, defs); el("feGaussianBlur", { stdDeviation: s }, f); };
-  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9);
+  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9); gl("glowLicht", 2.2);
   // Tuschekontur wie beim Gebäude (für Tannen und Stiefel)
   const ko = (id, r) => {
     const f = el("filter", { id, x: "-4%", y: "-4%", width: "108%", height: "108%" }, defs);
@@ -108,7 +108,7 @@ function zeichne() {
   const tg = el("linearGradient", { id: "tanne", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   el("stop", { offset: "0", "stop-color": "#5c9a6a" }, tg); el("stop", { offset: "1", "stop-color": "#2f5f40" }, tg);
   const kv = el("radialGradient", { id: "kugelVerlauf", cx: ".42", cy: ".4", r: ".6" }, defs);
-  el("stop", { offset: "0", "stop-color": "#fffdf0" }, kv); el("stop", { offset: "1", "stop-color": "#f3e2a0" }, kv);
+  el("stop", { offset: "0", "stop-color": "#fffef2" }, kv); el("stop", { offset: "1", "stop-color": "#f6e6a6" }, kv);
   const il = el("radialGradient", { id: "innenlicht", cx: ".5", cy: ".55", r: ".6" }, defs);
   el("stop", { offset: "0", "stop-color": "#fffbe6", "stop-opacity": ".6" }, il); el("stop", { offset: "1", "stop-color": "#fffbe6", "stop-opacity": "0" }, il);
 
@@ -207,12 +207,16 @@ function baum(cx, basis, hoehe, nr) {
 
 // ---------- Einheitliche Lichterketten (Tannen, Portal, Kranz): gleiche Farbe, gleicher Schein,
 // langsames Pulsieren, benachbarte Kugeln abwechselnd (Phase a/b)
-const KUGEL = { kern: "#fff6c4", schein: "#ffcf3a", kontur: "#6b5d34" };
+const KUGEL = { kern: "#fff8d2", schein: "#ffd84a", kontur: "#a08a4a" };
 function kettenLicht(g, x, y, r, i, zeichnen = false) {
   const phase = i % 2 ? "b" : "a";
-  // gleiche Schichtung wie bei den Tannen: gezeichnete Kugel unten, pulsierender Schein darüber
-  if (zeichnen) el("circle", { cx: x, cy: y, r, fill: "url(#kugelVerlauf)", stroke: KUGEL.kontur, "stroke-width": .6 }, g);
-  el("circle", { cx: x, cy: y, r: r * 1.6, fill: KUGEL.schein, filter: "url(#glowKlein)", class: "kette schein " + phase }, g);
+  // gleiche Schichtung wie bei den Tannen: gezeichnete Kugel mit warmem Grundschein unten,
+  // pulsierender Schein darüber
+  if (zeichnen) {
+    el("circle", { cx: x, cy: y, r: r * 2.4, fill: "#ffe7a0", opacity: .55, filter: "url(#glowLicht)" }, g);
+    el("circle", { cx: x, cy: y, r, fill: "url(#kugelVerlauf)", stroke: KUGEL.kontur, "stroke-width": .45 }, g);
+  }
+  el("circle", { cx: x, cy: y, r: r * 2, fill: KUGEL.schein, filter: "url(#glowLicht)", class: "kette schein " + phase }, g);
   el("circle", { cx: x, cy: y, r: r * .6, fill: KUGEL.kern, class: "kette kern " + phase }, g);
 }
 // Punkte zu einer Kette ordnen: vom obersten Punkt aus immer zum nächsten Nachbarn
@@ -246,13 +250,15 @@ function portalLichter() {
   let d = `M${L0 - 1},${U} C${L0 - 3},${U - 50} ${L0 + 1},${O + 50} ${L0},${O}`;
   for (let i = 0; i < 3; i++) d += ` Q${L0 + w * (i + .5)},${O + 14} ${L0 + w * (i + 1)},${O}`;
   d += ` C${R0 - 1},${O + 50} ${R0 + 3},${U - 50} ${R0 + 1},${U}`;
-  el("path", { d, fill: "none", stroke: "#5f5640", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
-  const kabel = el("path", { d, fill: "none", stroke: "#f4eed6", "stroke-width": .8, "stroke-linecap": "round" }, g);
+  // Kabel wie auf den Tannen: weißlich-cremefarben, gut sichtbar, mit warmem Grundschein
+  el("path", { d, fill: "none", stroke: "#ffe7a0", "stroke-width": 5, opacity: .25, filter: "url(#glow)" }, g);
+  el("path", { d, fill: "none", stroke: "#8a7d55", "stroke-width": 2.2, "stroke-linecap": "round" }, g);
+  const kabel = el("path", { d, fill: "none", stroke: "#fbf7e8", "stroke-width": 1.5, "stroke-linecap": "round" }, g);
   // Abstand und Kugelgröße wie bei den Lämpchen der Tannen
-  const len = kabel.getTotalLength(), n = Math.round(len / 15);
+  const len = kabel.getTotalLength(), n = Math.round(len / 21);
   for (let i = 0; i <= n; i++) {
     const p = kabel.getPointAtLength(i / n * len);
-    kettenLicht(g, p.x, p.y, 3.2, i, true);
+    kettenLicht(g, p.x, p.y, 3.5, i, true);
   }
 }
 
