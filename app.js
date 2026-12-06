@@ -21,7 +21,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem("kiadvent-" + k, JSON.stringify(v)); } catch {} }
 };
 
-const istOffen = nr => VORSCHAU || HEUTE >= new Date(C.jahr, 11, nr);
+const istOffen = nr => VORSCHAU || HEUTE >= new Date(C.jahr, 11, nr, 0, 1);   // Türchen öffnet am Tag um 00:01
 const istHeute = nr => HEUTE.getFullYear() === C.jahr && HEUTE.getMonth() === 11 && HEUTE.getDate() === nr;
 
 // ---------- Kopf und Hinweise
