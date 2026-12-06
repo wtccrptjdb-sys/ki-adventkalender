@@ -723,7 +723,7 @@ window.TUERCHEN = [
 <ul>
 <li>typische KI-Floskeln erkennen und erklären, was Studien über den Schreibstil von Sprachmodellen tatsächlich zeigen.</li>
 <li>begründen, warum weder Menschen noch KI-Detektoren zuverlässig erkennen, ob ein Text von einer KI stammt.</li>
-<li>einen Text mit einem gezielten Prompt und eigener Überarbeitung von Floskeln befreien, ohne dabei erfundene Details einzubauen, und deine KI-Nutzung korrekt offenlegen.</li>
+<li>einen Text mit einem gezielten Prompt und eigener Überarbeitung von Floskeln befreien, ohne dabei erfundene Details einzubauen, und deine KI-Nutzung unter „Verwendete Hilfsmittel“ vollständig offenlegen.</li>
 </ul>
 <h3>Klassische KI-Floskeln</h3>
 <p>Eine <b>Floskel</b> ist eine Formulierung, die gut klingt, aber kaum Information enthält. Man könnte sie in fast jeden Text zu fast jedem Thema einsetzen. In KI-Texten fallen vor allem diese Muster auf:</p>
@@ -764,11 +764,21 @@ window.TUERCHEN = [
 <p><code>Überarbeite den folgenden Text. Streiche Floskeln und Füllsätze, z. B. „In der heutigen Zeit“, „spielt eine entscheidende Rolle“, „Es ist wichtig zu beachten“ und „Zusammenfassend lässt sich sagen“. Schreib kurze, aktive Sätze mit Verben statt Hauptwortketten. Erfinde keine Zahlen, Studien, Zitate oder Beispiele. Wo ein konkretes Detail fehlt, schreib [BEISPIEL ERGÄNZEN]. Liste danach in einer Tabelle jede Änderung auf: vorher – nachher – Grund. Text: …</code></p></li>
 <li><b>Platzhalter selbst füllen:</b> mit eigenen Erfahrungen oder Fakten, die du in einer Quelle geprüft hast.</li>
 <li><b>Tabelle prüfen:</b> Hat die KI etwas gestrichen, das wichtig war? Hat sie trotzdem etwas erfunden?</li>
-<li><b>Offenlegen</b>, wofür du KI verwendet hast.</li>
+<li><b>Offenlegen</b> unter „Verwendete Hilfsmittel“ (siehe unten).</li>
 </ol>
-<h3>KI-Nutzung offenlegen</h3>
-<p>Für die <b>abschließende Arbeit</b> (früher VWA) an der AHS ist das sogar vorgeschrieben: Im Begleitprotokoll muss kenntlich gemacht werden, wenn KI-Anwendungen genutzt wurden (Prüfungsordnung AHS, 2024, § 9). Das Bildungsministerium empfiehlt anzugeben, in welchen Arbeitsphasen und Kapiteln KI eingesetzt wurde. Die Verantwortung für den Inhalt bleibt bei der verfassenden Person (Bundesministerium für Bildung, Wissenschaft und Forschung, 2023). Ein Vermerk kann so aussehen:</p>
-<p class="zitat">KI-Nutzung: Microsoft Copilot hat eine erste Fassung erstellt. Ich habe Floskeln gestrichen, eigene Beispiele ergänzt und alle Fakten in Quellen geprüft.</p>
+<h3>KI-Nutzung offenlegen: „Verwendete Hilfsmittel“</h3>
+<p>Für die <b>abschließende Arbeit</b> (früher VWA) an der AHS ist Offenlegen vorgeschrieben: Im Begleitprotokoll muss kenntlich gemacht werden, wenn KI-Anwendungen genutzt wurden (Prüfungsordnung AHS, 2024, § 9). Das Bildungsministerium empfiehlt anzugeben, in welchen Arbeitsphasen und Kapiteln KI eingesetzt wurde. Die Verantwortung für den Inhalt bleibt bei der verfassenden Person (Bundesministerium für Bildung, Wissenschaft und Forschung, 2023). Auch bei Referaten, Hausübungen und Präsentationen gehört die Angabe in den Abschnitt <b>„Verwendete Hilfsmittel“</b>, gleich nach dem Quellenverzeichnis.</p>
+<p>Ein vollständiger Vermerk enthält <b>vier Bausteine</b>:</p>
+<ol>
+<li><b>Welches KI-Werkzeug:</b> Name und Anbieter, die Version (falls angegeben) und das Datum der Nutzung, z. B. „Microsoft Copilot, genutzt am 15.12.2026“. „KI“ oder „ein Chatbot“ allein reicht nicht, denn verschiedene Modelle liefern verschiedene Ergebnisse.</li>
+<li><b>Wofür und was generiert wurde:</b> In welchem Arbeitsschritt oder Kapitel? Was hat die KI erzeugt oder verändert, etwa Ideen gesammelt, eine Gliederung vorgeschlagen, Floskeln gestrichen, einen Text übersetzt oder ein Bild erstellt? Hilfreich ist auch der wichtigste Prompt.</li>
+<li><b>Eigene Prüfung:</b> Wie hast du das Ergebnis kontrolliert? Zum Beispiel Fakten in Quellen nachgeschlagen, mit dem Original verglichen oder Platzhalter selbst gefüllt.</li>
+<li><b>Verantwortung:</b> eine klare Aussage, dass du für den Inhalt einstehst. Fehler der KI sind dann deine Fehler.</li>
+</ol>
+<p class="zitat"><b>Verwendete Hilfsmittel</b><br>
+Microsoft Copilot (genutzt am 15.12.2026): Ideensammlung für die Gliederung; Überarbeitung von Kapitel 2, bei der Floskeln gestrichen wurden. Prompt: „Überarbeite den folgenden Text. Streiche Floskeln und Füllsätze …“ (siehe oben).<br>
+Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Platzhalter mit eigenen Beispielen gefüllt und alle Fakten in den angeführten Quellen geprüft. Für den Inhalt dieser Arbeit übernehme ich die Verantwortung.</p>
+<p>Übernimmst du einen KI-Text <b>wörtlich</b>, kennzeichne ihn außerdem wie ein Zitat und gib das Werkzeug im Quellenverzeichnis an. Nach APA 7 gilt dabei der Anbieter als Autor, z. B. <i>Microsoft. (2026). Copilot [Large language model]. https://copilot.microsoft.com/</i> (McAdoo, 2023). Eine KI ist aber nie eine Quelle für Fakten: Diese musst du immer in echten Quellen belegen.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>Eine Floskel-Liste ist kein KI-Detektor. Verdächtige niemanden, nur weil ein Text „nach KI klingt“. Dieses Urteil ist oft falsch und trifft besonders Menschen, die in einer Zweitsprache schreiben.</li>
@@ -780,7 +790,7 @@ window.TUERCHEN = [
 <li>Gib Copilot ein: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
 <li>Markiere alle Floskeln und ordne sie den fünf Mustern oben zu.</li>
 <li>Lass den Text mit dem Prompt aus „So entfernst du Floskeln“ überarbeiten. Fülle die Platzhalter mit eigenen Beispielen. Prüfe die Änderungstabelle: Hat die KI trotzdem etwas erfunden?</li>
-<li>Schreib unter deinen Text einen KI-Nutzungsvermerk.</li>
+<li>Schreib unter deinen Text den Abschnitt „Verwendete Hilfsmittel“ mit allen vier Bausteinen: KI-Werkzeug mit Datum, wofür und was generiert wurde, deine eigene Prüfung und deine Verantwortung.</li>
 <li>Probiere unten den <b>Floskel-Detektor</b> aus.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -796,6 +806,7 @@ window.TUERCHEN = [
 <p>Kobak, D., González-Márquez, R., Horvát, E.-Á., &amp; Lause, J. (2025). Delving into LLM-assisted writing in biomedical publications through excess vocabulary. <cite>Science Advances, 11</cite>(27), Artikel eadt3813. <a href="https://doi.org/10.1126/sciadv.adt3813" target="_blank" rel="noopener">https://doi.org/10.1126/sciadv.adt3813</a></p>
 <p>Liang, W., Izzo, Z., Zhang, Y., Lepp, H., Cao, H., Zhao, X., Chen, L., Ye, H., Liu, S., Huang, Z., McFarland, D. A., &amp; Zou, J. Y. (2024). Monitoring AI-modified content at scale: A case study on the impact of ChatGPT on AI conference peer reviews. In <cite>Proceedings of the 41st International Conference on Machine Learning</cite> (S. 29575–29620). PMLR. <a href="https://proceedings.mlr.press/v235/liang24b.html" target="_blank" rel="noopener">https://proceedings.mlr.press/v235/liang24b.html</a></p>
 <p>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <cite>Patterns, 4</cite>(7), Artikel 100779. <a href="https://doi.org/10.1016/j.patter.2023.100779" target="_blank" rel="noopener">https://doi.org/10.1016/j.patter.2023.100779</a></p>
+<p>McAdoo, T. (2023, 7. April). <cite>How to cite ChatGPT</cite>. APA Style. <a href="https://apastyle.apa.org/blog/how-to-cite-chatgpt" target="_blank" rel="noopener">https://apastyle.apa.org/blog/how-to-cite-chatgpt</a></p>
 <p>Prüfungsordnung AHS, BGBl. II Nr. 174/2012 in der Fassung BGBl. II Nr. 297/2024, § 9. <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40266120/NOR40266120.pdf" target="_blank" rel="noopener">https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40266120/NOR40266120.pdf</a></p>
 <p>Reinhart, A., Markey, B., Laudenbach, M., Pantusen, K., Yurko, R., Weinberg, G., &amp; Brown, D. W. (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. <cite>Proceedings of the National Academy of Sciences, 122</cite>(8), Artikel e2422455122. <a href="https://doi.org/10.1073/pnas.2422455122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422455122</a></p>
 <p>Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., &amp; Waddington, L. (2023). Testing of detection tools for AI-generated text. <cite>International Journal for Educational Integrity, 19</cite>, Artikel 26. <a href="https://doi.org/10.1007/s40979-023-00146-z" target="_blank" rel="noopener">https://doi.org/10.1007/s40979-023-00146-z</a></p>` },
