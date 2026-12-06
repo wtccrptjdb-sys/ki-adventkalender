@@ -191,3 +191,13 @@ footer a{color:inherit}
 .akinator .verlauf{max-width:620px;margin:.3rem auto;font-size:.92rem}
 .akinator .spiel-status{font-weight:400}
 .akinator .ergebnis{font-size:1.05rem}
+
+/* Prompt-Detektiv (Türchen 10) */
+.pdetektiv .ergebnis-text{max-width:560px;margin:.6rem auto;background:#fff;border:2px solid #d9d2c0;border-radius:14px;padding:.8rem 1rem;font-style:italic}
+.pdetektiv .fragen{display:flex;flex-direction:column;gap:.45rem;max-width:620px;margin:0 auto}
+.pdetektiv .fragen .knopf{text-align:left;font-weight:500}
+.pdetektiv .knopf[disabled]{opacity:.55;cursor:default}
+.pdetektiv .knopf[aria-pressed=true]{opacity:1;background:#e4efd8;color:#2f4f22;border-color:#7a9c5a}
+.pdetektiv .hinweise{max-width:640px;margin:.4rem auto;padding-left:1.2rem}
+.pdetektiv .hinweise li{margin:.5rem 0}
+.pdetektiv .spiel-status{font-weight:400}

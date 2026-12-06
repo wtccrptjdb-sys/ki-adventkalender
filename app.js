@@ -354,6 +354,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
   if (t.spezial === "akinator") wichtelAkinator($("#spezial"));
+  if (t.spezial === "promptdetektiv") promptDetektiv($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -559,6 +560,71 @@ function zuckerstangenFalle(box) {
     }, 260);
   });
   malen(START);
+}
+
+// ---------- Prompt-Detektiv (Türchen 10): Prompt aus Indizien rekonstruieren
+function promptDetektiv(box) {
+  const FAELLE = [
+    { art: "WhatsApp-Nachricht",
+      text: "Hey Leute! 🎄 Am Freitag, 18.12., steigt um 17 Uhr unsere Klassen-Weihnachtsfeier im Werkraum. Bringt Kekse oder Punsch mit 🍪 und denkt ans Wichtelgeschenk (max. 10 €)! Wer ist dabei? 👍",
+      optionen: [
+        { p: "Schreib eine kurze, lockere WhatsApp-Nachricht an meine Klasse: Weihnachtsfeier am Freitag, 18.12., 17 Uhr im Werkraum. Alle bringen Kekse oder Punsch und ein Wichtelgeschenk bis 10 € mit. Mit Emojis.", w: "passt",
+          dafuer: "Alle Details (Datum, Uhrzeit, Ort, 10 €) stehen im Prompt. Lockerer Ton und Emojis sind verlangt.", dagegen: "Nichts Wesentliches." },
+        { p: "Schreib eine WhatsApp-Nachricht an meine Klasse über unsere Weihnachtsfeier.", w: "schwach",
+          dafuer: "Textsorte und Thema passen.", dagegen: "Datum, Uhrzeit, Ort und Budget stehen nicht im Prompt. Die KI hätte sie erfinden müssen. Genaue Angaben im Ergebnis stammen meist aus dem Prompt." },
+        { p: "Schreib eine offizielle Einladung der Schulleitung zur Weihnachtsfeier am 18.12. um 17 Uhr.", w: "nein",
+          dafuer: "Datum und Uhrzeit passen.", dagegen: "„Hey Leute!“, Emojis und „Wer ist dabei?“ passen nicht zu einem offiziellen Schreiben." },
+        { p: "Erstelle eine Liste mit allem, was wir zur Weihnachtsfeier mitbringen müssen.", w: "nein",
+          dafuer: "Kekse, Punsch und Wichtelgeschenk kommen vor.", dagegen: "Das Ergebnis ist eine Nachricht, keine Liste. Es enthält auch Datum, Ort und eine Frage an die Klasse." } ] },
+    { art: "Erklärung",
+      text: "Stell dir vor, dein Handy ist ein fleißiger Ratefuchs 🦊. Wenn du „Frohe …“ tippst, rät es, welches Wort als Nächstes kommt, meistens „Weihnachten“! Das kann es, weil es vorher ganz, ganz viele Texte gelesen hat.",
+      optionen: [
+        { p: "Erkläre in drei Sätzen, wie Next-Token-Prediction in Transformer-Modellen funktioniert.", w: "nein",
+          dafuer: "Inhaltlich geht es tatsächlich um die Vorhersage des nächsten Wortes.", dagegen: "Kein einziger Fachbegriff, dafür ein Tiervergleich und kindliche Sprache wie „ganz, ganz viele“." },
+        { p: "Erkläre Volksschulkindern in drei Sätzen mit einem anschaulichen Vergleich, wie die Wortvorschläge am Handy funktionieren.", w: "passt",
+          dafuer: "Drei Sätze, ein Vergleich (Ratefuchs), einfache Sprache für Kinder, Thema Handy-Wortvorschläge.", dagegen: "Nichts Wesentliches." },
+        { p: "Schreib eine kurze Weihnachtsgeschichte über einen Fuchs.", w: "nein",
+          dafuer: "Ein Fuchs und Weihnachten kommen vor.", dagegen: "Es gibt keine Handlung. Der Fuchs ist nur ein Vergleich, der Text erklärt etwas." },
+        { p: "Erkläre Kindern, wie man am Handy schneller tippt.", w: "schwach",
+          dafuer: "Kinder als Zielgruppe und das Handy passen.", dagegen: "Es geht nicht um Tipptricks, sondern darum, wie das Handy das nächste Wort vorhersagt." } ] },
+    { art: "Gedicht",
+      text: "Es fällt der Schnee ganz leis aufs Dach,<br>die Kerze brennt, ich lieg noch wach.<br>Im Becher dampft der Kinderpunsch,<br>und Ruhe ist mein größter Wunsch.",
+      optionen: [
+        { p: "Schreib ein lustiges Weihnachtsgedicht für Kinder mit Kreuzreim.", w: "nein",
+          dafuer: "Kinderpunsch passt zu Kindern.", dagegen: "Das Gedicht ist ruhig, nicht lustig. Es hat Paarreim (aabb), keinen Kreuzreim (abab)." },
+        { p: "Schreib ein Wintergedicht mit vier Versen und Paarreim aus der Ich-Perspektive.", w: "passt",
+          dafuer: "Vier Verse, Paarreim, Ich-Perspektive, Winter: alles formal erfüllt.", dagegen: "Die ruhige Stimmung ist nicht verlangt, könnte aber zufällig entstanden sein." },
+        { p: "Schreib ein kurzes, gemütliches Gedicht über einen ruhigen Winterabend zu Hause.", w: "passt",
+          dafuer: "Gemütlich, ruhig, Winterabend, zu Hause: alles inhaltlich und sprachlich erfüllt.", dagegen: "Paarreim und Ich-Perspektive sind nicht verlangt, kommen in solchen Gedichten aber häufig vor." },
+        { p: "Schreib ein Gedicht über eine Schneeballschlacht mit Freunden.", w: "nein",
+          dafuer: "Schnee kommt vor.", dagegen: "Keine Freunde, keine Action: Das Ich liegt allein und ruhig im Bett." } ],
+      zwei: true }
+  ];
+  const ZEICHEN = { passt: "✅ passt gut", schwach: "🤔 passt teilweise", nein: "❌ unwahrscheinlich" };
+  let fall = 0;
+  function zeige() {
+    const f = FAELLE[fall];
+    box.innerHTML = `<div class="spiel werkstatt pdetektiv">
+      <h3>🔍 Der Prompt-Detektiv · Fall ${fall + 1} von ${FAELLE.length}</h3>
+      <p>Diesen Text (${f.art}) hat eine KI erzeugt. Welcher Prompt steckt am wahrscheinlichsten dahinter? (Erfundene Beispiele.)</p>
+      <blockquote class="ergebnis-text">${f.text}</blockquote>
+      <div class="fragen">${f.optionen.map((o, i) => `<button class="knopf zweit" data-o="${i}">„${o.p}“</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div></div>`;
+    box.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      const wahl = f.optionen[+b.dataset.o];
+      box.querySelectorAll("[data-o]").forEach(x => x.disabled = true);
+      b.setAttribute("aria-pressed", "true");
+      const kopf = wahl.w === "passt"
+        ? (f.zwei ? "✅ Gut begründbar! Aber Achtung: Hier passen <b>zwei</b> Prompts gleich gut. Der eine beschreibt die Form, der andere die Stimmung. Aus dem Ergebnis allein lässt sich nicht entscheiden, welcher es war. Nur Testen hilft, und selbst dann bleibt der Zufall beim Sampling." : "✅ Richtig! Dieser Prompt erklärt alle Indizien im Text.")
+        : wahl.w === "schwach" ? "🤔 Nicht ganz. Einige Indizien passen, wichtige aber nicht." : "❌ Eher nicht. Mehrere Indizien sprechen dagegen.";
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${kopf}</p>
+        <p><b>Alle Prompts im Indizien-Check:</b></p>
+        <ul class="hinweise">${f.optionen.map(o => `<li><b>${ZEICHEN[o.w]}:</b> „${o.p}“<br><small>Dafür: ${o.dafuer} Dagegen: ${o.dagegen}</small></li>`).join("")}</ul>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${fall < FAELLE.length - 1 ? "Nächster Fall" : "Noch einmal von vorn"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { fall = (fall + 1) % FAELLE.length; zeige(); });
+    }));
+  }
+  zeige();
 }
 
 // ---------- Wichtel-Akinator (Türchen 9): entscheidungsrelevante Rückfragen
