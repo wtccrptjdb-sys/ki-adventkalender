@@ -815,19 +815,92 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Reinhart, A., Markey, B., Laudenbach, M., Pantusen, K., Yurko, R., Weinberg, G., &amp; Brown, D. W. (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. <cite>Proceedings of the National Academy of Sciences, 122</cite>(8), Artikel e2422455122. <a href="https://doi.org/10.1073/pnas.2422455122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422455122</a></p>
 <p>Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., &amp; Waddington, L. (2023). Testing of detection tools for AI-generated text. <cite>International Journal for Educational Integrity, 19</cite>, Artikel 26. <a href="https://doi.org/10.1007/s40979-023-00146-z" target="_blank" rel="noopener">https://doi.org/10.1007/s40979-023-00146-z</a></p>` },
 // ---------------------------------------------------------- 16
-{ nr: 16, phase: 3, titel: "Der sokratische Tutor",
+{ nr: 16, phase: 3, spezial: "tutor", titel: "Der sokratische Tutor: Warum die fertige Lösung dich nicht klüger macht",
   text: `
-<p>Ab heute geht es darum, wie du KI <b>zum Lernen</b> nutzt und nicht zum Abschreiben.</p>
-<p>Wenn eine KI dir einfach die Lösung sagt, hast du die Aufgabe erledigt, aber nichts gelernt. Der griechische Philosoph <b>Sokrates</b> hat anders unterrichtet: Er stellte Fragen, bis seine Schüler selbst auf die Antwort kamen.</p>
-<p>Genau das kannst du einer KI auftragen. Ein Beispiel-Prompt:</p>
-<p class="zitat">„Du bist mein Nachhilfe-Tutor für Informatik. Ich bin in der 9. Schulstufe. Verrate mir die Lösung nicht. Stell mir Schritt für Schritt Fragen und gib kleine Hinweise, bis ich selbst draufkomme. Thema: Binärzahlen in Dezimalzahlen umrechnen.“</p>
-<p>Weil du selbst nachdenken musst, verknüpft dein Gehirn das Wissen besser. Wenn die KI doch die Lösung verrät, erinnere sie: „Bitte keine Lösung, nur Hinweise.“</p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>mit Studien erklären, warum KI als Lösungsautomat dem Lernen schaden kann und KI als Tutor nicht.</li>
+<li>den Generierungseffekt, den Testeffekt und lernförderliche Erschwernisse beschreiben.</li>
+<li>einen Tutor-Prompt für ein Schulfach so formulieren, dass die KI Fragen stellt und Hinweise gibt, statt die Lösung zu verraten.</li>
+</ul>
+<h3>Ab heute: KI zum Lernen, nicht zum Erledigen</h3>
+<p>KI ist längst Teil des Schulalltags: In einer Befragung von 1200 Jugendlichen zwischen 12 und 19 Jahren in Deutschland gaben 74&nbsp;% an, KI für Hausaufgaben oder zum Lernen zu verwenden (Medienpädagogischer Forschungsverbund Südwest, 2025). Du kennst die Situationen:</p>
+<ul>
+<li><b>Deutsch:</b> Die Erörterung wird von der KI geschrieben und abgegeben.</li>
+<li><b>Französisch:</b> Die Übersetzung kommt aus dem Chatbot, die Fehler im <i>passé composé</i> bleiben.</li>
+<li><b>Latein:</b> Die Übersetzung des Caesar-Satzes ist schnell da. Welches Wort das Prädikat ist, weißt du trotzdem nicht.</li>
+<li><b>Mathematik:</b> Die Gleichung ist gelöst, der Rechenweg abgeschrieben.</li>
+<li><b>Geografie:</b> Die Interpretation des Klimadiagramms ist fertig, ohne dass du das Diagramm angeschaut hast.</li>
+<li><b>Geschichte:</b> Die Ursachen des Ersten Weltkriegs stehen in einer perfekten Liste, Anlass und Ursache kannst du aber nicht unterscheiden.</li>
+</ul>
+<p>Die Hausübung ist erledigt. Aber bei der Schularbeit gibt es keine KI.</p>
+<h3>Was die Forschung zeigt</h3>
+<p>In einem großen Experiment an einem Gymnasium in der Türkei übten fast 1000 Schüler*innen Mathematik auf drei Arten: ohne KI, mit einem normalen Chatbot oder mit einem <b>KI-Tutor</b>, der nur Hinweise gab und die Lösung nicht verriet (Bastani et al., 2025).</p>
+<ul>
+<li>Mit dem normalen Chatbot lösten die Schüler*innen beim Üben 48&nbsp;% mehr Aufgaben richtig als ohne KI. In der anschließenden <b>Prüfung ohne KI</b> schnitten sie aber um 17&nbsp;% <b>schlechter</b> ab als die Gruppe, die nie KI hatte. Viele hatten sich einfach die Lösungen geben lassen.</li>
+<li>Mit dem KI-Tutor lösten sie beim Üben sogar 127&nbsp;% mehr Aufgaben richtig. Den Schaden in der Prüfung gab es mit ihm im Wesentlichen nicht.</li>
+</ul>
+<p>Es kommt also nicht darauf an, <i>ob</i> du KI verwendest, sondern <b>wie</b>. Das bestätigen auch Laborexperimente: Wer KI als <b>Ersatz</b> fürs eigene Lernen verwendet, deckt mehr Stoff ab, versteht ihn aber schlechter. Wer sie <b>ergänzend</b> nutzt, etwa um sich etwas erklären zu lassen, versteht mehr. Dabei schätzten die Lernenden den eigenen Nutzen höher ein, als er tatsächlich war (Lehmann et al., 2025). Umgekehrt kann ein sorgfältig gebauter KI-Tutor sogar sehr gut wirken: In einem Physikkurs an der Harvard University lernten Studierende mit einem solchen Tutor mehr als im aktiven Präsenzunterricht (Kestin et al., 2025).</p>
+<p>Auch für Aufsätze gibt es erste Hinweise: In einer Studie des MIT konnten Personen, die ihren Aufsatz mit ChatGPT geschrieben hatten, danach kaum einen Satz daraus richtig zitieren. Sie empfanden den Text auch weniger als ihren eigenen (Kosmyna et al., 2025). Die Studie war allerdings klein (54 Personen) und bei Erscheinen noch nicht von Fachleuten begutachtet (<b>Preprint</b>).</p>
+<h3>Warum Selbermachen wirkt</h3>
+<ul>
+<li><b>Generierungseffekt:</b> Was du selbst erzeugst, merkst du dir besser als das, was du nur liest (Slamecka &amp; Graf, 1978). Eine selbst gefundene Übersetzung bleibt besser hängen als eine kopierte.</li>
+<li><b>Testeffekt:</b> Sich selbst abfragen wirkt stärker als nochmal lesen. In einem Experiment erinnerten sich Studierende eine Woche später an deutlich mehr, wenn sie sich zum Text selbst abgefragt hatten, statt ihn erneut zu lesen. Wer nur wiederholt las, fühlte sich allerdings <i>sicherer</i> (Roediger &amp; Karpicke, 2006).</li>
+<li><b>Lernförderliche Erschwernisse</b> (<i>desirable difficulties</i>): Lernen, das sich anstrengend anfühlt, ist oft nachhaltiger als Lernen, das sich leicht anfühlt. Entscheidend ist, dass die Schwierigkeit bewältigbar bleibt (Bjork &amp; Bjork, 2011). Genau hier hilft ein Tutor: Er macht die Aufgabe nicht leichter, sondern lösbar.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="tutor-statt-loesung.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Lösungsautomat – Die KI denkt für dich“. Eine Sprechblase: „Löse 4x − 5 = 2x + 9“, darunter die Antwort der KI: „x = 7“. Unterschrift: „Übung erledigt, wenig gelernt.“ Mitte: „Tutor – Die KI fragt, du denkst“. Die KI fragt: „Was musst du auf beiden Seiten tun, damit x nur links steht?“ Darunter die Antwort: „− 2x?“. Unterschrift: „Hinweise statt Lösung.“ Rechts: „Selbst erklärt – Du sagst, warum“. Eine Sprechblase: „2x − 5 = 9, also 2x = 14 und x = 7. Probe: 23 = 23“. Darunter: „Lösungsweg + Probe“. Unterschrift: „Was du selbst erzeugst, bleibt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Was Sokrates damit zu tun hat</h3>
+<p>Der griechische Philosoph <b>Sokrates</b> (ca. 470–399 v. Chr.) hat selbst nichts geschrieben. Wir kennen ihn vor allem aus den Dialogen seines Schülers Platon. Im Dialog <cite>Menon</cite> führt Sokrates einen Jungen, der nie Geometrie gelernt hat, nur durch Fragen zur Lösung: Wie lang muss die Seite eines Quadrats sein, das doppelt so groß ist wie ein gegebenes? Der Junge rät zuerst falsch (doppelt so lange Seite), merkt durch Nachfragen seinen Fehler und findet schließlich die Lösung: die Diagonale (Platon, 1924, 82b–85b).</p>
+<p>Diese Fragetechnik heißt <b>sokratische Methode</b> oder <b>Mäeutik</b> (griechisch „Hebammenkunst“): Der Lehrende bringt das Wissen nicht hinein, sondern hilft, es „zur Welt zu bringen“. Kritisch betrachtet sind viele Fragen des Sokrates allerdings <b>Suggestivfragen</b>, auf die man nur „Ja“ sagen kann. Ein guter Tutor stellt offene Fragen.</p>
+<h3>So baust du einen Tutor-Prompt</h3>
+<ol>
+<li><b>Rolle und Niveau:</b> „Du bist mein Tutor für Latein. Ich bin in der 5. Klasse AHS, 2. Lernjahr.“</li>
+<li><b>Verbot:</b> „Verrate mir die Lösung nicht, auch nicht, wenn ich darum bitte.“</li>
+<li><b>Methode:</b> „Stell mir jeweils nur eine offene Frage. Gib Hinweise in Stufen: zuerst allgemein, dann genauer.“</li>
+<li><b>Fehler:</b> „Wenn ich etwas falsch mache, sag mir nicht die richtige Antwort, sondern frag nach, wie ich darauf komme.“</li>
+<li><b>Abschluss:</b> „Wenn ich fertig bin, lass mich meinen Lösungsweg mit eigenen Worten erklären, und stell mir eine ähnliche Aufgabe zur Kontrolle.“</li>
+</ol>
+<p class="zitat">Du bist mein Tutor für Latein. Ich bin in der 5. Klasse AHS, 2. Lernjahr. Verrate mir die Lösung nicht, auch nicht, wenn ich darum bitte. Stell mir jeweils nur eine offene Frage und gib Hinweise in Stufen: zuerst allgemein, dann genauer. Wenn ich etwas falsch mache, frag nach, wie ich darauf gekommen bin. Am Ende lass mich meinen Lösungsweg erklären und gib mir einen ähnlichen Satz zur Kontrolle. Mein Satz: „Gallia est omnis divisa in partes tres.“</p>
+<p>Den Prompt kannst du für jedes Fach anpassen, zum Beispiel:</p>
+<ul>
+<li><b>Mathematik:</b> „… Meine Aufgabe: 4x − 5 = 2x + 9.“</li>
+<li><b>Französisch:</b> „… Korrigiere meinen Text nicht, sondern markiere nur, welche Art von Fehler in einem Satz steckt, etwa beim <i>accord</i> oder beim Hilfsverb im <i>passé composé</i>.“</li>
+<li><b>Geografie:</b> „… Hilf mir, das Klimadiagramm von Linz zu interpretieren. Frag mich zuerst, was ich darauf ablese.“</li>
+<li><b>Geschichte:</b> „… Ich soll die Ursachen des Ersten Weltkriegs erklären. Frag mich zuerst, was ich schon weiß, und hilf mir, Anlass und Ursachen zu unterscheiden.“</li>
+<li><b>Deutsch:</b> „… Ich schreibe eine Erörterung. Schreib keinen Text für mich. Stell mir Fragen, die mir helfen, ein Gegenargument zu finden und meine Argumente zu ordnen.“</li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Auch ein KI-Tutor kann sich irren, etwa bei einer lateinischen Form oder einer Rechnung. Prüfe wichtige Ergebnisse im Lehrbuch oder mit deiner Lehrkraft.</li>
+<li>Chatbots halten sich nicht immer an das Lösungsverbot. Erinnere sie: „Bitte keine Lösung, nur eine Frage.“</li>
+<li>Der beste Tutor nützt nichts, wenn du ihn austrickst, um doch an die Lösung zu kommen. Die Entscheidung, ob du lernst oder nur erledigst, triffst du selbst.</li>
+<li>Für reine Fakten, etwa eine Jahreszahl, brauchst du keinen Tutor. Er lohnt sich dort, wo du etwas <b>verstehen</b> oder <b>können</b> sollst.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Starte den Tutor-Prompt oben in Copilot und lass dir helfen, die Binärzahl <b>1011</b> in eine Dezimalzahl umzurechnen.</li>
-<li>Wenn du das schaffst, probier <b>11001</b>.</li>
-<li>Bewerte: Hat sich der Tutor an die Regel gehalten? Was war hilfreicher als eine fertige Lösung?</li>
-</ol>` },
+<li>Probiere unten den <b>Tutor-Check</b> und die <b>Hinweis-Leiter</b> aus.</li>
+<li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite mindestens 10 Minuten mit Copilot als Tutor.</li>
+<li>Prüfe: Hat sich Copilot an das Lösungsverbot gehalten? Wo hat er doch zu viel verraten?</li>
+<li>Erkläre deinen Lösungsweg am Ende in drei Sätzen mit eigenen Worten, ohne in den Chat zu schauen.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <cite>Proceedings of the National Academy of Sciences, 122</cite>(26), Artikel e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422633122</a></p>
+<p>Bjork, E. L., &amp; Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher, R. W. Pew, L. M. Hough, &amp; J. R. Pomerantz (Hrsg.), <cite>Psychology and the real world: Essays illustrating fundamental contributions to society</cite> (S. 56–64). Worth Publishers.</p>
+<p>Kestin, G., Miller, K., Klales, A., Milbourne, T., &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: An RCT introducing a novel research-based design in an authentic educational setting. <cite>Scientific Reports, 15</cite>, Artikel 17458. <a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">https://doi.org/10.1038/s41598-025-97652-6</a></p>
+<p>Kosmyna, N., Hauptmann, E., Yuan, Y. T., Situ, J., Liao, X.-H., Beresnitzky, A. V., Braunstein, I., &amp; Maes, P. (2025). <cite>Your brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2506.08872" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2506.08872</a></p>
+<p>Lehmann, M., Cornelius, P. B., &amp; Sting, F. J. (2025). <cite>AI meets the classroom: When do large language models harm learning?</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2409.09047" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2409.09047</a></p>
+<p>Medienpädagogischer Forschungsverbund Südwest. (2025). <cite>JIM-Studie 2025: Jugend, Information, Medien</cite> [Pressemitteilung]. <a href="https://mpfs.de/app/uploads/2025/11/Vorab-PM_JIM-Studie-2025.pdf" target="_blank" rel="noopener">https://mpfs.de/app/uploads/2025/11/Vorab-PM_JIM-Studie-2025.pdf</a></p>
+<p>Platon. (1924). Meno (W. R. M. Lamb, Übers.). In <cite>Plato in twelve volumes</cite> (Bd. 2). Harvard University Press. (Original ca. 385 v. Chr.) <a href="https://cts.perseids.org/read/greekLit/tlg0059/tlg024/perseus-eng2/79-89" target="_blank" rel="noopener">https://cts.perseids.org/read/greekLit/tlg0059/tlg024/perseus-eng2/79-89</a></p>
+<p>Roediger, H. L., III, &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <cite>Psychological Science, 17</cite>(3), 249–255. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1467-9280.2006.01693.x</a></p>
+<p>Slamecka, N. J., &amp; Graf, P. (1978). The generation effect: Delineation of a phenomenon. <cite>Journal of Experimental Psychology: Human Learning and Memory, 4</cite>(6), 592–604. <a href="https://doi.org/10.1037/0278-7393.4.6.592" target="_blank" rel="noopener">https://doi.org/10.1037/0278-7393.4.6.592</a></p>` },
 // ---------------------------------------------------------- 17
 { nr: 17, phase: 3, titel: "Feedback statt Umschreiben",
   text: `

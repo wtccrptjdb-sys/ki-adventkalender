@@ -287,3 +287,11 @@ footer a{color:inherit}
 .floskel .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
 .floskel .optionen{display:flex;flex-direction:column;gap:.5rem;max-width:640px;margin:.6rem auto}
 .floskel .knopf.option{text-align:left;font-weight:500;line-height:1.4;white-space:normal}
+.tutor .ki-antwort{max-width:620px;margin:.5rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem}
+.tutor .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.tutor .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.tutor .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
+.tutor .leiter{max-width:620px;margin:.5rem auto;text-align:left;list-style:none;padding:0}
+.tutor .leiter li{background:#fdf1c8;border-left:4px solid #f4cf67;border-radius:6px;padding:.4rem .7rem;margin:.35rem 0}
+.tutor .eingabe input{font:inherit;font-size:1.1em;padding:.3rem .5rem;border:2px solid #2b2622;border-radius:8px;width:5em;text-align:center}
+.tutor .eingabe label{font-weight:700;font-size:1.1em;align-self:center}

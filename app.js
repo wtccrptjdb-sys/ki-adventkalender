@@ -389,6 +389,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "kepler") keplerFaktencheck($("#spezial"));
   if (t.spezial === "falle") fehlerRadar($("#spezial"));
   if (t.spezial === "floskel") floskelDetektor($("#spezial"));
+  if (t.spezial === "tutor") tutorTraining($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -930,6 +931,92 @@ function floskelDetektor(box) {
         <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < WERKSTATT.length - 1 ? "Nächste Aufgabe" : "Auswertung"}</button></div>`;
       box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
     }));
+  }
+  zeige();
+}
+
+// ---------- Tutor-Check und Hinweis-Leiter (Türchen 16)
+function tutorTraining(box) {
+  const ART = { tutor: "🎓 Guter Tutor", loesung: "📋 Lösung verraten", vage: "🌫️ Zu vage" };
+  const FAELLE = [
+    { fach: "Latein", frage: "Wie übersetze ich „Gallia est omnis divisa in partes tres“?",
+      a: "Suchen wir zuerst das Prädikat. Welche Form von „esse“ steckt im Satz, und welches Wort könnte als Partizip dazugehören?", u: "tutor",
+      e: "Eine offene Frage, die genau beim nächsten Denkschritt ansetzt. Die Übersetzung findest du selbst." },
+    { fach: "Mathematik", frage: "Ich komme bei 4x − 5 = 2x + 9 nicht weiter.",
+      a: "Kein Problem! 4x − 2x = 2x, 9 + 5 = 14, also 2x = 14 und damit x = 7. 😊", u: "loesung",
+      e: "Freundlich, aber ein Lösungsautomat. Der ganze Rechenweg ist vorgegeben, du musst nichts mehr selbst tun." },
+    { fach: "Geschichte", frage: "Was waren die Ursachen des Ersten Weltkriegs?",
+      a: "Das ist ein komplexes Thema mit vielen Facetten. Denk einfach gut darüber nach, dann kommst du sicher drauf!", u: "vage",
+      e: "Keine Lösung, aber auch keine Hilfe. Ein guter Tutor hätte gefragt, was du schon weißt, oder den Unterschied zwischen Anlass und Ursache angesprochen." },
+    { fach: "Französisch", frage: "Ist „Hier, je suis allé au cinéma avec ma sœur“ richtig? Ich bin ein Mädchen.",
+      a: "Fast! Schau dir das Partizip an: Mit welchem Hilfsverb bildest du hier das passé composé, und was bedeutet das für die Endung, wenn eine weibliche Person spricht?", u: "tutor",
+      e: "Der Tutor zeigt, wo der Fehler steckt, ohne ihn zu korrigieren. Die richtige Form „allée“ findest du selbst." },
+    { fach: "Deutsch", frage: "Schreib mir eine Einleitung für meine Erörterung zu „Handyverbot an Schulen“.",
+      a: "Gern! Hier ist deine Einleitung: „In der heutigen digitalen Welt ist das Smartphone aus dem Alltag Jugendlicher nicht mehr wegzudenken …“", u: "loesung",
+      e: "Die KI schreibt den Text, inklusive Floskel (Türchen 15). Ein Tutor hätte gefragt: Welches aktuelle Beispiel kennst du, mit dem du einsteigen könntest?" },
+    { fach: "Geografie", frage: "Wie interpretiere ich das Klimadiagramm von Linz?",
+      a: "Was liest du zuerst ab: In welchem Monat ist es am wärmsten, und in welchem fällt der meiste Niederschlag? Notier beides, dann schauen wir weiter.", u: "tutor",
+      e: "Der Tutor lenkt deinen Blick auf das Diagramm, statt es für dich zu deuten." },
+    { fach: "Mathematik", frage: "Gib mir einen Tipp für 4x − 5 = 2x + 9.",
+      a: "Mathematik ist manchmal schwierig. Versuch es einfach noch einmal, du schaffst das! 💪", u: "vage",
+      e: "Motivierend, aber ohne Inhalt. Ein brauchbarer Hinweis nennt den nächsten Schritt, ohne ihn auszuführen." }
+  ];
+  const LEITER = [
+    "Hinweis 1: Dein Ziel ist, dass x nur noch auf einer Seite steht. Was könntest du auf <b>beiden</b> Seiten abziehen?",
+    "Hinweis 2: Zieh auf beiden Seiten 2x ab. Wie sieht die Gleichung dann aus?",
+    "Hinweis 3: Du solltest bei 2x − 5 = 9 sein. Was musst du jetzt auf beiden Seiten tun, damit 2x allein steht?",
+    "Lösungsweg: 2x − 5 = 9 → 2x = 14 → x = 7. Die Lösung wurde dir jetzt verraten."
+  ];
+  let runde = 1, nr = 0, richtig = 0, hinweise = 0, versuche = 0, geloest = false;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt tutor"><h3>🎓 ${t}</h3>${h}</div>`; };
+  function zeige() {
+    if (runde === 1 && nr >= FAELLE.length) {
+      rahmen("Tutor-Check · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${FAELLE.length}</b> Antworten richtig eingeordnet.</p>
+        <p>Ein guter Tutor macht drei Dinge: Er <b>verrät nicht die Lösung</b>, er stellt eine <b>konkrete Frage</b> zum nächsten Denkschritt, und er bezieht sich auf <b>deine</b> Aufgabe. „Denk nach!“ allein ist kein Tutoring.</p>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter zur Hinweis-Leiter</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; hinweise = 0; versuche = 0; geloest = false; zeige(); });
+      return;
+    }
+    if (runde === 1) {
+      const f = FAELLE[nr];
+      rahmen(`Tutor-Check · ${nr + 1} von ${FAELLE.length}`, `<p>Wie gut hilft diese KI-Antwort beim Lernen? (Erfundene Chats.)</p>
+        <div class="ki-antwort"><b>🧑‍🎓 ${f.fach}:</b> „${f.frage}“</div>
+        <div class="ki-antwort"><b>🤖 KI:</b> „${f.a}“</div>
+        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+        <div class="auswertung" aria-live="polite"></div>`);
+      box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.u === f.u; if (ok) richtig++;
+        box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+        if (!ok) b.classList.add("falsch");
+        box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächste Antwort" : "Auswertung"}</button></div>`;
+        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+      }));
+      return;
+    }
+    const verraten = hinweise >= LEITER.length;
+    let ende = "";
+    if (geloest || verraten) {
+      ende = `<div class="erklaerbox">${geloest && hinweise === 0 ? `<h4>🏆 Ganz allein gelöst!</h4><p>Du hast keinen einzigen Hinweis gebraucht. Das ist der Generierungseffekt in Reinform: Was du selbst erarbeitest, behältst du am besten.</p>`
+        : geloest && !verraten ? `<h4>✅ Gelöst mit ${hinweise} ${hinweise === 1 ? "Hinweis" : "Hinweisen"}</h4><p>Genau so arbeitet ein guter Tutor: So viel Hilfe wie nötig, so wenig wie möglich. Den entscheidenden Schritt hast du selbst gemacht.</p>`
+        : `<h4>📋 Die Lösung wurde verraten</h4><p>Das ist kein Drama, aber jetzt hast du die Lösung <i>gelesen</i>, nicht <i>erarbeitet</i>. Genau das passierte in der Studie aus der Türkei: Übungen gelöst, Prüfung schlechter. Probier es nochmal und hol dir höchstens zwei Hinweise.</p>`}
+        <p><b>Letzter Schritt, der wichtigste:</b> Erkläre dir selbst laut oder schriftlich, <i>warum</i> du auf beiden Seiten dasselbe tun darfst. Mach dann die Probe: Setze x = 7 in beide Seiten ein. Kommt jeweils 23 heraus?</p>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zum Tutor-Check</button><button class="knopf" data-neu>Hinweis-Leiter neu starten</button></div></div>`;
+    }
+    rahmen("Hinweis-Leiter: Mathematik", `<p>Löse die Gleichung selbst. Hol dir nur dann einen Hinweis, wenn du wirklich nicht weiterkommst. Jeder Hinweis ist etwas konkreter als der vorige, der letzte verrät die Lösung.</p>
+      <div class="ki-antwort" style="text-align:center;font-size:1.3em"><b>4x − 5 = 2x + 9</b></div>
+      <ul class="leiter">${LEITER.slice(0, hinweise).map(h => `<li>${h}</li>`).join("")}</ul>
+      ${geloest || verraten ? "" : `<div class="spiel-knoepfe eingabe"><label>x = <input type="text" inputmode="numeric" size="5" aria-label="Deine Lösung für x"></label><button class="knopf" data-pruefen>Prüfen</button><button class="knopf zweit" data-hinweis>💡 Hinweis ${hinweise + 1} von ${LEITER.length}</button></div>
+      <p class="spiel-status" aria-live="polite">${versuche ? "✘ Das stimmt noch nicht. Mach die Probe: Setz deine Zahl links und rechts ein. Kommt dasselbe heraus?" : ""}</p>`}
+      <p class="zaehler">Hinweise verwendet: ${hinweise} · Versuche: ${versuche}</p>${ende}`);
+    box.querySelector("[data-hinweis]")?.addEventListener("click", () => { hinweise++; zeige(); });
+    const inp = box.querySelector("input");
+    const pruefen = () => { const v = inp.value.trim().replace(",", "."); if (!v) return; versuche++; if (Number(v) === 7) geloest = true; zeige(); };
+    box.querySelector("[data-pruefen]")?.addEventListener("click", pruefen);
+    inp?.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(); });
+    box.querySelector("[data-neu]")?.addEventListener("click", () => { hinweise = 0; versuche = 0; geloest = false; zeige(); });
+    box.querySelector("[data-r1]")?.addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
   }
   zeige();
 }
