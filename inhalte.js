@@ -1365,25 +1365,79 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Unilever. (2024). <cite>20 years on: Dove and the future of Real Beauty</cite>. <a href="https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/" target="_blank" rel="noopener">https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/</a></p>
 <p>Zhou, M., Abhishek, V., Derdenger, T., Kim, J., &amp; Srinivasan, K. (2024). <cite>Bias in generative AI</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2403.02726" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2403.02726</a></p>` },
 // ---------------------------------------------------------- 22
-{ nr: 22, phase: 3, titel: "Game Design Werkstatt",
+{ nr: 22, phase: 3, spezial: "podcast", titel: "Dein KI-Podcast: Zwei KI-Stimmen reden über deine Quelle",
   text: `
-<p>Heute wirst du Spieleentwickler*in: Du entwirfst mit KI ein <b>Lernspiel</b> zu den Begriffen aus diesem Adventkalender.</p>
-<p>Spielformen, die sich zum Lernen eignen: Quiz, Stimmt/Stimmt nicht, Memory (Begriff und Erklärung finden), Zuordnen, Reihenfolge, Lückentext.</p>
-<p>Ein guter Spiel-Prompt enthält:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li><b>Fach und Thema</b> (Informatik, KI-Grundbegriffe)</li>
-<li><b>Zielgruppe</b> (9. Schulstufe)</li>
-<li><b>Spielform</b> (z. B. Memory)</li>
-<li><b>Die Inhalte</b> selbst, also deine Begriffe und Erklärungen</li>
-<li>den Satz <b>„Verwende ausschließlich diese Inhalte.“</b> So erfindet die KI nichts Falsches dazu.</li>
+<li>erklären, wie Gemini Notebook aus einer <b>Quelle</b> eine <b>Audio-Zusammenfassung</b> erzeugt und was <b>quellenbasiert</b> bedeutet.</li>
+<li>eine eigene Idee mit der Fünf-Schritte-Methode „Vom Einfall zum Plan“ weiterentwickeln und den Podcast mit einem Prompt auf deine Idee ausrichten.</li>
+<li>einen KI-Podcast mit seiner Quelle vergleichen und Aussagen als stimmig, verdreht oder erfunden einordnen.</li>
 </ul>
-<p>Bevor andere spielen, prüfst <b>du</b> alle Inhalte. Du bist die Spieleentwickler*in und verantwortlich.</p>`,
+<h3>Die Podcast-Fabrik</h3>
+<p>Die Firma <b>Inception Point AI</b> veröffentlichte 2025 jede Woche rund <b>3&nbsp;000 Podcast-Folgen</b>. Moderiert werden sie von KI-Stimmen, erzeugt wird eine Folge in etwa einer Stunde für ungefähr einen Dollar. Die Firma hatte dabei nur rund acht Mitarbeitende (Semafor, 2025). Kritiker:innen aus der Podcast-Branche nennen solche Massenware „Slop“, also KI-Brei.</p>
+<p>Du kannst so einen Podcast selbst erzeugen, aber zu <b>deinem</b> Thema und aus <b>deiner</b> Quelle.</p>
+<h3>Zwei Stimmen, eine Quelle</h3>
+<p>Im September 2024 stellte Google in seinem Werkzeug NotebookLM eine neue Funktion vor: Mit einem Klick beginnen zwei KI-Stimmen ein Gespräch über die Dokumente, die man hochgeladen hat (Wang, 2024). Im Juli 2026 benannte Google NotebookLM in <b>Gemini Notebook</b> um (TechCrunch, 2026).</p>
+<ul>
+<li><b>Quellen:</b> Du lädst Material hoch, zum Beispiel PDFs, Websites, YouTube-Videos oder Audiodateien. Ein <b>Notebook</b> ist eine Sammlung von Quellen für ein Projekt (Google, o.&nbsp;J.-a, o.&nbsp;J.-e).</li>
+<li><b>Quellenbasiert:</b> Gemini Notebook antwortet auf Grundlage deiner Quellen und zeigt an, woher eine Aussage stammt. Steht etwas nicht in den Quellen, kann es die Frage nicht beantworten (Google, o.&nbsp;J.-a, o.&nbsp;J.-f). Ein normaler Chatbot greift dagegen auf alles zurück, was er im Training gelernt hat (Türchen 2).</li>
+<li><b>Audio-Zusammenfassung:</b> Im Bereich <b>Studio</b> erzeugt Gemini Notebook daraus ein Gespräch. Du wählst ein <b>Format</b>, zum Beispiel „Detaillierte Analyse“ mit zwei KI-Moderator:innen oder „Diskussion“, außerdem die <b>Sprache</b>. Mit einem eigenen <b>Prompt</b> legst du fest, worauf sich das Gespräch konzentrieren und wie fachlich es sein soll (Google, o.&nbsp;J.-b).</li>
+</ul>
+<p>Laut Google sollen die Audio-Zusammenfassungen die Inhalte der Quellen sachlich wiedergeben, ohne eigene Wertungen. Gleichzeitig warnt Google: Die Zusammenfassungen und die Stimmen sind KI-generiert und können <b>Ungenauigkeiten</b> enthalten (Google, o.&nbsp;J.-b).</p>
+<figure class="tuer-illustration">
+<img src="ki-podcast.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Quelle hochladen – Das Notebook kennt nur, was du hineingibst“. Eine PDF-Seite mit dem Titel „Vom Einfall zum Plan“, darunter „Notebook = deine Quellen“. Unterschrift: „Quellenbasiert: Antworten mit Herkunftsangabe.“ Mitte: „2 · Steuern – Im Studio: Format, Sprache, Prompt“. Drei Felder: „Format: Detaillierte Analyse“, „Sprache: Deutsch“ und „Prompt: Erklärt die fünf Schritte für 14- bis 15-Jährige und wendet sie auf meine Idee an: Klassenstand beim Tag der offenen Tür …“. Unterschrift: „Dein Prompt richtet das Gespräch auf deine Idee aus.“ Rechts: „3 · Anhören &amp; prüfen – Klingt sicher. Stimmt es auch?“. Zwei Sprechblasen: „Zuerst überlegst du dir dein Ziel …“ und, rot hinterlegt, „… und fragst nach 20 Ideen!“. Darunter eine Tonspur und drei Schilder: „stimmt“, „verdreht“, „erfunden“. Darunter: „Vergleiche mit der Quelle“. Unterschrift: „Wer die Quelle kennt, hört die Fehler.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Vom Einfall zum Plan</h3>
+<p>Deine Quelle für heute ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie zeigt, wie du eine kreative Idee mit KI weiterentwickelst, statt dir nur Listen ausspucken zu lassen (nach Hartenbauer, 2026):</p>
+<ol>
+<li><b>Selbst denken:</b> Ziel, Rahmen und zwei eigene Ideen notieren.</li>
+<li><b>Richtungen anfordern:</b> deutlich unterschiedliche Ideen in Kategorien verlangen.</li>
+<li><b>Auswählen:</b> eine Idee prüfen: Passt sie? Ist sie machbar? Habe ich Lust darauf?</li>
+<li><b>Weiterentwickeln:</b> im selben Chat genau sagen, was gefällt und was offen ist.</li>
+<li><b>Baustein ausarbeiten:</b> einen kleinen, brauchbaren Teil erstellen lassen und selbst prüfen.</li>
+</ol>
+<h3>Grenzen</h3>
+<ul>
+<li>KI-Stimmen klingen sicher und locker, auch wenn ein Detail falsch ist. Ob der Podcast stimmt, weißt du nur, wenn du die Quelle kennst.</li>
+<li>Für ein Google-Konto musst du in Österreich mindestens 14 Jahre alt sein (Google, o.&nbsp;J.-g). Für Nutzer:innen unter 18 gelten in Gemini Notebook strengere Inhaltsregeln, und manche Funktionen gibt es möglicherweise erst ab 18 (Google, o.&nbsp;J.-a).</li>
+<li>Ohne Abo gelten Nutzungslimits. Wenn du sie erreichst, kannst du es später noch einmal versuchen: Das Kontingent wird alle 5 Stunden erneuert, bis ein Wochenlimit erreicht ist (Google, o.&nbsp;J.-c).</li>
+<li>Laut Google werden deine Inhalte nicht direkt zum Training der KI-Modelle verwendet, außer du gibst Feedback mit „Gute Antwort“ oder „Schlechte Antwort“. Dann können geschulte Teams die Inhalte prüfen, und Google bewahrt sie bis zu 3 Jahre auf (Google, o.&nbsp;J.-d). Lade nur Dokumente hoch, an denen du die Rechte hast (Google, o.&nbsp;J.-e).</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Schreib 8 Begriffe aus den Türchen 1–15 mit je einer kurzen Erklärung auf, in eigenen Worten.</li>
-<li>Gib Copilot ein: <code>Erstelle ein Memory-Spiel als einzelne HTML-Datei für die 9. Schulstufe. Paare: Begriff und Erklärung. Verwende ausschließlich diese Inhalte: [deine 8 Paare]</code></li>
-<li>Speichere und öffne das Spiel wie in Türchen 21. Lass es eine Person aus deiner Klasse spielen und hol dir Feedback.</li>
-</ol>` },
+<li>Löse unten den <b>Podcast-Check</b>: Welche Sätze stimmen mit der Quelle überein, welche sind verdreht, welche erfunden?</li>
+<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter und lies sie.</li>
+<li><b>Melde dich mit deiner Schul-E-Mailadresse bei Google an.</b> Wenn du damit noch kein Google-Konto hast, erstellst du eines: Geh auf <a href="https://accounts.google.com" target="_blank" rel="noopener">accounts.google.com</a>, klicke auf <b>Konto erstellen</b>, wähle <b>Für meine private Nutzung</b> und dann <b>Vorhandene E-Mail-Adresse verwenden</b>. Gib dort deine Schul-E-Mailadresse ein (Google, o.&nbsp;J.-h).</li>
+<li>Öffne <a href="https://notebook.google" target="_blank" rel="noopener">Gemini Notebook</a>, wähle <b>Neues Notebook erstellen</b> und lade die PDF als Quelle hoch.</li>
+<li><b>Überleg dir eine eigene Idee</b> aus Schule oder Freizeit, wie in Schritt 1 der PDF: Was ist dein Ziel? Welchen Rahmen hast du (Geld, Zeit, Ort)? Welche zwei ersten Gedanken hast du? Ohne Namen und private Details.</li>
+<li>Wähle im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b> und stell sie ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>. Schreib in das Feld für den Prompt zum Beispiel: <code>Erklärt die fünf Schritte aus der Quelle für 14- bis 15-Jährige. Wendet sie Schritt für Schritt auf meine Idee an: [Ziel, Rahmen, zwei erste Gedanken]. Haltet euch bei der Methode genau an die Quelle.</code></li>
+<li>Die Erstellung kann einige Minuten dauern. <b>Hör dir deinen Podcast an</b> und notiere:
+<ul>
+<li>zwei Stellen, die genau mit der PDF übereinstimmen, mit Zeitangabe (zum Beispiel 03:15),</li>
+<li>eine Stelle, die verdreht, ungenau oder erfunden ist, oder, falls du keine findest, wie du danach gesucht hast,</li>
+<li>was du an deiner Idee nach dem Podcast als Nächstes machst.</li>
+</ul></li>
+<li><b>Lade deinen Podcast herunter:</b> Wähle bei der Audio-Zusammenfassung <b>Herunterladen</b> (Google, o.&nbsp;J.-b).</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du deine Audiodatei hoch und beantwortest die Fragen.</li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Google. (o.&nbsp;J.-a). <cite>Gemini Notebook</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16164461?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16164461?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-b). <cite>Audio-Zusammenfassung in Gemini Notebook erstellen</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16212820?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16212820?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-c). <cite>Nutzungslimits für Gemini Notebook verwalten</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/17670842?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/17670842?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-d). <cite>Datenschutz und Nutzungsbedingungen in Gemini Notebook</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/17004255?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/17004255?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-e). <cite>Neue Quellen für Ihr Notebook hinzufügen oder entdecken</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16215270?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16215270?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-f). <cite>Häufig gestellte Fragen</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16269187?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16269187?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-g). <cite>Mindestalter für Google-Konten</cite>. Google-Konto-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/accounts/answer/1350409?hl=de" target="_blank" rel="noopener">https://support.google.com/accounts/answer/1350409?hl=de</a></p>
+<p>Google. (o.&nbsp;J.-h). <cite>Google-Konto erstellen</cite>. Google-Konto-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/accounts/answer/27441?hl=de" target="_blank" rel="noopener">https://support.google.com/accounts/answer/27441?hl=de</a></p>
+<p>Hartenbauer, J. (2026, 24. September). <cite>Kreative Ideen mit KI entwickeln: vom Einfall zum konkreten Plan</cite>. Digitale Profis. <a href="https://digitaleprofis.de/kreative-ideen-mit-ki-entwickeln/" target="_blank" rel="noopener">https://digitaleprofis.de/kreative-ideen-mit-ki-entwickeln/</a></p>
+<p>Semafor. (2025, 12. September). <cite>AI podcast company releases 3,000 episodes a week</cite>. <a href="https://www.semafor.com/article/09/12/2025/ai-podcast-company-releases-3000-episodes-a-week" target="_blank" rel="noopener">https://www.semafor.com/article/09/12/2025/ai-podcast-company-releases-3000-episodes-a-week</a></p>
+<p>TechCrunch. (2026, 16. Juli). <cite>Google continues its renaming streak by turning NotebookLM to Gemini Notebook</cite>. <a href="https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/</a></p>
+<p>Wang, B. (2024, 11. September). <cite>NotebookLM now lets you listen to a conversation about your sources</cite>. Google. <a href="https://blog.google/technology/ai/notebooklm-audio-overviews/" target="_blank" rel="noopener">https://blog.google/technology/ai/notebooklm-audio-overviews/</a></p>` },
 // ---------------------------------------------------------- 23
 { nr: 23, phase: 3, titel: "Erklären ohne KI",
   text: `

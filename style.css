@@ -352,3 +352,7 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .promptlabor .pfeld{display:block;max-width:680px;margin:.5rem auto;text-align:left}
 .promptlabor .pfeld span{display:block;font-weight:600;font-size:.95em;margin-bottom:.2rem}
 .promptlabor .pfeld textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.95em;padding:.4rem .5rem;border:2px solid #2b2622;border-radius:8px;resize:vertical;background:#fff}
+.podcast .ki-antwort{max-width:640px;margin:.5rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem;text-align:left;font-style:italic}
+.podcast .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.podcast .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.podcast .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}

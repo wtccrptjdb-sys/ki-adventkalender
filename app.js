@@ -395,6 +395,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "baustelle") baustellenCheck($("#spezial"));
   if (t.spezial === "musik") musikCheck($("#spezial"));
   if (t.spezial === "prompt") promptLabor($("#spezial"));
+  if (t.spezial === "podcast") podcastCheck($("#spezial"));
   videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
@@ -1549,6 +1550,58 @@ function promptLabor(box) {
     });
   }
   sortieren();
+}
+
+// ---------- Podcast-Check (Türchen 22): Stimmt das mit der Quelle überein?
+function podcastCheck(box) {
+  const ART = { stimmt: "✔ Steht so in der Quelle", verdreht: "↯ Verdreht", erfunden: "✘ Erfunden" };
+  const SAETZE = [
+    { t: "Bevor du den ersten Prompt schreibst, überlegst du dir dein Ziel, deinen Rahmen und zwei eigene Ideen.", u: "stimmt",
+      e: "Genau so beginnt Schritt 1 in der PDF: erst selbst denken, dann prompten." },
+    { t: "Am besten bittest du die KI immer um mindestens 20 Ideen, damit du genug Auswahl hast.", u: "verdreht",
+      e: "In der Quelle steht das Gegenteil: Frag nicht reflexartig nach „noch 20 Ideen“. Mehr Auswahl bringt dich nicht weiter, wenn du keine davon ausprobierst." },
+    { t: "Die Methode wurde an der Universität Wien mit 500 Jugendlichen getestet.", u: "erfunden",
+      e: "Davon steht nichts in der PDF. Klingt seriös, ist aber erfunden. Gerade Zahlen und Namen von Institutionen musst du an der Quelle prüfen." },
+    { t: "Bleib im selben Chat und sag genau, was dir an der Idee gefällt und was noch offen ist.", u: "stimmt",
+      e: "Das ist Schritt 4. Eine genaue Rückmeldung hilft mehr als „Mach es kreativer“." },
+    { t: "Die KI kennt die aktuellen Preise, deshalb kannst du ihrer Kostenrechnung vertrauen.", u: "verdreht",
+      e: "Die Quelle warnt genau davor: Die Antwort ist ein Entwurf. Preise, Mengen und Verfügbarkeit prüfst du selbst." },
+    { t: "Im Geburtstagsbeispiel darf das Geschenk bis zu 50 Euro kosten.", u: "verdreht",
+      e: "Im Beispiel sind es höchstens 15 Euro. Ein kleines Detail, aber genau solche Details geraten in KI-Zusammenfassungen leicht durcheinander." },
+    { t: "Namen, Adressen und private Details musst du der KI nicht verraten.", u: "stimmt",
+      e: "Beschreib Vorlieben nur so genau, wie es für die Aufgabe nötig ist." },
+    { t: "Wer diese Methode anwendet, bekommt nachweislich bessere Noten.", u: "erfunden",
+      e: "Über Noten sagt die Quelle nichts. Ein Podcast, der das behauptet, schmückt aus." },
+    { t: "Am Ende entscheidet die KI, welche Idee am besten zu dir passt.", u: "verdreht",
+      e: "Laut Quelle ist es umgekehrt: Du gibst die Richtung vor, prüfst und entscheidest. Die KI ist ein Werkzeug für deinen Entwurf." }
+  ];
+  let nr = 0, richtig = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt podcast"><h3>🎧 ${t}</h3>${h}</div>`; };
+  function zeige() {
+    if (nr >= SAETZE.length) {
+      rahmen("Podcast-Check · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${SAETZE.length}</b> Aussagen richtig eingeordnet.</p>
+        <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
+        <p>Ein KI-Podcast klingt locker und überzeugend, auch wenn ein Detail nicht stimmt. Am schwersten zu erkennen ist nicht das Erfundene, sondern das <b>Verdrehte</b>: Es klingt fast wie die Quelle.</p>
+        <p class="fazit">Wer die Quelle kennt, hört die Fehler. Wer sie nicht kennt, glaubt der Stimme.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    const f = SAETZE[nr];
+    rahmen(`Podcast-Check · ${nr + 1} von ${SAETZE.length}`, `<p class="anleitung">Diesen Satz sagt eine KI-Stimme in einem Podcast über die PDF „Vom Einfall zum Plan“. Stimmt er mit der Quelle überein?</p>
+      <div class="ki-antwort">🎙️ „${f.t}“</div>
+      <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < SAETZE.length - 1 ? "Nächster Satz" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
+  }
+  zeige();
 }
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
