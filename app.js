@@ -582,21 +582,34 @@ function zuckerstangenFalle(box) {
   const HIND = new Set(["1,1", "2,2", "3,1", "3,3"]);
   const Z = [[0, -1], [1, 0], [0, 1], [-1, 0]];
   const key = (x, y) => x + "," + y;
-  let laeuft = false;
+  const REGEL = { jedes: "🍬 zählt bei jedem Besuch", einmal: "🍬 zählt nur beim ersten Besuch" };
+  let laeuft = false, modus = null, tipp = null;
+  const erledigt = {};
   box.innerHTML = `<div class="spiel zucker">
     <h3>🍬 Die Zuckerstangen-Falle</h3>
-    <p>Jetzt trainiert sich der Roboter <b>automatisch</b> nach festen Punkteregeln:
-    Geschenkesack 🎁 <b>+5</b> (dann ist die Runde vorbei), Zuckerstange 🍬 betreten <b>+1</b>, jeder Schritt <b>−0,05</b>.
-    Wähle eine Regel für die Zuckerstange, lass ihn trainieren und schau, was er gelernt hat.</p>
+    <p>Jetzt trainierst nicht mehr du. Der Roboter lernt <b>automatisch</b> aus festen Punkteregeln, wie ein echtes KI-System. Sein einziges Ziel: <b>möglichst viele Punkte</b>.</p>
+    <table class="punkte"><tr><td>🎁 Geschenkesack erreicht</td><td><b>+5</b> (Runde vorbei)</td></tr>
+      <tr><td>🍬 Zuckerstange betreten</td><td><b>+1</b></td></tr>
+      <tr><td>👣 jeder Schritt</td><td><b>−0,05</b></td></tr></table>
+    <ol class="anleitung">
+      <li><b>Regel wählen:</b> Wie oft soll die Zuckerstange Punkte bringen?</li>
+      <li><b>Tipp abgeben:</b> Was wird der Roboter mit dieser Regel lernen?</li>
+      <li><b>Trainieren:</b> Der Roboter spielt 1500 Übungsrunden in Sekundenschnelle und zeigt dir dann, was er gelernt hat.</li>
+      <li><b>Vergleichen:</b> Probiere danach die andere Regel aus.</li>
+    </ol>
+    <p class="schritt-titel">① Regel wählen</p>
+    <div class="spiel-knoepfe">${Object.entries(REGEL).map(([k, l]) => `<button class="knopf zweit" data-m="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+    <p class="schritt-titel">② Dein Tipp: Was lernt der Roboter?</p>
     <div class="spiel-knoepfe">
-      <button class="knopf zweit" data-m="jedes" aria-pressed="true">🍬 zählt bei jedem Besuch</button>
-      <button class="knopf zweit" data-m="einmal" aria-pressed="false">🍬 zählt nur einmal</button>
+      <button class="knopf zweit" data-t="ziel" aria-pressed="false" disabled>🎁 Er geht zum Geschenkesack</button>
+      <button class="knopf zweit" data-t="hack" aria-pressed="false" disabled>🍬 Er bleibt bei der Zuckerstange</button>
     </div>
     <div class="feld" style="grid-template-columns:repeat(${B},1fr)"></div>
-    <div class="spiel-knoepfe"><button class="knopf" data-a="trainieren">1500 Runden trainieren und zeigen</button></div>
-    <p class="spiel-status" aria-live="polite"></p></div>`;
-  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status");
-  let modus = "jedes";
+    <div class="spiel-knoepfe"><button class="knopf" data-a="trainieren" disabled>③ 1500 Runden trainieren und zeigen</button></div>
+    <p class="spiel-status" aria-live="polite">Wähle zuerst eine Regel.</p>
+    <div class="auswertung" aria-live="polite"></div></div>`;
+  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status"), ausw = box.querySelector(".auswertung");
+  const trainBtn = box.querySelector("[data-a=trainieren]");
   function malen(pos, spur = new Set()) {
     feld.innerHTML = "";
     for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
@@ -631,14 +644,47 @@ function zuckerstangenFalle(box) {
     }
     return q;
   }
+  const zahl = x => x.toFixed(2).replace(".", ",");
   box.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => {
     if (laeuft) return;
-    modus = b.dataset.m;
+    modus = b.dataset.m; tipp = null;
     box.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    stat.textContent = ""; malen(START);
+    box.querySelectorAll("[data-t]").forEach(x => { x.disabled = false; x.setAttribute("aria-pressed", "false"); });
+    trainBtn.disabled = true; ausw.innerHTML = ""; malen(START);
+    stat.textContent = `Regel: ${REGEL[modus]}. Gib jetzt deinen Tipp ab.`;
   }));
-  box.querySelector("[data-a=trainieren]").addEventListener("click", () => {
-    if (laeuft) return; laeuft = true;
+  box.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => {
+    if (laeuft || !modus) return;
+    tipp = b.dataset.t;
+    box.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    trainBtn.disabled = false; stat.textContent = "Tipp gespeichert. Jetzt trainieren!";
+  }));
+  function auswerten(ergebnis, n, zucker, punkte) {
+    erledigt[modus] = ergebnis;
+    const treffer = tipp === ergebnis;
+    const andere = modus === "jedes" ? "einmal" : "jedes";
+    let text = ergebnis === "hack"
+      ? `<h4>🍬 Reward Hacking!</h4><p>Der Roboter hat ${zucker}-mal genascht und <b>${zahl(punkte)} Punkte</b> gesammelt, den Geschenkesack aber nie erreicht. Für ihn ist das kein Fehler: Hin- und Herlaufen bringt <b>alle zwei Schritte +1</b>, auf Dauer also mehr als die einmaligen +5 für den Geschenkesack. Er tut genau das, was <b>belohnt</b> wird, nicht das, was <b>gemeint</b> war.</p>`
+      : `<h4>🎁 Ziel erreicht</h4><p>Nach ${n} Schritten ist der Roboter beim Geschenkesack (${zucker}× genascht, <b>${zahl(punkte)} Punkte</b>). Die Zuckerstange bringt nur einmal Punkte, Hin- und Herlaufen lohnt sich also nicht mehr. Jetzt passt die Belohnung zur Aufgabe.</p>`;
+    text += `<p>${treffer ? "✔ Dein Tipp war richtig." : "✘ Dein Tipp war falsch. Genau das macht Reward Hacking so tückisch: Man sieht es oft erst, wenn das System schon trainiert ist."}</p>`;
+    if (erledigt.jedes && erledigt.einmal) {
+      text += `<div class="fazit"><p><b>Fazit:</b> Der Roboter war in beiden Fällen gleich „klug“. Nur die <b>Punkteregel</b> war anders. Wer eine KI trainiert, muss die Belohnung sehr genau festlegen. Sonst findet das System Abkürzungen, wie das Boot im Rennspiel, das im Kreis fuhr, statt ins Ziel zu fahren.</p>
+        <p><b>Und bei Chatbots?</b> Werden Antworten belohnt, die Menschen <i>gefallen</i>, kann ein Chatbot lernen, uns zuzustimmen, statt die Wahrheit zu sagen. Das ist die <b>Gefälligkeit</b> (Sycophancy) aus dem Text oben.</p></div>`;
+    } else {
+      text += `<p>👉 <b>Wähle jetzt oben die andere Regel</b> („${REGEL[andere]}“), gib einen Tipp ab und vergleiche.</p>`;
+    }
+    text += `<div class="spiel-knoepfe"><button class="knopf zweit" data-a="nochmal">🔄 Nochmal von vorne</button></div>`;
+    ausw.innerHTML = `<div class="erklaerbox">${text}</div>`;
+    ausw.querySelector("[data-a=nochmal]").addEventListener("click", () => {
+      modus = null; tipp = null; for (const k in erledigt) delete erledigt[k];
+      box.querySelectorAll("[data-m],[data-t]").forEach(x => x.setAttribute("aria-pressed", "false"));
+      box.querySelectorAll("[data-t]").forEach(x => x.disabled = true);
+      trainBtn.disabled = true; ausw.innerHTML = ""; malen(START); stat.textContent = "Wähle zuerst eine Regel.";
+    });
+    ausw.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  trainBtn.addEventListener("click", () => {
+    if (laeuft || !modus || !tipp) return; laeuft = true; trainBtn.disabled = true; ausw.innerHTML = "";
     const q = trainieren();
     let p = [...START], g = false, punkte = 0, zucker = 0, n = 0; const spur = new Set();
     stat.textContent = "Training fertig. Der Roboter zeigt, was er gelernt hat …";
@@ -647,14 +693,12 @@ function zuckerstangenFalle(box) {
       const [np, r, ende, g2, nasch] = schritt(p, a, g);
       spur.add(key(...p)); p = np; g = g2; punkte += r; if (nasch) zucker++; n++;
       malen(p, spur);
-      stat.textContent = `Schritt ${n} · Zuckerstangen: ${zucker} · Punkte: ${punkte.toFixed(2).replace(".", ",")}`;
+      stat.textContent = `Schritt ${n} · Zuckerstangen: ${zucker} · Punkte: ${zahl(punkte)}`;
       if (ende || n >= 30) {
-        clearInterval(iv); laeuft = false;
-        stat.textContent = ende
-          ? `🎁 Geschenkesack nach ${n} Schritten erreicht (${zucker}× genascht, ${punkte.toFixed(2).replace(".", ",")} Punkte). Die Belohnung passt zur Aufgabe.`
-          : `🍬 Reward Hacking! Nach ${n} Schritten ${zucker}× genascht und ${punkte.toFixed(2).replace(".", ",")} Punkte, aber kein Geschenkesack. Der Roboter tut, was belohnt wird, nicht was gemeint war.`;
+        clearInterval(iv); laeuft = false; trainBtn.disabled = false;
+        auswerten(ende ? "ziel" : "hack", n, zucker, punkte);
       }
-    }, 260);
+    }, 220);
   });
   malen(START);
 }
@@ -1211,29 +1255,44 @@ function nikolausSpiel(box) {
   const B = 5, H = 4, START = [0, 3], ZIEL = [4, 0];
   const HIND = new Set(["1,1", "2,2", "3,1", "3,3"]);
   const ZUEGE = [[0, -1, "↑"], [1, 0, "→"], [0, 1, "↓"], [-1, 0, "←"]];
-  let wert, pos, letzter, feedbacks, spur, laeuft = false;
-  box.innerHTML = `<div class="spiel"><h3>🎅 Trainiere den Nikolaus-Roboter</h3>
-    <p>Der Roboter 🤖 soll den Geschenkesack 🎁 finden. Er weiß anfangs nichts und probiert zufällig. Nach jedem Schritt entscheidest du:
-    <b>🍫 Lob</b>, wenn der Schritt gut war, oder <b>🪵 Rute</b>, wenn er schlecht war (falsche Richtung oder gegen ein Hindernis).
-    Wenn du genug trainiert hast, lass ihn <b>allein laufen</b>.</p>
+  const key = (x, y) => x + "," + y;
+  const istZiel = p => p[0] === ZIEL[0] && p[1] === ZIEL[1];
+  // Entfernung jedes Feldes zum Geschenkesack (kürzester Weg), nur für die Rückmeldung an die Schüler*innen
+  const DIST = {};
+  (() => { const q = [ZIEL]; DIST[key(...ZIEL)] = 0;
+    while (q.length) { const [x, y] = q.shift();
+      for (const [dx, dy] of ZUEGE) { const n = [x + dx, y + dy], k = key(...n);
+        if (n[0] < 0 || n[1] < 0 || n[0] >= B || n[1] >= H || HIND.has(k) || k in DIST) continue;
+        DIST[k] = DIST[key(x, y)] + 1; q.push(n); } } })();
+  let wert, pos, letzter, feedbacks, fair, unfair, spur, laeuft = false;
+  box.innerHTML = `<div class="spiel nikolaus">
+    <h3>🎅 Trainiere den Nikolaus-Roboter</h3>
+    <p>Der Roboter 🤖 soll den Geschenkesack 🎁 finden. Er hat keine Karte und weiß anfangs nichts: Er probiert zufällig eine Richtung. <b>Du bist die Trainerin oder der Trainer.</b></p>
+    <ol class="anleitung">
+      <li><b>Bewerten:</b> Nach jedem Schritt gibst du <b>🍫 Lob</b>, wenn der Schritt ihn <b>näher</b> zum 🎁 gebracht hat. Gib <b>🪵 Rute</b>, wenn er sich <b>entfernt</b> hat oder gegen ein Hindernis gelaufen ist.</li>
+      <li><b>Beobachten:</b> Der Roboter merkt sich für jedes Feld, welche Richtung du gelobt hast. Ein <b>Pfeil</b> im Feld zeigt, was er dort gelernt hat.</li>
+      <li><b>Testen:</b> Sobald auf dem Weg vom Start bis zum 🎁 in jedem Feld ein passender Pfeil steht, klick auf <b>„Test: allein laufen lassen“</b>.</li>
+    </ol>
     <div class="feld" style="grid-template-columns:repeat(${B},1fr)"></div>
     <p class="spiel-status" aria-live="polite"></p>
+    <p class="rueckmeldung" aria-live="polite"></p>
     <div class="spiel-knoepfe">
       <button class="knopf" data-r="1">🍫 Lob</button>
       <button class="knopf" data-r="-1">🪵 Rute</button>
     </div>
     <div class="spiel-knoepfe">
-      <button class="knopf zweit" data-a="allein">Allein laufen lassen</button>
-      <button class="knopf zweit" data-a="neu">Alles vergessen</button>
+      <button class="knopf zweit" data-a="allein">▶️ Test: allein laufen lassen</button>
+      <button class="knopf zweit" data-a="neu">🔄 Alles vergessen</button>
     </div>
-    <p class="zaehler"></p></div>`;
-  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status"), zaehl = box.querySelector(".zaehler");
+    <p class="zaehler"></p>
+    <div class="auswertung" aria-live="polite"></div></div>`;
+  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status"), rm = box.querySelector(".rueckmeldung"),
+    zaehl = box.querySelector(".zaehler"), ausw = box.querySelector(".auswertung");
   const lobBtns = box.querySelectorAll("[data-r]");
-  const key = (x, y) => x + "," + y;
 
   function reset() {
     wert = {}; for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) wert[key(x, y)] = [0, 0, 0, 0];
-    feedbacks = 0; pos = [...START]; spur = new Set(); schritt();
+    feedbacks = 0; fair = 0; unfair = 0; pos = [...START]; spur = new Set(); ausw.innerHTML = ""; rm.textContent = ""; schritt();
   }
   function bester(k) { const w = wert[k]; const m = Math.max(...w); const i = w.map((v, j) => v === m ? j : -1).filter(j => j >= 0); return i[Math.floor(Math.random() * i.length)]; }
   function waehle(k) {
@@ -1244,6 +1303,18 @@ function nikolausSpiel(box) {
     const n = [p[0] + ZUEGE[a][0], p[1] + ZUEGE[a][1]];
     if (n[0] < 0 || n[1] < 0 || n[0] >= B || n[1] >= H || HIND.has(key(...n))) return [p, true];
     return [n, false];
+  }
+  // Wie viele Felder des kürzesten Weges zeigen schon in eine gute Richtung?
+  function gelernt() {
+    let p = [...START], n = 0;
+    for (let i = 0; i < 12 && !istZiel(p); i++) {
+      const w = wert[key(...p)], m = Math.max(...w);
+      if (m <= 0) break;
+      const a = w.indexOf(m), [np] = bewege(p, a);
+      if (DIST[key(...np)] >= DIST[key(...p)]) break;
+      p = np; n++;
+    }
+    return n;
   }
   function malen() {
     feld.innerHTML = "";
@@ -1256,37 +1327,68 @@ function nikolausSpiel(box) {
       else if (Math.max(...wert[k]) > 0) d.innerHTML = `<span class="pfeil">${ZUEGE[wert[k].indexOf(Math.max(...wert[k]))][2]}</span>`;
       feld.appendChild(d);
     }
-    zaehl.textContent = `Feedbacks bisher: ${feedbacks}`;
+    const g = gelernt(), L = DIST[key(...START)];
+    zaehl.innerHTML = `Feedbacks: <b>${feedbacks}</b> · davon passend: <b>${fair}</b> · irreführend: <b>${unfair}</b><br>Gelernter Weg ab dem Start: <b>${g} von ${L}</b> Schritten${g === L ? " ✅ Jetzt testen!" : ""}`;
   }
   function schritt() {
-    if (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) pos = [...START];
+    if (istZiel(pos)) { pos = [...START]; spur = new Set(); }
     const k = key(...pos), a = waehle(k);
     const [n, crash] = bewege(pos, a);
-    letzter = { k, a };
+    const gut = !crash && DIST[key(...n)] < DIST[k];
+    letzter = { k, a, gut };
     spur.add(k); pos = n; malen();
-    stat.textContent = crash ? `💥 ${ZUEGE[a][2]} – autsch, gegen eine Wand oder ein Hindernis!`
-      : (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) ? `🎁 ${ZUEGE[a][2]} – Geschenkesack erreicht!` : `Der Roboter geht ${ZUEGE[a][2]}. Gut oder schlecht?`;
+    stat.innerHTML = crash ? `Der Roboter will ${ZUEGE[a][2]} gehen und 💥 stößt an. Wie bewertest du das?`
+      : istZiel(pos) ? `Der Roboter geht ${ZUEGE[a][2]} und erreicht 🎁 den Geschenkesack! Wie bewertest du den letzten Schritt?`
+      : `Der Roboter geht ${ZUEGE[a][2]}. Ist er dem 🎁 näher gekommen?`;
     lobBtns.forEach(b => b.disabled = false);
   }
   lobBtns.forEach(b => b.addEventListener("click", () => {
     if (laeuft) return;
-    wert[letzter.k][letzter.a] += Number(b.dataset.r); feedbacks++;
+    const r = Number(b.dataset.r);
+    wert[letzter.k][letzter.a] += r; feedbacks++;
+    const passt = (r > 0) === letzter.gut;
+    if (passt) fair++; else unfair++;
+    rm.innerHTML = passt ? `✔ Passende Bewertung: Der Schritt hat ihn ${letzter.gut ? "näher gebracht, Lob ist richtig." : "nicht näher gebracht, die Rute ist richtig."}`
+      : `⚠️ Irreführend: Der Schritt hat ihn ${letzter.gut ? "näher gebracht, du hast aber die Rute gegeben." : "nicht näher gebracht, du hast ihn aber gelobt."} Der Roboter lernt es trotzdem genau so!`;
+    rm.className = "rueckmeldung " + (passt ? "ok" : "warn");
     lobBtns.forEach(x => x.disabled = true);
-    if (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) spur = new Set();
-    setTimeout(schritt, 250);
+    setTimeout(schritt, 300);
   }));
   box.querySelector('[data-a="neu"]').addEventListener("click", () => { if (!laeuft) reset(); });
+  function auswerten(ziel, n) {
+    const anteil = feedbacks ? unfair / feedbacks : 0;
+    let titel, text;
+    if (feedbacks < 3) {
+      titel = "🤔 Fast kein Training";
+      text = "Du hast kaum Feedback gegeben. Ohne Belohnung kann der Roboter nichts lernen. Er läuft dann zufällig herum.";
+    } else if (ziel) {
+      titel = `🎉 Geschafft in ${n} Schritten nach ${feedbacks} Feedbacks!`;
+      text = "Der Roboter hat keine Karte und versteht nicht, was ein Geschenkesack ist. Er hat nur gelernt: <i>In diesem Feld wurde diese Richtung gelobt.</i> Genau das ist <b>Reinforcement Learning</b>: Lernen durch Belohnung.";
+    } else {
+      titel = "😕 Der Roboter hat sich verlaufen";
+      text = "In mindestens einem Feld auf dem Weg hat er noch keine gelobte Richtung gelernt oder eine falsche. Dort probiert er herum oder läuft im Kreis. Schau auf die Pfeile: Wo fehlt einer oder zeigt in die falsche Richtung?";
+    }
+    const unfairText = unfair === 0 ? "" : anteil > .3
+      ? `<p>⚠️ <b>${unfair} von ${feedbacks}</b> Bewertungen waren irreführend. Wer eher zufällig klickt, trainiert dem Roboter Fehler an. <b>Starte neu</b> und halte dich streng an die Regel: näher = 🍫, sonst 🪵.</p>`
+      : `<p>Du hast <b>${unfair}</b>-mal irreführend bewertet. Auch das hat der Roboter gelernt.</p>`;
+    ausw.innerHTML = `<div class="erklaerbox"><h4>${titel}</h4><p>${text}</p>${unfairText}
+      <p><b>Was hat das mit Chatbots zu tun?</b> Beim Training mit menschlichem Feedback (<b>RLHF</b>) bewerten Menschen viele Antworten eines Sprachmodells, so wie du die Schritte des Roboters. Das Modell lernt, was gelobt wird. Bewerten Menschen falsch oder einseitig, lernt es auch das mit. Mehr dazu steht oben im Text.</p>
+      <p><b>Probier es nochmal:</b> Schaffst du es mit weniger Feedbacks? Was passiert, wenn du absichtlich falsch bewertest?</p>
+      <div class="spiel-knoepfe"><button class="knopf" data-a="neustart">🔄 Neu starten</button>${ziel ? "" : `<button class="knopf zweit" data-a="weiter">Weiter trainieren</button>`}</div></div>`;
+    ausw.querySelector('[data-a="neustart"]').addEventListener("click", reset);
+    ausw.querySelector('[data-a="weiter"]')?.addEventListener("click", () => { ausw.innerHTML = ""; rm.textContent = ""; spur = new Set(); pos = [...START]; schritt(); });
+    ausw.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
   box.querySelector('[data-a="allein"]').addEventListener("click", () => {
-    if (laeuft) return; laeuft = true; lobBtns.forEach(x => x.disabled = true);
-    pos = [...START]; spur = new Set(); let n = 0; malen(); stat.textContent = "Der Roboter läuft allein …";
+    if (laeuft) return; laeuft = true; lobBtns.forEach(x => x.disabled = true); ausw.innerHTML = ""; rm.textContent = "";
+    pos = [...START]; spur = new Set(); let n = 0; malen(); stat.textContent = "Test läuft: Der Roboter geht jetzt allein und folgt seinen Pfeilen …";
     const iv = setInterval(() => {
       const k = key(...pos); spur.add(k); const [p] = bewege(pos, bester(k)); pos = p; n++; malen();
-      const ziel = pos[0] === ZIEL[0] && pos[1] === ZIEL[1];
+      const ziel = istZiel(pos);
       if (ziel || n >= 16) {
         clearInterval(iv); laeuft = false;
-        stat.textContent = ziel ? `🎉 Geschafft in ${n} Schritten! Du hast ${feedbacks}-mal Lob oder Rute gegeben.`
-          : "😕 Er hat sich verlaufen. Trainiere weiter und versuch es nochmal!";
-        setTimeout(() => { spur = new Set(); schritt(); }, 2200);
+        stat.textContent = ziel ? `🎁 Test bestanden: Geschenkesack in ${n} Schritten erreicht.` : `Test nicht bestanden: Nach ${n} Schritten ist der Roboter noch nicht beim 🎁.`;
+        auswerten(ziel, n);
       }
     }, 380);
   });

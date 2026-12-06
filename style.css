@@ -76,6 +76,17 @@ code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;
 .spiel-knoepfe{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0}
 .spiel-status{text-align:center;min-height:1.6em;font-weight:600}
 .zaehler{text-align:center;color:var(--grau);font-size:.92rem}
+.spiel .anleitung{max-width:640px;margin:.5rem auto .8rem;padding:.7rem 1rem .7rem 2.2rem;background:#fbf7ea;border:2px solid #d8cfbd;border-radius:10px;text-align:left;line-height:1.45}
+.spiel .anleitung li{margin:.25rem 0}
+.spiel .rueckmeldung{max-width:620px;margin:.3rem auto;text-align:center;font-size:.95rem;min-height:1.4em}
+.spiel .rueckmeldung.ok{color:#2f4f22}
+.spiel .rueckmeldung.warn{color:#8f2f2a;font-weight:600}
+.spiel .erklaerbox{max-width:660px;margin:.8rem auto;padding:.8rem 1rem;background:#fff;border:2px solid #2b2622;border-radius:12px;text-align:left;line-height:1.5}
+.spiel .erklaerbox h4{margin:.1rem 0 .4rem}
+.spiel .erklaerbox .fazit{background:#eef4e6;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0}
+.spiel .punkte{margin:.4rem auto;border-collapse:collapse}
+.spiel .punkte td{padding:.15rem .7rem;border-bottom:1px solid #e3dccd;text-align:left}
+.spiel .schritt-titel{text-align:center;font-weight:700;margin:.7rem 0 .2rem}
 
 /* Escape-Room */
 .raum{border:2px solid #dfe6e8;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;background:#fff}
