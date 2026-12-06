@@ -114,6 +114,12 @@ code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;
 @keyframes funkeln{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){#gebaeude .licht,#gebaeude .birne,#gebaeude .stern{animation:none;opacity:1}}
 
+/* Lichterketten (Tannen, Portal, Kranz): alle gleich, langsam pulsierend, Nachbarn abwechselnd */
+#gebaeude .kette{animation:kettePuls 4s ease-in-out infinite}
+#gebaeude .kette.b{animation-delay:-2s}
+@keyframes kettePuls{0%,100%{opacity:.08}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){#gebaeude .kette{animation:none;opacity:.75}}
+
 /* Säulen der Schulzweige: leuchten dezent, nachdem das Christkind darüber geflogen ist */
 #gebaeude .saeule .halo, #gebaeude .saeule .glanz { opacity: 0 }
 #gebaeude .saeule.leuchtet .halo { animation: saeuleHalo 2.8s ease-in-out infinite; animation-delay: var(--verz) }
