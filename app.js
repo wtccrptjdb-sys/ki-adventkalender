@@ -86,7 +86,7 @@ function zeichne() {
   fl("aquarell", "0.045", 5, 0.5);
   fl("tinte", "0.06", 2.2, 0);
   const gl = (id, s) => { const f = el("filter", { id, x: "-200%", y: "-200%", width: "500%", height: "500%" }, defs); el("feGaussianBlur", { stdDeviation: s }, f); };
-  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9); gl("glowLicht", 2.2);
+  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9);
   // Tuschekontur wie beim Gebäude (für Tannen und Stiefel)
   const ko = (id, r) => {
     const f = el("filter", { id, x: "-4%", y: "-4%", width: "108%", height: "108%" }, defs);
@@ -107,8 +107,6 @@ function zeichne() {
   const rg = (id, a, b) => { const g = el("radialGradient", { id, cx: ".35", cy: ".3", r: ".75" }, defs); el("stop", { offset: "0", "stop-color": a }, g); el("stop", { offset: "1", "stop-color": b }, g); return g; };
   const tg = el("linearGradient", { id: "tanne", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   el("stop", { offset: "0", "stop-color": "#5c9a6a" }, tg); el("stop", { offset: "1", "stop-color": "#2f5f40" }, tg);
-  const kv = el("radialGradient", { id: "kugelVerlauf", cx: ".42", cy: ".4", r: ".6" }, defs);
-  el("stop", { offset: "0", "stop-color": "#fffef2" }, kv); el("stop", { offset: "1", "stop-color": "#f6e6a6" }, kv);
   const il = el("radialGradient", { id: "innenlicht", cx: ".5", cy: ".55", r: ".6" }, defs);
   el("stop", { offset: "0", "stop-color": "#fffbe6", "stop-opacity": ".6" }, il); el("stop", { offset: "1", "stop-color": "#fffbe6", "stop-opacity": "0" }, il);
 
@@ -200,35 +198,11 @@ const BAEUME = {
 function baum(cx, basis, hoehe, nr) {
   const b = BAEUME[nr], breite = hoehe * b.w / b.h * b.schmal, x0 = cx - breite / 2, y0 = basis - hoehe, g = L.vorne;
   el("image", { href: b.datei, x: x0, y: y0, width: breite, height: hoehe, preserveAspectRatio: "none", ...(b.kontur ? { filter: `url(#${b.kontur})` } : {}) }, g);
-  // Lämpchen entlang der Kette ordnen, damit benachbarte Kugeln abwechselnd leuchten
-  entlangKette(b.lichter.map(([fx, fy]) => [x0 + fx * breite, y0 + fy * hoehe]))
-    .forEach(([x, y], i) => kettenLicht(g, x, y, 3.4, i));
-}
-
-// ---------- Einheitliche Lichterketten (Tannen, Portal, Kranz): gleiche Farbe, gleicher Schein,
-// langsames Pulsieren, benachbarte Kugeln abwechselnd (Phase a/b)
-const KUGEL = { kern: "#fff8d2", schein: "#ffd84a", kontur: "#a08a4a" };
-function kettenLicht(g, x, y, r, i, zeichnen = false) {
-  const phase = i % 2 ? "b" : "a";
-  // gleiche Schichtung wie bei den Tannen: gezeichnete Kugel mit warmem Grundschein unten,
-  // pulsierender Schein darüber
-  if (zeichnen) {
-    el("circle", { cx: x, cy: y, r: r * 2.4, fill: "#ffe7a0", opacity: .55, filter: "url(#glowLicht)" }, g);
-    el("circle", { cx: x, cy: y, r, fill: "url(#kugelVerlauf)", stroke: KUGEL.kontur, "stroke-width": .45 }, g);
-  }
-  el("circle", { cx: x, cy: y, r: r * 2, fill: KUGEL.schein, filter: "url(#glowLicht)", class: "kette schein " + phase }, g);
-  el("circle", { cx: x, cy: y, r: r * .6, fill: KUGEL.kern, class: "kette kern " + phase }, g);
-}
-// Punkte zu einer Kette ordnen: vom obersten Punkt aus immer zum nächsten Nachbarn
-function entlangKette(pkte) {
-  const rest = pkte.slice().sort((p, q) => p[1] - q[1]), weg = [rest.shift()];
-  while (rest.length) {
-    const [lx, ly] = weg[weg.length - 1];
-    let bi = 0, bd = Infinity;
-    rest.forEach(([x, y], k) => { const d = (x - lx) ** 2 + (y - ly) ** 2; if (d < bd) { bd = d; bi = k; } });
-    weg.push(rest.splice(bi, 1)[0]);
-  }
-  return weg;
+  b.lichter.forEach(([fx, fy], i) => {
+    const x = x0 + fx * breite, y = y0 + fy * hoehe, gr = (i * 7 + nr) % 3;
+    // nur ein enger, pulsierender Schein – das gezeichnete Lämpchen bleibt scharf sichtbar
+    el("circle", { cx: x, cy: y, r: 4.2, fill: "#ffd84a", filter: "url(#glowKlein)", class: "licht schein g" + gr }, g);
+  });
 }
 
 function lichter_birne(g, x, y, gruppe) {
@@ -250,15 +224,13 @@ function portalLichter() {
   let d = `M${L0 - 1},${U} C${L0 - 3},${U - 50} ${L0 + 1},${O + 50} ${L0},${O}`;
   for (let i = 0; i < 3; i++) d += ` Q${L0 + w * (i + .5)},${O + 14} ${L0 + w * (i + 1)},${O}`;
   d += ` C${R0 - 1},${O + 50} ${R0 + 3},${U - 50} ${R0 + 1},${U}`;
-  // Kabel wie auf den Tannen: weißlich-cremefarben, gut sichtbar, mit warmem Grundschein
-  el("path", { d, fill: "none", stroke: "#ffe7a0", "stroke-width": 5, opacity: .25, filter: "url(#glow)" }, g);
-  el("path", { d, fill: "none", stroke: "#8a7d55", "stroke-width": 2.2, "stroke-linecap": "round" }, g);
-  const kabel = el("path", { d, fill: "none", stroke: "#fbf7e8", "stroke-width": 1.5, "stroke-linecap": "round" }, g);
-  // Abstand und Kugelgröße wie bei den Lämpchen der Tannen
-  const len = kabel.getTotalLength(), n = Math.round(len / 21);
+  el("path", { d, fill: "none", stroke: "#5f5640", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
+  const kabel = el("path", { d, fill: "none", stroke: "#f4eed6", "stroke-width": .8, "stroke-linecap": "round" }, g);
+  const len = kabel.getTotalLength(), n = Math.round(len / 9);
   for (let i = 0; i <= n; i++) {
-    const p = kabel.getPointAtLength(i / n * len);
-    kettenLicht(g, p.x, p.y, 3.5, i, true);
+    const p = kabel.getPointAtLength(i / n * len), gr = (i * 7) % 3;
+    el("circle", { cx: p.x, cy: p.y, r: 5.5, fill: "#ffc928", filter: "url(#glowKlein)", class: "licht g" + gr }, g);
+    el("circle", { cx: p.x, cy: p.y, r: 2.5, fill: "#fff4c6", stroke: "#7d6a32", "stroke-width": .5 }, g);
   }
 }
 
@@ -268,11 +240,10 @@ function kranz(cx, cy) {
   const g = L.deko, B = 60, H = B * 690 / 700, x0 = cx - B / 2, y0 = cy - H * .54;
   el("image", { href: "kranz.webp", x: x0, y: y0, width: B, height: H, filter: "url(#konturStiefel)" }, g);
   // Lichterkette: pulsierender Schein über den gezeichneten Lämpchen, wie bei den Tannen
-  // im Kreis um die Kranzmitte geordnet, damit benachbarte Lämpchen abwechselnd leuchten
-  [[0.269,0.210],[0.489,0.257],[0.727,0.230],[0.224,0.381],[0.846,0.417],[0.916,0.391],[0.256,0.612],[0.317,0.691],[0.440,0.772],[0.533,0.778],[0.589,0.736],[0.757,0.801]]
-    .map(([fx, fy]) => [x0 + fx * B, y0 + fy * H])
-    .sort((p, q) => Math.atan2(p[1] - cy, p[0] - cx) - Math.atan2(q[1] - cy, q[0] - cx))
-    .forEach(([x, y], i) => kettenLicht(g, x, y, 2.2, i));
+  [[0.269,0.210],[0.489,0.257],[0.727,0.230],[0.224,0.381],[0.846,0.417],[0.916,0.391],[0.256,0.612],[0.317,0.691],[0.440,0.772],[0.533,0.778],[0.589,0.736],[0.757,0.801]].forEach(([fx, fy], i) => {
+    const x = x0 + fx * B, y = y0 + fy * H;
+    el("circle", { cx: x, cy: y, r: 2.3, fill: "#ffd23a", filter: "url(#glowMini)", class: "licht schein g" + (i * 7 % 3) }, g);
+  });
 }
 
 // ---------- Christkind (24.–26. Dezember): fliegt über das Gebäude, streut goldenen Glitzer,
@@ -397,14 +368,14 @@ function sprachWerkstatt(box) {
   box.innerHTML = `<div class="spiel werkstatt">
     <h3>🌡️ Der Temperatur-Regler</h3>
     <p>Satzanfang: <b>„Am Christkindlmarkt trinken wir einen heißen …“</b><br>
-    Die Balken zeigen ausgedachte Wahrscheinlichkeiten für das nächste Token. Stell die Temperatur ein und lass das Modell zehnmal ein Token ziehen.</p>
+    Die Balken zeigen ausgedachte Wahrscheinlichkeiten für mögliche Fortsetzungen. In diesem Versuch zählt jede angezeigte Fortsetzung als ein Baustein. Stell die Temperatur ein und ziehe zehnmal aus derselben Auswahl.</p>
     <label class="regler">Temperatur: <b class="tw"></b>
       <input type="range" min="0.1" max="2" step="0.1" value="1" aria-label="Temperatur"></label>
     <div class="balken"></div>
     <div class="spiel-knoepfe"><button class="knopf" data-a="ziehen">10-mal ziehen</button></div>
     <p class="spiel-status gezogen" aria-live="polite"></p>
     <h3>🎄 Die Aufmerksamkeits-Girlande</h3>
-    <p>Worauf bezieht sich „sie“? Wähle das Satzende. Je kräftiger ein Wort leuchtet, desto mehr <b>Aufmerksamkeit</b> bekommt es beim Verarbeiten von „sie“ (vereinfachtes Beispiel mit ausgedachten Werten).</p>
+    <p>Worauf bezieht sich „sie“? Wähle das Satzende. Je kräftiger ein Wort leuchtet, desto wichtiger ist es in diesem Beispiel für die Antwort auf die Frage. Die Farben zeigen vereinfacht, welche Hinweise im vollständigen Satz helfen.</p>
     <div class="spiel-knoepfe">
       <button class="knopf zweit" data-e="gross" aria-pressed="true">… weil sie zu groß ist.</button>
       <button class="knopf zweit" data-e="klein" aria-pressed="false">… weil sie zu klein ist.</button>
@@ -445,7 +416,7 @@ function sprachWerkstatt(box) {
     gir.innerHTML = SATZ.map(w => w === "?" ? wort : w).map(w => {
       if (w === "sie") return `<span class="tok sie">sie</span>`;
       const a = g[w] || .02;
-      return `<span class="tok" style="--a:${a}" title="${Math.round(a * 100)} %">${w}</span>`;
+      return `<span class="tok" style="--a:${a}">${w}</span>`;
     }).join(" ").replace(/ (<span class="tok"[^>]*>[,.]<\/span>)/g, "$1") + `<br><small>„sie“ bezieht sich hier vermutlich auf <b>${e === "gross" ? "die Mütze" : "die Schachtel"}</b>.</small>`;
   }
   regler.addEventListener("input", zeige);

@@ -85,40 +85,33 @@ window.TUERCHEN = [
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, wie ein Sprachmodell eine Antwort Token für Token erzeugt.</li>
-<li>beschreiben, was Tokens sind und warum Sprachmodelle mit ihnen arbeiten.</li>
-<li>erklären, wie Aufmerksamkeit und Temperatur die Wahl des nächsten Tokens beeinflussen.</li>
+<li>erklären, was Tokens sind und wie aus ihnen eine Antwort entsteht.</li>
+<li>an einem Satz zeigen, warum der Zusammenhang für die Wortwahl wichtig ist.</li>
+<li>erklären, warum dieselbe Eingabe zu unterschiedlichen Antworten führen kann.</li>
 </ul>
 <h3>Wie entsteht eine Antwort?</h3>
-<p>Ein Sprachmodell erzeugt eine Antwort nicht auf einmal. Es berechnet immer nur, wie wahrscheinlich jedes mögliche nächste Stück Text ist. Dann wird ein Stück ausgewählt, an den bisherigen Text angehängt, und die Berechnung beginnt von vorn. Dieses Verfahren heißt <b>Next-Token-Prediction</b> (Vorhersage des nächsten Tokens). Oft hört man auch „Next-Word-Prediction“, genauer ist aber „Token“ (Google, 2026).</p>
-<p>Ein Beispiel: Nach „Am Christkindlmarkt trinken wir einen heißen …“ ist „Punsch“ sehr wahrscheinlich, „Kakao“ auch, „Asphalt“ kaum. Ähnlich schlägt dir die Tastatur am Handy das nächste Wort vor. Ein Sprachmodell bezieht dabei aber viel mehr vorherigen Text ein.</p>
+<p>Ein <b>Token</b> (ein Textbaustein) kann ein ganzes Wort, ein Wortteil oder ein Satzzeichen sein. Es kann auch ein Leerzeichen enthalten. Wie der Text aufgeteilt wird, hängt vom <b>Tokenizer</b> (dem Programm zum Zerlegen des Textes) ab (Google, 2026b).</p>
+<p>Ein Sprachmodell berechnet anhand deiner Eingabe und der bisherigen Antwort, welche Tokens als Nächstes wahrscheinlich sind. Ein Token wird ausgewählt und angehängt. Dann berechnet das Modell die Möglichkeiten für den nächsten Schritt. Nach „Am Christkindlmarkt trinke ich heißen …“ wäre „Tee“ eine mögliche Fortsetzung. Die Grafik zeigt vereinfacht, wie ein Stück Text dazukommt.</p>
 <figure class="tuer-illustration">
-<img src="naechstes-token.webp" width="2048" height="683" alt="Links wird der Satz „Am Christkindlmarkt trinken wir einen heißen …“ in Tokens zerlegt, und jedes Token bekommt eine Zahl. In der Mitte verbinden Lichterketten das Token „heißen“ mit den anderen Tokens; die dicksten Fäden führen zu „trinken“ und „markt“. Rechts zeigen Balken Wahrscheinlichkeiten für das nächste Token: Punsch 55 %, Kakao 30 %, Tee 12 %, Asphalt fast 0 %. Ein Drehregler mit der Aufschrift Temperatur steht daneben. Oben wird „Punsch“ an den Satz angehängt.">
-<figcaption>erstellt mit Claude. Die Zahlen sind zur Veranschaulichung ausgedacht.</figcaption>
+<img src="naechstes-textstueck.webp" width="2172" height="724" alt="Links steht der Satzanfang ‚Am Christkindlmarkt trinke ich heißen …‘. Rechts wurde das Wort ‚Tee‘ angehängt und gelb hervorgehoben.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
-<h3>Was sind Tokens?</h3>
-<p>Ein <b>Token</b> (Textbaustein) ist oft ein ganzes Wort, ein Wortteil, ein Satzzeichen oder ein Leerzeichen mit Wort. Ein kurzes, häufiges Wort wie „Eis“ ist meist ein einziges Token. Ein langes oder seltenes Wort wird in mehrere Teile zerlegt, zum Beispiel „Christ“ + „kindl“ + „markt“. Wie genau zerlegt wird, ist bei jedem Modell anders. Für das Rechnen bekommt jedes Token eine Nummer.</p>
-<p>Tokens haben einen Vorteil: Mit einem festen <b>Vokabular</b> (einer Liste von meist zehntausenden bis hunderttausenden Tokens) lässt sich jeder Text darstellen, auch neue Wörter, Namen oder Tippfehler. Ein Wörterbuch mit allen möglichen Wörtern wäre dagegen nie vollständig. Weil Sprachmodelle meist mit viel mehr englischen als deutschen Texten trainiert werden, brauchen deutsche Texte oft mehr Tokens als englische (Google, 2026).</p>
-<h3>Wie behält das Modell den Zusammenhang im Blick?</h3>
-<p>Würde ein Modell nur auf das letzte Wort schauen, wüsste es nach „heißen“ nicht, ob es um ein Getränk, ein Bad oder einen Sommertag geht. Moderne Sprachmodelle nutzen deshalb den <b>Aufmerksamkeitsmechanismus</b> (englisch: <i>Attention</i>). Er ist kein Ersatz für die Vorhersage des nächsten Tokens, sondern ein Teil davon: Für jedes Token berechnet das Modell, wie stark es die anderen Tokens im Text berücksichtigt. In der Grafik sind diese Verbindungen als Lichterkette dargestellt (Vaswani et al., 2017).</p>
-<p>Ein Beispiel: „Die Mütze passt nicht in die Schachtel, weil sie zu groß ist.“ Hier ist mit „sie“ die Mütze gemeint. Endet der Satz mit „zu klein“, ist die Schachtel gemeint. Um solche Bezüge herzustellen, muss das Modell den ganzen Satz einbeziehen. Die Aufmerksamkeit wird dabei nicht von Menschen festgelegt, sondern beim Training gelernt (Google, o. D.-a). Wie viel Text ein Modell auf einmal einbeziehen kann, ist begrenzt. Diese Grenze heißt <b>Kontextfenster</b> (die Menge an Tokens, die das Modell gleichzeitig verarbeiten kann).</p>
-<h3>Warum ist nicht jede Antwort gleich?</h3>
-<p>Das Modell nimmt nicht immer das wahrscheinlichste Token. Es wählt per Zufall, wobei wahrscheinliche Tokens öfter gezogen werden. Die <b>Temperatur</b> (eine Einstellung für die Zufälligkeit der Auswahl) verändert dabei die Wahrscheinlichkeiten: Bei niedriger Temperatur wird fast immer das wahrscheinlichste Token gewählt, die Antworten werden gleichförmiger. Bei hoher Temperatur kommen seltenere Tokens öfter zum Zug, die Antworten werden abwechslungsreicher, aber auch fehleranfälliger (Google, o. D.-b). Bei Chatbots wie Copilot ist die Temperatur meist fest eingestellt.</p>
-<p>Eine Antwort klingt flüssig, weil jedes Token gut zu den vorherigen passt. Ob der Inhalt stimmt, lässt sich daran allein nicht erkennen.</p>`,
+<h3>Was macht den Unterschied?</h3>
+<p>Mit dem <b>Aufmerksamkeitsmechanismus</b> (einer Rechenmethode, die Teile eines Textes unterschiedlich stark berücksichtigt) kann das Modell Zusammenhänge nutzen. In „Die Mütze passt nicht in die Schachtel, weil sie zu klein ist“ deutet „zu klein“ auf die Schachtel. Bei „zu groß“ liegt die Mütze näher. Wie viele Tokens ein Modell auf einmal berücksichtigen kann, begrenzt das <b>Kontextfenster</b> (der verfügbare Platz für den Text, den es verarbeitet) (Google, 2026a).</p>
+<p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>`,
   aufgabe: `
 <ol>
 <li><b>Werkstatt unten:</b> Ziehe zehnmal mit niedriger und zehnmal mit hoher Temperatur. Was verändert sich? Probiere danach bei der Girlande beide Satzenden aus.</li>
-<li><b>Tokens sehen:</b> Öffne <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">platform.openai.com/tokenizer</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ ein. Welches braucht mehr Tokens?</li>
+<li><b>Tokens sehen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ einzeln ein. Verwende für beide denselben Tokenizer. Welcher Ausdruck braucht mehr Tokens? Warum könnte das so sein?</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Google. (o. D.-a). <cite>LLMs: What's a large language model?</cite> Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p>
-<p>Google. (o. D.-b). <cite>Machine learning glossary: Generative AI</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/glossary/generative" target="_blank" rel="noopener">https://developers.google.com/machine-learning/glossary/generative</a></p>
-<p>Google. (2026, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>
-<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <cite>Attention is all you need</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1706.03762</a></p>` },
+<p>Google. (2026a, 2. Jänner). <cite>LLMs: What's a large language model?</cite> Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p>
+<p>Google. (2026b, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>
+<p>Google. (2026c, 13. April). <cite>Machine learning glossary: Generative AI</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/glossary/generative" target="_blank" rel="noopener">https://developers.google.com/machine-learning/glossary/generative</a></p>` },
 // ---------------------------------------------------------- 4
 { nr: 4, phase: 1, spezial: "keksdosen", titel: "Lernen durch Belohnung",
   text: `
