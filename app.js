@@ -392,6 +392,8 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "tutor") tutorTraining($("#spezial"));
   if (t.spezial === "feedback") feedbackCheck($("#spezial"));
   if (t.spezial === "mythos") mythosCheck($("#spezial"));
+  if (t.spezial === "baustelle") baustellenCheck($("#spezial"));
+  videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -1210,6 +1212,130 @@ function mythosCheck(box) {
     box.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => { wahl[b.dataset.i] = b.dataset.q === "true"; zeige(); }));
     box.querySelector("[data-neu]")?.addEventListener("click", () => { wahl = {}; zeige(); });
     box.querySelector("[data-r1]")?.addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+  }
+  zeige();
+}
+
+// ---------- Video erst nach Klick laden (Zwei-Klick-Lösung)
+function videoZweiKlick(root) {
+  root.querySelectorAll(".video-zweiklick").forEach(v => {
+    v.querySelector("button")?.addEventListener("click", () => {
+      const id = v.dataset.yt;
+      v.innerHTML = `<div class="video-rahmen"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${v.dataset.titel || "Video"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    });
+  });
+}
+
+// ---------- Nachtschicht: Soll-Ist-Vergleich und Laser-Rechner (Türchen 19)
+function baustellenCheck(box) {
+  const ART = { echt: "🔴 Echte Abweichung", scan: "👻 Fehlalarm", schatten: "🕳️ Nicht prüfbar", ok: "👌 Im Rahmen" };
+  const MELD = [
+    { id: "W3", m: "Wand W3 steht 40 cm weiter links als im Plan.", u: "echt",
+      e: "Die Punkte bilden eine saubere gerade Wand, nur an der falschen Stelle. Das ist ein echter Baufehler, der gemeldet werden muss." },
+    { id: "F2", m: "Fenster F2 fehlt. Hinter der Öffnung wurden Punkte 8 m weiter draußen gemessen.", u: "scan",
+      e: "Typisch für Glas: Der Laser geht durch die Scheibe und misst, was dahinter liegt. Das Fenster ist da, der Scanner „sieht“ es nur nicht." },
+    { id: "P", m: "Hindernis mitten im Raum, nicht im Plan.", u: "scan",
+      e: "Die Punktgruppe hat die Form eines Menschen. Jemand ist während des Scans durch den Raum gegangen. Kein Baufehler." },
+    { id: "M", m: "Hinter der Wand rechts liegt ein zusätzlicher Raum, der nicht im Plan ist.", u: "scan",
+      e: "An dieser Stelle lehnt eine glänzende Metallplatte. Sie lenkt den Laser um, so entsteht ein gespiegelter Geisterraum." },
+    { id: "G", m: "Wand unten rechts: keine Messpunkte vorhanden.", u: "schatten",
+      e: "Das Gerüst steht davor und verdeckt die Wand. Im Scanschatten gibt es keine Daten. Die Wand kann fehlen oder da sein. Ein Mensch muss nachschauen." },
+    { id: "T1", m: "Tür T1 fehlt. (Bauzeitplan: Türen werden ab nächster Woche eingebaut.)", u: "ok",
+      e: "Laut Bauzeitplan ist das noch gar nicht fällig. Die Software kennt den Zeitplan nicht, darum meldet sie zu viel." },
+    { id: "R1", m: "Rohr R1 liegt 2 cm höher als geplant. (Erlaubte Abweichung laut Plan: ± 3 cm.)", u: "ok",
+      e: "2 cm liegen innerhalb der erlaubten Abweichung (Toleranz). Kein Handlungsbedarf." },
+    { id: "S1", m: "Steckdose S1 sitzt 25 cm höher als geplant. (Erlaubte Abweichung laut Plan: ± 2 cm.)", u: "echt",
+      e: "25 cm sind weit außerhalb der Toleranz. Die Steckdose muss versetzt werden, solange die Wand noch offen ist." }
+  ];
+  const RECHNEN = [
+    { f: "Ein Laserimpuls kommt nach <b>40 Nanosekunden</b> zurück. Wie weit ist die Wand entfernt?", einheit: "m", l: 6,
+      h: "0,3 m pro Nanosekunde · 40 ns = 12 m für Hin- und Rückweg. Die Hälfte davon ist die Entfernung." },
+    { f: "Ein Impuls kommt nach <b>100 Nanosekunden</b> zurück. Wie weit ist die Wand entfernt?", einheit: "m", l: 15,
+      h: "0,3 · 100 = 30 m hin und zurück, also die Hälfte." },
+    { f: "Die Hallenwand ist <b>30 m</b> entfernt. Nach wie vielen Nanosekunden kommt der Impuls zurück?", einheit: "ns", l: 200,
+      h: "Hin und zurück sind 60 m. Bei 0,3 m pro Nanosekunde braucht das Licht 60 : 0,3 Nanosekunden." }
+  ];
+  const pts = (x1, y1, x2, y2, n, col = "#2b2622") => Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1), j = ((i * 37) % 7 - 3) * 0.6;
+    return `<circle cx="${(x1 + (x2 - x1) * t + j).toFixed(1)}" cy="${(y1 + (y2 - y1) * t - j).toFixed(1)}" r="2.3" fill="${col}"/>`;
+  }).join("");
+  const lbl = (x, y, s) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="#8f2f2a" text-anchor="middle">${s}</text>`;
+  const PLAN = `<svg class="grundriss" viewBox="0 0 700 340" role="img" aria-label="Grundriss: grüne Linien zeigen den Plan, schwarze Punkte den Scan. Markiert sind W3, F2, P, M, G, T1, R1 und S1.">
+    <rect x="0" y="0" width="700" height="340" fill="#fbf7ea"/>
+    <g stroke="#7a9c5a" stroke-width="9" opacity=".45" fill="none">
+      <path d="M40,30 H580 V310 H40 Z"/><path d="M320,30 V210"/>
+      <path d="M440,30 H520" stroke="#5b8fd6" stroke-width="12"/>
+      <path d="M70,250 H290" stroke-dasharray="12 8" stroke-width="6"/>
+      <path d="M40,200 A50,50 0 0 1 90,250" stroke-width="4"/></g>
+    <rect x="34" y="84" width="12" height="12" fill="#7a9c5a" opacity=".6"/>
+    ${pts(40, 30, 440, 30, 50)}${pts(520, 30, 580, 30, 9)}${pts(40, 310, 440, 310, 50)}
+    ${pts(40, 30, 40, 200, 22)}${pts(40, 250, 40, 310, 8)}${pts(580, 30, 580, 310, 36)}
+    ${pts(280, 30, 280, 210, 24, "#d23c3c")}
+    ${pts(70, 246, 290, 246, 26)}
+    <rect x="34" y="60" width="12" height="12" fill="none" stroke="#d23c3c" stroke-width="3"/>
+    ${pts(445, 4, 515, 4, 9, "#999")}
+    <g fill="#2b2622">${[[175,140],[180,150],[170,152],[185,160],[178,170],[172,182],[184,182],[176,120],[182,128]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
+    <rect x="566" y="110" width="10" height="60" fill="#b8c4cc" stroke="#2b2622"/>
+    ${pts(620, 60, 690, 60, 9, "#999")}${pts(620, 60, 620, 200, 15, "#999")}${pts(620, 200, 690, 200, 9, "#999")}
+    <rect x="440" y="230" width="120" height="60" fill="url(#geruest)" stroke="#2b2622" stroke-width="2"/>
+    <defs><pattern id="geruest" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0,12 L12,0" stroke="#2b2622" stroke-width="1.5"/></pattern></defs>
+    ${lbl(262, 125, "W3")}${lbl(480, 52, "F2")}${lbl(200, 115, "P")}${lbl(655, 135, "M")}${lbl(500, 225, "G")}${lbl(80, 212, "T1")}${lbl(180, 238, "R1")}${lbl(62, 70, "S1")}
+    <g font-size="13" fill="#2b2622"><rect x="40" y="318" width="22" height="7" fill="#7a9c5a" opacity=".5"/><text x="68" y="326">Plan</text>
+    <circle cx="120" cy="322" r="3"/><text x="128" y="326">Scan</text><circle cx="180" cy="322" r="3" fill="#999"/><text x="188" y="326">Scan außerhalb</text>
+    <rect x="290" y="317" width="18" height="10" fill="url(#geruest)" stroke="#2b2622"/><text x="314" y="326">Gerüst</text>
+    <rect x="370" y="317" width="7" height="12" fill="#b8c4cc" stroke="#2b2622"/><text x="383" y="326">Metallplatte</text></g></svg>`;
+  let runde = 1, nr = 0, richtig = 0, rn = 0, rok = 0, versuch = 0, zeigeHilfe = false, geloest = false;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt baustelle"><h3>🦮 ${t}</h3>${h}</div>`; };
+  function zeige() {
+    if (runde === 1 && nr >= MELD.length) {
+      rahmen("Nachtschicht · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${MELD.length}</b> Meldungen richtig eingeordnet.</p>
+        <div class="erklaerbox"><h4>Was die Bauleitung am Morgen wissen muss</h4>
+        <p>Von 8 Meldungen der Software waren nur <b>2 echte Baufehler</b>. Drei waren Fehlalarme durch den Scan, einmal fehlten die Daten, und zweimal war alles in Ordnung. Die Software ist ein starker Helfer, weil sie nichts übersieht, was sie messen kann. Aber sie meldet auch viel zu viel.</p>
+        <p class="fazit">Darum gilt: Die KI findet Auffälligkeiten, ein Mensch mit Fachwissen entscheidet, was davon ein Problem ist.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Laser-Rechner</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; rn = 0; rok = 0; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
+      return;
+    }
+    if (runde === 1) {
+      const f = MELD[nr];
+      rahmen(`Nachtschicht · Meldung ${nr + 1} von ${MELD.length}`, `<p class="anleitung">Spot hat in der Nacht den Rohbau gescannt. Die Software hat Scan und Plan verglichen und meldet Abweichungen. Du bist die Bauleitung: Was steckt hinter jeder Meldung?</p>
+        ${PLAN}
+        <div class="ki-antwort"><b>🤖 Meldung ${f.id}:</b> ${f.m}</div>
+        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+        <div class="auswertung" aria-live="polite"></div>`);
+      box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.u === f.u; if (ok) richtig++;
+        box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+        if (!ok) b.classList.add("falsch");
+        box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < MELD.length - 1 ? "Nächste Meldung" : "Auswertung"}</button></div>`;
+        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+      }));
+      return;
+    }
+    if (rn >= RECHNEN.length) {
+      rahmen("Laser-Rechner · geschafft", `<p class="ergebnis">${rok} von ${RECHNEN.length} Aufgaben ohne Hilfe gelöst.</p>
+        <div class="erklaerbox"><h4>So schnell rechnet der Scanner</h4><p>Der Scanner macht genau diese Rechnung, nur Hunderttausende Male pro Sekunde und auf Bruchteile einer Nanosekunde genau. Ein Fehler von einer einzigen Nanosekunde bedeutet schon 15 cm Abweichung. Deshalb braucht ein Laserscanner extrem genaue Uhren.</p>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zur Nachtschicht</button><button class="knopf" data-neu>Laser-Rechner neu starten</button></div></div>`);
+      box.querySelector("[data-r1]").addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-neu]").addEventListener("click", () => { rn = 0; rok = 0; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
+      return;
+    }
+    const r = RECHNEN[rn];
+    rahmen(`Laser-Rechner · Aufgabe ${rn + 1} von ${RECHNEN.length}`, `<p class="anleitung">Entfernung = Lichtgeschwindigkeit · Laufzeit : 2. Licht legt etwa <b>0,3 m pro Nanosekunde</b> zurück.</p>
+      <div class="ki-antwort">${r.f}</div>
+      ${geloest ? `<p class="spiel-status">✔ Richtig: ${String(r.l).replace(".", ",")} ${r.einheit}.</p><div class="spiel-knoepfe"><button class="knopf" data-weiter>${rn < RECHNEN.length - 1 ? "Nächste Aufgabe" : "Fertig"}</button></div>`
+      : `<div class="spiel-knoepfe eingabe"><label><input type="text" inputmode="decimal" size="6" aria-label="Deine Antwort in ${r.einheit}"> ${r.einheit}</label><button class="knopf" data-pruefen>Prüfen</button><button class="knopf zweit" data-hilfe>💡 Tipp</button></div>
+      <p class="spiel-status" aria-live="polite">${versuch ? "✘ Noch nicht. Hast du an Hin- <i>und</i> Rückweg gedacht?" : ""}</p>
+      ${zeigeHilfe ? `<ul class="leiter"><li>${r.h}</li></ul>` : ""}`}`);
+    const inp = box.querySelector("input");
+    const pruefen = () => { const v = Number(inp.value.trim().replace(",", ".")); if (!inp.value.trim()) return;
+      if (Math.abs(v - r.l) <= r.l * 0.02) { geloest = true; if (!versuch && !zeigeHilfe) rok++; } else versuch++; zeige(); };
+    box.querySelector("[data-pruefen]")?.addEventListener("click", pruefen);
+    inp?.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(); });
+    box.querySelector("[data-hilfe]")?.addEventListener("click", () => { zeigeHilfe = true; zeige(); });
+    box.querySelector("[data-weiter]")?.addEventListener("click", () => { rn++; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
   }
   zeige();
 }
