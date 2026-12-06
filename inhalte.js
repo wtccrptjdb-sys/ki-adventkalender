@@ -69,9 +69,11 @@ window.TUERCHEN = [
 </ul>`,
   aufgabe: `
 <ol>
-<li>Spiele 10 Runden auf <a href="https://www.whichfaceisreal.com" target="_blank" rel="noopener">whichfaceisreal.com</a>: Welches Gesicht ist echt? Notiere, wie viele du richtig hattest und woran du dich orientiert hast.</li>
+<li>Spiele 10 Runden auf <a href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">whichfaceisreal.com</a>: Welches Gesicht ist echt? Notiere, wie viele du richtig hattest und woran du dich orientiert hast.</li>
 <li>Frag Copilot: <code>Welche 5 Fragen sollte ich mir stellen, bevor ich ein überraschendes Foto in sozialen Medien teile?</code></li>
-<li>Vergleiche mit der Liste oben. Welche Frage findest du am wichtigsten?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>` },
 // ---------------------------------------------------------- 5
 { nr: 5, phase: 1, titel: "Schnell oder gründlich denken?",
