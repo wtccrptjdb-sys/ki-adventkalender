@@ -427,57 +427,120 @@ function sprachWerkstatt(box) {
 
 // ---------- Keksdosen-Versuch (Türchen 4): Erkunden, Ausnutzen, Lernrate
 function keksdosen(box) {
-  let echt, schaetz, gezogen, kekse, runden;
+  const dosennamen = ["A", "B", "C"];
+  let echt, schaetz, gezogen, kekse, runden, zeigeEcht;
+  let vergleich = [];
   box.innerHTML = `<div class="spiel werkstatt dosen">
     <h3>🍪 Der Keksdosen-Versuch</h3>
-    <p>Ein Agent darf in jeder Runde aus einer von drei Dosen greifen. Jede Dose gibt mit einer anderen, geheimen Wahrscheinlichkeit einen Keks (Belohnung +1). Der Agent weiß das nicht. Er lernt aus jedem Griff und schätzt, wie gut jede Dose ist.</p>
-    <label class="regler">Erkunden: <b class="ew"></b> <input type="range" min="0" max="0.5" step="0.05" value="0.1" aria-label="Erkunden"></label>
-    <label class="regler">Lernrate: <b class="lw"></b> <input type="range" min="0.05" max="1" step="0.05" value="0.2" aria-label="Lernrate"></label>
-    <div class="dosen-reihe"></div>
-    <div class="spiel-knoepfe">
-      <button class="knopf" data-a="1">1 Runde</button>
-      <button class="knopf" data-a="50">50 Runden</button>
-      <button class="knopf zweit" data-a="aufloesen">Auflösen</button>
-      <button class="knopf zweit" data-a="neu">Neu mischen</button>
+    <p>Der Agent greift pro Runde in eine Dose. Ein Keks bringt einen Punkt, ein leerer Griff null. Findet er die Dose mit der höchsten Chance auf einen Keks?</p>
+    <div class="spiel-knoepfe dosen-start">
+      <button class="knopf" data-a="ohne">1. Ohne Erkunden starten</button>
+      <button class="knopf" data-a="mit" disabled>2. Mit 20 % Erkunden starten</button>
     </div>
-    <p class="spiel-status" aria-live="polite"></p></div>`;
-  const [eR, lR] = box.querySelectorAll("input"), reihe = box.querySelector(".dosen-reihe"), stat = box.querySelector(".spiel-status");
-  let zeigeEcht = false;
+    <p class="dosen-hinweis">Jeder Durchlauf hat 50 Runden, dieselben Dosen und die Lernrate 0,2. Bei 20 % Erkunden wählt der Agent pro Runde mit 20 % Wahrscheinlichkeit zufällig aus allen drei Dosen.</p>
+    <p class="spiel-status" aria-live="polite"></p>
+    <div class="dosen-reihe"></div>
+    <table class="dosen-vergleich" hidden>
+      <caption>Wie oft wurde jede Dose gewählt?</caption>
+      <thead><tr><th scope="col">Durchlauf</th><th scope="col">Dose A</th><th scope="col">Dose B</th><th scope="col">Dose C</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="dosen-auswertung" hidden>Vergleiche, welche Dosen der Agent gewählt hat. Die hervorgehobene Keks-Chance zeigt die beste Dose. Wie oft hat der Agent sie in jedem Durchlauf gewählt? Bei einem neuen Versuch können die Zahlen anders ausfallen.</p>
+    <details class="dosen-einstellungen">
+      <summary>Eigene Einstellungen ausprobieren</summary>
+      <label class="regler">Erkunden: <b class="ew"></b> <input type="range" min="0" max="0.5" step="0.05" value="0.1" aria-label="Erkunden"></label>
+      <label class="regler">Lernrate: <b class="lw"></b> <input type="range" min="0.05" max="1" step="0.05" value="0.2" aria-label="Lernrate"></label>
+      <div class="spiel-knoepfe">
+        <button class="knopf" data-a="1">1 Runde</button>
+        <button class="knopf" data-a="50">50 Runden</button>
+        <button class="knopf zweit" data-a="aufloesen">Keks-Chancen zeigen</button>
+        <button class="knopf zweit" data-a="neustart">Gleiche Dosen, neu starten</button>
+        <button class="knopf zweit" data-a="neu">Neu mischen</button>
+      </div>
+    </details></div>`;
+  const [eR, lR] = box.querySelectorAll("input");
+  const reihe = box.querySelector(".dosen-reihe");
+  const stat = box.querySelector(".spiel-status");
+  const tabelle = box.querySelector(".dosen-vergleich");
   const pz = x => Math.round(x * 100) + " %";
+
+  function zuruecksetzen() {
+    schaetz = [0, 0, 0];
+    gezogen = [0, 0, 0];
+    kekse = 0;
+    runden = 0;
+    zeigeEcht = false;
+  }
   function neu() {
-    echt = [.3, .5, .7].sort(() => Math.random() - .5);
-    schaetz = [0, 0, 0]; gezogen = [0, 0, 0]; kekse = 0; runden = 0; zeigeEcht = false;
-    stat.textContent = "Der Agent weiß noch nichts. Alle Schätzungen stehen auf 0.";
+    echt = [.3, .5, .7];
+    for (let i = echt.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [echt[i], echt[j]] = [echt[j], echt[i]];
+    }
+    vergleich = [];
+    zuruecksetzen();
+    stat.textContent = "Starte mit Durchlauf 1. Alle Schätzungen stehen auf 0 % und werden nach jedem Griff angepasst.";
     malen();
   }
   function malen() {
-    box.querySelector(".ew").textContent = pz(+eR.value) + " der Griffe zufällig";
-    box.querySelector(".lw").textContent = String(lR.value).replace(".", ",");
-    const best = schaetz.indexOf(Math.max(...schaetz));
-    reihe.innerHTML = schaetz.map((s, i) => `<div class="dose${runden && i === best ? " beste" : ""}">
-      <div class="dose-bild" aria-hidden="true">🫙</div><b>Dose ${"ABC"[i]}</b>
-      <div class="bahn" title="Schätzung"><span style="width:${s * 100}%"></span></div>
-      <small>Schätzung ${pz(s)} · ${gezogen[i]}-mal gewählt</small>
-      ${zeigeEcht ? `<small class="echt">in Wahrheit: ${pz(echt[i])}</small>` : ""}</div>`).join("");
+    box.querySelector(".ew").textContent = pz(+eR.value) + " für eine Zufallswahl";
+    box.querySelector(".lw").textContent = String(+lR.value).replace(".", ",");
+    const besteSchaetzung = Math.max(...schaetz);
+    reihe.innerHTML = schaetz.map((s, i) => `<div class="dose${besteSchaetzung > 0 && s === besteSchaetzung ? " beste" : ""}">
+      <div class="dose-bild"><img src="keksdose.webp" width="360" height="360" alt=""></div>
+      <b>Dose ${dosennamen[i]}</b>
+      <small>${gezogen[i]}-mal gewählt</small>
+      <small>Schätzung ${pz(s)}</small>
+      ${zeigeEcht ? `<small class="echt">Keks-Chance ${pz(echt[i])}</small>` : ""}</div>`).join("");
+    box.querySelector('[data-a="mit"]').disabled = !vergleich.length;
+    tabelle.hidden = !vergleich.length;
+    box.querySelector(".dosen-auswertung").hidden = vergleich.length < 2;
+    if (vergleich.length) {
+      const zeilen = vergleich.map(({ erkunden, anzahl }) => `<tr><th scope="row">${pz(erkunden)} Erkunden</th>${anzahl.map(wert => `<td>${wert}</td>`).join("")}</tr>`);
+      const besteChance = Math.max(...echt);
+      zeilen.push(`<tr><th scope="row">Keks-Chance</th>${echt.map(wert => `<td>${wert === besteChance ? `<strong>${pz(wert)}</strong><small>beste Dose</small>` : pz(wert)}</td>`).join("")}</tr>`);
+      tabelle.tBodies[0].innerHTML = zeilen.join("");
+    }
   }
-  function runde() {
-    const eps = +eR.value, alpha = +lR.value;
-    let a;
-    if (Math.random() < eps) a = Math.floor(Math.random() * 3);
-    else { const m = Math.max(...schaetz), kand = [0, 1, 2].filter(i => schaetz[i] === m); a = kand[Math.floor(Math.random() * kand.length)]; }
+  function runde(erkunden, lernrate) {
+    const besteSchaetzung = Math.max(...schaetz);
+    const kandidaten = Math.random() < erkunden ? [0, 1, 2] : [0, 1, 2].filter(i => schaetz[i] === besteSchaetzung);
+    const a = kandidaten[Math.floor(Math.random() * kandidaten.length)];
     const r = Math.random() < echt[a] ? 1 : 0;
-    schaetz[a] += alpha * (r - schaetz[a]); gezogen[a]++; kekse += r; runden++;
+    schaetz[a] += lernrate * (r - schaetz[a]);
+    gezogen[a]++;
+    kekse += r;
+    runden++;
     return [a, r];
   }
-  box.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
-    const x = b.dataset.a;
-    if (x === "neu") return neu();
-    if (x === "aufloesen") { zeigeEcht = true; malen(); return; }
-    let letzte; for (let i = 0; i < +x; i++) letzte = runde();
-    stat.textContent = `Runde ${runden}: Dose ${"ABC"[letzte[0]]} – ${letzte[1] ? "🍪 Keks!" : "leer"} · Kekse insgesamt: ${kekse}`;
+  function durchlauf(erkunden) {
+    zuruecksetzen();
+    eR.value = erkunden;
+    lR.value = .2;
+    for (let i = 0; i < 50; i++) runde(erkunden, .2);
+    vergleich = erkunden ? [vergleich[0], { erkunden, anzahl: gezogen.slice() }] : [{ erkunden, anzahl: gezogen.slice() }];
+    zeigeEcht = true;
+    stat.textContent = erkunden ? "Beide Durchläufe sind fertig. Vergleiche jetzt die Zahlen in der Tabelle." : "Durchlauf 1 ist fertig. Starte jetzt Durchlauf 2 mit 20 % Erkunden.";
+    malen();
+  }
+  box.querySelectorAll("[data-a]").forEach(button => button.addEventListener("click", () => {
+    const aktion = button.dataset.a;
+    if (aktion === "ohne") return durchlauf(0);
+    if (aktion === "mit") return durchlauf(.2);
+    if (aktion === "neu") return neu();
+    if (aktion === "neustart") {
+      zuruecksetzen();
+      stat.textContent = "Die Schätzungen stehen wieder auf 0 %. Die Keks-Chancen sind gleich geblieben.";
+    } else if (aktion === "aufloesen") {
+      zeigeEcht = true;
+    } else {
+      let letzte;
+      for (let i = 0; i < +aktion; i++) letzte = runde(+eR.value, +lR.value);
+      stat.textContent = `Runde ${runden}: Dose ${dosennamen[letzte[0]]} – ${letzte[1] ? "Keks!" : "leer"} · Kekse insgesamt: ${kekse}`;
+    }
     malen();
   }));
-  [eR, lR].forEach(r => r.addEventListener("input", malen));
+  [eR, lR].forEach(regler => regler.addEventListener("input", malen));
   neu();
 }
 

@@ -163,13 +163,26 @@ footer a{color:inherit}
 .werkstatt [aria-pressed=true]{background:var(--orange);color:#fff}
 
 /* Keksdosen-Versuch (Türchen 4) */
-.dosen-reihe{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:.8rem 0}
-.dose{text-align:center;background:#fff;border:2px solid #d9d2c0;border-radius:12px;padding:.6rem .4rem}
-.dose.beste{border-color:#7a9c5a;background:#f1f6ea}
-.dose-bild{font-size:2rem;line-height:1.2}
-.dose .bahn{display:block;margin:.4rem auto;width:90%}
-.dose small{display:block;color:var(--grau);font-size:.82rem}
-.dose .echt{color:#b5473a;font-weight:700}
+.spiel.dosen{background:#fffaf0}
+.dosen-hinweis{color:var(--grau);font-size:.9rem}
+.dosen-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+.dose{text-align:center;background:#fff;border:2px solid #ddd2bb;border-radius:12px;padding:.5rem .3rem}
+.dose.beste{border-color:#799054;background:#f3f6eb}
+.dose-bild{position:relative;max-width:7rem;margin:0 auto .25rem;isolation:isolate}
+.dose-bild::before{content:"";position:absolute;inset:8% 17% 12%;border-radius:999px 999px 0 0;background:#f3d37e;z-index:-1}
+.dose:nth-child(2) .dose-bild::before{background:#e2a5a9}
+.dose:nth-child(3) .dose-bild::before{background:#93b9b5}
+.dose-bild img{display:block;width:100%;height:auto}
+.dose small{display:block;color:var(--grau);font-size:.8rem}
+.dose .echt{color:#5d4c30;font-weight:700}
+.dosen-vergleich{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0}
+.dosen-vergleich caption{text-align:left;font-weight:700;margin-bottom:.3rem}
+.dosen-vergleich th,.dosen-vergleich td{border-block-end:1px solid #d9d2c0;padding:.3rem;text-align:center}
+.dosen-vergleich tbody th{text-align:left}
+.dosen-vergleich td small{display:block;font-size:.75rem}
+.dosen-einstellungen{border-top:1px solid #d9d2c0;margin-top:.85rem;padding-top:.65rem}
+.dosen-einstellungen summary{font-weight:600;cursor:pointer}
+@media(max-width:520px){.dosen-start .knopf{width:100%}}
 
 /* Zuckerstangen-Falle (Türchen 6) */
 .zucker{background:#f4f8f1}
