@@ -47,22 +47,38 @@ window.TUERCHEN = [
 <p>Google. (2025, 25. August). <cite>Supervised learning</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised" target="_blank" rel="noopener">https://developers.google.com/machine-learning/intro-to-ml/supervised</a></p>
 <p>OECD. (2024). <cite>Explanatory memorandum on the updated OECD definition of an AI system</cite> (OECD Artificial Intelligence Papers No. 8). OECD Publishing. <a href="https://doi.org/10.1787/623da898-en" target="_blank" rel="noopener">https://doi.org/10.1787/623da898-en</a></p>` },
 // ---------------------------------------------------------- 2
-{ nr: 2, phase: 1, titel: "Trainingsdaten: Woher weiß die KI das?",
+{ nr: 2, phase: 1, titel: "Trainingsdaten – Wie ein Sprachmodell aus Beispielen lernt",
   text: `
-<p>Eine KI weiß nur, was in ihren <b>Trainingsdaten</b> steckt. Ein Sprachmodell wie hinter Copilot wurde mit riesigen Textmengen trainiert: Webseiten, Bücher, Artikel, Code.</p>
-<p>Daraus folgen drei Dinge:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li><b>Häufiges gewinnt.</b> Im Internet gibt es viel mehr bundesdeutsche als österreichische Texte. Darum schreibt eine KI eher „Januar“, „Tomate“ und „Sahne“ als „Jänner“, „Paradeiser“ und „Schlagobers“.</li>
-<li><b>Lücken bleiben Lücken.</b> Über deine Schule oder dein Grätzl stand im Training vielleicht kaum etwas. Dann rät die KI.</li>
-<li><b>Es gibt einen Stichtag.</b> Die Trainingsdaten enden zu einem bestimmten Zeitpunkt. Was danach passiert ist, kennt das Modell nicht, außer es kann zusätzlich im Internet suchen (Copilot kann das oft).</li>
+<li>erklären, was Trainingsdaten sind und wie ein Sprachmodell daraus lernt.</li>
+<li>an einem Beispiel zeigen, wie die Auswahl und die Qualität der Daten eine Antwort beeinflussen können.</li>
+<li>erklären, wie ein KI-Werkzeug beim Antworten aktuelle Informationen nutzen kann.</li>
 </ul>
-<p>Wenn die Daten einseitig sind, wird auch die KI einseitig. Das nennt man <b>Verzerrung</b> oder englisch <b>Bias</b>.</p>`,
+<h3>Was lernt ein Sprachmodell?</h3>
+<p><b>Trainingsdaten</b> (Beispiele, aus denen ein Computerprogramm lernt) können etwa Texte aus Büchern, Artikeln und Webseiten sein. Ein <b>Sprachmodell</b> (ein Programm, das Sprache verarbeitet und Texte erzeugen kann) lernt daraus, welche Wörter und Formulierungen in ähnlichen Zusammenhängen vorkommen. Diese Muster helfen ihm, Antworten auf neue Fragen zu formulieren (Google, 2026).</p>
+<p>Stell dir vor, in einer Sammlung von Rezepten steht oft „Sahne“ und selten „Schlagobers“. Wenn ein Sprachmodell mit diesen Rezepten lernt, kann es in seiner Antwort eher „200 ml Sahne“ schreiben. Für das Dessert passen beide Bezeichnungen. Welche das Modell verwendet, hängt auch davon ab, wie du fragst.</p>
+<figure class="tuer-illustration">
+<img src="trainingsdaten.webp" width="2048" height="683" alt="Links liegen viele Rezeptkarten mit der Aufschrift Sahne und wenige mit Schlagobers. Das Modell lernt aus den Rezepten Sprachmuster. Rechts steht in einer möglichen Antwort auf die Frage nach einem Lebkuchendessert „200 ml Sahne“.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p><b>Denkfrage:</b> Welche Rezepte würdest du ergänzen, damit das Modell mehr österreichische Ausdrücke kennenlernt?</p>
+<h3>Wo entstehen Lücken und Fehler?</h3>
+<p>Welche Beispiele Menschen sammeln und auswählen, beeinflusst, welche Sprachen, Gruppen oder Sichtweisen in den Daten vorkommen. Wenn manche davon zu selten vertreten sind, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben können sich in Antworten wiederfinden. Wie verlässlich eine Antwort ist, prüfst du am besten anhand guter Quellen (Autio et al., 2024; Google, 2025).</p>
+<p>Bei einem <b>Stichtag</b> (dem Datum, bis zu dem Daten für eine Trainingsphase berücksichtigt wurden) geht es um die Aktualität der Beispiele. Spätere Ereignisse fehlen in diesen Trainingsdaten. Manche KI-Werkzeuge können beim Antworten zusätzlich im Web suchen oder einen Text verwenden, den du ihnen gibst (Amazon Web Services, o. D.).</p>`,
   aufgabe: `
 <ol>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>` },
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Amazon Web Services. (o. D.). <cite>What is retrieval-augmented generation (RAG)?</cite> <a href="https://aws.amazon.com/what-is-retrieval-augmented-generation/" target="_blank" rel="noopener">https://aws.amazon.com/what-is-retrieval-augmented-generation/</a></p>
+<p>Autio, C., Schwartz, R., Dunietz, J., Jain, S., Stanley, M., Tabassi, E., Hall, P., &amp; Roberts, K. (2024). <cite>Artificial intelligence risk management framework: Generative artificial intelligence profile</cite> (NIST AI 600-1). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.AI.600-1</a></p>
+<p>Google. (2025, 3. Dezember). <cite>Fairness: Types of bias</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias</a></p>
+<p>Google. (2026, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>` },
 // ---------------------------------------------------------- 3
 { nr: 3, phase: 1, titel: "Wie ein Sprachmodell schreibt",
   text: `
