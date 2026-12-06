@@ -339,3 +339,4 @@ footer a{color:inherit}
 .musik .vorlage{max-width:640px;margin:.8rem auto;text-align:left;background:#eef4f3;border-left:4px solid #7daba9;border-radius:6px;padding:.4rem .8rem}
 .musik .vorlage summary{cursor:pointer;font-weight:700}
 .musik .vorlage pre{white-space:pre-wrap;font-size:.95em;margin:.5rem 0}
+kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px solid #2b2622;border-bottom-width:3px;border-radius:5px;padding:0 .35em;white-space:nowrap}
