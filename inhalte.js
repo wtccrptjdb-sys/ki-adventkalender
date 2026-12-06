@@ -260,18 +260,56 @@ window.TUERCHEN = [
 <p>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). <cite>Training language models to follow instructions with human feedback</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2203.02155" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2203.02155</a></p>
 <p>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., Cheng, N., Durmus, E., Hatfield-Dodds, Z., Johnston, S. R., Kravec, S., Maxwell, T., McCandlish, S., Ndousse, K., Rausch, O., Schiefer, N., Yan, D., Zhang, M., &amp; Perez, E. (2023). <cite>Towards understanding sycophancy in language models</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2310.13548" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2310.13548</a></p>` },
 // ---------------------------------------------------------- 7
-{ nr: 7, phase: 1, titel: "Halluzinationen: Wenn KI erfindet",
+{ nr: 7, phase: 1, titel: "Halluzinationen: Wenn KI etwas erfindet",
   text: `
-<p>Manchmal erfindet eine KI Dinge, die überzeugend klingen, aber falsch sind: Zitate, Zahlen, Buchtitel, Quellen. Das nennt man <b>Halluzination</b>.</p>
-<p>Warum passiert das? Erinnere dich an Türchen 3: Ein Sprachmodell erzeugt <b>wahrscheinlich klingenden</b> Text. Ob er stimmt, prüft es nicht automatisch. Wenn es etwas nicht weiß, schreibt es oft trotzdem etwas Plausibles, statt „Das weiß ich nicht“ zu sagen.</p>
-<p>Ein bekannter Fall: 2023 reichten Anwälte in New York bei Gericht einen Schriftsatz ein, in dem mehrere Gerichtsurteile zitiert wurden. ChatGPT hatte diese Urteile <b>erfunden</b>. Das Gericht bestrafte die Anwälte mit einer Geldstrafe.</p>
-<p>Chatbots mit Websuche (wie Copilot) geben oft Links an. Das hilft, aber auch dann gilt: <b>Klick die Quelle an und prüfe, ob dort wirklich steht, was die KI behauptet.</b></p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, was eine Halluzination bei einem Sprachmodell ist, und typische Beispiele nennen.</li>
+<li>begründen, warum Sprachmodelle halluzinieren, obwohl sie mit sehr viel Text trainiert wurden.</li>
+<li>Angaben einer KI mit geeigneten Quellen überprüfen.</li>
+</ul>
+<h3>Was ist eine Halluzination?</h3>
+<p>Manchmal gibt ein Sprachmodell eine Antwort, die flüssig und überzeugend klingt, aber falsch ist oder sich auf nichts Überprüfbares stützt. Das nennt man <b>Halluzination</b> (eine erfundene oder falsche Angabe, die das Modell wie eine Tatsache darstellt). Typisch sind erfundene Zitate, Buchtitel, Quellenangaben und Links, falsche Zahlen und Jahreszahlen oder falsche Angaben zu Personen. Auch beim Zusammenfassen eines Textes kann ein Modell Dinge hinzufügen, die dort gar nicht stehen (IBM, o. D.; Ji et al., 2023).</p>
+<p>Ein bekanntes Beispiel: In einem Werbevideo für den Google-Chatbot Bard behauptete dieser 2023, das James-Webb-Weltraumteleskop habe die allerersten Bilder eines Planeten außerhalb unseres Sonnensystems aufgenommen. Das stimmte nicht. Solche Bilder gab es schon viele Jahre vorher (IBM, o. D.).</p>
+<p>Der Begriff „Halluzination“ ist ein Vergleich. Eine KI sieht nicht wie ein Mensch etwas, das nicht da ist. Sie erzeugt Text, der zu gelernten Mustern passt, aber nicht unbedingt zur Wirklichkeit. Auch „lügen“ trifft es nicht genau: Wer lügt, sagt absichtlich die Unwahrheit. Ein Sprachmodell hat keine Absicht. Es kann aber nicht zuverlässig unterscheiden, was es weiß und was es nur plausibel formuliert.</p>
+<h3>Warum erfindet eine KI etwas?</h3>
+<ul>
+<li><b>Wahrscheinlich statt geprüft:</b> Ein Sprachmodell erzeugt Token für Token den Text, der am besten zum bisherigen Text passt (Türchen 3). Ob eine Aussage stimmt, prüft es dabei nicht. Ein erfundener Buchtitel kann genauso glaubwürdig klingen wie ein echter.</li>
+<li><b>Seltenes Wissen:</b> Über bekannte Dinge gibt es in den <b>Trainingsdaten</b> (Türchen 2) viele übereinstimmende Texte. Über seltene Dinge, zum Beispiel den Geburtstag einer wenig bekannten Person, gibt es nur wenige oder gar keine. Genau dort halluzinieren Sprachmodelle besonders oft (Kalai et al., 2025).</li>
+<li><b>Raten wird belohnt:</b> Stell dir einen Test mit Ankreuzfragen ohne Minuspunkte vor. Wer rät, hat eine Chance auf einen Punkt. Wer „Ich weiß es nicht“ schreibt, bekommt sicher keinen. Viele Tests, mit denen Sprachmodelle trainiert und verglichen werden, sind so aufgebaut. Dadurch lernen Modelle eher zu raten, als ihre Unsicherheit zuzugeben (Kalai et al., 2025).</li>
+<li><b>Falsche Annahmen in der Frage:</b> Fragst du „Warum mündet die Donau in die Nordsee?“, übernimmt das Modell oft deine falsche Annahme und erfindet eine Begründung dazu (Türchen 6).</li>
+</ul>
+<p>Halluzinationen lassen sich verringern, zum Beispiel durch eine <b>Websuche</b> (das Modell sucht beim Antworten zusätzlich im Internet) oder durch bessere Trainingsverfahren. Forschende entwickeln außerdem Verfahren, die Halluzinationen erkennen sollen. Eines davon stellt dieselbe Frage mehrmals: Widersprechen sich die Antworten inhaltlich, ist das ein Warnzeichen (Farquhar et al., 2024). Nach heutigem Stand lassen sich Halluzinationen aber nicht vollständig verhindern.</p>
+<h3>Ein Fall vor Gericht</h3>
+<p>2023 reichten zwei Anwälte in New York bei einem Gericht einen <b>Schriftsatz</b> ein (ein schriftliches Dokument, mit dem man vor Gericht argumentiert). Darin zitierten sie mehrere frühere Gerichtsurteile, die ChatGPT erfunden hatte. Als Zweifel aufkamen, ließen sie sich von ChatGPT bestätigen, dass die Urteile echt seien. Das Gericht verhängte eine Geldstrafe von 5.000 US-Dollar (Mata v. Avianca, Inc., 2023).</p>
+<h3>Wie schützt du dich?</h3>
+<ul>
+<li><b>Quellen öffnen:</b> Chatbots mit Websuche wie Copilot geben oft Links an. Öffne sie und prüfe, ob dort wirklich steht, was die KI behauptet. Ein Link allein beweist nichts.</li>
+<li><b>Unabhängig prüfen:</b> Suche wichtige Angaben wie Namen, Zahlen, Zitate oder Buchtitel in einer zweiten, verlässlichen Quelle, zum Beispiel in einem Bibliothekskatalog, einem Lexikon oder auf einer offiziellen Webseite.</li>
+<li><b>Neutral fragen:</b> Stelle Fragen ohne eingebaute Annahme. Frag also „In welches Meer mündet die Donau?“ statt „Warum mündet die Donau in die Nordsee?“.</li>
+<li><b>Unsicherheit erlauben:</b> Schreib in den Prompt: „Wenn du dir nicht sicher bist, sag das.“ Das kann helfen, ist aber keine Garantie.</li>
+</ul>
+<p>Eine Antwort klingt nicht deshalb sicher, weil sie stimmt. Sie klingt sicher, weil Sprachmodelle darauf trainiert sind, flüssig zu schreiben. Ob eine Angabe stimmt, erkennst du nur durch Überprüfen.</p>
+<h3>Halluzinationen im Video</h3>
+<ol>
+<li><a href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s" target="_blank" rel="noopener">Warum KI lügt: Halluzinationen erkennen und vermeiden</a></li>
+</ol>`,
   aufgabe: `
 <ol>
 <li>Frag Copilot: <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs mit Autor*in und Erscheinungsjahr.</code></li>
-<li>Prüfe jedes Buch: Findest du es im Katalog einer Bibliothek oder bei einem Buchhändler? Stimmen Autor*in und Jahr?</li>
-<li>Notiere: Wie viele Angaben waren richtig, teilweise richtig oder erfunden? Wenn du Gemini nutzen darfst, stell dieselbe Frage dort und vergleiche.</li>
-</ol>` },
+<li>Prüfe jedes Buch in einem Bibliothekskatalog oder bei einem Buchhändler: Gibt es das Buch? Stimmen Autor*in und Jahr?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <cite>Nature, 630</cite>(8017), 625–630. <a href="https://doi.org/10.1038/s41586-024-07421-0" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-024-07421-0</a></p>
+<p>IBM. (o. D.). <cite>Was sind KI-Halluzinationen?</cite> IBM Think. <a href="https://www.ibm.com/de-de/think/topics/ai-hallucinations" target="_blank" rel="noopener">https://www.ibm.com/de-de/think/topics/ai-hallucinations</a></p>
+<p>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. <cite>ACM Computing Surveys, 55</cite>(12), Artikel 248. <a href="https://doi.org/10.1145/3571730" target="_blank" rel="noopener">https://doi.org/10.1145/3571730</a></p>
+<p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <cite>Why language models hallucinate</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2509.04664" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2509.04664</a></p>
+<p>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/" target="_blank" rel="noopener">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a></p>` },
 // ---------------------------------------------------------- 8
 { nr: 8, phase: 1, titel: "Klischees in der KI",
   text: `
