@@ -327,7 +327,7 @@ function oeffne(nr, ausloeser) {
   const vorbei = HEUTE > FRIST;
   let quiz = "";
   if (nr !== 24) {
-    const quizHinweis = nr === 1
+    const quizHinweis = nr === 1 || nr === 2
       ? `zählt zur Abgabe der Projektarbeit KI · bis ${fristText}`
       : `zählt zur Mitarbeit · bis ${fristText}<br>
       Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!`;

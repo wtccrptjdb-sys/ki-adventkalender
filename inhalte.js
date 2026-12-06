@@ -21,8 +21,8 @@ window.TUERCHEN = [
   aufgabe: `
 <ol>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
-<li>Logge dich mit deiner Schul-E-Mailadresse ein.</li>
-<li>Notiere dir das Codewort nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>` },
 // ---------------------------------------------------------- 2
 { nr: 2, phase: 1, titel: "Trainingsdaten: Woher weiß die KI das?",
@@ -37,9 +37,9 @@ window.TUERCHEN = [
 <p>Wenn die Daten einseitig sind, wird auch die KI einseitig. Das nennt man <b>Verzerrung</b> oder englisch <b>Bias</b>.</p>`,
   aufgabe: `
 <ol>
-<li>Gib Copilot ein:<br><code>Schreib einen kurzen Text (80 Wörter) über einen kalten Wintertag in Linz, an dem eine Familie Kekse backt.</code></li>
-<li>Markiere alle Wörter, die man in Österreich anders sagen würde (z. B. Januar, Sahne, Plätzchen, Brötchen).</li>
-<li>Bitte Copilot dann: <code>Schreib den Text in österreichischem Deutsch.</code> Hat es geklappt? Was ist trotzdem noch „deutsch“?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>` },
 // ---------------------------------------------------------- 3
 { nr: 3, phase: 1, titel: "Wie ein Sprachmodell schreibt",
