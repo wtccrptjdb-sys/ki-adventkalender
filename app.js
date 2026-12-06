@@ -1233,11 +1233,11 @@ function baustellenCheck(box) {
     { id: "W3", m: "Wand W3 steht 40 cm weiter links als im Plan.", u: "echt",
       e: "Die Punkte bilden eine saubere gerade Wand, nur an der falschen Stelle. Das ist ein echter Baufehler, der gemeldet werden muss." },
     { id: "F2", m: "Fenster F2 fehlt. Hinter der Öffnung wurden Punkte 8 m weiter draußen gemessen.", u: "scan",
-      e: "Typisch für Glas: Der Laser geht durch die Scheibe und misst, was dahinter liegt. Das Fenster ist da, der Scanner „sieht“ es nur nicht." },
+      e: "Typisch für Glas: Das Licht geht großteils durch die Scheibe, der Scanner misst, was dahinter liegt. Das Fenster ist da, es fehlt nur im Scan." },
     { id: "P", m: "Hindernis mitten im Raum, nicht im Plan.", u: "scan",
-      e: "Die Punktgruppe hat die Form eines Menschen. Jemand ist während des Scans durch den Raum gegangen. Kein Baufehler." },
+      e: "Die Punktgruppe hat die Form eines Menschen. Jemand ist während des Scans durch den Raum gegangen, so entstehen Geisterpunkte. Kein Baufehler." },
     { id: "M", m: "Hinter der Wand rechts liegt ein zusätzlicher Raum, der nicht im Plan ist.", u: "scan",
-      e: "An dieser Stelle lehnt eine glänzende Metallplatte. Sie lenkt den Laser um, so entsteht ein gespiegelter Geisterraum." },
+      e: "An dieser Stelle lehnt eine spiegelnde Metallplatte. Sie lenkt den Laser um, so entstehen falsche Punkte hinter der Wand." },
     { id: "G", m: "Wand unten rechts: keine Messpunkte vorhanden.", u: "schatten",
       e: "Das Gerüst steht davor und verdeckt die Wand. Im Scanschatten gibt es keine Daten. Die Wand kann fehlen oder da sein. Ein Mensch muss nachschauen." },
     { id: "T1", m: "Tür T1 fehlt. (Bauzeitplan: Türen werden ab nächster Woche eingebaut.)", u: "ok",
@@ -1290,7 +1290,7 @@ function baustellenCheck(box) {
     if (runde === 1 && nr >= MELD.length) {
       rahmen("Nachtschicht · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${MELD.length}</b> Meldungen richtig eingeordnet.</p>
         <div class="erklaerbox"><h4>Was die Bauleitung am Morgen wissen muss</h4>
-        <p>Von 8 Meldungen der Software waren nur <b>2 echte Baufehler</b>. Drei waren Fehlalarme durch den Scan, einmal fehlten die Daten, und zweimal war alles in Ordnung. Die Software ist ein starker Helfer, weil sie nichts übersieht, was sie messen kann. Aber sie meldet auch viel zu viel.</p>
+        <p>Von 8 Meldungen der Software waren nur <b>2 echte Baufehler</b>. Drei waren Fehlalarme durch den Scan, einmal fehlten die Daten, und zweimal war alles in Ordnung. Die Software prüft jeden gemessenen Punkt, meldet in diesem Beispiel aber viel zu viel.</p>
         <p class="fazit">Darum gilt: Die KI findet Auffälligkeiten, ein Mensch mit Fachwissen entscheidet, was davon ein Problem ist.</p></div>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Laser-Rechner</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
@@ -1299,7 +1299,7 @@ function baustellenCheck(box) {
     }
     if (runde === 1) {
       const f = MELD[nr];
-      rahmen(`Nachtschicht · Meldung ${nr + 1} von ${MELD.length}`, `<p class="anleitung">Spot hat in der Nacht den Rohbau gescannt. Die Software hat Scan und Plan verglichen und meldet Abweichungen. Du bist die Bauleitung: Was steckt hinter jeder Meldung?</p>
+      rahmen(`Nachtschicht · Meldung ${nr + 1} von ${MELD.length}`, `<p class="anleitung">Erfundenes Beispiel: Spot hat in der Nacht einen Rohbau gescannt. Die Software hat Scan und Plan verglichen und meldet Abweichungen. Du bist die Bauleitung: Was steckt hinter jeder Meldung?</p>
         ${PLAN}
         <div class="ki-antwort"><b>🤖 Meldung ${f.id}:</b> ${f.m}</div>
         <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
@@ -1316,7 +1316,7 @@ function baustellenCheck(box) {
     }
     if (rn >= RECHNEN.length) {
       rahmen("Laser-Rechner · geschafft", `<p class="ergebnis">${rok} von ${RECHNEN.length} Aufgaben ohne Hilfe gelöst.</p>
-        <div class="erklaerbox"><h4>So schnell rechnet der Scanner</h4><p>Der Scanner macht genau diese Rechnung, nur Hunderttausende Male pro Sekunde und auf Bruchteile einer Nanosekunde genau. Ein Fehler von einer einzigen Nanosekunde bedeutet schon 15 cm Abweichung. Deshalb braucht ein Laserscanner extrem genaue Uhren.</p>
+        <div class="erklaerbox"><h4>So schnell rechnet der Scanner</h4><p>Der Scanner macht genau diese Rechnung für jeden einzelnen Messpunkt. Ein Fehler von einer einzigen Nanosekunde bedeutet schon 15 cm Abweichung. Die Zeitmessung muss also extrem genau sein.</p>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zur Nachtschicht</button><button class="knopf" data-neu>Laser-Rechner neu starten</button></div></div>`);
       box.querySelector("[data-r1]").addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
       box.querySelector("[data-neu]").addEventListener("click", () => { rn = 0; rok = 0; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });

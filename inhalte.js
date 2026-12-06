@@ -1102,12 +1102,12 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, wie ein Roboter mit Laserscanner eine Baustelle vermisst, und eine Entfernung aus der Laufzeit des Lichts berechnen.</li>
+<li>erklären, wie ein Roboter mit Laserscanner Räume vermisst, und eine Entfernung aus der Laufzeit des Lichts berechnen.</li>
 <li>beschreiben, wie Software einen Scan mit dem digitalen Bauplan vergleicht, und erkennen, wo dabei Fehlalarme entstehen.</li>
-<li>Chancen und Risiken von Robotern auf der Baustelle begründet beurteilen, und Werbeversprechen vom Stand der Forschung unterscheiden.</li>
+<li>Chancen und Risiken von Robotern auf der Baustelle begründet beurteilen und Herstellerversprechen vom tatsächlichen Stand unterscheiden.</li>
 </ul>
 <h3>Expedition Baustelle</h3>
-<p>Ein Roboter auf vier Beinen stakst über eine Baustelle, steigt über Kabel, klettert Treppen hinauf und scannt dabei jeden Raum. Das ist keine Science-Fiction. Der Roboterhund <b>Spot</b> der US-Firma Boston Dynamics wird auf Baustellen bereits getestet und eingesetzt. Das Beratungsunternehmen Drees &amp; Sommer zeigt im Video, wie das aussieht.</p>
+<p>Ein Roboter auf vier Beinen läuft über eine Baustelle und scannt dabei die Räume. Der Roboterhund <b>Spot</b> der US-Firma Boston Dynamics wird dafür auf Baustellen getestet, zum Beispiel vom Stuttgarter Beratungsunternehmen Drees &amp; Sommer (Drees &amp; Sommer, 2022) und vom Wiener Forschungszentrum VRVis (Futurezone, o.&nbsp;J.). Im Video „Expedition Baustelle“ von Drees &amp; Sommer kannst du dir selbst ein Bild machen.</p>
 <div class="video-zweiklick" data-yt="IswmzD16rFQ" data-titel="Expedition Baustelle (Drees &amp; Sommer)">
 <p><b>🎬 Video: „Expedition Baustelle“ von Drees &amp; Sommer</b></p>
 <p class="klein">Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten an YouTube (Google) übertragen.</p>
@@ -1115,59 +1115,58 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p class="klein"><a href="https://www.youtube.com/watch?v=IswmzD16rFQ" target="_blank" rel="noopener">Oder direkt auf YouTube ansehen</a></p>
 </div>
 <p><b>Beobachtungsauftrag:</b> Achte beim Anschauen auf drei Fragen. Was macht der Roboter? Was machen die Menschen? Was passiert mit den Daten, die der Roboter sammelt?</p>
-<p>Und denk daran: Das Video stammt von einem Unternehmen, das mit dieser Technik Geld verdient. Es zeigt also vor allem, was gut funktioniert.</p>
+<p>Und denk daran: Das Video stammt von einem Unternehmen, das mit dieser Technik Geld verdient.</p>
 <h3>Warum überhaupt Roboter auf der Baustelle?</h3>
-<p>Die Bauwirtschaft gilt als eine der am wenigsten digitalisierten Branchen. Laut einer Untersuchung des McKinsey Global Institute ist die Produktivität im Bau weltweit 20 Jahre lang nur um etwa 1&nbsp;% pro Jahr gestiegen, in der Gesamtwirtschaft um 2,8&nbsp;% (McKinsey Global Institute, 2017).</p>
-<p>Ein Grund: Viel wird noch von Hand kontrolliert. Bauleiter*innen gehen durch die Räume, vergleichen mit dem Plan, fotografieren und schreiben Protokolle. Genau diese Aufgabe soll der Roboter übernehmen: regelmäßig scannen, ob alles so gebaut wird wie geplant (Drees &amp; Sommer, 2022).</p>
+<p>Laut einer Untersuchung des McKinsey Global Institute ist die Arbeitsproduktivität im Bau weltweit 20 Jahre lang nur um etwa 1&nbsp;% pro Jahr gestiegen, in der Gesamtwirtschaft um 2,8&nbsp;% und in der Industrie um 3,6&nbsp;% (McKinsey Global Institute, 2017).</p>
+<p>Bisher ist es Aufgabe des Baumanagements, den Baufortschritt und Verzögerungen zu prüfen, zu dokumentieren und Änderungen ins digitale Modell des Gebäudes einzutragen. Diese Arbeit soll der Roboter unterstützen, indem er die Baustelle scannt und die Daten für den Abgleich mit der Planung liefert (Drees &amp; Sommer, 2022).</p>
 <h3>Wie der Roboter sieht: Laserscan</h3>
-<p>Auf dem Rücken trägt Spot einen <b>Laserscanner</b>. Fachbegriff: <b>Lidar</b> (<i>Light Detection and Ranging</i>). Er schickt Laserimpulse in alle Richtungen und misst, wie lange das Licht braucht, bis es von einer Wand zurückkommt (National Oceanic and Atmospheric Administration [NOAA], o.&nbsp;J.). Weil das Licht hin <b>und</b> zurück läuft, gilt:</p>
+<p>Auf dem Rücken trägt Spot einen <b>Laserscanner</b>. Fachbegriff: <b>Lidar</b> (<i>Light Detection and Ranging</i>). Lidar verwendet Laserimpulse, um Entfernungen zu messen (National Oceanic and Atmospheric Administration [NOAA], o.&nbsp;J.): Der Scanner misst, wie lange das Licht braucht, bis es von einer Wand zurückkommt. Weil das Licht hin <b>und</b> zurück läuft, gilt:</p>
 <p class="zitat" style="text-align:center"><b>Entfernung = Lichtgeschwindigkeit · Laufzeit : 2</b></p>
 <p>Ein Beispiel: Licht legt etwa 300&nbsp;000&nbsp;km pro Sekunde zurück, also 0,3&nbsp;m pro Nanosekunde (milliardstel Sekunde). Kommt der Impuls nach 20&nbsp;Nanosekunden zurück, ist die Wand 0,3&nbsp;·&nbsp;20&nbsp;:&nbsp;2&nbsp;=&nbsp;3&nbsp;m entfernt.</p>
-<p>Der Scanner misst so Hunderttausende Punkte pro Sekunde. Zusammen ergeben sie eine <b>Punktwolke</b>: ein 3D-Abbild des Raumes aus Millionen einzelner Messpunkte.</p>
-<p>Dieselbe Technik gibt es auch in groß: Das Land Oberösterreich hat das ganze Bundesland vom Flugzeug aus mit Laser vermessen. Daraus entstand ein genaues Geländemodell, das jede*r im Landesportal DORIS anschauen kann (Land Oberösterreich, 2019).</p>
+<p>Aus sehr vielen solchen Messungen entsteht eine <b>Punktwolke</b>: ein 3D-Abbild des Raumes aus einzelnen Messpunkten. Dieselbe Technik wird auch vom Flugzeug aus eingesetzt, zum Beispiel um genaue Höhenmodelle von Landschaften zu erstellen (NOAA, o.&nbsp;J.).</p>
 <h3>Wo bin ich? Das SLAM-Problem</h3>
-<p>Ein Roboter, der eine Karte zeichnen soll, muss wissen, wo er gerade steht. Um zu wissen, wo er steht, braucht er aber eine Karte. Dieses Henne-Ei-Problem lösen Roboter, indem sie beides <b>gleichzeitig</b> machen: Sie erkennen Wände und Ecken wieder, die sie schon gesehen haben, und berechnen daraus ihre Position. Fachbegriff: <b>SLAM</b> (<i>Simultaneous Localization and Mapping</i>, gleichzeitiges Orten und Kartieren; Durrant-Whyte &amp; Bailey, 2006). Du machst übrigens dasselbe, wenn du dich in einem fremden Schulgebäude zurechtfindest.</p>
+<p>Ein Roboter, der eine Karte zeichnen soll, muss wissen, wo er gerade steht. Um zu wissen, wo er steht, braucht er aber eine Karte. Dieses Henne-Ei-Problem lösen Roboter, indem sie beides <b>gleichzeitig</b> machen: Sie bauen die Karte schrittweise auf und berechnen dabei laufend ihre eigene Position darin. Fachbegriff: <b>SLAM</b> (<i>Simultaneous Localization and Mapping</i>, gleichzeitiges Orten und Kartieren; Durrant-Whyte &amp; Bailey, 2006).</p>
 <figure class="tuer-illustration">
-<img src="roboterhund-scan.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Scannen – Laser misst Entfernungen“. Ein gezeichneter Roboterhund mit Scanner auf dem Rücken sendet gestrichelte rote Laserstrahlen in alle Richtungen. Darüber die Formel: „Strecke = c · t : 2“. Unterschrift: „Licht hin und zurück: Die Laufzeit verrät die Entfernung.“ Mitte: „2 · Punktwolke – Millionen Messpunkte“. Ein Grundriss aus vielen schwarzen Punkten zeigt einen Raum mit einer Zwischenwand. Darunter: „Jede Wand wird zu einer Punktreihe“. Unterschrift: „Der Roboter weiß dabei, wo er selbst ist (SLAM).“ Rechts: „3 · Soll-Ist – KI vergleicht mit dem Plan“. Über den Punkten liegt der Plan in Grün. Die Zwischenwand aus roten Punkten steht links neben der geplanten grünen Linie, ein Pfeil zeigt die Verschiebung. Ein Hinweis: „Wand 40 cm versetzt!“. Darunter: „grün = Plan · Punkte = Scan“. Unterschrift: „Ein Mensch prüft: echter Fehler oder Scanfehler?“" loading="lazy">
+<img src="roboterhund-scan.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Scannen – Laser misst Entfernungen“. Ein gezeichneter Roboterhund mit Scanner auf dem Rücken sendet gestrichelte rote Laserstrahlen in alle Richtungen. Darüber die Formel: „Strecke = c · t : 2“. Unterschrift: „Licht hin und zurück: Die Laufzeit verrät die Entfernung.“ Mitte: „2 · Punktwolke – Sehr viele Messpunkte“. Ein Grundriss aus vielen schwarzen Punkten zeigt einen Raum mit einer Zwischenwand. Darunter: „Jede Wand wird zu einer Punktreihe“. Unterschrift: „Der Roboter weiß dabei, wo er selbst ist (SLAM).“ Rechts: „3 · Soll-Ist – KI vergleicht mit dem Plan“. Über den Punkten liegt der Plan in Grün. Die Zwischenwand aus roten Punkten steht links neben der geplanten grünen Linie, ein Pfeil zeigt die Verschiebung. Ein Hinweis: „Wand 40 cm versetzt!“. Darunter: „grün = Plan · Punkte = Scan“. Unterschrift: „Ein Mensch prüft: echter Fehler oder Scanfehler?“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
 <h3>Wo steckt hier die KI? Der Soll-Ist-Vergleich</h3>
-<p>Moderne Gebäude werden zuerst als <b>digitales 3D-Modell</b> geplant, mit jeder Wand, jedem Rohr und jeder Steckdose. Fachbegriff: <b>BIM</b> (<i>Building Information Modeling</i>). Wird dieses Modell laufend mit den echten Scans abgeglichen, spricht man von einem <b>digitalen Zwilling</b> des Gebäudes (Drees &amp; Sommer, 2022).</p>
-<p>Der Vergleich ist schwieriger, als er klingt. Die Software muss den Scan zuerst passgenau über das Modell legen und dann erkennen, welche Punkte zu welchem Bauteil gehören. Ist das eine Wand, ein Rohr oder eine Leiter, die nur herumsteht? Schon frühe Verfahren konnten Bauteile aus dem Modell in Laserscans automatisch wiederfinden und vermessen (Bosché, 2010). Heute hilft dabei <b>maschinelles Lernen</b>: Ein Modell, das mit vielen beschrifteten Beispielen trainiert wurde, erkennt Bauteile in Punktwolken und Fotos. In einer Studie der TU München verbesserte das die Erkennung gebauter Bauteile je nach Baustelle um bis zu 50&nbsp;% gegenüber einem rein geometrischen Vergleich (Braun et al., 2020).</p>
-<h3>Wenn der Scan lügt: Fehlalarme</h3>
+<p>Bei solchen Projekten gibt es ein <b>digitales 3D-Modell</b> des geplanten Gebäudes. Fachbegriff: <b>BIM</b> (<i>Building Information Modeling</i>). Drees &amp; Sommer bezeichnet das Modell, das laufend mit dem tatsächlichen Baufortschritt abgeglichen wird, als <b>digitalen Zwilling</b>. Langfristiges Ziel ist, den gesamten Baufortschritt in einem einheitlichen Modell abzubilden und mit der Planung zu vergleichen (Drees &amp; Sommer, 2022).</p>
+<p>Dafür muss Software erkennen, welche Bauteile aus dem Plan im Scan tatsächlich vorhanden sind und wo genau sie stehen. Schon 2010 wurde ein Verfahren vorgestellt, das Bauteile aus dem 3D-Modell in Laserscans automatisch wiederfindet und ihre tatsächlichen Maße berechnet (Bosché, 2010). Forschende der TU München kombinierten später Punktwolken, Informationen aus dem Gebäudemodell und <b>maschinelles Lernen</b>: Ein trainiertes Modell erkennt Bauteile auf Fotos und prüft, ob die erwartete Art von Bauteil wirklich gebaut wurde (Braun et al., 2020).</p>
+<h3>Wenn der Scan täuscht: Fehlalarme</h3>
 <p>Ein Laserscanner misst nur, was das Licht zurückwirft. Das führt zu typischen Fehlern:</p>
 <ul>
-<li><b>Glas:</b> Der Laser geht großteils durch die Scheibe. Der Scanner misst, was dahinter liegt, und das Fenster „fehlt“ im Scan.</li>
-<li><b>Spiegel und glänzendes Metall:</b> Der Strahl wird umgelenkt. Im Scan taucht ein gespiegelter Geisterraum auf, den es nicht gibt.</li>
-<li><b>Bewegung:</b> Läuft jemand durchs Bild, erscheint ein „Hindernis“, das im Plan nicht vorkommt.</li>
-<li><b>Scanschatten:</b> Was hinter einem Gerüst oder einem Stapel Material liegt, sieht der Laser nicht. Dort gibt es keine Daten, also auch keine Aussage. Solche Scanschatten waren bei Tests in Perchtoldsdorf eines der großen Probleme (Futurezone, o.&nbsp;J.).</li>
+<li><b>Glas und Spiegel:</b> Glas lässt den größten Teil des Lichts durch (Adrian &amp; Pham, 2019). Wird der Laser an Fenstern oder spiegelnden Flächen umgelenkt, entstehen viele falsche Messpunkte, und die Fläche selbst fehlt im Scan (Henley et al., 2023).</li>
+<li><b>Schwarze und stark glänzende Flächen:</b> Sie sind schwer zu scannen. Schwarze Flächen schlucken das Licht, glänzende streuen es, und die Messwerte werden ungenau (Archaeology Data Service, o.&nbsp;J.).</li>
+<li><b>Bewegung:</b> Bewegt sich während des Scans eine Person oder ein Fahrzeug durchs Bild, entstehen sogenannte Geisterpunkte (Leica Geosystems, o.&nbsp;J.).</li>
+<li><b>Scanschatten:</b> Was verdeckt ist, etwa hinter einem Gerüst, trifft der Laser nicht. Im Scan bleiben Löcher ohne Daten (Archaeology Data Service, o.&nbsp;J.). Verdeckte Bauteile gehören auch zu den Hauptgründen, warum der automatische Soll-Ist-Vergleich ungenau wird (Braun et al., 2020).</li>
 </ul>
-<p>Darum entscheidet am Ende ein <b>Mensch</b>, ob eine Abweichung ein echter Baufehler ist.</p>
-<h3>Werbung und Wirklichkeit</h3>
+<h3>Herstellerversprechen und Wirklichkeit</h3>
 <ul>
-<li><b>Was Hersteller versprechen:</b> Laut Boston Dynamics kann Spot gespeicherte Routen selbstständig ablaufen, sich an seiner Station selbst aufladen und so auch außerhalb der Arbeitszeit scannen (Boston Dynamics, o.&nbsp;J.).</li>
-<li><b>Was Tests zeigen:</b> Bei Drees &amp; Sommer wurde der 73&nbsp;kg schwere Roboter 2022 noch per Tablet gesteuert, weil autonomes Laufen auf Baustellen oft nicht erlaubt war. Selbstständige Begehungen lagen damals „noch in weiterer Ferne“ (Drees &amp; Sommer, 2022). Der Projektleiter beim Wiener Forschungszentrum VRVis schätzte, dass es noch rund 20 Jahre dauern könnte, bis alle Herausforderungen gelöst sind (Futurezone, o.&nbsp;J.).</li>
-<li><b>Und in Linz?</b> Auch an der Johannes Kepler Universität gibt es einen Spot. Dort wurde er für die Ars Electronica 2021 mit einem zusätzlichen Radarsensor ausgestattet, der mit für Menschen unsichtbaren Millimeterwellen arbeitet (Johannes Kepler Universität Linz, o.&nbsp;J.).</li>
+<li><b>Was der Hersteller verspricht:</b> Laut Boston Dynamics kann Spot eine gespeicherte Route mit Laserscan ohne menschliches Eingreifen ablaufen. Mit seiner Ladestation lädt er sich selbst auf und überträgt die Daten, auch außerhalb der Arbeitszeit (Boston Dynamics, o.&nbsp;J.).</li>
+<li><b>Was ein Test zeigte:</b> Bei Drees &amp; Sommer wurde der 73&nbsp;kg schwere Roboter 2022 noch per Tablet über die Baustelle gesteuert, weil autonomes Laufen dort oft nicht erlaubt war. Selbstständige Begehungen sollten noch dauern (Drees &amp; Sommer, 2022).</li>
+<li><b>Was die Forschung schätzt:</b> Der Projektleiter am VRVis schätzte, dass es rund 20 Jahre dauern könnte, bis alle Herausforderungen gelöst sind und Spot kommerziell auf Baustellen eingesetzt werden kann (Futurezone, o.&nbsp;J.).</li>
+<li><b>Und in Linz?</b> Auch an der Johannes Kepler Universität gibt es einen Spot. Für die Ars Electronica 2021 sollte er mit einem zusätzlichen Radarsensor ausgestattet werden, der mit für Menschen unsichtbaren Millimeterwellen arbeitet (Johannes Kepler Universität Linz, o.&nbsp;J.).</li>
 </ul>
 <h3>Was meinst du?</h3>
 <ul>
-<li><b>Arbeit:</b> Nimmt der Roboter Bauleiter*innen Arbeit weg, oder gewinnen sie Zeit für schwierigere Aufgaben?</li>
-<li><b>Sicherheit:</b> Roboter können gefährliche Bereiche betreten, etwa einsturzgefährdete Räume.</li>
-<li><b>Überwachung:</b> Ein Roboter, der alles filmt und scannt, erfasst auch die Menschen auf der Baustelle. Wer darf diese Daten sehen?</li>
-<li><b>Verantwortung:</b> Wer haftet, wenn die Software einen Fehler übersieht, der Hersteller, die Baufirma oder die Bauleitung?</li>
+<li><b>Arbeit:</b> Nimmt ein Scan-Roboter dem Baumanagement Arbeit weg, oder bleibt mehr Zeit für schwierigere Entscheidungen?</li>
+<li><b>Sicherheit:</b> Könnten Roboter Menschen gefährliche Kontrollgänge abnehmen?</li>
+<li><b>Überwachung:</b> Ein Roboter, der alles scannt und fotografiert, erfasst auch die Menschen auf der Baustelle. Wer sollte diese Daten sehen dürfen?</li>
+<li><b>Verantwortung:</b> Wer sollte haften, wenn die Software einen Fehler übersieht: der Hersteller, die Baufirma oder die Bauleitung?</li>
 </ul>
 <h3>Grenzen</h3>
 <ul>
-<li>Viele Informationen zu Baustellenrobotern stammen von Herstellern und Beratungsfirmen. Sie sind eher optimistisch formuliert. Unabhängige Studien zum Alltagseinsatz gibt es noch wenige.</li>
-<li>Laserscans sind sehr genau, aber nur für das, was der Laser auch trifft. Was verdeckt oder durchsichtig ist, fehlt.</li>
-<li>Die KI erkennt Bauteile nur so gut, wie ihre Trainingsbeispiele sind. Ungewöhnliche Bauteile oder chaotische Baustellen machen ihr Probleme.</li>
+<li>Viele Informationen in diesem Türchen stammen von Herstellern und Beratungsfirmen, die mit der Technik Geld verdienen. Achte darauf, wer etwas behauptet.</li>
+<li>Ein Laserscan erfasst nur, was der Laser trifft. Was verdeckt, durchsichtig oder spiegelnd ist, fehlt oder wird falsch gemessen.</li>
+<li>Ein trainiertes Modell kann nur Bauteile erkennen, die seinen Trainingsbeispielen ähneln (Türchen 2).</li>
 </ul>`,
   aufgabe: `
 <ol>
 <li>Schau dir das Video an und beantworte die drei Fragen aus dem Beobachtungsauftrag in Stichworten.</li>
 <li>Löse unten die <b>Nachtschicht</b>: Prüfe die Meldungen der Software und rechne mit dem Laser.</li>
 <li>Rechne selbst: Ein Laserimpuls kommt nach 50 Nanosekunden zurück. Wie weit ist die Wand entfernt?</li>
-<li>Öffne im Landesportal <a href="https://www.doris.at" target="_blank" rel="noopener">DORIS</a> eine Karte mit dem Laserscan-Geländemodell und suche deine Schule oder den Pöstlingberg. Was erkennst du, das auf einem normalen Luftbild nicht zu sehen ist?</li>
+<li>Rechne zurück: Eine Wand ist 12 m entfernt. Nach wie vielen Nanosekunden kommt der Laserimpuls zurück?</li>
 <li>Wähle eine Frage aus „Was meinst du?“ und schreib in 4–5 Sätzen deine begründete Meinung.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -1175,16 +1174,19 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Adrian, N., &amp; Pham, Q.-C. (2019). <cite>Locating transparent objects to millimetre accuracy</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1903.02908" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1903.02908</a></p>
+<p>Archaeology Data Service. (o.&nbsp;J.). <cite>Laser scanning for archaeology: Current issues or concerns</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://archaeologydataservice.ac.uk/help-guidance/guides-to-good-practice/data-collection-and-fieldwork/laser-scanning-for-archaeology/introduction/current-issues-or-concerns" target="_blank" rel="noopener">https://archaeologydataservice.ac.uk/help-guidance/guides-to-good-practice/data-collection-and-fieldwork/laser-scanning-for-archaeology/introduction/current-issues-or-concerns</a></p>
 <p>Bosché, F. (2010). Automated recognition of 3D CAD model objects in laser scans and calculation of as-built dimensions for dimensional compliance control in construction. <cite>Advanced Engineering Informatics, 24</cite>(1), 107–118.</p>
 <p>Boston Dynamics. (o.&nbsp;J.). <cite>Autonomous laser scanning</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://bostondynamics.com/solutions/digital-twin/laser-scanning/" target="_blank" rel="noopener">https://bostondynamics.com/solutions/digital-twin/laser-scanning/</a></p>
 <p>Braun, A., Tuttas, S., Borrmann, A., &amp; Stilla, U. (2020). Improving progress monitoring by fusing point clouds, semantic data and computer vision. <cite>Automation in Construction, 116</cite>, Artikel 103210. <a href="https://doi.org/10.1016/j.autcon.2020.103210" target="_blank" rel="noopener">https://doi.org/10.1016/j.autcon.2020.103210</a></p>
 <p>Drees &amp; Sommer. (o.&nbsp;J.). <cite>Expedition Baustelle</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=IswmzD16rFQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=IswmzD16rFQ</a></p>
-<p>Drees &amp; Sommer. (2022, 5. August). <cite>Auf den Hund gekommen: Roboterhund Spot digitalisiert Baustellen</cite> [Pressemitteilung]. <a href="https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf" target="_blank" rel="noopener">https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf</a></p>
+<p>Drees &amp; Sommer. (2022, 5. August). <cite>Roboterhund digitalisiert Baustellen</cite> [Pressemitteilung]. <a href="https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf" target="_blank" rel="noopener">https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf</a></p>
 <p>Durrant-Whyte, H., &amp; Bailey, T. (2006). Simultaneous localization and mapping: Part I. <cite>IEEE Robotics &amp; Automation Magazine, 13</cite>(2), 99–108. <a href="https://doi.org/10.1109/MRA.2006.1638022" target="_blank" rel="noopener">https://doi.org/10.1109/MRA.2006.1638022</a></p>
 <p>Futurezone. (o.&nbsp;J.). [Artikel über den Roboterhund Spot auf Baustellen im Forschungsprojekt des VRVis]. Abgerufen am 7. Dezember 2026, von <a href="https://futurezone.at/science/roboterhund-spot-baustellen-vrvis-forschung-bim-boston-dynamics-3d-modell/401982578" target="_blank" rel="noopener">https://futurezone.at/science/roboterhund-spot-baustellen-vrvis-forschung-bim-boston-dynamics-3d-modell/401982578</a></p>
+<p>Henley, C., Somasundaram, S., Hollmann, J., &amp; Raskar, R. (2023). Detection and mapping of specular surfaces using multibounce lidar returns. <cite>Optics Express, 31</cite>(4), 6370–6388. <a href="https://doi.org/10.1364/OE.479900" target="_blank" rel="noopener">https://doi.org/10.1364/OE.479900</a></p>
 <p>Johannes Kepler Universität Linz. (o.&nbsp;J.). <cite>Durchblick für Spot</cite>. Kepler Tribune. Abgerufen am 7. Dezember 2026, von <a href="https://www.jku.at/kepler-tribune/artikel/durchblick-fuer-spot/" target="_blank" rel="noopener">https://www.jku.at/kepler-tribune/artikel/durchblick-fuer-spot/</a></p>
-<p>Land Oberösterreich. (2019). <cite>Geodaten als verlässliche Entscheidungsgrundlagen</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://www.land-oberoesterreich.gv.at/194097.htm" target="_blank" rel="noopener">https://www.land-oberoesterreich.gv.at/194097.htm</a></p>
-<p>McKinsey Global Institute. (2017). <cite>Reinventing construction: A route to higher productivity</cite>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/capabilities/operations/our-insights/reinventing-construction-through-a-productivity-revolution" target="_blank" rel="noopener">https://www.mckinsey.com/capabilities/operations/our-insights/reinventing-construction-through-a-productivity-revolution</a></p>
+<p>Leica Geosystems. (o.&nbsp;J.). <cite>Introducing the Double Scan feature for ScanStation P-Series</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://leica-geosystems.com/hu-HU/products/laser-scanners/scanners/leica-scanstation-p40--p30/double_scan_feature_for_scanstation_p-series" target="_blank" rel="noopener">https://leica-geosystems.com/hu-HU/products/laser-scanners/scanners/leica-scanstation-p40--p30/double_scan_feature_for_scanstation_p-series</a></p>
+<p>McKinsey Global Institute. (2017). <cite>Reinventing construction: A route to higher productivity</cite>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution" target="_blank" rel="noopener">https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution</a></p>
 <p>National Oceanic and Atmospheric Administration. (o.&nbsp;J.). <cite>What is lidar?</cite> National Ocean Service. Abgerufen am 7. Dezember 2026, von <a href="https://oceanservice.noaa.gov/facts/lidar.html" target="_blank" rel="noopener">https://oceanservice.noaa.gov/facts/lidar.html</a></p>` },
 // ---------------------------------------------------------- 20
 { nr: 20, phase: 3, titel: "Was lerne ich, wenn die KI es macht?",
