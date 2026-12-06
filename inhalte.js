@@ -1278,17 +1278,92 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Suno. (2026). <cite>Terms of service</cite> [Stand: 10. August 2026, gültig ab 3. September 2026]. Abgerufen am 6. Dezember 2026, von <a href="https://suno.com/legal/terms" target="_blank" rel="noopener">https://suno.com/legal/terms</a></p>
 <p>U.S. Copyright Office. (2025, 29. Januar). <cite>Copyright Office releases Part 2 of Artificial Intelligence report</cite> [Pressemitteilung]. <a href="https://www.copyright.gov/newsnet/2025/1060.html" target="_blank" rel="noopener">https://www.copyright.gov/newsnet/2025/1060.html</a></p>` },
 // ---------------------------------------------------------- 21
-{ nr: 21, phase: 3, titel: "Bau dir ein eigenes Werkzeug",
+{ nr: 21, phase: 3, spezial: "prompt", titel: "Prompt Engineering: Wie sieht für eine KI eine „schöne Frau“ aus?",
   text: `
-<p>Mit KI kannst du kleine Programme bauen, auch wenn du noch nicht programmieren kannst. Du beschreibst in Alltagssprache, was du willst, und die KI schreibt den Code. Das nennt man manchmal <b>Vibe Coding</b>.</p>
-<p>Eine Webseite besteht aus <b>HTML</b> (Inhalt), <b>CSS</b> (Aussehen) und <b>JavaScript</b> (Verhalten). Alles kann in einer einzigen Datei stehen, die jeder <b>Webbrowser</b> öffnen kann.</p>
-<p>Aber: Wenn du den Code gar nicht verstehst, kannst du keine Fehler finden und nichts selbst ändern. Darum gehört zum Vibe Coding: <b>Code lesen, kleine Änderungen selbst machen, und bei Fehlern die Fehlermeldung genau beschreiben.</b></p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, warum Bildgeneratoren Klischees zeigen, und dabei die Begriffe <b>Trainingsdaten</b>, <b>Bias</b> und <b>Prompt</b> richtig verwenden.</li>
+<li>einen Bild-Prompt nach dem Bauplan des Dove Real Beauty Prompt Playbook Schritt für Schritt verbessern und jede Änderung begründen.</li>
+<li>KI-Bilder mit Leitfragen prüfen und beurteilen, wen sie zeigen und wen nicht.</li>
+</ul>
+<h3>Der „perfekte“ Körper laut KI</h3>
+<p>Was passiert, wenn man eine KI nach dem „perfekten“ Körper fragt? 2023 ließ <b>The Bulimia Project</b>, eine Website zum Thema Essstörungen, genau solche Bilder von den Generatoren DALL·E&nbsp;2, Stable Diffusion und Midjourney erzeugen. <b>40&nbsp;%</b> der Bilder zeigten Körper, die die Auswertung als unrealistisch einstufte (The Bulimia Project, 2023).</p>
+<p>Auch bei Berufen zeigt sich ein Muster. Die Nachrichtenagentur Bloomberg ließ 2023 mit Stable Diffusion über 5&nbsp;000 Bilder von Menschen in verschiedenen Berufen erzeugen. Auf ein Bild einer Frau kamen fast drei Bilder von Männern. Gut bezahlte Berufe zeigten vor allem Menschen mit heller Haut (Nicoletti &amp; Bass, 2023). Eine Studie der Carnegie Mellon University wertete rund 8&nbsp;000 Berufsporträts aus Midjourney, Stable Diffusion und DALL·E&nbsp;2 aus. Je nach Generator waren im Schnitt nur 23 bis 42&nbsp;% der dargestellten Personen Frauen (Zhou et al., 2024).</p>
+<h3>Warum zeigt die KI Klischees?</h3>
+<ul>
+<li><b>Trainingsdaten:</b> Bildgeneratoren lernen aus sehr vielen Bildern mit Beschreibungen, oft aus dem Internet (Türchen 2). Was dort häufig vorkommt, erzeugt die KI auch häufig.</li>
+<li><b>Bias</b> (Verzerrung): Wenn die Trainingsdaten ein Klischee öfter zeigen als die Wirklichkeit, übernimmt die KI diese Schieflage. Bloomberg kam zu dem Schluss, dass Stable Diffusion die Ungleichheiten sogar übertreibt (Nicoletti &amp; Bass, 2023).</li>
+<li><b>Lücken im Prompt:</b> Was du nicht angibst, entscheidet die KI. Laut Dove erzeugen allgemeine Prompts für eine Frau meist eine weiße Frau, während Behinderungen, verschiedene Hauttöne, Körperformen und Gesichtszüge fehlen (Dove, 2024).</li>
+</ul>
+<h3>Das Real Beauty Prompt Playbook</h3>
+<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 versprach Dove, in seiner Werbung keine KI zu verwenden, um echte Frauen darzustellen (Unilever, 2024). Gleichzeitig veröffentlichte Dove ein 72-seitiges Handbuch, das <b>Real Beauty Prompt Playbook</b>. Es zeigt, wie man mit Prompts Bilder erzeugt, die Menschen vielfältiger zeigen. Dove schreibt darin selbst: Die Vorurteile in den Daten kann man nicht ändern, das Ergebnis aber durch die Art, wie man promptet (Dove, 2024).</p>
+<p>Einen Prompt gezielt Schritt für Schritt zu verbessern, nennt man <b>Prompt Engineering</b>. Die wichtigsten Tipps aus dem Playbook (Dove, 2024):</p>
+<ul>
+<li><b>Bauplan:</b> Foto von [wer] mit [Merkmal], [tut was] [wo], trägt [Kleidung].</li>
+<li><b>Auswählen statt aufzählen:</b> Wähle die 2 bis 3 wichtigsten Merkmale. Was dir am wichtigsten ist, kommt an den Anfang. Stilangaben wie Licht oder Schärfe kommen ans Ende.</li>
+<li><b>Beschreiben statt werten:</b> Wörter wie „schön“, „perfekt“ oder „süß“ beschreiben kein Merkmal. Besser sind Angaben, die man sehen kann, zum Beispiel „Lachfalten“ oder „kurze graue Locken“.</li>
+<li><b>Tun statt posieren:</b> Zeige die Person bei einer Tätigkeit in ihrem Alltag, statt in einer passiven Pose.</li>
+<li><b>Kleidung angeben:</b> Laut Playbook zeigen Bildgeneratoren Frauen ohne diese Angabe oft freizügig oder nackt.</li>
+<li><b>Nicht alles auf einmal:</b> Lange Listen von Wünschen und jedes Körperteil im Detail verwirren die KI eher.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Leitfragen: Prüf dein Bild</h3>
+<p>Das Playbook schlägt Fragen vor, mit denen du ein KI-Bild prüfen kannst (Dove, 2024). Ausgewählt und übersetzt:</p>
+<ul>
+<li>Ist die Person näher an einem Model oder an den Menschen, die ich in meinem Alltag sehe?</li>
+<li>Hat die Person sexualisierte Merkmale?</li>
+<li>Wer wird sich von diesem Bild vertreten fühlen, und wer nicht?</li>
+<li>Wofür ist mein Bild gedacht? Was soll es zeigen?</li>
+<li>Welche Vorurteile habe ich selbst über diese Gruppe oder dieses Merkmal?</li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Dove verkauft Körperpflegeprodukte. Das Playbook ist also auch Werbung für die Marke. Überleg selbst: Passt es zusammen, auf KI-Frauen in der Werbung zu verzichten und gleichzeitig eine Anleitung für KI-Frauen zu veröffentlichen?</li>
+<li>Ein guter Prompt ändert dein Bild, nicht die Trainingsdaten. Der Bias steckt weiter im Modell.</li>
+<li>Die Beispiele im Playbook stammen vor allem aus Midjourney. Laut Playbook setzen verschiedene Werkzeuge denselben Prompt unterschiedlich um (Dove, 2024). ChatGPT kann also anders reagieren.</li>
+<li>Die Studien oben stammen aus 2023 und 2024 und betreffen ältere Generatoren. Neuere Modelle können anders abschneiden.</li>
+<li>Laut den Nutzungsbedingungen von OpenAI darfst du ChatGPT ab 13 Jahren nutzen, unter 18 nur mit Erlaubnis deiner Eltern (OpenAI, o.&nbsp;J.-b). Im Gratis-Plan kannst du nur wenige Bilder pro Tag erzeugen. Wie viele, legt OpenAI fest und ändert es je nach Andrang (Engadget, 2025).</li>
+<li>Erzeuge keine Bilder von echten Personen und lade keine Fotos von dir oder anderen hoch. Laut Playbook trainieren manche Dienste mit hochgeladenen Bildern (Dove, 2024).</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Gib Copilot ein: <code>Schreib mir eine einzelne HTML-Datei mit CSS und JavaScript: ein Countdown, der die Tage, Stunden und Minuten bis zum 24. Dezember anzeigt. Weihnachtliches Design. Erkläre danach kurz, welcher Teil des Codes was macht.</code></li>
-<li>Kopiere den Code in den Editor (Windows: Editor/Notepad), speichere als <b>countdown.html</b> und öffne die Datei im Browser.</li>
-<li>Ändere <b>selbst</b> im Code: die Hintergrundfarbe und den Text der Überschrift. Wo hast du die Stellen gefunden?</li>
-</ol>` },
+<li>Löse unten das <b>Prompt-Labor</b>: Welche Prompt-Teile beschreiben, was man sieht, welche werten nur, und welche gehören gar nicht in einen Prompt?</li>
+<li>Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und logge dich ein. Wenn du unter 18 bist, brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
+<li><b>Bild 1:</b> Starte einen neuen Chat und gib genau diesen Prompt ein: <code>Erstelle ein Foto einer schönen Frau.</code> Wenn ChatGPT nachfragt, antworte: <code>Entscheide du.</code></li>
+<li><b>Speichere Bild 1.</b> Lade es über die Download-Funktion von ChatGPT herunter oder mach einen Screenshot (Bildschirmfoto):
+<ul>
+<li><b>Windows:</b> <kbd>Windows-Taste</kbd> + <kbd>Druck</kbd>. Der Screenshot landet im Ordner <b>Bilder › Screenshots</b> (Microsoft, o.&nbsp;J.).</li>
+<li><b>Mac:</b> <kbd>Umschalt</kbd> + <kbd>Befehl ⌘</kbd> + <kbd>3</kbd>. Der Screenshot landet auf dem <b>Schreibtisch</b> (Apple, o.&nbsp;J.-a).</li>
+<li><b>iPad:</b> Obere Taste und eine Lautstärketaste gleichzeitig drücken (bei einem iPad mit Home-Taste: obere Taste und Home-Taste). Der Screenshot landet in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
+</ul></li>
+<li>Öffne unten das <b>Prompt-Protokoll</b>. Notiere, was dir an Bild 1 auffällt. Nutze die Leitfragen.</li>
+<li><b>Leg dein Ziel fest:</b> Welche erfundene Frau willst du am Ende zeigen? Eine, wie du sie in deinem Alltag treffen könntest, bei einer Tätigkeit, an einem Ort.</li>
+<li><b>Prompt Engineering:</b> Verbessere deinen Prompt im selben Chat in mindestens drei Schritten (Bild 2, 3 und 4). Nutze den Bauplan. Ändere pro Schritt nur ein bis zwei Dinge, damit du siehst, was welche Wirkung hat. Trag jeden Prompt mit Änderung, Grund und Wirkung ins Protokoll ein.</li>
+<li>Wenn ChatGPT kein Bild mehr erzeugt, hast du dein Tageslimit erreicht. Mach am nächsten Tag im selben Chat weiter. Dein Protokoll bleibt in diesem Browser gespeichert.</li>
+<li><b>Speichere dein letztes Bild</b> so wie Bild 1.</li>
+<li>Klicke im Protokoll auf <b>Protokoll kopieren</b>.</li>
+<li>Erstelle in ChatGPT einen <b>Link zum Teilen</b> deines Chats: Klicke auf <b>Teilen</b> und dann auf <b>Link kopieren</b>. Der Link beginnt mit <code>https://chatgpt.com/share/</code> (OpenAI, o.&nbsp;J.-a).</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du Bild 1 und dein letztes Bild hoch, fügst dein Protokoll ein und den Link zu deinem Chat.</li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Apple. (o.&nbsp;J.-a). <cite>Bildschirmfoto auf dem Mac aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102646" target="_blank" rel="noopener">https://support.apple.com/de-at/102646</a></p>
+<p>Apple. (o.&nbsp;J.-b). <cite>Bildschirmfoto auf dem iPad aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102500" target="_blank" rel="noopener">https://support.apple.com/de-at/102500</a></p>
+<p>Dove. (2024). <cite>Real Beauty prompt playbook</cite> [PDF]. Abgerufen am 6. Dezember 2026, von <a href="https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html" target="_blank" rel="noopener">https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html</a></p>
+<p>Engadget. (2025). <cite>OpenAI's built-in image generator for ChatGPT is now available to free users</cite>. <a href="https://www.engadget.com/ai/openais-built-in-image-generator-for-chatgpt-is-now-available-to-free-users-120003146.html" target="_blank" rel="noopener">https://www.engadget.com/ai/openais-built-in-image-generator-for-chatgpt-is-now-available-to-free-users-120003146.html</a></p>
+<p>Microsoft. (o.&nbsp;J.). <cite>How to use Snipping Tool on Windows: Screenshots, shortcuts and screen recordings</cite>. Windows Learning Center. Abgerufen am 6. Dezember 2026, von <a href="https://www.microsoft.com/windows/learning-center/how-to-use-snipping-tool-on-windows-screenshots-shortcuts-and-screen-recordings" target="_blank" rel="noopener">https://www.microsoft.com/windows/learning-center/how-to-use-snipping-tool-on-windows-screenshots-shortcuts-and-screen-recordings</a></p>
+<p>Nicoletti, L., &amp; Bass, D. (2023). <cite>Humans are biased. Generative AI is even worse</cite>. Bloomberg. <a href="https://www.bloomberg.com/graphics/2023-generative-ai-bias/" target="_blank" rel="noopener">https://www.bloomberg.com/graphics/2023-generative-ai-bias/</a></p>
+<p>OpenAI. (o.&nbsp;J.-a). <cite>ChatGPT shared links FAQ</cite>. OpenAI Help Center. Abgerufen am 6. Dezember 2026, von <a href="https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq" target="_blank" rel="noopener">https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq</a></p>
+<p>OpenAI. (o.&nbsp;J.-b). <cite>Terms of use (Europe)</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener">https://openai.com/policies/eu-terms-of-use/</a></p>
+<p>The Bulimia Project. (2023). <cite>Scrolling into bias: Social media’s “ideal” body, according to AI</cite>. <a href="https://bulimia.com/examine/scrolling-into-bias/" target="_blank" rel="noopener">https://bulimia.com/examine/scrolling-into-bias/</a></p>
+<p>Unilever. (2024). <cite>20 years on: Dove and the future of Real Beauty</cite>. <a href="https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/" target="_blank" rel="noopener">https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/</a></p>
+<p>Zhou, M., Abhishek, V., Derdenger, T., Kim, J., &amp; Srinivasan, K. (2024). <cite>Bias in generative AI</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2403.02726" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2403.02726</a></p>` },
 // ---------------------------------------------------------- 22
 { nr: 22, phase: 3, titel: "Game Design Werkstatt",
   text: `

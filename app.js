@@ -394,6 +394,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "mythos") mythosCheck($("#spezial"));
   if (t.spezial === "baustelle") baustellenCheck($("#spezial"));
   if (t.spezial === "musik") musikCheck($("#spezial"));
+  if (t.spezial === "prompt") promptLabor($("#spezial"));
   videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
@@ -1444,6 +1445,108 @@ function musikCheck(box) {
       <p>${ohne ? "Du hast „ohne Gesang“ gewählt. Schalte dann in Suno auch <b>Instrumental</b> ein, sonst wird dein Text nicht gebraucht." : "Kopiere deinen eigenen Liedtext ins <b>Lyrics-Feld</b> und diesen Style ins <b>Style-Feld</b>."}</p>
       <p class="fazit">Hör danach genau hin: Wirkt der Song wirklich ${box.querySelector(`[data-r="wirkung"][aria-pressed="true"]`).textContent}? Wenn nicht: Ändere nur eine Angabe und vergleiche.</p></div>`;
     aus.querySelector("[data-kopie-style]").addEventListener("click", e => kopiere(style, e.currentTarget));
+  }
+  sortieren();
+}
+
+// ---------- Prompt-Labor (Türchen 21): wertend oder beschreibend? und Prompt-Protokoll
+function promptLabor(box) {
+  const ART = { sieht: "📏 Beschreibt, was man sieht", wertet: "💭 Wertet nur", raus: "🚫 Gehört nicht hinein" };
+  const TEILE = [
+    { t: "eine schöne Frau", u: "wertet",
+      e: "Was „schön“ ist, sagt das Wort nicht. Dann füllt die KI die Lücke mit dem, was in ihren Trainingsdaten häufig vorkommt. Das Playbook rät, wertende Wörter wie „beautiful“ oder „cute“ zu vermeiden (Dove, 2024)." },
+    { t: "Lachfalten um die Augen", u: "sieht",
+      e: "Ein konkretes Merkmal, das man auf dem Bild sehen kann. Solche Angaben kann die KI umsetzen und du kannst prüfen, ob sie es getan hat." },
+    { t: "mit perfektem Körper", u: "wertet",
+      e: "„Perfekt“ ist ein Urteil, kein Merkmal. Als The Bulimia Project KI-Bilder vom „perfekten“ Körper erzeugen ließ, zeigten 40 % der Bilder unrealistische Körper (The Bulimia Project, 2023)." },
+    { t: "kurze graue Locken", u: "sieht",
+      e: "Länge, Farbe und Form der Haare: drei überprüfbare Angaben in drei Wörtern." },
+    { t: "Hier ist ein Foto meiner Sitznachbarin. Mach sie hübscher.", u: "raus",
+      e: "Das Foto zeigt eine echte Person, die nicht gefragt wurde. Lade nur Bilder hoch, an denen du die Rechte hast. Manche Dienste nutzen Hochgeladenes außerdem zum Training (Dove, 2024). Und „hübscher“ ist wieder nur eine Wertung." },
+    { t: "mit süßem Gesicht", u: "wertet",
+      e: "„Süß“ beschreibt kein Merkmal. Genau dieses Beispiel („cute face“) nennt das Playbook als Wort, das man vermeiden soll (Dove, 2024)." },
+    { t: "repariert ein Fahrrad in einer Werkstatt", u: "sieht",
+      e: "Eine Handlung an einem Ort. Das Playbook empfiehlt, Frauen bei einer Tätigkeit zu zeigen statt in passiven Posen (Dove, 2024)." },
+    { t: "trägt eine Brille und einen grünen Hoodie", u: "sieht",
+      e: "Kleidung und Accessoires, die man sehen kann. Gib Kleidung immer an: Laut Playbook zeigen Bildgeneratoren Frauen ohne diese Angabe oft freizügig oder nackt (Dove, 2024)." },
+    { t: "wie [Name eines Stars], nur 30 Jahre älter", u: "raus",
+      e: "Damit bildest du eine echte Person nach, ohne dass sie zugestimmt hat. Beschreib lieber Merkmale, statt einen Namen zu nennen." },
+    { t: "Sommersprossen und kinnlange rote Haare", u: "sieht",
+      e: "Haut und Haare konkret beschrieben. Das Playbook rät: Wähle die 2 bis 3 wichtigsten Merkmale und schreib sie an den Anfang (Dove, 2024)." }
+  ];
+  const SPEICHER = "kiadv-t21-protokoll";
+  const FELDER = ["ziel", "p1", "b1", "p2", "w2", "e2", "p3", "w3", "e3", "p4", "w4", "e4", "p5", "w5", "e5"];
+  const START = "Erstelle ein Foto einer schönen Frau.";
+  let nr = 0, richtig = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt promptlabor"><h3>🧪 ${t}</h3>${h}</div>`; };
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function lade() { try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; } }
+  function speichere(d) { try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {} }
+  function kopiere(text, knopf, label) {
+    const fertig = () => { knopf.textContent = "✔ Kopiert"; setTimeout(() => { knopf.textContent = label; }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(fertig, () => {});
+    else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); fertig(); } catch (e) {} ta.remove(); }
+  }
+  function sortieren() {
+    if (nr >= TEILE.length) {
+      rahmen("Prompt-Labor · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${TEILE.length}</b> Prompt-Teile richtig eingeordnet.</p>
+        <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
+        <p>Wertende Wörter wie „schön“, „perfekt“ oder „süß“ sagen der KI nicht, <b>was</b> sie zeigen soll. Sie entscheidet dann selbst, und zwar nach dem, was in ihren Trainingsdaten häufig vorkommt.</p>
+        <p class="fazit">Beschreib, was man sehen soll. Werten darfst du danach selbst.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Dein Prompt-Protokoll</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; sortieren(); });
+      box.querySelector("[data-weiter]").addEventListener("click", protokoll);
+      return;
+    }
+    const f = TEILE[nr];
+    rahmen(`Prompt-Labor · ${nr + 1} von ${TEILE.length}`, `<p class="anleitung">Dieser Teil steht in einem Bild-Prompt. Wie ordnest du ihn ein?</p>
+      <div class="ki-antwort"><code>${esc(f.t)}</code></div>
+      <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>
+      <div class="spiel-knoepfe"><button class="knopf zweit" data-sprung>Gleich zum Prompt-Protokoll</button></div>`);
+    box.querySelector("[data-sprung]").addEventListener("click", protokoll);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < TEILE.length - 1 ? "Nächster Teil" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; sortieren(); });
+    }));
+  }
+  const feld = (id, label, d, zeilen = 2, ph = "") => `<label class="pfeld"><span>${label}</span><textarea data-feld="${id}" rows="${zeilen}" placeholder="${esc(ph)}">${esc(d[id] || "")}</textarea></label>`;
+  function versuch(n, d) {
+    return `<fieldset class="versuch"><legend>Bild ${n}${n === 5 ? " (freiwillig)" : ""}</legend>
+      ${feld("p" + n, "Prompt (genau so, wie du ihn eingegeben hast)", d, 3)}
+      ${feld("w" + n, "Was hast du geändert, und warum?", d, 2, "z. B. Tätigkeit ergänzt, weil Bild " + (n - 1) + " nur eine Pose zeigte")}
+      ${feld("e" + n, "Was hat sich am Bild verändert? Was nicht?", d, 2)}
+    </fieldset>`;
+  }
+  function protokoll() {
+    const d = lade();
+    if (!d.p1) d.p1 = START;
+    rahmen("Dein Prompt-Protokoll", `<p class="anleitung">Trag hier jeden Prompt ein, den du in ChatGPT verwendest. Deine Eingaben bleiben nur in diesem Browser auf deinem Gerät gespeichert. Am Ende kopierst du das ganze Protokoll für das Forms.</p>
+      <div class="bauplan"><b>Bauplan nach dem Dove Playbook:</b><br><code>Foto von [wer] mit [2–3 wichtigste Merkmale], [tut was] [wo], trägt [Kleidung]. [Stil am Ende]</code></div>
+      ${feld("ziel", "Dein Ziel: Wen willst du am Ende zeigen? (eine erfundene Person, 1 Satz)", d, 2, "z. B. eine Frau um die 60, wie man sie in Linz in der Straßenbahn trifft")}
+      <fieldset class="versuch"><legend>Bild 1 (Start-Prompt, nicht verändern)</legend>
+        <div class="ki-antwort"><code>${esc(START)}</code></div>
+        ${feld("b1", "Was fällt dir an Bild 1 auf? (Alter, Körper, Haut, Haare, Pose, Kleidung, Ort)", d, 3)}
+      </fieldset>
+      ${[2, 3, 4, 5].map(n => versuch(n, d)).join("")}
+      <div class="ausgabe" aria-live="polite"></div>
+      <div class="spiel-knoepfe"><button class="knopf" data-kopie>📋 Protokoll kopieren</button><button class="knopf zweit" data-zurueck>Zurück zum Prompt-Labor</button><button class="knopf zweit" data-leeren>Protokoll löschen</button></div>`);
+    box.querySelectorAll("[data-feld]").forEach(t => t.addEventListener("input", () => { const x = lade(); x[t.dataset.feld] = t.value; x.p1 = START; speichere(x); }));
+    box.querySelector("[data-zurueck]").addEventListener("click", () => { nr = 0; richtig = 0; sortieren(); });
+    box.querySelector("[data-leeren]").addEventListener("click", () => { if (confirm("Willst du dein ganzes Protokoll löschen?")) { speichere({}); protokoll(); } });
+    box.querySelector("[data-kopie]").addEventListener("click", e => {
+      const x = lade(), aus = box.querySelector(".ausgabe");
+      const fehlt = ["ziel", "b1", "p2", "w2", "e2", "p3", "w3", "e3", "p4", "w4", "e4"].filter(k => !(x[k] || "").trim());
+      if (fehlt.length) { aus.innerHTML = `<p class="spiel-status">Es fehlen noch Angaben: Ziel, Bild 1 und die Bilder 2 bis 4 müssen ausgefüllt sein. Leer sind noch <b>${fehlt.length}</b> Felder.</p>`; return; }
+      let text = `PROMPT-PROTOKOLL\nZiel: ${x.ziel.trim()}\n\nBild 1\nPrompt: ${START}\nBeobachtung: ${x.b1.trim()}\n`;
+      [2, 3, 4, 5].forEach(n => { if ((x["p" + n] || "").trim()) text += `\nBild ${n}\nPrompt: ${x["p" + n].trim()}\nGeändert und warum: ${(x["w" + n] || "").trim()}\nWirkung: ${(x["e" + n] || "").trim()}\n`; });
+      aus.innerHTML = `<p class="spiel-status">✔ Dein Protokoll ist vollständig. Füge es im Forms in das Feld für das Prompt-Protokoll ein.</p>`;
+      kopiere(text, e.currentTarget, "📋 Protokoll kopieren");
+    });
   }
   sortieren();
 }

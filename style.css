@@ -340,3 +340,15 @@ footer a{color:inherit}
 .musik .vorlage summary{cursor:pointer;font-weight:700}
 .musik .vorlage pre{white-space:pre-wrap;font-size:.95em;margin:.5rem 0}
 kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px solid #2b2622;border-bottom-width:3px;border-radius:5px;padding:0 .35em;white-space:nowrap}
+.promptlabor .ki-antwort{max-width:640px;margin:.5rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem;text-align:left}
+.promptlabor .ki-antwort code{white-space:normal;font-size:1.02em}
+.promptlabor .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.promptlabor .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.promptlabor .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
+.promptlabor .bauplan{max-width:660px;margin:.6rem auto;text-align:left;background:#eef4f3;border-left:4px solid #7daba9;border-radius:6px;padding:.5rem .8rem}
+.promptlabor .bauplan code{white-space:normal}
+.promptlabor .versuch{max-width:680px;margin:.7rem auto;border:2px solid #2b2622;border-radius:10px;padding:.4rem .8rem .7rem;background:#fdfaf1;text-align:left}
+.promptlabor .versuch legend{font-weight:700;padding:0 .4rem}
+.promptlabor .pfeld{display:block;max-width:680px;margin:.5rem auto;text-align:left}
+.promptlabor .pfeld span{display:block;font-weight:600;font-size:.95em;margin-bottom:.2rem}
+.promptlabor .pfeld textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.95em;padding:.4rem .5rem;border:2px solid #2b2622;border-radius:8px;resize:vertical;background:#fff}
