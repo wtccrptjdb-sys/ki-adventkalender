@@ -141,3 +141,17 @@ footer a{color:inherit}
 
 /* Christbaum-Lichter: Schein über dem gezeichneten Lämpchen */
 #gebaeude .schein{mix-blend-mode:screen}
+
+/* Sprachmodell-Werkstatt (Türchen 3) */
+.werkstatt{background:#f4f8f1}
+.werkstatt .regler{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin:.4rem 0}
+.werkstatt .regler input{width:min(320px,80%);accent-color:var(--orange)}
+.werkstatt .balken{max-width:520px;margin:.6rem auto}
+.werkstatt .zeile{display:grid;grid-template-columns:7.5rem 1fr 5.5rem;gap:.5rem;align-items:center;margin:.25rem 0}
+.werkstatt .bahn{background:#fff;border:1.5px solid #3a3a3a;border-radius:5px;height:1rem;overflow:hidden}
+.werkstatt .bahn span{display:block;height:100%;background:#f4cf67;transition:width .3s}
+.werkstatt .gezogen{font-weight:600}
+.werkstatt .girlande{text-align:center;line-height:2.4;font-size:1.1rem}
+.werkstatt .tok{padding:.15rem .3rem;border-radius:6px;background:rgba(244,207,103,calc(var(--a)*1.8));box-shadow:0 0 calc(var(--a)*40px) rgba(244,190,60,calc(var(--a)*1.6))}
+.werkstatt .tok.sie{background:#cfe0b8;outline:2px solid #3a3a3a;font-weight:700}
+.werkstatt [aria-pressed=true]{background:var(--orange);color:#fff}

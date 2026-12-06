@@ -347,9 +347,73 @@ function oeffne(nr, ausloeser) {
     ${t.quellen ? `<section class="tuer-quellen">${t.quellen}</section>` : ""}`;
   if (t.spezial === "nikolaus") nikolausSpiel($("#spezial"));
   if (t.spezial === "escape") escapeRoom($("#spezial"));
+  if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
+}
+
+// ---------- Sprachmodell-Werkstatt (Türchen 3): Temperatur und Aufmerksamkeit
+function sprachWerkstatt(box) {
+  const BASIS = [["Punsch", .55], ["Kakao", .30], ["Tee", .12], ["Kinderpunsch", .025], ["Asphalt", .005]];
+  box.innerHTML = `<div class="spiel werkstatt">
+    <h3>🌡️ Der Temperatur-Regler</h3>
+    <p>Satzanfang: <b>„Am Christkindlmarkt trinken wir einen heißen …“</b><br>
+    Die Balken zeigen ausgedachte Wahrscheinlichkeiten für das nächste Token. Stell die Temperatur ein und lass das Modell zehnmal ein Token ziehen.</p>
+    <label class="regler">Temperatur: <b class="tw"></b>
+      <input type="range" min="0.1" max="2" step="0.1" value="1" aria-label="Temperatur"></label>
+    <div class="balken"></div>
+    <div class="spiel-knoepfe"><button class="knopf" data-a="ziehen">10-mal ziehen</button></div>
+    <p class="spiel-status gezogen" aria-live="polite"></p>
+    <h3>🎄 Die Aufmerksamkeits-Girlande</h3>
+    <p>Worauf bezieht sich „sie“? Wähle das Satzende. Je kräftiger ein Wort leuchtet, desto mehr <b>Aufmerksamkeit</b> bekommt es beim Verarbeiten von „sie“ (vereinfachtes Beispiel mit ausgedachten Werten).</p>
+    <div class="spiel-knoepfe">
+      <button class="knopf zweit" data-e="gross" aria-pressed="true">… weil sie zu groß ist.</button>
+      <button class="knopf zweit" data-e="klein" aria-pressed="false">… weil sie zu klein ist.</button>
+    </div>
+    <p class="girlande" aria-live="polite"></p>
+  </div>`;
+  const regler = box.querySelector("input"), tw = box.querySelector(".tw"),
+        balken = box.querySelector(".balken"), gez = box.querySelector(".gezogen"), gir = box.querySelector(".girlande");
+  const verteilung = T => {
+    const roh = BASIS.map(([w, p]) => [w, Math.pow(p, 1 / T)]);
+    const sum = roh.reduce((a, [, q]) => a + q, 0);
+    return roh.map(([w, q]) => [w, q / sum]);
+  };
+  const prozent = q => q < .005 ? "unter 1 %" : Math.round(q * 100) + " %";
+  function zeige() {
+    const T = +regler.value;
+    tw.textContent = T.toFixed(1).replace(".", ",") + (T <= .3 ? " (niedrig)" : T >= 1.5 ? " (hoch)" : "");
+    balken.innerHTML = verteilung(T).map(([w, q]) => `<div class="zeile"><span>${w}</span>
+      <span class="bahn"><span style="width:${Math.max(q * 100, .6)}%"></span></span><span>${prozent(q)}</span></div>`).join("");
+  }
+  function ziehen() {
+    const v = verteilung(+regler.value), erg = [];
+    for (let i = 0; i < 10; i++) {
+      let r = Math.random(), k = 0;
+      while (k < v.length - 1 && (r -= v[k][1]) > 0) k++;
+      erg.push(v[k][0]);
+    }
+    gez.textContent = erg.join(" · ");
+  }
+  const SATZ = ["Die", "Mütze", "passt", "nicht", "in", "die", "Schachtel", ",", "weil", "sie", "zu", "?", "ist", "."];
+  const GEWICHT = {
+    gross: { Mütze: .55, Schachtel: .15, passt: .1, groß: .15 },
+    klein: { Mütze: .15, Schachtel: .55, passt: .1, klein: .15 }
+  };
+  function girlande(e) {
+    box.querySelectorAll("[data-e]").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e));
+    const g = GEWICHT[e], wort = e === "gross" ? "groß" : "klein";
+    gir.innerHTML = SATZ.map(w => w === "?" ? wort : w).map(w => {
+      if (w === "sie") return `<span class="tok sie">sie</span>`;
+      const a = g[w] || .02;
+      return `<span class="tok" style="--a:${a}" title="${Math.round(a * 100)} %">${w}</span>`;
+    }).join(" ").replace(/ (<span class="tok"[^>]*>[,.]<\/span>)/g, "$1") + `<br><small>„sie“ bezieht sich hier vermutlich auf <b>${e === "gross" ? "die Mütze" : "die Schachtel"}</b>.</small>`;
+  }
+  regler.addEventListener("input", zeige);
+  box.querySelector("[data-a=ziehen]").addEventListener("click", ziehen);
+  box.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => girlande(b.dataset.e)));
+  zeige(); girlande("gross");
 }
 
 // ---------- Nikolaus-Spiel (Reinforcement Learning mit Lob und Rute)
