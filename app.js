@@ -387,6 +387,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "injection") injectionLabor($("#spezial"));
   if (t.spezial === "raetsel") lebkuchenRaetsel($("#spezial"));
   if (t.spezial === "kepler") keplerFaktencheck($("#spezial"));
+  if (t.spezial === "falle") fehlerRadar($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -703,6 +704,89 @@ function keplerFaktencheck(box) {
       if (!ok) b.classList.add("falsch");
       box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${URTEIL[a.u]}</b>.`} ${a.e}</p>
         <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < AUSSAGEN.length - 1 ? "Nächste Aussage" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
+  }
+  zeige();
+}
+
+// ---------- Fehler-Radar (Türchen 14): versteckte Fehler finden und Fangfragen entlarven
+function fehlerRadar(box) {
+  const SAETZE = [
+    { t: "Der Adventkranz geht auf den evangelischen Theologen Johann Hinrich Wichern zurück: 1839 hängte er im Rauhen Haus in Hamburg einen Kranz mit Kerzen für die Kinder auf, die dort lebten.", f: false,
+      e: "Stimmt, auch wenn es überraschend klingt: Der Adventkranz stammt aus einer evangelischen Einrichtung in Hamburg. Über die Zahl der Kerzen sind sich die Quellen dagegen nicht einig." },
+    { t: "Am 4. Dezember, dem Barbaratag, schneidet man Zweige vom Kirschbaum und stellt sie ins Wasser, damit sie zu Weihnachten blühen.", f: false,
+      e: "Stimmt. Das sind die Barbarazweige." },
+    { t: "Weil der 8. Dezember ein gesetzlicher Feiertag ist, haben an diesem Tag in ganz Österreich alle Geschäfte geschlossen.", f: true, art: "Übergeneralisierung",
+      e: "Der 8. Dezember ist zwar ein Feiertag, aber Geschäfte dürfen von 10 bis 18 Uhr öffnen. Die Begründung klingt logisch, das Wort „alle“ macht den Satz falsch." },
+    { t: "In Wien soll Kaiserin Maria Theresia im Jahr 1814, während des Wiener Kongresses, einen der ersten Christbäume der Stadt aufgestellt haben.", f: true, art: "Anachronismus",
+      e: "Maria Theresia starb schon 1780. Der Christbaum von 1814 wird Fanny von Arnstein zugeschrieben, in deren Salon er stand. Jahr und Anlass stimmen, nur die Person passt nicht in diese Zeit." },
+    { t: "„Stille Nacht! Heilige Nacht!“ wurde am 24. Dezember 1818 in der Nikolauskirche in Oberndorf bei Salzburg zum ersten Mal gesungen.", f: false,
+      e: "Stimmt. An der Stelle der Kirche steht heute die Stille-Nacht-Kapelle." },
+    { t: "Den Text hatte der Lehrer und Organist Franz Xaver Gruber geschrieben, die Melodie komponierte der Hilfspriester Joseph Mohr.", f: true, art: "Vertauschung",
+      e: "Umgekehrt: Joseph Mohr, der Hilfspriester, schrieb den Text (1816). Franz Xaver Gruber, Lehrer und Organist, komponierte 1818 die Melodie. Die Berufe sind mitvertauscht, deshalb wirkt der Satz stimmig." },
+    { t: "Seit 1986 wird das ORF-Friedenslicht in der Geburtsgrotte in Betlehem entzündet und nach Österreich gebracht. Die Idee stammt aus dem ORF-Landesstudio Oberösterreich in Linz.", f: false,
+      e: "Stimmt: Das Friedenslicht ist eine Linzer Idee." }
+  ];
+  const FRAGEN = [
+    { q: "Wie viele Tiere jeder Art nahm Moses mit auf die Arche?", a: ["Zwei", "Sieben"], r: 2,
+      e: "Fangfrage: Laut der biblischen Erzählung baute Noah die Arche, nicht Moses. Das ist die klassische Moses-Illusion." },
+    { q: "Ein Flugzeug stürzt genau auf der Grenze zwischen Österreich und Deutschland ab. In welchem Land werden die Überlebenden begraben?", a: ["In Österreich", "In Deutschland"], r: 2,
+      e: "Fangfrage: Überlebende begräbt man nicht. Die Frage lenkt deine Aufmerksamkeit auf die Grenze." },
+    { q: "In welcher Stadt hängte Johann Hinrich Wichern 1839 einen Kranz mit Kerzen auf?", a: ["In Hamburg", "In Berlin"], r: 0,
+      e: "Keine Falle: Es war das Rauhe Haus in Hamburg. Nicht jede Frage ist eine Fangfrage, auch das gehört zum genauen Prüfen." },
+    { q: "In welchem Jahr komponierte Joseph Mohr die Melodie von „Stille Nacht“?", a: ["1816", "1818"], r: 2,
+      e: "Fangfrage: Mohr schrieb den Text, die Melodie stammt von Franz Xaver Gruber. Beide Jahreszahlen sind übrigens echte Daten aus der Geschichte des Liedes, das macht die Falle so gut." },
+    { q: "Welches Gesetz der Planetenbewegung veröffentlichte Galileo Galilei 1619 in Linz?", a: ["Das dritte Gesetz", "Das erste Gesetz"], r: 2,
+      e: "Fangfrage: Das war Johannes Kepler (Türchen 13). Galilei war ein Zeitgenosse und ebenfalls Astronom, deshalb fällt der Tausch kaum auf." },
+    { q: "An welchem Tag schneidet man traditionell die Barbarazweige?", a: ["Am 4. Dezember", "Am 6. Dezember"], r: 0,
+      e: "Keine Falle: Der 4. Dezember ist der Barbaratag. Der 6. Dezember ist der Nikolaustag." }
+  ];
+  let runde = 1, gewaehlt = new Set(), geprueft = false, nr = 0, richtig = 0;
+  function zeige() {
+    if (runde === 1) {
+      const treffer = SAETZE.filter((s, i) => s.f && gewaehlt.has(i)).length;
+      box.innerHTML = `<div class="spiel werkstatt falle">
+        <h3>🎯 Fehler-Radar · Runde 1: Der Advent-Text</h3>
+        <p>In diesem Text sind <b>genau drei Fehler</b> versteckt. Klicke die drei Sätze an, die du für falsch hältst. Tipp: Zerlege jeden Satz in einzelne Aussagen (Wer? Was? Wann? Wo?).</p>
+        <ol class="saetze">${SAETZE.map((s, i) => `<li><button class="satz${gewaehlt.has(i) ? " gewaehlt" : ""}${geprueft ? (s.f ? " fehler" : " ok") : ""}" data-s="${i}" aria-pressed="${gewaehlt.has(i)}" ${geprueft ? "disabled" : ""}>${s.t}</button>
+          ${geprueft ? `<p class="erklaerung">${gewaehlt.has(i) ? (s.f ? "🎯 <b>Gut gefunden!</b> " : "⚠️ <b>Hier hast du einen Fehler vermutet, der Satz stimmt aber.</b> ") : (s.f ? "👀 <b>Übersehen.</b> " : "")}${s.f ? `❌ <b>Fehler: ${s.art}.</b>` : "✅"} ${s.e}</p>` : ""}</li>`).join("")}</ol>
+        <div class="auswertung" aria-live="polite">${geprueft ? `<p class="spiel-status">Du hast <b>${treffer} von 3</b> Fehlern gefunden.</p>` : `<p class="spiel-status">Ausgewählt: ${gewaehlt.size} von 3</p>`}</div>
+        <div class="spiel-knoepfe">${geprueft ? `<button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-runde2>Weiter zu Runde 2</button>` : `<button class="knopf" data-pruefen ${gewaehlt.size === 3 ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
+      box.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
+        const i = +b.dataset.s;
+        if (gewaehlt.has(i)) gewaehlt.delete(i); else if (gewaehlt.size < 3) gewaehlt.add(i);
+        zeige();
+      }));
+      box.querySelector("[data-pruefen]")?.addEventListener("click", () => { geprueft = true; zeige(); });
+      box.querySelector("[data-nochmal]")?.addEventListener("click", () => { gewaehlt = new Set(); geprueft = false; zeige(); });
+      box.querySelector("[data-runde2]")?.addEventListener("click", () => { runde = 2; nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    if (nr >= FRAGEN.length) {
+      box.innerHTML = `<div class="spiel werkstatt falle">
+        <h3>🎯 Fehler-Radar · Auswertung</h3>
+        <p class="ergebnis">Du hast <b>${richtig} von ${FRAGEN.length}</b> Fragen richtig beantwortet.</p>
+        <p>Vier der sechs Fragen enthielten einen falschen Namen oder eine falsche Voraussetzung. Die Fehler waren nicht versteckt, sie standen mitten im Satz. Unser Gehirn liest trotzdem darüber hinweg, wenn das falsche Wort gut ins Bild passt.</p>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zu Runde 1</button><button class="knopf" data-neu>Runde 2 noch einmal</button></div></div>`;
+      box.querySelector("[data-neu]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-r1]").addEventListener("click", () => { runde = 1; gewaehlt = new Set(); geprueft = false; zeige(); });
+      return;
+    }
+    const f = FRAGEN[nr], opts = [...f.a, "⚠️ Die Frage enthält einen Fehler"];
+    box.innerHTML = `<div class="spiel werkstatt falle">
+      <h3>🎯 Fehler-Radar · Runde 2: Fangfragen · Frage ${nr + 1} von ${FRAGEN.length}</h3>
+      <p>Antworte schnell, aber nicht vorschnell. Manche Fragen enthalten eine falsche Voraussetzung, manche nicht.</p>
+      <div class="ki-antwort"><b>❓</b> ${f.q}</div>
+      <div class="fragen">${opts.map((o, i) => `<button class="knopf zweit" data-o="${i}">${o}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div></div>`;
+    box.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      const ok = +b.dataset.o === f.r;
+      if (ok) richtig++;
+      box.querySelectorAll("[data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === f.r) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : "✘ Nicht ganz."} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FRAGEN.length - 1 ? "Nächste Frage" : "Auswertung"}</button></div>`;
       box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
     }));
   }

@@ -634,18 +634,87 @@ window.TUERCHEN = [
 <p>Shao, Y., Li, L., Dai, J., &amp; Qiu, X. (2023). Character-LLM: A trainable agent for role-playing. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 13153–13187). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.814" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.814</a></p>
 <p>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <cite>Teachers College Record, 121</cite>(11), 1–40. <a href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">https://doi.org/10.1177/016146811912101102</a></p>` },
 // ---------------------------------------------------------- 14
-{ nr: 14, phase: 2, titel: "Finde die Falle",
+{ nr: 14, phase: 2, spezial: "falle", titel: "Finde die Falle: Warum flüssige Texte Fehler verstecken",
   text: `
-<p>KI-Texte klingen flüssig und selbstsicher. Gerade deshalb fallen Fehler schwer auf. Heute trainierst du deinen Fehler-Radar.</p>
-<p>Im folgenden Text über Advent in Österreich sind <b>genau drei Fehler</b> versteckt:</p>
-<p class="zitat">In Österreich beginnt der Advent mit vielen Bräuchen. Am Abend des 24. Dezember zieht der Krampus mit dem Nikolaus von Haus zu Haus. Das Lied „Stille Nacht! Heilige Nacht!“ wurde 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen. Seit 1986 holt der ORF Oberösterreich jedes Jahr das Friedenslicht aus Betlehem nach Österreich. Der Christbaum war schon bei den alten Römern ein beliebter Brauch. Der 8. Dezember ist in Österreich ein ganz normaler Schultag.</p>
-<p><b>Strategie:</b> Prüfe jede Aussage einzeln. Besonders verdächtig sind <b>Zahlen, Daten und Namen</b>.</p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, warum wir Fehler in flüssig formulierten Texten leicht überlesen (Moses-Illusion, Verarbeitungsflüssigkeit).</li>
+<li>einen Text in einzelne, überprüfbare Aussagen zerlegen und gut versteckte Fehler finden.</li>
+<li>erklären, wie eine Suchmaschine arbeitet und warum du bei einer KI-Antwort anders prüfen musst als bei einer Trefferliste.</li>
+</ul>
+<h3>Die Moses-Illusion</h3>
+<p>Beantworte schnell: <i>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</i> Die meisten Menschen sagen „zwei“. Dabei war es in der biblischen Erzählung nicht Moses, sondern Noah. In einem klassischen Experiment antworteten Versuchspersonen sehr oft mit „zwei“, obwohl sie in einem späteren Test wussten, dass Noah die Arche gebaut hat (Erickson &amp; Mattson, 1981).</p>
+<p>Diese <b>Moses-Illusion</b> (auch <b>semantische Illusion</b>) funktioniert nur, wenn das falsche Wort gut ins Bild passt: Moses und Noah sind beide biblische Figuren aus dem Alten Testament. Mit einem Namen wie „Nixon“ fiel der Fehler fast allen auf (Erickson &amp; Mattson, 1981). Wir lesen also <b>oberflächlich</b>: Solange ein Satz im Großen und Ganzen stimmig wirkt, prüft unser Gehirn nicht jedes Detail. Ähnlich ist es mit der Frage, wo man nach einem Flugzeugabsturz an einer Grenze die <i>Überlebenden</i> begräbt. Viele merken nicht, dass man Überlebende gar nicht begräbt (Barton &amp; Sanford, 1993).</p>
+<h3>Warum Flüssiges wahr wirkt</h3>
+<p>Wie leicht sich ein Satz lesen lässt, heißt <b>Verarbeitungsflüssigkeit</b>. Sie beeinflusst, ob wir ihn für wahr halten: In einem Experiment wurden gut lesbar gedruckte Aussagen häufiger als wahr beurteilt als schlecht lesbare, bei genau gleichem Inhalt (Reber &amp; Schwarz, 1999). Auch <b>Wiederholung</b> macht Behauptungen glaubwürdiger. Dieser <b>Wahrheitseffekt</b> (<i>illusory truth effect</i>) tritt sogar dann auf, wenn man es eigentlich besser weiß (Fazio et al., 2015).</p>
+<p>KI-Texte sind genau darauf gebaut: Ein Sprachmodell erzeugt Sätze, die sprachlich wahrscheinlich und glatt sind (Türchen 2). Ob sie inhaltlich stimmen, ist eine ganz andere Frage. Gute Fehler stecken deshalb nicht in holprigen Sätzen, sondern in stimmigen: ein vertauschter Name, eine Person aus der falschen Zeit, eine Verallgemeinerung wie „alle“ oder „immer“.</p>
+<h3>Zerlegen statt überfliegen</h3>
+<p>Fachleute, die die Genauigkeit von KI-Texten messen, zerlegen sie in <b>atomare Fakten</b>: kleinste Aussagen, die jeweils für sich wahr oder falsch sein können. Aus „Gruber schrieb 1818 die Melodie“ werden zwei Fakten: Gruber schrieb die Melodie, und das geschah 1818. Mit dieser Methode zeigte eine Studie, dass in Biografien, die ChatGPT geschrieben hatte, nur 58&nbsp;% der atomaren Fakten durch eine verlässliche Quelle gestützt waren (Min et al., 2023).</p>
+<figure class="tuer-illustration">
+<img src="fehler-radar.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Flüssig gelesen – Der Fehler fällt nicht auf“. Eine Sprechblase fragt: „Wie viele Tiere jeder Art nahm Moses mit auf die Arche?“ Darunter die Antwort „Zwei!“ und der Hinweis: „Es war Noah, nicht Moses.“ Mitte: „Zerlegt – in einzelne Aussagen“. Vier Karten: „Stille Nacht · 1818“, „Uraufführung in Oberndorf“, „Text: Franz Xaver Gruber“, „Melodie: Joseph Mohr“. Darunter: „Jede Aussage einzeln prüfbar.“ Rechts: „Einzeln geprüft – Wer? Was? Wann? Wo?“ Dieselben vier Karten, die ersten beiden grün mit Häkchen, die letzten beiden rot mit Kreuz. Darunter: „Die Rollen sind vertauscht: Text Mohr, Melodie Gruber.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<p>Typische versteckte Fehlerarten:</p>
+<ul>
+<li><b>Vertauschung:</b> Zwei richtige Namen oder Zahlen stehen an der falschen Stelle.</li>
+<li><b>Anachronismus:</b> Eine Person oder Sache kommt in einer Zeit vor, in der sie nicht (mehr) existierte (Türchen 13).</li>
+<li><b>Übergeneralisierung:</b> Aus „meistens“ oder „früher“ wird „alle“, „immer“ oder „noch heute“.</li>
+<li><b>Falsche Verknüpfung:</b> Ort, Jahr und Person stimmen einzeln, gehören aber nicht zusammen.</li>
+</ul>
+<h3>Wie eine Suchmaschine arbeitet</h3>
+<p>Eine Suchmaschine wie Google arbeitet in drei Schritten (Google, o. D.-a):</p>
+<ul>
+<li><b>Crawling</b> (Durchsuchen): Programme namens <b>Crawler</b>, bei Google der „Googlebot“, rufen laufend Webseiten auf und folgen deren Links zu neuen Seiten.</li>
+<li><b>Indexierung</b>: Der Inhalt der gefundenen Seiten wird analysiert und in einem riesigen Verzeichnis gespeichert, dem <b>Index</b>. Er funktioniert ähnlich wie das Stichwortverzeichnis am Ende eines Buches.</li>
+<li><b>Ranking und Ausliefern</b>: Bei einer Suchanfrage sucht die Suchmaschine im Index passende Seiten und ordnet sie nach Relevanz. Schon die erste Google-Version bewertete dabei auch Links: Eine Seite, auf die viele wichtige Seiten verlinken, gilt als bedeutender. Dieses Verfahren heißt <b>PageRank</b> (Brin &amp; Page, 1998).</li>
+</ul>
+<p>Wichtig: Ein Platz weit oben bedeutet „passt gut zur Anfrage und wird oft verlinkt“, nicht „ist garantiert richtig“.</p>
+<h3>Der entscheidende Unterschied zur KI</h3>
+<p>Eine Suchmaschine <b>findet</b> Texte, die es schon gibt, und zeigt dir, <b>wo</b> sie stehen. Du siehst, wer etwas sagt: ein Museum, ein Fachlexikon oder eine unbekannte Person in einem Forum. Du kannst mehrere Treffer vergleichen und so laterales Lesen anwenden (Türchen 13).</p>
+<p>Ein Sprachmodell <b>formuliert</b> dagegen einen neuen Text aus Mustern, die es beim Training gelernt hat. Es gibt keine Fundstelle, aus der ein bestimmter Satz stammt. Die Herkunft ist unsichtbar, und die Quellenvielfalt wird zu einer einzigen, glatten Antwort zusammengefasst. Forschende kritisieren deshalb, dass KI-Antworten genau die Informationen wegnehmen, die man zum Beurteilen einer Quelle braucht (Shah &amp; Bender, 2022).</p>
+<figure class="tuer-illustration">
+<img src="suche-vs-ki.webp" width="2048" height="683" alt="Vergleichsgrafik in zwei Feldern. Links: „Suchmaschine – zeigt, wo etwas steht“. Ein Suchfeld mit „Stille Nacht Text Melodie“, darunter drei Treffer: „Museum – Originalquelle, Autor sichtbar“, „Lexikon – Fachleute, mit Datum“, „Forum – unbekannte Person“. Darunter: „Du siehst die Herkunft und vergleichst selbst.“ In der Mitte „vs.“. Rechts: „Sprachmodell – formuliert eine neue Antwort“. Eine Sprechblase: „Den Text schrieb Franz Xaver Gruber, die Melodie Joseph Mohr. So steht es in der Quelle [1].“ Darunter eine gestrichelte Karte: „[1] Stützt sie den Satz?“ Darunter: „Woher der Satz stammt, bleibt unsichtbar.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<p>Und was ist mit KI-Antworten, die Quellen angeben, wie Copilot oder die KI-Übersicht bei Google? Sie suchen zuerst im Web und lassen dann ein Sprachmodell eine Antwort mit Fußnoten schreiben. Das hilft, ist aber kein Beweis: Eine Untersuchung von vier solchen <b>generativen Suchmaschinen</b> ergab, dass im Schnitt nur 51,5&nbsp;% der Sätze vollständig durch ihre Quellenangaben gestützt waren. Nur 74,5&nbsp;% der Quellenangaben stützten den Satz, hinter dem sie standen (Liu et al., 2023). Auch Google weist darauf hin, dass KI-Übersichten Fehler enthalten können (Google, o. D.-b).</p>
+<p><b>Für dich heißt das:</b> Bei einer Trefferliste prüfst du, <b>wer</b> etwas sagt. Bei einer KI-Antwort musst du zusätzlich prüfen, <b>ob die angegebene Quelle das überhaupt sagt</b>. Öffne die Fußnote und such den Satz darin.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Auch aufmerksame Menschen übersehen Fehler. Das ist kein Zeichen von Dummheit, sondern eine Eigenschaft unseres Lesens. Schutz bietet nur ein bewusstes Vorgehen: zerlegen und einzeln prüfen.</li>
+<li>Auch Suchmaschinen zeigen falsche Seiten an. Ein hoher Platz in der Trefferliste ist kein Qualitätssiegel.</li>
+<li>Nicht jede Aussage lässt sich prüfen. Manche Angaben sind in Quellen nur vorsichtig formuliert („soll“, „gilt als“). Diese Vorsicht gehört dann auch in deinen Text.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Finde die drei Fehler im Text oben und schreib die richtige Version daneben. Prüfe in einer Quelle, nicht mit KI.</li>
-<li>Gib Copilot ein: <code>Schreib einen Sachtext (100 Wörter) über Weihnachtsbräuche in Österreich und baue genau drei Fehler ein. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code></li>
-<li>Tauscht die Texte in Zweiergruppen und sucht die Fehler. Wer findet alle drei?</li>
-</ol>` },
+<li>Stell drei Personen die Moses-Frage: <code>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</code> Notiere, wie viele den Fehler sofort bemerken.</li>
+<li>Löse unten den <b>Fehler-Radar</b>: Finde im Advent-Text die drei versteckten Fehler und entlarve die Fangfragen.</li>
+<li>Gib Copilot ein: <code>Schreib einen Sachtext (120 Wörter) über Weihnachtsbräuche in Österreich mit genau drei schwer erkennbaren Fehlern: eine Vertauschung, einen Anachronismus und eine Übergeneralisierung. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code> Tauscht die Texte zu zweit. Zerlegt den fremden Text in atomare Fakten und prüft verdächtige Aussagen mit einer Suchmaschine. Notiert zu jedem Fehler die Quelle, die ihn widerlegt.</li>
+<li>Prüft auch die Auflösung der KI: Stimmt sie wirklich?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Barton, S. B., &amp; Sanford, A. J. (1993). A case study of anomaly detection: Shallow semantic processing and cohesion establishment. <cite>Memory &amp; Cognition, 21</cite>(4), 477–487. <a href="https://doi.org/10.3758/BF03197179" target="_blank" rel="noopener">https://doi.org/10.3758/BF03197179</a></p>
+<p>Brin, S., &amp; Page, L. (1998). The anatomy of a large-scale hypertextual Web search engine. <cite>Computer Networks and ISDN Systems, 30</cite>(1–7), 107–117. <a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener">https://doi.org/10.1016/S0169-7552(98)00110-X</a></p>
+<p>Erickson, T. D., &amp; Mattson, M. E. (1981). From words to meaning: A semantic illusion. <cite>Journal of Verbal Learning and Verbal Behavior, 20</cite>(5), 540–551. <a href="https://doi.org/10.1016/S0022-5371(81)90165-1" target="_blank" rel="noopener">https://doi.org/10.1016/S0022-5371(81)90165-1</a></p>
+<p>Fazio, L. K., Brashier, N. M., Payne, B. K., &amp; Marsh, E. J. (2015). Knowledge does not protect against illusory truth. <cite>Journal of Experimental Psychology: General, 144</cite>(5), 993–1002. <a href="https://doi.org/10.1037/xge0000098" target="_blank" rel="noopener">https://doi.org/10.1037/xge0000098</a></p>
+<p>Google. (o. D.-a). <cite>In-depth guide to how Google Search works</cite>. Google Search Central. <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">https://developers.google.com/search/docs/fundamentals/how-search-works</a></p>
+<p>Google. (o. D.-b). <cite>Übersicht mit KI: Informationen in der Google Suche schneller und einfacher finden</cite>. Google Suche-Hilfe. <a href="https://support.google.com/websearch/answer/14901683?hl=de" target="_blank" rel="noopener">https://support.google.com/websearch/answer/14901683?hl=de</a></p>
+<p>Liu, N. F., Zhang, T., &amp; Liang, P. (2023). Evaluating verifiability in generative search engines. In <cite>Findings of the Association for Computational Linguistics: EMNLP 2023</cite> (S. 7001–7025). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.findings-emnlp.467" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.findings-emnlp.467</a></p>
+<p>Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W., Koh, P. W., Iyyer, M., Zettlemoyer, L., &amp; Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long form text generation. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 12076–12100). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.741" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.741</a></p>
+<p>Reber, R., &amp; Schwarz, N. (1999). Effects of perceptual fluency on judgments of truth. <cite>Consciousness and Cognition, 8</cite>(3), 338–342. <a href="https://doi.org/10.1006/ccog.1999.0386" target="_blank" rel="noopener">https://doi.org/10.1006/ccog.1999.0386</a></p>
+<p>Shah, C., &amp; Bender, E. M. (2022). Situating search. In <cite>Proceedings of the 2022 Conference on Human Information Interaction and Retrieval</cite> (S. 221–232). Association for Computing Machinery. <a href="https://doi.org/10.1145/3498366.3505816" target="_blank" rel="noopener">https://doi.org/10.1145/3498366.3505816</a></p>
+<h3>Quellen zum Fehler-Radar</h3>
+<p>Encyclopaedia Britannica. (o. D.). <cite>Maria Theresa</cite>. <a href="https://www.britannica.com/biography/Maria-Theresa" target="_blank" rel="noopener">https://www.britannica.com/biography/Maria-Theresa</a></p>
+<p>Evangelisch.de. (2020, 27. November). <cite>Neuigkeiten vom Adventskranz</cite>. <a href="https://www.evangelisch.de/inhalte/178946/27-11-2020/neue-erkenntnisse-zum-adventskranz" target="_blank" rel="noopener">https://www.evangelisch.de/inhalte/178946/27-11-2020/neue-erkenntnisse-zum-adventskranz</a></p>
+<p>ORF. (o. D.). <cite>ORF-Friedenslicht: Die Geschichte</cite>. <a href="https://friedenslicht.orf.at/" target="_blank" rel="noopener">https://friedenslicht.orf.at/</a></p>
+<p>SalzburgerLand Tourismus. (o. D.). <cite>Stille-Nacht-Ort Oberndorf: Die Uraufführung</cite>. <a href="https://www.salzburgerland.com/de/magazin/stille-nacht-ort-oberndorf-die-urauffuehrung/" target="_blank" rel="noopener">https://www.salzburgerland.com/de/magazin/stille-nacht-ort-oberndorf-die-urauffuehrung/</a></p>
+<p>Wien Geschichte Wiki. (o. D.-a). <cite>Barbarazweige</cite>. Stadt Wien. <a href="https://www.geschichtewiki.wien.gv.at/Barbarazweige" target="_blank" rel="noopener">https://www.geschichtewiki.wien.gv.at/Barbarazweige</a></p>
+<p>Wien Geschichte Wiki. (o. D.-b). <cite>Weihnachtsbaum</cite>. Stadt Wien. <a href="https://www.geschichtewiki.wien.gv.at/Weihnachtsbaum" target="_blank" rel="noopener">https://www.geschichtewiki.wien.gv.at/Weihnachtsbaum</a></p>
+<p>Wirtschaftskammer Oberösterreich. (o. D.). <cite>Öffnungszeiten im Handel am 8. Dezember</cite>. <a href="https://www.wko.at/ooe/handel/oeffnungszeiten-im-handel-am-8-dezember" target="_blank" rel="noopener">https://www.wko.at/ooe/handel/oeffnungszeiten-im-handel-am-8-dezember</a></p>` },
 // ---------------------------------------------------------- 15
 { nr: 15, phase: 2, titel: "Floskel-Alarm",
   text: `
