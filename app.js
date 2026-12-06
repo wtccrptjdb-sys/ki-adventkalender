@@ -390,6 +390,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "falle") fehlerRadar($("#spezial"));
   if (t.spezial === "floskel") floskelDetektor($("#spezial"));
   if (t.spezial === "tutor") tutorTraining($("#spezial"));
+  if (t.spezial === "feedback") feedbackCheck($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -1017,6 +1018,115 @@ function tutorTraining(box) {
     inp?.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(); });
     box.querySelector("[data-neu]")?.addEventListener("click", () => { hinweise = 0; versuche = 0; geloest = false; zeige(); });
     box.querySelector("[data-r1]")?.addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+  }
+  zeige();
+}
+
+// ---------- Feedback-Check und Nächster Schritt (Türchen 17)
+function feedbackCheck(box) {
+  const ART = { hilfreich: "🎯 Hilfreich", umgeschrieben: "✍️ Umgeschrieben", pauschal: "🌫️ Pauschal", falsch: "⚠️ Fachlich falsch" };
+  const TEXT = "Ein späterer Schulbeginn hätte viele Vorteile. Jugendliche sind in der Früh oft müde, weil sich ihr Schlafrhythmus in der Pubertät nach hinten verschiebt. Wenn man müde ist, kann man sich schlechter konzentrieren. Außerdem ist es im Winter um 7 Uhr noch dunkel. Deshalb sollte die Schule um 9 Uhr beginnen. Viele Schüler würden das sicher gut finden.";
+  const FB = [
+    { a: "Dein Argument zum Schlafrhythmus ist begründet („weil sich ihr Schlafrhythmus in der Pubertät nach hinten verschiebt“). Es fehlt aber ein Beleg: Woher weißt du das, und welche Quelle könntest du nennen?", u: "hilfreich",
+      e: "Stärke mit Zitat, konkrete Lücke, Frage statt Lösung. Feed-back und Feed-forward in einem." },
+    { a: "Hier ist eine verbesserte Fassung: „Ein späterer Unterrichtsbeginn brächte zahlreiche Vorteile mit sich. Chronobiologische Erkenntnisse zeigen …“", u: "umgeschrieben",
+      e: "Das ist ein fremder Text, kein Feedback. Du erfährst nicht, was an deinem Absatz schwach war." },
+    { a: "Super Text! Du bist echt eine talentierte Schreiberin. Weiter so! 🌟", u: "pauschal",
+      e: "Lob der Person ohne Information. Diese Feedbackebene wirkt am schwächsten auf das Lernen." },
+    { a: "Rechtschreibfehler: „in der Früh“ ist falsch. Richtig wäre „in der Frühe“ oder „am Morgen“.", u: "falsch",
+      e: "„In der Früh“ ist korrektes österreichisches Deutsch. Die KI „korrigiert“ hier etwas Richtiges. Nicht übernehmen!" },
+    { a: "Der Satz „Außerdem ist es im Winter um 7 Uhr noch dunkel“ steht ohne Verbindung da. Was folgt daraus für das Lernen? Überleg, ob du ihn mit deinem Müdigkeitsargument verknüpfst oder streichst.", u: "hilfreich",
+      e: "Zeigt eine Schwäche in der Textstruktur und lässt dir die Entscheidung." },
+    { a: "Achte noch mehr auf deine Argumentation und deinen Ausdruck.", u: "pauschal",
+      e: "Keine Stelle, kein Kriterium, kein nächster Schritt. Damit kannst du nichts überarbeiten." },
+    { a: "Ersetze deinen letzten Satz durch: „Ein späterer Schulbeginn würde somit Konzentration und Gesundheit fördern.“", u: "umgeschrieben",
+      e: "Klingt nach Hinweis, liefert aber die fertige Formulierung. Umschreiben durch die Hintertür." },
+    { a: "Deine Argumentation ist lückenlos. Gegenargumente musst du hier nicht berücksichtigen, weil die Vorteile klar überwiegen.", u: "falsch",
+      e: "Gefällig und falsch: Eine Erörterung braucht Gegenargumente, etwa längerer Unterricht am Nachmittag oder die Arbeitszeiten der Eltern." },
+    { a: "„Viele Schüler würden das sicher gut finden“ ist eine Vermutung, kein Argument. In einer Erörterung zählt, ob etwas begründet ist, nicht ob es beliebt ist. Wie könntest du deinen Absatz stattdessen abschließen?", u: "hilfreich",
+      e: "Benennt das Problem mit Zitat und Kriterium und fragt nach deinem nächsten Schritt." }
+  ];
+  const SCHRITT = [
+    { fach: "Französisch", text: "„Hier, nous sommes allé à Paris et nous avons visité le Louvre.“",
+      fb: "Im ersten Satzteil stimmt beim passé composé mit être die Übereinstimmung nicht.",
+      o: [["Die Regel zum accord mit être nachschlagen und das Partizip selbst an das Subjekt anpassen", true],
+          ["Den Satz von der KI korrigieren lassen und die richtige Fassung in den Text übernehmen", false],
+          ["Das Hilfsverb auf avoir ändern, weil dann keine Übereinstimmung mit dem Subjekt nötig ist", false]],
+      e: "„Aller“ bildet das passé composé mit être, also muss das Partizip angepasst werden: „nous sommes allés“ (oder „allées“). Selbst nachschlagen und anpassen verankert die Regel. Das Hilfsverb zu tauschen wäre ein neuer Fehler." },
+    { fach: "Geschichte", text: "„Die Hauptursache des Ersten Weltkriegs war das Attentat von Sarajevo.“",
+      fb: "Du nennst das Attentat als Hauptursache. Unterscheide zwischen Anlass und Ursachen.",
+      o: [["Das Attentat streichen, weil es laut Feedback für den Kriegsbeginn keine Rolle spielte", false],
+          ["Das Attentat als Anlass kennzeichnen und mindestens zwei langfristige Ursachen begründen", true],
+          ["Weitere Ereignisse aus dem Sommer 1914 ergänzen, damit die Darstellung ausführlicher wird", false]],
+      e: "Das Attentat bleibt wichtig, aber als Anlass. Ursachen sind etwa Bündnissysteme, Wettrüsten oder Nationalismus. Mehr Ereignisse machen den Text nur länger, nicht genauer." },
+    { fach: "Geografie", text: "„Im Juli hat Linz rund 20 °C, im Jänner rund 0 °C. Der meiste Niederschlag fällt im Sommer.“",
+      fb: "Du beschreibst die Werte korrekt, kommst aber nicht zur Erklärung und Einordnung.",
+      o: [["Weitere Monatswerte aus dem Diagramm abschreiben, damit die Beschreibung genauer wird", false],
+          ["Die KI fragen, welches Klima Linz hat, und ihre Antwort als Schlussfolgerung einfügen", false],
+          ["Aus dem Temperatur- und Niederschlagsverlauf selbst ableiten und begründen, welches Klima vorliegt", true]],
+      e: "Das Feedback verlangt den Schritt vom Beschreiben zum Erklären. Den musst du selbst gehen, sonst ist es wieder die Leistung der KI." },
+    { fach: "Deutsch", text: "Dein Erörterungsabsatz zum späteren Schulbeginn von oben.",
+      fb: "Deine Argumentation ist einseitig. Es fehlt ein Gegenargument, das du entkräftest.",
+      o: [["Ein Gegenargument selbst formulieren und begründen, warum deine These trotzdem überzeugt", true],
+          ["Die KI ein passendes Gegenargument formulieren lassen und es wörtlich in den Absatz einbauen", false],
+          ["Das stärkste eigene Argument noch einmal ausführlicher wiederholen, damit es überzeugender wirkt", false]],
+      e: "Ein Gegenargument zu finden und zu entkräften ist genau die Kompetenz, die bei der Erörterung geprüft wird. Wer es von der KI übernimmt, übt sie nicht." }
+  ];
+  let runde = 1, nr = 0, richtig = 0, r2 = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt feedback"><h3>💬 ${t}</h3>${h}</div>`; };
+  const schuelertext = `<details class="schuelertext"${nr === 0 && runde === 1 ? " open" : ""}><summary>Erörterungsabsatz einer Schülerin (erfunden)</summary><p>${TEXT}</p></details>`;
+  function zeige() {
+    if (runde === 1 && nr >= FB.length) {
+      rahmen("Feedback-Check · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${FB.length}</b> Rückmeldungen richtig eingeordnet.</p>
+        <div class="erklaerbox"><h4>Woran du hilfreiches Feedback erkennst</h4>
+        <ul><li>Es <b>zitiert</b> eine konkrete Stelle aus deinem Text.</li><li>Es nennt ein <b>Kriterium</b>: Was fehlt, gemessen woran?</li><li>Es zeigt einen <b>nächsten Schritt</b>, ohne ihn für dich zu erledigen.</li></ul>
+        <p class="fazit">Umgeschriebenes nimmt dir das Lernen ab, Pauschales hilft nicht weiter, und Falsches musst du erkennen und ablehnen. KI-Feedback ist ein Angebot, das du prüfst.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Nächster Schritt</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; nr = 0; r2 = 0; zeige(); });
+      return;
+    }
+    if (runde === 1) {
+      const f = FB[nr];
+      rahmen(`Feedback-Check · ${nr + 1} von ${FB.length}`, `<p class="anleitung">Lies den Absatz. Dann ordne die Rückmeldung der KI ein: Hilft sie beim Überarbeiten, schreibt sie um, ist sie zu pauschal oder sogar fachlich falsch?</p>
+        ${schuelertext}
+        <div class="ki-antwort"><b>🤖 KI-Feedback:</b> ${f.a}</div>
+        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+        <div class="auswertung" aria-live="polite"></div>`);
+      box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.u === f.u; if (ok) richtig++;
+        box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+        if (!ok) b.classList.add("falsch");
+        box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FB.length - 1 ? "Nächste Rückmeldung" : "Auswertung"}</button></div>`;
+        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+      }));
+      return;
+    }
+    if (nr >= SCHRITT.length) {
+      rahmen("Nächster Schritt · Auswertung", `<p class="ergebnis">Du hast <b>${r2} von ${SCHRITT.length}</b> Mal den besten nächsten Schritt gewählt.</p>
+        <div class="erklaerbox"><h4>Feed-forward heißt: Du machst den Schritt</h4>
+        <p>Der beste nächste Schritt hat zwei Merkmale: Er setzt <b>genau</b> beim Feedback an, und <b>du</b> erledigst ihn selbst. Wer das Feedback an die KI zurückgibt („Dann korrigier es halt“), ist wieder beim Umschreiben. Und wer einfach mehr schreibt, beantwortet das Feedback nicht.</p>
+        <p class="fazit">Erst wenn du selbst überarbeitest, wird aus Feedback Lernen.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zum Feedback-Check</button><button class="knopf" data-neu>Nächster Schritt neu starten</button></div>`);
+      box.querySelector("[data-r1]").addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-neu]").addEventListener("click", () => { nr = 0; r2 = 0; zeige(); });
+      return;
+    }
+    const s = SCHRITT[nr];
+    rahmen(`Nächster Schritt · ${nr + 1} von ${SCHRITT.length} · ${s.fach}`, `<p class="anleitung">Du hast Feedback bekommen. Welcher nächste Schritt bringt dich beim Lernen am weitesten?</p>
+      <div class="ki-antwort"><b>🧑‍🎓 Dein Text:</b> ${s.text}</div>
+      <div class="ki-antwort"><b>🤖 KI-Feedback:</b> „${s.fb}“</div>
+      <div class="fragen spalte">${s.o.map(([t], i) => `<button class="knopf zweit" data-o="${i}">${t}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      const ok = s.o[+b.dataset.o][1]; if (ok) r2++;
+      box.querySelectorAll("[data-o]").forEach(x => { x.disabled = true; if (s.o[+x.dataset.o][1]) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Genau!" : "✘ Nicht der beste Schritt."} ${s.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < SCHRITT.length - 1 ? "Nächstes Feedback" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
   }
   zeige();
 }

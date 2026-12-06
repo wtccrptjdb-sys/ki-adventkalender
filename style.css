@@ -295,3 +295,13 @@ footer a{color:inherit}
 .tutor .leiter li{background:#fdf1c8;border-left:4px solid #f4cf67;border-radius:6px;padding:.4rem .7rem;margin:.35rem 0}
 .tutor .eingabe input{font:inherit;font-size:1.1em;padding:.3rem .5rem;border:2px solid #2b2622;border-radius:8px;width:5em;text-align:center}
 .tutor .eingabe label{font-weight:700;font-size:1.1em;align-self:center}
+.feedback .ki-antwort{max-width:640px;margin:.5rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem;text-align:left}
+.feedback .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.feedback .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.feedback .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
+.feedback .schuelertext{max-width:640px;margin:.5rem auto;text-align:left;background:#eef4f3;border-left:4px solid #7daba9;border-radius:6px;padding:.4rem .8rem}
+.feedback .schuelertext summary{cursor:pointer;font-weight:700}
+.feedback .schuelertext p{margin:.4rem 0 .2rem;font-style:italic}
+.feedback .fragen.spalte{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.feedback .fragen.spalte .knopf{max-width:640px;width:100%;text-align:left}
+.feedback .erklaerbox ul{text-align:left}
