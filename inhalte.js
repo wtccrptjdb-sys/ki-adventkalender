@@ -169,18 +169,53 @@ window.TUERCHEN = [
 <p>Silver, D., Schrittwieser, J., Simonyan, K., Antonoglou, I., Huang, A., Guez, A., Hubert, T., Baker, L., Lai, M., Bolton, A., Chen, Y., Lillicrap, T., Hui, F., Sifre, L., van den Driessche, G., Graepel, T., &amp; Hassabis, D. (2017). Mastering the game of Go without human knowledge. <cite>Nature, 550</cite>(7676), 354–359. <a href="https://doi.org/10.1038/nature24270" target="_blank" rel="noopener">https://doi.org/10.1038/nature24270</a></p>
 <p>Sutton, R. S., &amp; Barto, A. G. (2018). <cite>Reinforcement learning: An introduction</cite> (2. Aufl.). MIT Press.</p>` },
 // ---------------------------------------------------------- 5
-{ nr: 5, phase: 1, titel: "Schnell oder gründlich denken?",
+{ nr: 5, phase: 1, titel: "Wie „denkt“ KI? Schnell antworten oder gründlich nachdenken",
   text: `
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, warum ein Sprachmodell bei kniffligen Aufgaben vorschnell falsch antworten kann.</li>
+<li>beschreiben, was eine Gedankenkette (Chain of Thought) ist und wie Reasoning-Modelle sie nutzen.</li>
+<li>begründen, wann sich der Denkmodus eines Chatbots lohnt und warum du auch ausführliche Lösungswege prüfen solltest.</li>
+</ul>
+<h3>Schnelles und gründliches Denken</h3>
 <p>Probier es aus, <b>bevor du weiterliest</b>: Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?</p>
-<p>Die meisten sagen sofort „10 Cent“. Falsch! Dann würde der Schläger 1,10 € kosten und beide zusammen 1,20 €. Richtig ist <b>5 Cent</b> (Schläger 1,05 €).</p>
-<p>Der Psychologe Daniel Kahneman beschreibt zwei Arten zu denken: <b>schnell und aus dem Bauch</b> und <b>langsam und gründlich</b>. Das schnelle Denken liefert eine naheliegende Antwort, die oft stimmt, aber bei Fangfragen danebenliegt.</p>
-<p>Bei KI ist es ähnlich. Antwortet ein Sprachmodell direkt, rutscht es manchmal in die naheliegende Antwort. Wenn es dagegen <b>Schritt für Schritt</b> Zwischenschritte aufschreibt, wird es bei Rechen- und Logikaufgaben deutlich besser. Viele Chatbots haben dafür einen eigenen Modus (z. B. „Nachdenken“ / „Think Deeper“).</p>`,
+<p>Viele Menschen sagen sofort „10 Cent“. Dann würde der Schläger aber 1,10 € kosten und beide zusammen 1,20 €. Richtig ist <b>5 Cent</b> (Schläger 1,05 €). Der Psychologe Daniel Kahneman unterscheidet zwei Arten zu denken: <b>schnelles Denken</b> (automatisch und aus dem Bauch) und <b>langsames Denken</b> (bewusst, Schritt für Schritt und anstrengend). Das schnelle Denken liefert eine naheliegende Antwort, ohne alle Bedingungen zu prüfen. Bei Fangfragen wie dieser liegt es daneben (Kahneman, 2012).</p>
+<h3>Warum antwortet ein Sprachmodell manchmal vorschnell?</h3>
+<p>Ein KI-Modell denkt nicht wie ein Mensch. Trotzdem gibt es eine ähnliche Schwierigkeit. In Türchen 3 hast du gesehen, dass ein Sprachmodell eine Antwort <b>Token für Token</b> (Textbaustein für Textbaustein) erzeugt. Für jedes Token rechnet das Modell ungefähr gleich viel, egal ob die Frage leicht oder schwer ist. Diese Menge an Berechnungen heißt <b>Rechenaufwand</b>. Ein Token, das einmal geschrieben ist, bleibt stehen. Das Modell kann es nicht löschen, sondern höchstens später im Text korrigieren.</p>
+<p>Beginnt ein Modell seine Antwort direkt mit „Der Ball kostet 10 …“, müssen alle weiteren Tokens dazu passen. Die Antwort kann dann falsch sein, obwohl sie sicher klingt. Oft fehlt dem Modell dabei nicht das Wissen, sondern der Platz für Zwischenschritte vor der Antwort.</p>
+<figure class="tuer-illustration">
+<img src="gedankenkette.webp" width="2048" height="683" alt="Links antwortet ein Modell direkt Token für Token: Der Ball kostet 10 Cent. Das Token 10 ist rot markiert, darunter steht, dass dann alles 1,20 Euro kosten würde und dass geschriebene Tokens stehen bleiben. In der Mitte ein Notizblock mit vier nummerierten Zwischenschritten: Ball gleich x, Schläger gleich x plus 1,00; x plus x plus 1,00 gleich 1,10; 2 mal x gleich 0,10, also x gleich 0,05; Probe 0,05 plus 1,05 gleich 1,10. Ein Pfeil führt zur Antwort Ball 5 Cent. Rechts Balken zum Denkbudget: Die Frage nach der Hauptstadt von Japan braucht eine kurze Antwort im normalen Modus, das Rätsel einige und eine schwierige Matheaufgabe viele Zwischenschritte im Denkmodus. Darunter Symbole für mehr Zeit und mehr Rechenleistung.">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Was ist eine Gedankenkette?</h3>
+<p>Eine <b>Gedankenkette</b> (englisch: <i>Chain of Thought</i>) ist eine Folge von Zwischenschritten, die ein Sprachmodell vor seiner endgültigen Antwort aufschreibt. Die Zwischenschritte entstehen genauso Token für Token wie jeder andere Text. Sie dienen dem Modell aber als Notizzettel. Forschende zeigten 2022, dass Sprachmodelle Rechen- und Logikaufgaben deutlich öfter richtig lösen, wenn ein <b>Prompt</b> (die Eingabe an das Modell) Beispiele mit Zwischenschritten enthält (Wei et al., 2022). Schon der Zusatz „Denke Schritt für Schritt“ kann helfen (Kojima et al., 2022).</p>
+<p>Gedankenketten helfen auf drei Arten:</p>
+<ol>
+<li><b>Mehr Rechenaufwand:</b> Jedes zusätzliche Token bedeutet eine weitere Berechnung, bevor die Antwort feststeht.</li>
+<li><b>Kleinere Schritte:</b> Eine schwierige Aufgabe wird in einfache Teile zerlegt. Jeder geschriebene Schritt wird Teil des <b>Kontexts</b> (des Textes, den das Modell beim nächsten Token berücksichtigt).</li>
+<li><b>Sichtbare Annahmen:</b> Rechenschritte und Annahmen stehen im Text. So können das Modell und du selbst Fehler eher erkennen.</li>
+</ol>
+<h3>Was sind Reasoning-Modelle?</h3>
+<p>Ein <b>Reasoning-Modell</b> (deutsch etwa: Schlussfolgerungsmodell) ist ein Sprachmodell, das darauf trainiert ist, vor der Antwort selbstständig eine lange Gedankenkette zu erzeugen. Trainiert wird es unter anderem mit <b>Reinforcement Learning</b> (Lernen durch Belohnung, Türchen 4): Bei Aufgaben, deren Ergebnis sich überprüfen lässt, etwa in Mathematik oder beim Programmieren, bekommt das Modell eine Belohnung, wenn seine Endantwort richtig ist. Dabei kann es lernen, Zwischenergebnisse zu prüfen und bei einem Fehler einen anderen Lösungsweg zu versuchen (DeepSeek-AI, 2025).</p>
+<p>Viele Chatbots bieten dafür einen <b>Denkmodus</b> an, einen Schalter, mit dem das Modell vor der Antwort länger nachdenkt (zum Beispiel „Nachdenken“ oder „Think Deeper“). Wie viele Tokens ein Modell dafür verwenden darf, nennt man <b>Denkbudget</b>. Für einfache Fragen wie „Was ist die Hauptstadt von Japan?“ reicht der normale Modus. Bei Rechen-, Logik- und Planungsaufgaben lohnt sich der Denkmodus eher.</p>
+<h3>Wo liegen die Grenzen?</h3>
+<p>Mehr Nachdenken kostet Zeit und Rechenleistung. Auch Reasoning-Modelle können sich irren, und ein Lösungsweg kann überzeugend aussehen und trotzdem einen Fehler enthalten. Studien zeigen außerdem, dass die aufgeschriebene Gedankenkette nicht immer der tatsächliche Grund für die Antwort eines Modells ist (Turpin et al., 2023). Ob ein Ergebnis stimmt, lässt sich an ausführlichen Zwischenschritten allein nicht erkennen. Rechne wichtige Schritte deshalb selbst nach.</p>`,
   aufgabe: `
 <ol>
-<li>Löse <b>zuerst selbst</b>: Wenn 5 Maschinen 5 Minuten brauchen, um 5 Teile herzustellen, wie lange brauchen 100 Maschinen für 100 Teile?</li>
-<li>Gib das Rätsel Copilot zweimal: einmal so, und einmal mit dem Zusatz <code>Denke Schritt für Schritt und prüfe deine Antwort.</code></li>
-<li>Vergleiche: Gab es einen Unterschied? Schreib in einem Satz, warum Zwischenschritte helfen.</li>
-</ol>` },
+<li><b>Löse zuerst selbst:</b> Wenn 5 Maschinen 5 Minuten brauchen, um 5 Teile herzustellen, wie lange brauchen 100 Maschinen für 100 Teile?</li>
+<li><b>Mit Copilot:</b> Gib das Rätsel Copilot ein und bitte danach: <code>Denke Schritt für Schritt und prüfe deine Antwort.</code> Vergleiche die Zwischenschritte mit deinem eigenen Lösungsweg.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>DeepSeek-AI. (2025). <cite>DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2501.12948" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2501.12948</a></p>
+<p>Kahneman, D. (2012). <cite>Schnelles Denken, langsames Denken</cite>. Siedler.</p>
+<p>Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., &amp; Iwasawa, Y. (2022). <cite>Large language models are zero-shot reasoners</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2205.11916" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2205.11916</a></p>
+<p>Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). <cite>Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2305.04388" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2305.04388</a></p>
+<p>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., &amp; Zhou, D. (2022). <cite>Chain-of-thought prompting elicits reasoning in large language models</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2201.11903" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2201.11903</a></p>` },
 // ---------------------------------------------------------- 6
 { nr: 6, phase: 0, spezial: "nikolaus", titel: "Nikolaus-Spezial: Lob und Rute",
   text: `
