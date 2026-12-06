@@ -716,24 +716,89 @@ window.TUERCHEN = [
 <p>Wien Geschichte Wiki. (o. D.-b). <cite>Weihnachtsbaum</cite>. Stadt Wien. <a href="https://www.geschichtewiki.wien.gv.at/Weihnachtsbaum" target="_blank" rel="noopener">https://www.geschichtewiki.wien.gv.at/Weihnachtsbaum</a></p>
 <p>Wirtschaftskammer Oberösterreich. (o. D.). <cite>Öffnungszeiten im Handel am 8. Dezember</cite>. <a href="https://www.wko.at/ooe/handel/oeffnungszeiten-im-handel-am-8-dezember" target="_blank" rel="noopener">https://www.wko.at/ooe/handel/oeffnungszeiten-im-handel-am-8-dezember</a></p>` },
 // ---------------------------------------------------------- 15
-{ nr: 15, phase: 2, titel: "Floskel-Alarm",
+{ nr: 15, phase: 2, spezial: "floskel", titel: "Floskel-Alarm: Kann man KI-Texte erkennen?",
   text: `
-<p>KI-Texte erkennt man oft an typischen <b>Floskeln</b>: Formulierungen, die gut klingen, aber kaum etwas aussagen. Zum Beispiel:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>„In der heutigen schnelllebigen Welt …“</li>
-<li>„Es ist wichtig zu beachten, dass …“</li>
-<li>„… spielt eine entscheidende Rolle.“</li>
-<li>„Tauche ein in die faszinierende Welt von …“</li>
-<li>„Zusammenfassend lässt sich sagen …“</li>
+<li>typische KI-Floskeln erkennen und erklären, was Studien über den Schreibstil von Sprachmodellen tatsächlich zeigen.</li>
+<li>begründen, warum weder Menschen noch KI-Detektoren zuverlässig erkennen, ob ein Text von einer KI stammt.</li>
+<li>einen Text mit einem gezielten Prompt und eigener Überarbeitung von Floskeln befreien, ohne dabei erfundene Details einzubauen, und deine KI-Nutzung korrekt offenlegen.</li>
 </ul>
-<p>Gute Texte sind <b>konkret</b>: Sie nennen Beispiele, Zahlen und eigene Erfahrungen. „Weihnachten ist ein wichtiges Fest“ sagt wenig. „Bei uns gibt es am 24. immer Würstel, weil das schnell geht und alle Zeit für die Bescherung haben“ sagt viel.</p>
-<p>Und noch etwas: Einen KI-Text als eigenen auszugeben ist <b>nicht in Ordnung</b>, wenn es nicht erlaubt ist. Wenn du KI nutzt, gib an, wofür.</p>`,
+<h3>Klassische KI-Floskeln</h3>
+<p>Eine <b>Floskel</b> ist eine Formulierung, die gut klingt, aber kaum Information enthält. Man könnte sie in fast jeden Text zu fast jedem Thema einsetzen. In KI-Texten fallen vor allem diese Muster auf:</p>
+<ul>
+<li><b>Leere Einstiege:</b> „In der heutigen schnelllebigen Welt …“, „Hast du dich jemals gefragt, …?“, „Seit jeher fasziniert …“</li>
+<li><b>Aufgeblähte Bedeutung:</b> „… spielt eine entscheidende Rolle“, „… ist von zentraler Bedeutung“, „… ist ein wichtiger Meilenstein“</li>
+<li><b>Werbesprache:</b> „Tauche ein in die faszinierende Welt von …“, „ein wahres Highlight“, „wo Tradition und Moderne verschmelzen“</li>
+<li><b>Absicherungsfloskeln:</b> „Es ist wichtig zu beachten, dass …“, „Es lässt sich nicht leugnen, dass …“</li>
+<li><b>Schablonen im Aufbau:</b> „nicht nur …, sondern auch …“, auffällig viele Dreierlisten, Absätze, die alle gleich lang sind, und ein Schluss mit „Zusammenfassend lässt sich sagen …“ oder „Insgesamt zeigt sich, dass …“</li>
+</ul>
+<p>Ein ehrlicher Hinweis: Solche Listen beruhen bisher vor allem auf Beobachtungen aus der Praxis. Systematisch untersucht wurde der Stil von Sprachmodellen fast nur an <b>englischen</b> Texten.</p>
+<h3>Was die Forschung zeigt</h3>
+<ul>
+<li><b>Lieblingswörter:</b> Ein Team untersuchte über 15 Millionen Zusammenfassungen medizinischer Fachartikel. Seit 2023 tauchen Wörter wie <i>delves</i> („geht der Sache auf den Grund“) oder <i>showcasing</i> („zeigt auf“) sprunghaft häufiger auf. Die Forschenden schätzen, dass 2024 mindestens 13,5&nbsp;% dieser Texte mit einem Sprachmodell bearbeitet wurden (Kobak et al., 2025). Ähnlich bei Gutachten für KI-Fachkonferenzen: Adjektive wie <i>commendable</i> („lobenswert“), <i>meticulous</i> („akribisch“) und <i>intricate</i> („vielschichtig“) wurden plötzlich viel häufiger (Liang et al., 2024).</li>
+<li><b>Grammatik:</b> Sprachmodelle schreiben deutlich häufiger im <b>Nominalstil</b> (viele Hauptwörter wie „die Verbesserung der Umsetzung“ statt „etwas besser machen“) und mit bestimmten Satzkonstruktionen als Menschen. Ihr Stil bleibt auch dann ähnlich, wenn sie anders schreiben sollen (Reinhart et al., 2025).</li>
+<li><b>Woher das kommt:</b> Vermutlich spielt das <b>Feedback-Training</b> eine Rolle. Dabei bewerten Menschen KI-Antworten, und das Modell lernt, Antworten zu bevorzugen, die gut ankommen. In Tests sprach vieles dafür, dass dabei bestimmte Wörter bevorzugt werden. Am Aufbau des Modells oder an den Trainingstexten lag es dagegen nicht (Juzek &amp; Ward, 2025).</li>
+</ul>
+<p><b>Wichtig:</b> Alle diese Studien messen <b>statistische Häufungen</b> in Millionen Texten. Sie sagen nichts darüber, ob ein <b>einzelner</b> Text von einer KI stammt. Die Forschenden betonen selbst, dass ihre Methoden nur für große Textmengen gedacht sind.</p>
+<h3>Warum man KI-Texte trotzdem nicht sicher erkennt</h3>
+<ul>
+<li><b>Lehrkräfte:</b> In zwei Experimenten mit fast 300 angehenden und erfahrenen Lehrkräften konnten diese von ChatGPT geschriebene Aufsätze nicht zuverlässig von Schüler*innen-Texten unterscheiden. Beide Gruppen waren sich ihrer Urteile dabei sicherer, als sie hätten sein dürfen (Fleckenstein et al., 2024).</li>
+<li><b>KI-Detektoren:</b> Ein Test von 14 Erkennungsprogrammen, darunter Turnitin, ergab: Keines war genau und zuverlässig. Schon leicht umformulierte KI-Texte rutschten meist durch (Weber-Wulff et al., 2023).</li>
+<li><b>Falscher Verdacht:</b> Sieben verbreitete Detektoren stuften im Schnitt 61&nbsp;% der Aufsätze von Nicht-Muttersprachler*innen fälschlich als KI-Text ein. Bei Aufsätzen von Muttersprachler*innen passierte das fast nie. Der Grund: Wer mit kleinerem Wortschatz schreibt, schreibt vorhersagbarer, und genau das werten die Programme als Hinweis auf KI (Liang et al., 2023).</li>
+<li><b>Floskeln sind auch menschlich:</b> Reden, Werbetexte und Bewerbungen waren schon vor ChatGPT voll davon. Umgekehrt lässt sich eine KI leicht anweisen, keine Floskeln zu verwenden. Ein Text ohne Floskeln beweist also nicht, dass ein Mensch ihn geschrieben hat.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="floskel-konkret.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Floskel – klingt gut, sagt wenig“. Eine Sprechblase: „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Darunter die Fragen „Wer? Was? Wann? Wie?“ und der Hinweis „Austauschbar für fast jedes Thema.“ Mitte: „Konkret – Beispiel statt Behauptung“. Eine Sprechblase: „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an.“ Darunter „Erfahrung, Ort, Zeit“ und der Hinweis „Aber: Konkret heißt nicht automatisch wahr.“ Rechts: „Geprüft und offengelegt“. Drei Karten mit Häkchen: „Fakten in Quellen geprüft“, „Eigene Beispiele ergänzt“, „KI-Nutzung angegeben“. Darunter: „Die Verantwortung bleibt bei dir.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Konkret schreiben, aber ehrlich</h3>
+<p>Das Gegenmittel zur Floskel ist <b>Konkretheit</b>: Beispiele, Orte, Zeitpunkte, eigene Erfahrungen. „Der Advent ist eine besondere Zeit“ sagt wenig. „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an“ sagt viel.</p>
+<p>Aber Vorsicht: Bittest du eine KI um „mehr Konkretes“, erfindet sie oft genau das: Zahlen, Studien, Zitate (Türchen 7 und 14). Ein erfundenes Detail ist schlimmer als eine Floskel, denn es wirkt glaubwürdig und ist trotzdem falsch.</p>
+<p>Ob konkrete Formulierungen uns sogar eher glauben lassen, ist übrigens umstritten. Ein Experiment fand, dass dieselbe Aussage konkret formuliert öfter für wahr gehalten wird (Hansen &amp; Wänke, 2010). Eine sorgfältig geplante <b>Replikation</b> (Wiederholungsstudie) fand den Effekt jedoch nur viel schwächer und kam zu einem anderen Gesamtbild (Henderson et al., 2019). Auch das gehört zum Faktencheck: Ein einzelnes Experiment ist noch kein gesichertes Wissen.</p>
+<h3>So entfernst du Floskeln: Schritt für Schritt</h3>
+<ol>
+<li><b>Selbst markieren:</b> Unterstreiche jeden Satz, der auch in einem Text über ein ganz anderes Thema stehen könnte.</li>
+<li><b>Mit Prompt überarbeiten lassen</b>, und zwar so, dass die KI keine Fakten erfinden darf:
+<p><code>Überarbeite den folgenden Text. Streiche Floskeln und Füllsätze, z. B. „In der heutigen Zeit“, „spielt eine entscheidende Rolle“, „Es ist wichtig zu beachten“ und „Zusammenfassend lässt sich sagen“. Schreib kurze, aktive Sätze mit Verben statt Hauptwortketten. Erfinde keine Zahlen, Studien, Zitate oder Beispiele. Wo ein konkretes Detail fehlt, schreib [BEISPIEL ERGÄNZEN]. Liste danach in einer Tabelle jede Änderung auf: vorher – nachher – Grund. Text: …</code></p></li>
+<li><b>Platzhalter selbst füllen:</b> mit eigenen Erfahrungen oder Fakten, die du in einer Quelle geprüft hast.</li>
+<li><b>Tabelle prüfen:</b> Hat die KI etwas gestrichen, das wichtig war? Hat sie trotzdem etwas erfunden?</li>
+<li><b>Offenlegen</b>, wofür du KI verwendet hast.</li>
+</ol>
+<h3>KI-Nutzung offenlegen</h3>
+<p>Für die <b>abschließende Arbeit</b> (früher VWA) an der AHS ist das sogar vorgeschrieben: Im Begleitprotokoll muss kenntlich gemacht werden, wenn KI-Anwendungen genutzt wurden (Prüfungsordnung AHS, 2024, § 9). Das Bildungsministerium empfiehlt anzugeben, in welchen Arbeitsphasen und Kapiteln KI eingesetzt wurde. Die Verantwortung für den Inhalt bleibt bei der verfassenden Person (Bundesministerium für Bildung, Wissenschaft und Forschung, 2023). Ein Vermerk kann so aussehen:</p>
+<p class="zitat">KI-Nutzung: Microsoft Copilot hat eine erste Fassung erstellt. Ich habe Floskeln gestrichen, eigene Beispiele ergänzt und alle Fakten in Quellen geprüft.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Eine Floskel-Liste ist kein KI-Detektor. Verdächtige niemanden, nur weil ein Text „nach KI klingt“. Dieses Urteil ist oft falsch und trifft besonders Menschen, die in einer Zweitsprache schreiben.</li>
+<li>Nicht jede feste Wendung ist schlecht. In Einleitungen oder höflichen Briefen haben sie ihren Platz.</li>
+<li>Ob und wie du KI verwenden darfst, legt deine Lehrkraft für jede Aufgabe fest. Frag im Zweifel nach.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Gib Copilot ein: <code>Schreib einen kurzen Text (100 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
-<li>Markiere alle Floskeln und allgemeinen Aussagen.</li>
-<li>Schreib den Text <b>selbst</b> neu: konkret, mit einem Beispiel aus deinem Leben, ohne Floskeln. Max. 80 Wörter.</li>
-</ol>` },
+<li>Gib Copilot ein: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
+<li>Markiere alle Floskeln und ordne sie den fünf Mustern oben zu.</li>
+<li>Lass den Text mit dem Prompt aus „So entfernst du Floskeln“ überarbeiten. Fülle die Platzhalter mit eigenen Beispielen. Prüfe die Änderungstabelle: Hat die KI trotzdem etwas erfunden?</li>
+<li>Schreib unter deinen Text einen KI-Nutzungsvermerk.</li>
+<li>Probiere unten den <b>Floskel-Detektor</b> aus.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Bundesministerium für Bildung, Wissenschaft und Forschung. (2023). <cite>Verwendung KI-basierter Tools bei abschließenden Arbeiten an AHS und BMHS</cite> [Handreichung]. <a href="https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf" target="_blank" rel="noopener">https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf</a></p>
+<p>Fleckenstein, J., Meyer, J., Jansen, T., Keller, S. D., Köller, O., &amp; Möller, J. (2024). Do teachers spot AI? Evaluating the detectability of AI-generated texts among student essays. <cite>Computers and Education: Artificial Intelligence, 6</cite>, Artikel 100209. <a href="https://doi.org/10.1016/j.caeai.2024.100209" target="_blank" rel="noopener">https://doi.org/10.1016/j.caeai.2024.100209</a></p>
+<p>Hansen, J., &amp; Wänke, M. (2010). Truth from language and truth from fit: The impact of linguistic concreteness and level of construal on subjective truth. <cite>Personality and Social Psychology Bulletin, 36</cite>(11), 1576–1588. <a href="https://doi.org/10.1177/0146167210386238" target="_blank" rel="noopener">https://doi.org/10.1177/0146167210386238</a></p>
+<p>Henderson, E. L., Vallée-Tourangeau, F., &amp; Simons, D. J. (2019). The effect of concrete wording on truth judgements: A preregistered replication and extension of Hansen &amp; Wänke (2010). <cite>Collabra: Psychology, 5</cite>(1), Artikel 19. <a href="https://doi.org/10.1525/collabra.192" target="_blank" rel="noopener">https://doi.org/10.1525/collabra.192</a></p>
+<p>Juzek, T. S., &amp; Ward, Z. B. (2025). Why does ChatGPT “delve” so much? Exploring the sources of lexical overrepresentation in large language models. In <cite>Proceedings of the 31st International Conference on Computational Linguistics</cite> (S. 6397–6411). Association for Computational Linguistics. <a href="https://aclanthology.org/2025.coling-main.426/" target="_blank" rel="noopener">https://aclanthology.org/2025.coling-main.426/</a></p>
+<p>Kobak, D., González-Márquez, R., Horvát, E.-Á., &amp; Lause, J. (2025). Delving into LLM-assisted writing in biomedical publications through excess vocabulary. <cite>Science Advances, 11</cite>(27), Artikel eadt3813. <a href="https://doi.org/10.1126/sciadv.adt3813" target="_blank" rel="noopener">https://doi.org/10.1126/sciadv.adt3813</a></p>
+<p>Liang, W., Izzo, Z., Zhang, Y., Lepp, H., Cao, H., Zhao, X., Chen, L., Ye, H., Liu, S., Huang, Z., McFarland, D. A., &amp; Zou, J. Y. (2024). Monitoring AI-modified content at scale: A case study on the impact of ChatGPT on AI conference peer reviews. In <cite>Proceedings of the 41st International Conference on Machine Learning</cite> (S. 29575–29620). PMLR. <a href="https://proceedings.mlr.press/v235/liang24b.html" target="_blank" rel="noopener">https://proceedings.mlr.press/v235/liang24b.html</a></p>
+<p>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <cite>Patterns, 4</cite>(7), Artikel 100779. <a href="https://doi.org/10.1016/j.patter.2023.100779" target="_blank" rel="noopener">https://doi.org/10.1016/j.patter.2023.100779</a></p>
+<p>Prüfungsordnung AHS, BGBl. II Nr. 174/2012 in der Fassung BGBl. II Nr. 297/2024, § 9. <a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40266120/NOR40266120.pdf" target="_blank" rel="noopener">https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40266120/NOR40266120.pdf</a></p>
+<p>Reinhart, A., Markey, B., Laudenbach, M., Pantusen, K., Yurko, R., Weinberg, G., &amp; Brown, D. W. (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. <cite>Proceedings of the National Academy of Sciences, 122</cite>(8), Artikel e2422455122. <a href="https://doi.org/10.1073/pnas.2422455122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422455122</a></p>
+<p>Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., &amp; Waddington, L. (2023). Testing of detection tools for AI-generated text. <cite>International Journal for Educational Integrity, 19</cite>, Artikel 26. <a href="https://doi.org/10.1007/s40979-023-00146-z" target="_blank" rel="noopener">https://doi.org/10.1007/s40979-023-00146-z</a></p>` },
 // ---------------------------------------------------------- 16
 { nr: 16, phase: 3, titel: "Der sokratische Tutor",
   text: `

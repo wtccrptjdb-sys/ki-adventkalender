@@ -270,3 +270,9 @@ footer a{color:inherit}
 .falle .satz.fehler{background:#f7d9db;border-color:#d28b91;cursor:default;opacity:1}
 .falle .satz.gewaehlt.ok,.falle .satz.gewaehlt.fehler{border-color:#2b2622;box-shadow:none}
 .falle .erklaerung{font-size:.92em;margin:.25rem .2rem .6rem;color:#3b352f}
+.floskel .ki-antwort{max-width:620px;margin:.6rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem}
+.floskel .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.floskel .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.floskel .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
+.floskel .optionen{display:flex;flex-direction:column;gap:.5rem;max-width:640px;margin:.6rem auto}
+.floskel .knopf.option{text-align:left;font-weight:500;line-height:1.4;white-space:normal}

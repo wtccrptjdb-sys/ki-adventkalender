@@ -388,6 +388,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "raetsel") lebkuchenRaetsel($("#spezial"));
   if (t.spezial === "kepler") keplerFaktencheck($("#spezial"));
   if (t.spezial === "falle") fehlerRadar($("#spezial"));
+  if (t.spezial === "floskel") floskelDetektor($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -787,6 +788,102 @@ function fehlerRadar(box) {
       if (!ok) b.classList.add("falsch");
       box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : "✘ Nicht ganz."} ${f.e}</p>
         <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FRAGEN.length - 1 ? "Nächste Frage" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
+  }
+  zeige();
+}
+
+// ---------- Floskel-Detektor (Türchen 15): Floskel, Substanz oder Scheinkonkretheit?
+function floskelDetektor(box) {
+  const ART = { floskel: "💬 Floskel", konkret: "🎯 Konkret", schein: "🎭 Wirkt konkret, ist aber unbelegt" };
+  const SAETZE = [
+    { t: "In der heutigen schnelllebigen Welt ist der Advent wichtiger denn je.", u: "floskel",
+      e: "Ein leerer Einstieg. „Wichtiger denn je“ behauptet etwas, ohne zu sagen, warum oder für wen." },
+    { t: "Am 4. Dezember, dem Barbaratag, schneidet man Zweige vom Kirschbaum, damit sie zu Weihnachten blühen.", u: "konkret",
+      e: "Datum, Brauch und Zweck: alles in einer Quelle überprüfbar (Türchen 14)." },
+    { t: "Experten sind sich einig, dass gemeinsames Keksebacken den Zusammenhalt in der Familie stärkt.", u: "schein",
+      e: "Klingt nach Wissenschaft, nennt aber weder Fachleute noch Studie. „Experten sind sich einig“ ist eine typische Scheinquelle." },
+    { t: "Es ist wichtig zu beachten, dass Weihnachten für viele Menschen eine besondere Bedeutung hat.", u: "floskel",
+      e: "Eine Absicherungsfloskel. Streicht man „Es ist wichtig zu beachten, dass“, bleibt eine Aussage, die niemand bezweifelt." },
+    { t: "Laut einer Studie der Universität Wien essen 73 % der Jugendlichen lieber Lebkuchen als Vanillekipferl.", u: "schein",
+      e: "Diese Studie ist für dieses Beispiel erfunden. Genau solche Details erzeugt eine KI, wenn man sie um „mehr Konkretes“ bittet: Universität, Prozentzahl, alles wirkt echt." },
+    { t: "Bei uns zündet am ersten Adventsonntag immer die jüngste Person in der Familie die erste Kerze an.", u: "konkret",
+      e: "Eine eigene Erfahrung mit Zeitpunkt und Handlung. Sie lässt sich nicht in einer Quelle prüfen, muss sie aber auch nicht: Du bist die Quelle." },
+    { t: "Tauche ein in die zauberhafte Welt der Adventmärkte, wo Tradition und Moderne verschmelzen.", u: "floskel",
+      e: "Werbesprache. Welche Tradition? Was ist modern? Der Satz passt auf jeden Markt der Welt." },
+    { t: "„Stille Nacht! Heilige Nacht!“ wurde am 24. Dezember 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen.", u: "konkret",
+      e: "Datum und Ort, in Quellen belegt (Türchen 14)." }
+  ];
+  const WERKSTATT = [
+    { o: "Der Adventmarkt spielt eine entscheidende Rolle für das Miteinander in unserer Stadt.",
+      v: ["Der Adventmarkt ist für das städtische Miteinander von zentraler Bedeutung.",
+          "Am Adventmarkt treffe ich jedes Jahr beim Punschstand Leute aus meiner alten Volksschulklasse.",
+          "Laut einer aktuellen Umfrage treffen sich 78 % der Linzer*innen mindestens einmal pro Advent am Christkindlmarkt."], r: 1,
+      e: ["Nur anders formuliert: „von zentraler Bedeutung“ ist dieselbe Floskel wie „entscheidende Rolle“.",
+          "Konkret, ehrlich und aus eigener Erfahrung. Es zeigt das „Miteinander“, statt es zu behaupten.",
+          "Sehr konkret, aber woher stammt die Umfrage? Ohne Quelle ist das ein erfundenes Detail, das schlimmste Ergebnis."] },
+    { o: "Zusammenfassend lässt sich sagen, dass Lebkuchen ein vielschichtiges Gebäck mit einer reichen Geschichte ist.",
+      v: ["Lebkuchen enthält Honig und Gewürze wie Zimt, Nelken und Anis. Deshalb schmeckt er nach Weihnachten.",
+          "Insgesamt zeigt sich, dass Lebkuchen ein facettenreiches Gebäck mit einer langen Tradition ist.",
+          "Lebkuchen wurde 1412 vom Linzer Bäckermeister Konrad Süß erfunden, wie alte Urkunden eindeutig beweisen."], r: 0,
+      e: ["Konkrete Zutaten statt „vielschichtig“. Das lässt sich in jedem Rezept nachprüfen.",
+          "Nur die Floskeln ausgetauscht: „Insgesamt zeigt sich“ und „facettenreich“ sagen genauso wenig.",
+          "Klingt präzise, aber Name, Jahr und die „Urkunden“ sind für diese Übung erfunden. Genau so sehen erfundene KI-Details aus: Ohne Quelle nicht verwenden."] },
+    { o: "Es ist wichtig zu beachten, dass das Friedenslicht eine wichtige Bedeutung für viele Menschen hat.",
+      v: ["Das Friedenslicht ist für viele Menschen ein bedeutungsvolles Symbol der Hoffnung.",
+          "Das Friedenslicht wird jedes Jahr von über zwei Millionen Menschen abgeholt.",
+          "Seit 1986 bringt der ORF das Friedenslicht aus Betlehem nach Österreich. Die Idee entstand in Linz."], r: 2,
+      e: ["Weiterhin allgemein: „bedeutungsvolles Symbol der Hoffnung“ könnte über jede Kerze gesagt werden.",
+          "Eine genaue Zahl, aber ohne Quelle. Wer hat das gezählt? Nicht prüfbar, also nicht verwenden.",
+          "Jahr, Herkunft und Ort, alles belegt (Türchen 14). Die Floskel ist durch Information ersetzt."] }
+  ];
+  let runde = 1, nr = 0, richtig = 0;
+  function rahmen(titel, inhalt) {
+    box.innerHTML = `<div class="spiel werkstatt floskel"><h3>🔎 Floskel-Detektor · ${titel}</h3>${inhalt}</div>`;
+  }
+  function zeige() {
+    if (runde === 1 && nr >= SAETZE.length) {
+      rahmen("Auswertung Runde 1", `<p class="ergebnis">Du hast <b>${richtig} von ${SAETZE.length}</b> Sätzen richtig eingeordnet.</p>
+        <p>Am gefährlichsten sind nicht die Floskeln, sondern Sätze, die nur konkret <i>wirken</i>. Sie fallen kaum auf und machen einen Text falsch.</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>Weiter zu Runde 2</button></div>`);
+      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    if (runde === 2 && nr >= WERKSTATT.length) {
+      rahmen("Auswertung Runde 2", `<p class="ergebnis">Du hast <b>${richtig} von ${WERKSTATT.length}</b> Mal die beste Überarbeitung gewählt.</p>
+        <p>Eine gute Überarbeitung ersetzt die Floskel durch geprüfte Information oder eigene Erfahrung. Floskeln nur auszutauschen bringt nichts, und erfundene Details sind schlimmer als jede Floskel.</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-neu>Noch einmal von vorne</button></div>`);
+      box.querySelector("[data-neu]").addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    if (runde === 1) {
+      const s = SAETZE[nr];
+      rahmen(`Runde 1 · Satz ${nr + 1} von ${SAETZE.length}`, `<p>Floskel, konkret oder nur scheinbar konkret? (Die Sätze wurden für diese Übung geschrieben.)</p>
+        <div class="ki-antwort">„${s.t}“</div>
+        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+        <div class="auswertung" aria-live="polite"></div>`);
+      box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.u === s.u; if (ok) richtig++;
+        box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === s.u) x.classList.add("loesung"); });
+        if (!ok) b.classList.add("falsch");
+        box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[s.u]}</b>.`} ${s.e}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < SAETZE.length - 1 ? "Nächster Satz" : "Auswertung"}</button></div>`;
+        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+      }));
+      return;
+    }
+    const w = WERKSTATT[nr];
+    rahmen(`Runde 2: Überarbeitungs-Werkstatt · ${nr + 1} von ${WERKSTATT.length}`, `<p>Welche Überarbeitung ersetzt die Floskel am besten?</p>
+      <div class="ki-antwort"><b>Original:</b> „${w.o}“</div>
+      <div class="optionen">${w.v.map((v, i) => `<button class="knopf zweit option" data-o="${i}">${v}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
+      const i = +b.dataset.o, ok = i === w.r; if (ok) richtig++;
+      box.querySelectorAll("[data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === w.r) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : "✘ Nicht ganz."} ${w.e[i]}${ok ? "" : ` <b>Besser:</b> ${w.e[w.r]}`}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < WERKSTATT.length - 1 ? "Nächste Aufgabe" : "Auswertung"}</button></div>`;
       box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
     }));
   }
