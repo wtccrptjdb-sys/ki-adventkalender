@@ -1028,11 +1028,11 @@ function feedbackCheck(box) {
   const TEXT = "Ein späterer Schulbeginn hätte viele Vorteile. Jugendliche sind in der Früh oft müde, weil sich ihr Schlafrhythmus in der Pubertät nach hinten verschiebt. Wenn man müde ist, kann man sich schlechter konzentrieren. Außerdem ist es im Winter um 7 Uhr noch dunkel. Deshalb sollte die Schule um 9 Uhr beginnen. Viele Schüler würden das sicher gut finden.";
   const FB = [
     { a: "Dein Argument zum Schlafrhythmus ist begründet („weil sich ihr Schlafrhythmus in der Pubertät nach hinten verschiebt“). Es fehlt aber ein Beleg: Woher weißt du das, und welche Quelle könntest du nennen?", u: "hilfreich",
-      e: "Stärke mit Zitat, konkrete Lücke, Frage statt Lösung. Feed-back und Feed-forward in einem." },
+      e: "Nennt eine Stärke mit Zitat, zeigt, was fehlt, und stellt eine Frage, statt die Lösung zu geben." },
     { a: "Hier ist eine verbesserte Fassung: „Ein späterer Unterrichtsbeginn brächte zahlreiche Vorteile mit sich. Chronobiologische Erkenntnisse zeigen …“", u: "umgeschrieben",
       e: "Das ist ein fremder Text, kein Feedback. Du erfährst nicht, was an deinem Absatz schwach war." },
     { a: "Super Text! Du bist echt eine talentierte Schreiberin. Weiter so! 🌟", u: "pauschal",
-      e: "Lob der Person ohne Information. Diese Feedbackebene wirkt am schwächsten auf das Lernen." },
+      e: "Lob für die Person, aber keine Information über den Text. Das hilft beim Lernen am wenigsten." },
     { a: "Rechtschreibfehler: „in der Früh“ ist falsch. Richtig wäre „in der Frühe“ oder „am Morgen“.", u: "falsch",
       e: "„In der Früh“ ist korrektes österreichisches Deutsch. Die KI „korrigiert“ hier etwas Richtiges. Nicht übernehmen!" },
     { a: "Der Satz „Außerdem ist es im Winter um 7 Uhr noch dunkel“ steht ohne Verbindung da. Was folgt daraus für das Lernen? Überleg, ob du ihn mit deinem Müdigkeitsargument verknüpfst oder streichst.", u: "hilfreich",
@@ -1040,9 +1040,9 @@ function feedbackCheck(box) {
     { a: "Achte noch mehr auf deine Argumentation und deinen Ausdruck.", u: "pauschal",
       e: "Keine Stelle, kein Kriterium, kein nächster Schritt. Damit kannst du nichts überarbeiten." },
     { a: "Ersetze deinen letzten Satz durch: „Ein späterer Schulbeginn würde somit Konzentration und Gesundheit fördern.“", u: "umgeschrieben",
-      e: "Klingt nach Hinweis, liefert aber die fertige Formulierung. Umschreiben durch die Hintertür." },
+      e: "Klingt wie ein Hinweis, gibt dir aber den fertigen Satz. Das ist heimliches Umschreiben." },
     { a: "Deine Argumentation ist lückenlos. Gegenargumente musst du hier nicht berücksichtigen, weil die Vorteile klar überwiegen.", u: "falsch",
-      e: "Gefällig und falsch: Eine Erörterung braucht Gegenargumente, etwa längerer Unterricht am Nachmittag oder die Arbeitszeiten der Eltern." },
+      e: "Schmeichelnd und falsch: Eine Erörterung braucht Gegenargumente, zum Beispiel längerer Unterricht am Nachmittag oder die Arbeitszeiten der Eltern." },
     { a: "„Viele Schüler würden das sicher gut finden“ ist eine Vermutung, kein Argument. In einer Erörterung zählt, ob etwas begründet ist, nicht ob es beliebt ist. Wie könntest du deinen Absatz stattdessen abschließen?", u: "hilfreich",
       e: "Benennt das Problem mit Zitat und Kriterium und fragt nach deinem nächsten Schritt." }
   ];
@@ -1060,7 +1060,7 @@ function feedbackCheck(box) {
           ["Weitere Ereignisse aus dem Sommer 1914 ergänzen, damit die Darstellung ausführlicher wird", false]],
       e: "Das Attentat bleibt wichtig, aber als Anlass. Ursachen sind etwa Bündnissysteme, Wettrüsten oder Nationalismus. Mehr Ereignisse machen den Text nur länger, nicht genauer." },
     { fach: "Geografie", text: "„Im Juli hat Linz rund 20 °C, im Jänner rund 0 °C. Der meiste Niederschlag fällt im Sommer.“",
-      fb: "Du beschreibst die Werte korrekt, kommst aber nicht zur Erklärung und Einordnung.",
+      fb: "Du beschreibst die Werte richtig, erklärst aber nicht, was sie bedeuten.",
       o: [["Weitere Monatswerte aus dem Diagramm abschreiben, damit die Beschreibung genauer wird", false],
           ["Die KI fragen, welches Klima Linz hat, und ihre Antwort als Schlussfolgerung einfügen", false],
           ["Aus dem Temperatur- und Niederschlagsverlauf selbst ableiten und begründen, welches Klima vorliegt", true]],
@@ -1105,7 +1105,7 @@ function feedbackCheck(box) {
     }
     if (nr >= SCHRITT.length) {
       rahmen("Nächster Schritt · Auswertung", `<p class="ergebnis">Du hast <b>${r2} von ${SCHRITT.length}</b> Mal den besten nächsten Schritt gewählt.</p>
-        <div class="erklaerbox"><h4>Feed-forward heißt: Du machst den Schritt</h4>
+        <div class="erklaerbox"><h4>Der nächste Schritt gehört dir</h4>
         <p>Der beste nächste Schritt hat zwei Merkmale: Er setzt <b>genau</b> beim Feedback an, und <b>du</b> erledigst ihn selbst. Wer das Feedback an die KI zurückgibt („Dann korrigier es halt“), ist wieder beim Umschreiben. Und wer einfach mehr schreibt, beantwortet das Feedback nicht.</p>
         <p class="fazit">Erst wenn du selbst überarbeitest, wird aus Feedback Lernen.</p></div>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zum Feedback-Check</button><button class="knopf" data-neu>Nächster Schritt neu starten</button></div>`);
