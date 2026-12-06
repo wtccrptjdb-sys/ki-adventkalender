@@ -343,7 +343,8 @@ function oeffne(nr, ausloeser) {
     ${t.text}
     ${t.aufgabe ? `<h3>Deine Aufgabe</h3><div class="aufgabe">${t.aufgabe}</div>` : ""}
     <div id="spezial"></div>
-    ${quiz}`;
+    ${quiz}
+    ${t.quellen ? `<section class="tuer-quellen">${t.quellen}</section>` : ""}`;
   if (t.spezial === "nikolaus") nikolausSpiel($("#spezial"));
   if (t.spezial === "escape") escapeRoom($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);

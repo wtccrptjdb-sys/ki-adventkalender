@@ -14,17 +14,38 @@ window.TUERCHEN = [
 // ---------------------------------------------------------- 1
 { nr: 1, phase: 1, titel: "Was ist KI eigentlich?",
   text: `
-<p><b>Künstliche Intelligenz (KI)</b> ist ein Sammelbegriff für Computerverfahren, die zum Beispiel Sprache verarbeiten, Bilder erkennen oder Züge in einem Spiel auswählen. Solche Aufgaben erfordern bei Menschen Fähigkeiten wie Lernen oder Schlussfolgern (aus vorhandenen Informationen etwas Neues ableiten).</p>
-<p>Bei einer einfachen Glatteiswarnung legen Menschen die Regel direkt fest: „Wenn die Temperatur unter 0 °C fällt, zeige eine Warnung.“ Ein gewöhnlicher Taschenrechner arbeitet ebenfalls nach festgelegten Rechenregeln. In der KI gibt es auch <b>regelbasierte Verfahren</b> (Verfahren, die aus mehreren festgelegten Regeln Schlüsse ziehen). Ein Beispiel ist ein Computerprogramm, das anhand von Regeln zu Licht, Wasser und sichtbaren Schäden mögliche Ursachen für eine kranke Pflanze vorschlägt.</p>
-<p><b>Maschinelles Lernen</b> (ein Verfahren, bei dem ein Computer aus Beispielen Muster lernt) ist ein Teilgebiet der KI. Ein Beispiel ist ein <b>Spamfilter</b> (ein Programm, das unerwünschte E-Mails erkennt). Beim <b>Training</b> (der Lernphase) erhält das Programm E-Mails, die zuvor als „Spam“ (unerwünschte Nachricht) oder „kein Spam“ gekennzeichnet wurden. Dabei passt das Programm ein <b>Modell</b> (eine vereinfachte Beschreibung von Zusammenhängen) so an, dass es die Beispiele möglichst gut einordnet. Es kann dabei etwa erfassen, welche Wörter und auffälligen Links (Verweise auf Webseiten) häufig gemeinsam in unerwünschten Nachrichten vorkommen.</p>
-<p>Bei einer neuen E-Mail nutzt der Filter die gelernten Zusammenhänge und schätzt ein, ob sie unerwünscht ist. Dabei kann er sich irren, etwa wenn eine erwünschte Nachricht ähnliche Merkmale hat. Wie gut er arbeitet, lässt sich an E-Mails prüfen, die beim Training noch nicht verwendet wurden.</p>
-<p>Maschinelles Lernen steckt zum Beispiel in der Gesichtserkennung beim Entsperren eines Handys, in Videoempfehlungen, in Übersetzungsprogrammen und in Chatbots (Programmen, mit denen man sich schriftlich unterhalten kann) wie Copilot. Viele heutige KI-Anwendungen sind <b>spezialisiert</b> (auf bestimmte Aufgaben ausgerichtet). Ein Spamfilter kann etwa E-Mails einordnen, aber keine gesprochenen Sätze übersetzen. Wenn ein Chatbot über Gefühle schreibt, ist seine Wortwahl allein kein Hinweis darauf, dass er diese Gefühle erlebt oder ein Bewusstsein (ein eigenes Erleben) hat.</p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, womit sich künstliche Intelligenz als Fachgebiet beschäftigt.</li>
+<li>zwischen fest vorgegebenen Regeln und aus Beispielen gelernten Mustern unterscheiden.</li>
+<li>erklären, warum ein richtiges Ergebnis allein kein Zeichen für menschliches Verstehen ist.</li>
+</ul>
+<h3>Was ist künstliche Intelligenz?</h3>
+<p><b>Künstliche Intelligenz (KI)</b> ist ein Fachgebiet der Informatik (der Wissenschaft davon, wie Computer Informationen verarbeiten). Es beschäftigt sich mit Programmen, die zum Beispiel Bilder erkennen, Texte erzeugen oder Vorhersagen treffen. Manche KI-Programme ziehen aus mehreren vorgegebenen Regeln Schlüsse (leiten daraus neue Informationen ab). Andere lernen aus Beispielen. Das nennt man <b>maschinelles Lernen</b> (OECD, 2024).</p>
+<p>Bei einer einfachen Glatteiswarnung legen Menschen die Regel selbst fest. Das Programm soll zum Beispiel warnen, wenn die Straße nass ist und ihre Temperatur unter 0 °C fällt.</p>
+<p>Ein <b>Spamfilter</b> (Programm zum Erkennen unerwünschter E-Mails) kann aus Beispielen lernen. Beim <b>Training</b> (in der Lernphase) erhält das Programm Nachrichten, die bereits als „Spam“ (unerwünscht) oder „kein Spam“ markiert sind. Daraus entsteht ein <b>Modell</b> (eine vereinfachte Beschreibung gelernter Zusammenhänge). Es erfasst zum Beispiel, welche Wörter in unerwünschten Nachrichten häufiger vorkommen (Google, 2025).</p>
+<figure class="tuer-illustration">
+<img src="spamfilter.webp" width="2048" height="683" alt="Links lernt der Spamfilter aus E-Mails mit den Markierungen Spam und Kein Spam. Rechts ordnet er eine neue E-Mail ein. Ein Fragezeichen zeigt, dass die Zuordnung unsicher sein kann.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p>Bei einer neuen Nachricht nutzt der Filter die gelernten Muster. Dabei kann er sich irren und etwa eine erwartete Nachricht aussortieren. Eine richtige Einordnung zeigt, dass das Modell bei dieser Nachricht funktioniert hat. Ob jemand den Inhalt einer Nachricht im menschlichen Sinn versteht, lässt sich an der Einordnung allein nicht erkennen.</p>
+<h3>KI in der Praxis</h3>
+<ol>
+<li><a href="https://www.youtube.com/watch?v=x7HQFL2UnFE" target="_blank" rel="noopener">KI in selbstfahrenden Autos</a></li>
+<li><a href="https://www.youtube.com/watch?v=aLJK6XCmg3U" target="_blank" rel="noopener">Smart Homes (Wohnungen mit vernetzten Geräten)</a></li>
+<li><a href="https://www.youtube.com/watch?v=lF0pKp9wZu4" target="_blank" rel="noopener">KI im Gesundheitswesen</a></li>
+</ol>`,
   aufgabe: `
 <ol>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>` },
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Google. (2025, 25. August). <cite>Supervised learning</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised" target="_blank" rel="noopener">https://developers.google.com/machine-learning/intro-to-ml/supervised</a></p>
+<p>OECD. (2024). <cite>Explanatory memorandum on the updated OECD definition of an AI system</cite> (OECD Artificial Intelligence Papers No. 8). OECD Publishing. <a href="https://doi.org/10.1787/623da898-en" target="_blank" rel="noopener">https://doi.org/10.1787/623da898-en</a></p>` },
 // ---------------------------------------------------------- 2
 { nr: 2, phase: 1, titel: "Trainingsdaten: Woher weiß die KI das?",
   text: `
