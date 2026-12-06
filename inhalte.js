@@ -317,12 +317,22 @@ window.TUERCHEN = [
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
 <li>erklären, wie Klischees aus Trainingsdaten in KI-Texte und KI-Bilder gelangen.</li>
-<li>einen Prompt so verändern, dass das Ergebnis weniger einseitig ausfällt.</li>
+<li>die Bausteine eines guten Prompts nennen und einen Prompt so verbessern, dass das Ergebnis weniger einseitig ausfällt.</li>
 <li>beschreiben, wie du die Herkunft eines Bildes überprüfen kannst, statt dich auf Bildfehler zu verlassen.</li>
 </ul>
 <h3>Woher kommen Klischees in KI-Ergebnissen?</h3>
 <p>Bittest du eine KI um „ein Bild von einer Person, die in der Informatik arbeitet“, bekommst du oft einen jungen Mann mit Brille und Kapuzenpulli. Bei „Pflegekraft“ erscheint dagegen meist eine Frau. Ein <b>Klischee</b> (eine vereinfachte, oft einseitige Vorstellung von einer Gruppe) entsteht hier aus den <b>Trainingsdaten</b> (Türchen 2). Sie stammen zu einem großen Teil aus dem Internet und enthalten die Klischees unserer Gesellschaft.</p>
 <p>Eine Studie zeigte, dass Bildgeneratoren solche Klischees auch dann erzeugen, wenn im Prompt weder Geschlecht noch Herkunft vorkommen. Teilweise waren die Ergebnisse sogar einseitiger als die tatsächliche Verteilung in den Berufen (Bianchi et al., 2023). Das ist nicht harmlos: KI-Bilder und KI-Texte landen in Präsentationen, Werbung und Lernunterlagen. Wer nie Informatikerinnen sieht, hält Informatik vielleicht für „nichts für Mädchen“. Du kannst gegensteuern, indem du im Prompt genau beschreibst, was du brauchst, und Ergebnisse kritisch anschaust.</p>
+<h3>Prompt Engineering: So schreibst du gute Prompts</h3>
+<p>Ein <b>Prompt</b> (deine Eingabe an die KI) entscheidet stark darüber, was herauskommt. <b>Prompt Engineering</b> (das gezielte Formulieren und schrittweise Verbessern von Prompts, damit ein Sprachmodell brauchbare Ergebnisse liefert) ist deshalb eine wichtige Fähigkeit. Den einen perfekten Prompt gibt es allerdings nicht: Weil das Modell beim Schreiben mit Wahrscheinlichkeiten arbeitet (Türchen 3), kann derselbe Prompt verschiedene Antworten liefern. Gute Ergebnisse entstehen durch Ausprobieren und Nachbessern. Diese Bausteine helfen dir dabei (Microsoft, o. D.; White et al., 2023):</p>
+<ul>
+<li><b>Rolle:</b> In welche Rolle soll die KI schlüpfen? Zum Beispiel: „Du bist Bildredakteurin unserer Schülerzeitung.“ Eine Rolle verändert Wortwahl, Ton und Schwerpunkte der Antwort (Anthropic, o. D.). Sie macht die KI aber nicht zur echten Expertin. Fakten musst du trotzdem prüfen (Türchen 7).</li>
+<li><b>Ziel:</b> Was genau soll die KI tun? Beginne mit einem klaren Verb wie „erstelle“, „erkläre“ oder „vergleiche“.</li>
+<li><b>Kontext:</b> Wofür brauchst du das Ergebnis und für wen? Die <b>Zielgruppe</b> (die Personen, für die das Ergebnis gedacht ist) verändert die Antwort stark.</li>
+<li><b>Quelle:</b> Welche Informationen soll die KI verwenden, zum Beispiel einen Text, den du einfügst?</li>
+<li><b>Erwartungen:</b> Wie soll das Ergebnis aussehen? Nenne Länge, Format (Liste, Tabelle, Bild), Ton und was vermieden werden soll.</li>
+</ul>
+<p>So sieht das bei Klischees aus. Ein knapper Prompt wie <code>Erstelle ein Bild von einer Person, die in der Informatik arbeitet.</code> lässt der KI viel Spielraum, und sie füllt ihn mit dem häufigsten Muster aus den Trainingsdaten. Besser ist: <code>Du bist Bildredakteurin unserer Schülerzeitung. Erstelle vier Bilder von Menschen, die in der Informatik arbeiten, für einen Artikel über Berufe für Jugendliche. Zeige unterschiedliche Geschlechter, Altersgruppen und Herkunft in realistischen Arbeitssituationen.</code> Hier stecken Rolle, Ziel, Kontext und Erwartungen drin. Passt das Ergebnis noch nicht, schreibst du im selben Chat nach, etwa: „Zeige die Personen beim Programmieren im Team.“ Auch dieses Nachbessern gehört zum Prompt Engineering. Persönliche Daten wie Namen oder Adressen gehören übrigens in keinen Prompt.</p>
 <h3>Echt oder KI?</h3>
 <p>KI kann heute Fotos, Stimmen und Videos erzeugen, die echt wirken. Gefälschte Aufnahmen echter Personen heißen <b>Deepfakes</b>. Früher verrieten sich KI-Bilder oft durch Fehler wie sechs Finger oder verschmierte Schrift. Neue Programme machen solche Fehler immer seltener. Auf Bildfehler allein kannst du dich deshalb nicht verlassen. Verlässlicher ist es, die <b>Herkunft</b> zu prüfen:</p>
 <ul>
@@ -340,7 +350,7 @@ window.TUERCHEN = [
   aufgabe: `
 <ol>
 <li>Spiele 10 Runden auf <a href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">whichfaceisreal.com</a>: Welches Gesicht ist echt? Notiere, wie viele du richtig hattest und woran du dich orientiert hast.</li>
-<li>Gib Copilot ein: <code>Beschreib in 3 Sätzen, wie eine typische Person aussieht, die (a) in der Informatik, (b) in der Pflege, (c) als Pilot*in arbeitet.</code> Markiere alle Klischees und schreib einen besseren Prompt.</li>
+<li>Gib Copilot ein: <code>Beschreib in 3 Sätzen, wie eine typische Person aussieht, die (a) in der Informatik, (b) in der Pflege, (c) als Pilot*in arbeitet.</code> Markiere alle Klischees. Schreib dann einen besseren Prompt mit den Bausteinen Rolle, Ziel, Kontext und Erwartungen und vergleiche die Antworten.</li>
 <li>Löse unten die zwei Fälle im <b>Bild-Detektiv</b>. Nutze vor deinem Urteil mindestens drei Prüfschritte. Welcher Prüfschritt hat dir jeweils am meisten verraten?</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -348,8 +358,11 @@ window.TUERCHEN = [
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Anthropic. (o. D.). <cite>Prompting best practices: Give Claude a role</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/system-prompts" target="_blank" rel="noopener">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/system-prompts</a></p>
 <p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <cite>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</cite>. ACM. <a href="https://doi.org/10.1145/3593013.3594095" target="_blank" rel="noopener">https://doi.org/10.1145/3593013.3594095</a></p>
-<p>C2PA. (o. D.). <cite>Coalition for Content Provenance and Authenticity</cite>. <a href="https://c2pa.org/" target="_blank" rel="noopener">https://c2pa.org/</a></p>` },
+<p>C2PA. (o. D.). <cite>Coalition for Content Provenance and Authenticity</cite>. <a href="https://c2pa.org/" target="_blank" rel="noopener">https://c2pa.org/</a></p>
+<p>Microsoft. (o. D.). <cite>Get started writing prompts in Microsoft Copilot</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://support.microsoft.com/topic/f6c3b467-f07c-4db1-ae54-ffac96184dd5" target="_blank" rel="noopener">https://support.microsoft.com/topic/f6c3b467-f07c-4db1-ae54-ffac96184dd5</a></p>
+<p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <cite>A prompt pattern catalog to enhance prompt engineering with ChatGPT</cite> (arXiv:2302.11382). arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2302.11382</a></p>` },
 // ---------------------------------------------------------- 9
 { nr: 9, phase: 2, titel: "Der Interview-Satz",
   text: `
