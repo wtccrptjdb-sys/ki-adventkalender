@@ -353,6 +353,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
+  if (t.spezial === "akinator") wichtelAkinator($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -558,6 +559,65 @@ function zuckerstangenFalle(box) {
     }, 260);
   });
   malen(START);
+}
+
+// ---------- Wichtel-Akinator (Türchen 9): entscheidungsrelevante Rückfragen
+function wichtelAkinator(box) {
+  const HOBBY = { zeichnen: "✏️ Zeichnen", gaming: "🎮 Gaming", sport: "⚽ Sport", musik: "🎧 Musik" };
+  const G = [
+    ["zeichnen", "lustig", "billig", "Radiergummis in Tierform"], ["zeichnen", "lustig", "teuer", "Comic-Buch zum Selberzeichnen"],
+    ["zeichnen", "praktisch", "billig", "Bleistift-Set"], ["zeichnen", "praktisch", "teuer", "Skizzenbuch mit Fineliner-Set"],
+    ["gaming", "lustig", "billig", "Pixel-Sticker"], ["gaming", "lustig", "teuer", "Mini-Arcade-Schlüsselanhänger"],
+    ["gaming", "praktisch", "billig", "Kabel-Organizer"], ["gaming", "praktisch", "teuer", "großes Mauspad"],
+    ["sport", "lustig", "billig", "Anti-Stress-Fußball"], ["sport", "lustig", "teuer", "Mini-Basketballkorb fürs Zimmer"],
+    ["sport", "praktisch", "billig", "Schweißbänder"], ["sport", "praktisch", "teuer", "Trinkflasche"],
+    ["musik", "lustig", "billig", "Plektren mit Motiven"], ["musik", "lustig", "teuer", "Spielzeug-Karaoke-Mikro"],
+    ["musik", "praktisch", "billig", "Kabel-Clip für Kopfhörer"], ["musik", "praktisch", "teuer", "Kopfhörer-Hülle"]
+  ].map(([hobby, art, preis, name]) => ({ hobby, art, preis, name }));
+  const FRAGEN = [
+    { id: "hobby", art: "stark", text: "Was macht die Person in ihrer Freizeit am liebsten?", antwort: z => HOBBY[z.hobby], passt: (g, z) => g.hobby === z.hobby },
+    { id: "art", art: "mittel", text: "Soll das Geschenk eher lustig oder eher praktisch sein?", antwort: z => z.art === "lustig" ? "Lustig." : "Praktisch.", passt: (g, z) => g.art === z.art },
+    { id: "preis", art: "mittel", text: "Soll es eher unter 5 € kosten oder darf es bis 10 € sein?", antwort: z => z.preis === "billig" ? "Unter 5 €." : "Bis 10 €.", passt: (g, z) => g.preis === z.preis },
+    { id: "w1", art: "schwach", text: "Freut sich die Person über Geschenke?", antwort: () => "Ja, sicher.", passt: () => true },
+    { id: "w2", art: "schwach", text: "Mag die Person die Weihnachtszeit?", antwort: () => "Ja.", passt: () => true },
+    { id: "w3", art: "schwach", text: "Soll das Geschenk eingepackt sein?", antwort: () => "Ja, bitte.", passt: () => true },
+    { id: "w4", art: "schwach", text: "Wie lange kennst du die Person schon?", antwort: () => "Seit September.", passt: () => true }
+  ];
+  const mische = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  let ziel, uebrig, gestellt, anzahl, verlauf;
+  function neu() {
+    ziel = G[Math.floor(Math.random() * G.length)]; uebrig = G.slice(); gestellt = new Set(); anzahl = 0; verlauf = [];
+    zeichne();
+  }
+  function angebot() {
+    const offen = FRAGEN.filter(f => !gestellt.has(f.id));
+    const gut = offen.filter(f => f.art !== "schwach"), schwach = offen.filter(f => f.art === "schwach");
+    return mische([...mische(gut).slice(0, 2), ...mische(schwach).slice(0, 1)]);
+  }
+  function zeichne(meldung = "") {
+    const fertig = uebrig.length === 1;
+    box.innerHTML = `<div class="spiel werkstatt akinator">
+      <h3>🎁 Der Wichtel-Akinator</h3>
+      <p>Du sollst für eine erfundene Wichtelperson ein Geschenk um höchstens 10 € finden. Wähle in jeder Runde die Rückfrage, die dir am meisten verrät.</p>
+      <div class="geschenke">${G.map(g => `<span class="geschenk${uebrig.includes(g) ? "" : " weg"}${fertig && uebrig[0] === g ? " treffer" : ""}">${HOBBY[g.hobby].split(" ")[0]} ${g.name}</span>`).join("")}</div>
+      <p class="spiel-status" aria-live="polite"><b>Noch ${uebrig.length} von ${G.length} Geschenken möglich</b> · ${anzahl} ${anzahl === 1 ? "Frage" : "Fragen"} gestellt${meldung ? "<br>" + meldung : ""}</p>
+      ${verlauf.length ? `<ol class="verlauf">${verlauf.map(v => `<li>${v}</li>`).join("")}</ol>` : ""}
+      ${fertig ? `<p class="ergebnis">🎉 Gefunden: <b>${uebrig[0].name}</b> mit ${anzahl} Fragen. ${anzahl <= 3 ? "Besser geht es nicht: Mit 3 entscheidungsrelevanten Fragen bleibt genau ein Geschenk übrig." : `Mit 3 gut gewählten Fragen wäre es auch gegangen. ${anzahl - 3 === 1 ? "Eine deiner Fragen hat" : `${anzahl - 3} deiner Fragen haben`} nichts ausgeschlossen.`}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-neu>Neue Wichtelperson</button></div>`
+      : `<p><b>Welche Frage stellst du?</b></p><div class="fragen">${angebot().map(f => `<button class="knopf zweit" data-f="${f.id}">${f.text}</button>`).join("")}</div>`}
+    </div>`;
+    box.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+      const f = FRAGEN.find(x => x.id === b.dataset.f), vorher = uebrig.length;
+      gestellt.add(f.id); anzahl++;
+      uebrig = uebrig.filter(g => f.passt(g, ziel));
+      const weg = vorher - uebrig.length;
+      verlauf.push(`<i>${f.text}</i> → ${f.antwort(ziel)}`);
+      zeichne(weg === 0 ? "❌ Diese Frage hat <b>keine</b> Möglichkeit ausgeschlossen. Die Antwort verändert den Vorschlag nicht."
+        : `✅ Diese Frage hat <b>${weg}</b> von ${vorher} Möglichkeiten ausgeschlossen. Sie ist entscheidungsrelevant.`);
+    }));
+    const n = box.querySelector("[data-neu]"); if (n) n.addEventListener("click", neu);
+  }
+  neu();
 }
 
 // ---------- Bild-Detektiv (Türchen 8): Herkunft eines Bildes prüfen

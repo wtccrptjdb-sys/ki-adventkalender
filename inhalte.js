@@ -365,20 +365,59 @@ window.TUERCHEN = [
 <p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <cite>A prompt pattern catalog to enhance prompt engineering with ChatGPT</cite> (arXiv:2302.11382). arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2302.11382</a></p>
 <p>Wirth, C. (2009). <cite>Christkindlmarkt 2009 nachts</cite> [Foto]. LinzWiki. Lizenz: CC BY-SA 3.0. Für den Bild-Detektiv bearbeitet (Schneefall hinzugefügt). <a href="https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg" target="_blank" rel="noopener">https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg</a></p>` },
 // ---------------------------------------------------------- 9
-{ nr: 9, phase: 2, titel: "Der Interview-Satz",
+{ nr: 9, phase: 2, spezial: "akinator", titel: "Der Interview-Satz: Warum Rückfragen bessere Antworten bringen",
   text: `
-<p>Ab heute geht es ums <b>Prompten</b>: Wie bekommst du von einer KI wirklich gute Antworten?</p>
-<p>Das häufigste Problem: Wir geben der KI zu wenig Informationen. Sie muss raten und liefert eine allgemeine 08/15-Antwort.</p>
-<p>Ein einfacher Trick dreht das um: Du lässt dich <b>zuerst von der KI interviewen</b>. Hänge an deinen Prompt diesen Satz an:</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, was eine mehrdeutige Anfrage ist und warum Sprachmodelle trotzdem selten nachfragen.</li>
+<li>eine KI mit dem Interview-Satz nachfragen lassen und gute von schwachen Rückfragen unterscheiden.</li>
+<li>entscheiden, welche Angaben über andere Personen du einer KI nicht geben darfst, auch mit Schulkonto.</li>
+</ul>
+<h3>Eine Anfrage, viele Bedeutungen</h3>
+<p>Stell dir vor, du schreibst: <code>Hilf mir mit einem Wichtelgeschenk.</code> Für wen? Was mag die Person? Wie viel darf es kosten? Die Anfrage lässt viele sinnvolle Antworten zu. Das nennt man <b>Mehrdeutigkeit</b> (eine Anfrage erlaubt mehrere sinnvolle Deutungen; englisch: <i>ambiguity</i>). Fehlen Angaben, die für eine gute Antwort nötig sind, spricht man von einer <b>unterbestimmten Anfrage</b>.</p>
+<p>Ein Sprachmodell muss sich trotzdem für eine Antwort entscheiden. Es erzeugt Token für Token eine wahrscheinliche Fortsetzung (Türchen 3). Ohne weitere Angaben entsteht deshalb meist eine Antwort, die zu möglichst vielen Menschen passt und damit zu niemandem genau: Socken, Schokolade, eine Duftkerze.</p>
+<h3>Warum fragt die KI nicht einfach nach?</h3>
+<p>Ein Mensch würde bei so einer Bitte nachfragen. Sprachmodelle tun das überraschend selten. Forschende der Universität Oxford zeigten, dass Sprachmodelle bei mehrdeutigen Fragen kaum nachfragen und stattdessen eine Antwort geben, die oft falsch ist (Kuhn et al., 2023). Eine Studie mit rund 12 000 Anfragen ergab außerdem, dass Sprachmodelle Mehrdeutigkeit schlecht erkennen. Zusätzliche Prompt-Techniken verbesserten das nur wenig (T. Zhang et al., 2024).</p>
+<p>Ein Grund liegt im Training. Beim Lernen aus menschlichem Feedback (Türchen 6) wird meist nur die einzelne nächste Antwort bewertet. Dabei kann eine Rückfrage weniger hilfreich wirken als eine direkte Antwort, auch wenn sie später zu einem besseren Ergebnis führen würde. Wird beim Bewerten auch der weitere Gesprächsverlauf berücksichtigt, lernen Modelle besser, wann sich eine Rückfrage lohnt und wann sie unnötig ist (M. J. Q. Zhang et al., 2025).</p>
+<h3>Der Interview-Satz: Lass die KI fragen</h3>
+<p>Du kannst die KI ausdrücklich zum Nachfragen auffordern. Hänge dazu diesen Satz an deinen Prompt:</p>
 <p class="zitat">„Bevor du antwortest, stell mir Fragen, bis du genug weißt, um mir wirklich gut zu helfen. Stell immer nur eine Frage auf einmal.“</p>
-<p>Jetzt fragt die KI nach, was sie wissen muss, und die Antwort passt viel besser zu dir. „Nur eine Frage auf einmal“ ist wichtig, sonst bekommst du eine lange Liste und antwortest schlampig.</p>
-<p><b>Achtung Datenschutz:</b> Verrate auch im Interview keine persönlichen Daten wie Adresse, Telefonnummer, Passwörter oder Namen anderer Personen.</p>`,
+<p>Die Rückfragen der KI heißen <b>Klärungsfragen</b> (Rückfragen, die eine Mehrdeutigkeit auflösen). Weil hier die KI fragt und du antwortest, spricht man von <b>umgekehrter Interaktion</b> (englisch: <i>Flipped Interaction</i>). White et al. (2023) beschreiben diese Technik als eigenes Muster für Prompts.</p>
+<p>„Eine Frage auf einmal“ hat einen fachlichen Grund: Jede deiner Antworten bleibt im <b>Kontextfenster</b> (Türchen 3) des Chats. Die nächste Frage kann deshalb auf deiner vorigen Antwort aufbauen. Stellt die KI alle Fragen auf einmal, fehlt ihr diese Möglichkeit. Öffnest du einen neuen Chat, beginnt das Kontextfenster wieder leer, außer die KI hat eine eigene Merkfunktion.</p>
+<h3>Woran erkennst du gute Rückfragen?</h3>
+<p>Nicht jede Rückfrage hilft gleich viel. Eine gute Klärungsfrage ist <b>entscheidungsrelevant</b> (ihre Antwort verändert das Ergebnis). Das kennst du vom Ratespiel „Wer bin ich?“ oder vom Akinator: Eine gute Frage schließt auf einen Schlag viele Möglichkeiten aus. Beim Wichteln ist „Was macht die Person in ihrer Freizeit am liebsten?“ entscheidungsrelevant. „Freut sich die Person über Geschenke?“ ist es nicht, denn die Antwort ändert am Vorschlag nichts. Stellt die KI unwichtige Fragen, kannst du sie lenken: <code>Stell nur Fragen, deren Antwort deinen Vorschlag verändert.</code></p>
+<figure class="tuer-illustration">
+<img src="rueckfragen.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Eine Anfrage, viele Deutungen – Ohne Rückfrage rät die KI“. Der Prompt „Hilf mir mit einem Wichtelgeschenk.“ verzweigt sich wie ein Baum in Gaming, Sport, Basteln und Musik. Ein roter Pfeil führt mitten hindurch zu „Socken &amp; Schokolade“, beschriftet mit „die allgemeinste Deutung“. Mitte: „Gute Rückfragen schließen viele Möglichkeiten aus“. Die KI fragt „Was macht die Person in ihrer Freizeit?“, die Antwort ist „Zeichnen.“. Dann fragt sie „Lieber etwas Lustiges oder etwas Praktisches?“, die Antwort ist „Praktisch.“. Darunter sinkt die Zahl möglicher Geschenke von 16 auf 4 auf 1. Rechts: „Alles bleibt im Chat – im Kontextfenster“. Ein Chatfenster sammelt Wichtelgeschenk bis 10 Euro, Freizeit Zeichnen und praktisch und zeigt als Vorschlag ein Skizzenbuch A5 mit Fineliner-Set um etwa 9 Euro." loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Was du über andere verraten darfst</h3>
+<p>Im Interview erzählst du oft etwas über andere Menschen. Hier gilt Vorsicht bei <b>personenbezogenen Daten</b>. Das sind nach der <b>Datenschutz-Grundverordnung</b> (DSGVO, das EU-Gesetz zum Schutz persönlicher Daten) alle Informationen über eine Person, die identifiziert ist oder identifiziert werden kann (Verordnung (EU) 2016/679, 2016, Art. 4). Ein Name ist dafür nicht nötig: „die einzige Rothaarige in der 5B, die im Schulchor singt“ ist durch diese Angaben schon eindeutig. „Die Person zeichnet gern und mag praktische Dinge“ verrät dagegen niemanden.</p>
+<p>Bist du in Copilot mit deinem Schulkonto angemeldet und ist der Datenschutz für Unternehmen und Schulen aktiv, werden deine Eingaben laut Microsoft nicht zum Training der KI-Modelle verwendet. Sie werden aber gespeichert und können von deiner Schule im Rahmen von Überprüfungen eingesehen werden (Microsoft, o. D.). „Nicht fürs Training“ heißt also nicht „niemand sieht es“.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Die KI stellt manchmal unwichtige Fragen oder fragt nach, obwohl deine Anfrage eindeutig war.</li>
+<li>Auch eine maßgeschneiderte Antwort kann erfundene Angaben enthalten (Türchen 7), etwa ein Produkt, das es nicht gibt, oder einen falschen Preis.</li>
+<li>Das Interview hilft der KI, deine Anfrage zu verstehen. Ob ein Vorschlag wirklich passt, entscheidest du.</li>
+</ul>`,
   aufgabe: `
 <ol>
 <li>Gib Copilot ein: <code>Hilf mir, ein Wichtelgeschenk für eine Person aus meiner Klasse um maximal 10 € zu finden.</code> Notiere die Vorschläge.</li>
-<li>Öffne einen neuen Chat und gib denselben Prompt ein, diesmal mit dem Interview-Satz. Beantworte die Fragen (ohne Namen!).</li>
-<li>Vergleiche: Welche Vorschläge passen besser? Welche Frage der KI hat am meisten gebracht?</li>
-</ol>` },
+<li>Öffne einen neuen Chat und gib denselben Prompt mit dem Interview-Satz ein. Beantworte die Fragen so, dass niemand die Person erkennen kann.</li>
+<li>Bewerte die Rückfragen der KI: Welche war entscheidungsrelevant? Welche hätte sie weglassen können?</li>
+<li>Spiele unten den <b>Wichtel-Akinator</b>: Mit wie wenigen Fragen findest du das passende Geschenk?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Kuhn, L., Gal, Y., &amp; Farquhar, S. (2023). <cite>CLAM: Selective clarification for ambiguous questions with generative language models</cite> (arXiv:2212.07769). arXiv. <a href="https://doi.org/10.48550/arXiv.2212.07769" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2212.07769</a></p>
+<p>Microsoft. (o. D.). <cite>Data protection when using Microsoft Copilot Chat for work or school</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://support.microsoft.com/en-US/Privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school" target="_blank" rel="noopener">https://support.microsoft.com/en-US/Privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school</a></p>
+<p>Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung). (2016). <cite>Amtsblatt der Europäischen Union, L 119</cite>, 1–88. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></p>
+<p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <cite>A prompt pattern catalog to enhance prompt engineering with ChatGPT</cite> (arXiv:2302.11382). arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2302.11382</a></p>
+<p>Zhang, M. J. Q., Knox, W. B., &amp; Choi, E. (2025). Modeling future conversation turns to teach LLMs to ask clarifying questions. In <cite>Proceedings of the Thirteenth International Conference on Learning Representations (ICLR 2025)</cite>. <a href="https://doi.org/10.48550/arXiv.2410.13788" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2410.13788</a></p>
+<p>Zhang, T., Qin, P., Deng, Y., Huang, C., Lei, W., Liu, J., Jin, D., Liang, H., &amp; Chua, T.-S. (2024). CLAMBER: A benchmark of identifying and clarifying ambiguous information needs in large language models. In <cite>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</cite> (S. 10746–10766). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.acl-long.578" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.acl-long.578</a></p>` },
 // ---------------------------------------------------------- 10
 { nr: 10, phase: 2, titel: "Prompt rückwärts erraten",
   text: `
