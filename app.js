@@ -352,6 +352,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "escape") escapeRoom($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
+  if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
@@ -557,6 +558,68 @@ function zuckerstangenFalle(box) {
     }, 260);
   });
   malen(START);
+}
+
+// ---------- Bild-Detektiv (Türchen 8): Herkunft eines Bildes prüfen
+function bildDetektiv(box) {
+  const MARKT = `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#dfe8ee"/>
+    <path d="M40 70 L100 32 L160 70 Z" fill="#b5473a" stroke="#2b2622" stroke-width="2"/><path d="M32 72 L100 28 L168 72" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <rect x="50" y="70" width="100" height="50" fill="#c9a876" stroke="#2b2622" stroke-width="2"/><rect x="78" y="84" width="44" height="36" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/>
+    <rect x="0" y="118" width="200" height="12" fill="#fff"/>${[[20,20],[60,14],[140,22],[180,40],[30,50],[170,12],[110,10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join("")}</svg>`;
+  const BAER = `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#e9f0f4"/>
+    <path d="M0 95 Q60 60 110 80 T200 70 V130 H0 Z" fill="#fff" stroke="#9fb3c0"/><path d="M130 70 L150 30 L170 70 Z" fill="#7a8f6a" stroke="#2b2622" stroke-width="1.5"/><path d="M150 30 L146 22 L154 22 Z" fill="#b5473a"/>
+    <ellipse cx="80" cy="92" rx="36" ry="18" fill="#fbf7ea" stroke="#2b2622" stroke-width="2"/><circle cx="48" cy="82" r="13" fill="#fbf7ea" stroke="#2b2622" stroke-width="2"/>
+    <circle cx="42" cy="72" r="4" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/><circle cx="44" cy="81" r="1.8" fill="#2b2622"/><circle cx="36" cy="85" r="2.2" fill="#2b2622"/>
+    ${[60, 74, 92, 106].map(x => `<rect x="${x}" y="104" width="9" height="12" rx="3" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/>`).join("")}</svg>`;
+  const FAELLE = [
+    { konto: "@schneeflocke_eilmeldung", text: "Schneechaos am Linzer Hauptplatz – HEUTE! 😱 Teilt das, bevor es gelöscht wird!", bild: MARKT,
+      hinweise: {
+        quelle: "Der Account wurde vor drei Wochen erstellt und hat zwölf Beiträge. Er nennt weder Fotograf*in noch Aufnahmedatum.",
+        rueck: "Dasselbe Bild erscheint schon im Jänner 2021 auf einem Reiseblog, dort mit der Beschriftung „Christkindlmarkt in Salzburg“.",
+        medien: "Lokale Medien berichten heute über leichten Schneefall in Linz, aber nicht über ein Schneechaos am Hauptplatz.",
+        nachweis: "Das Bild enthält keine Inhaltsnachweise. Das ist häufig, weil solche Angaben beim Teilen oft verloren gehen. Es beweist weder „echt“ noch „KI“.",
+        fehler: "Du findest keine auffälligen Bildfehler. Das sagt allerdings wenig über die Herkunft aus." },
+      richtig: "alt",
+      erklaerung: "Das Foto ist echt, aber alt und stammt aus Salzburg. Es wurde aus dem Zusammenhang gerissen. Verraten hat es die Rückwärtssuche, bestätigt haben es die Medien." },
+    { konto: "@tierwunder_daily", text: "Unglaublich! Eisbär heute Früh am Pöstlingberg gesichtet! 🐻‍❄️", bild: BAER,
+      hinweise: {
+        quelle: "Der Account postet jeden Tag spektakuläre Tierbilder. In der Beschreibung steht klein „digital art“.",
+        rueck: "Die Rückwärtssuche findet keine älteren Versionen des Bildes, nur Kopien von heute.",
+        medien: "Keine Zeitung, kein Radio und kein Zoo berichtet über einen Eisbären in Linz.",
+        nachweis: "Das Bild enthält einen Inhaltsnachweis: „Erstellt mit einem KI-Bildgenerator“.",
+        fehler: "Die Pfoten wirken etwas seltsam, aber das könnte auch an der Bildqualität liegen." },
+      richtig: "ki",
+      erklaerung: "Das Bild wurde mit KI erzeugt. Am deutlichsten zeigt das der Inhaltsnachweis. Auch die Quelle („digital art“) und das Fehlen jeder Berichterstattung sprechen dafür." }
+  ];
+  const SCHRITTE = [["quelle", "👤 Quelle ansehen"], ["rueck", "🔎 Rückwärtssuche"], ["medien", "📰 Medien prüfen"], ["nachweis", "🏷️ Inhaltsnachweis"], ["fehler", "🖐️ Nach Bildfehlern suchen"]];
+  const URTEIL = [["echt", "Echt und aktuell"], ["alt", "Echt, aber alt oder aus dem Zusammenhang gerissen"], ["ki", "Mit KI erzeugt"]];
+  let fall = 0, geprueft;
+  function zeige() {
+    const f = FAELLE[fall]; geprueft = new Set();
+    box.innerHTML = `<div class="spiel werkstatt detektiv">
+      <h3>🕵️ Der Bild-Detektiv · Fall ${fall + 1} von ${FAELLE.length}</h3>
+      <p>Dieser Beitrag geht gerade herum. Prüfe ihn, bevor du entscheidest. (Erfundenes Beispiel.)</p>
+      <div class="post"><b>${f.konto}</b><p>${f.text}</p><div class="post-bild">${f.bild}</div></div>
+      <div class="spiel-knoepfe schritte">${SCHRITTE.map(([k, l]) => `<button class="knopf zweit" data-s="${k}">${l}</button>`).join("")}</div>
+      <ul class="hinweise" aria-live="polite"></ul>
+      <p><b>Dein Urteil:</b></p>
+      <div class="spiel-knoepfe">${URTEIL.map(([k, l]) => `<button class="knopf" data-u="${k}">${l}</button>`).join("")}</div>
+      <p class="spiel-status" aria-live="polite"></p></div>`;
+    const liste = box.querySelector(".hinweise"), stat = box.querySelector(".spiel-status");
+    box.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
+      if (geprueft.has(b.dataset.s)) return;
+      geprueft.add(b.dataset.s); b.setAttribute("aria-pressed", "true");
+      liste.insertAdjacentHTML("beforeend", `<li><b>${b.textContent.slice(3)}:</b> ${f.hinweise[b.dataset.s]}</li>`);
+    }));
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.richtig, n = geprueft.size;
+      stat.innerHTML = (ok ? "✅ Richtig! " : "❌ Nicht ganz. ") + f.erklaerung +
+        `<br><small>Du hast ${n} von ${SCHRITTE.length} Prüfschritten genutzt.${n < 2 ? " Ein Urteil nach so wenigen Prüfungen ist riskant." : ""}</small>` +
+        (fall < FAELLE.length - 1 ? `<br><button class="knopf zweit" data-a="weiter">Nächster Fall</button>` : `<br><button class="knopf zweit" data-a="neu">Noch einmal von vorn</button>`);
+      stat.querySelector("button").addEventListener("click", () => { fall = fall < FAELLE.length - 1 ? fall + 1 : 0; zeige(); });
+    }));
+  }
+  zeige();
 }
 
 // ---------- Nikolaus-Spiel (Reinforcement Learning mit Lob und Rute)

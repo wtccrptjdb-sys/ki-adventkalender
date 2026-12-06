@@ -311,18 +311,45 @@ window.TUERCHEN = [
 <p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <cite>Why language models hallucinate</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2509.04664" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2509.04664</a></p>
 <p>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/" target="_blank" rel="noopener">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a></p>` },
 // ---------------------------------------------------------- 8
-{ nr: 8, phase: 1, titel: "Klischees in der KI",
+{ nr: 8, phase: 1, spezial: "detektiv", titel: "Echt oder KI? Klischees und Fälschungen erkennen",
   text: `
-<p>Bitte eine KI um „ein Bild von einer Person, die in der Informatik arbeitet“, und du bekommst oft: jung, männlich, Brille, Kapuzenpulli, dunkles Zimmer. Bei „Pflegekraft“ dagegen meist eine Frau.</p>
-<p>Das liegt an den <b>Trainingsdaten</b> (Türchen 2): Sie stammen aus dem Internet und enthalten die Klischees unserer Gesellschaft. Die KI lernt diese Muster und <b>verstärkt</b> sie manchmal sogar, weil sie das Häufigste noch häufiger zeigt.</p>
-<p>Das ist nicht harmlos: KI-Bilder und -Texte werden millionenfach genutzt, in Schulbüchern, Werbung und Präsentationen. Wer nie Informatikerinnen sieht, denkt vielleicht, Informatik sei „nichts für Mädchen“.</p>
-<p>Du kannst gegensteuern, indem du im Prompt <b>genau beschreibst</b>, was du willst, und Ergebnisse kritisch anschaust.</p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, wie Klischees aus Trainingsdaten in KI-Texte und KI-Bilder gelangen.</li>
+<li>einen Prompt so verändern, dass das Ergebnis weniger einseitig ausfällt.</li>
+<li>beschreiben, wie du die Herkunft eines Bildes überprüfen kannst, statt dich auf Bildfehler zu verlassen.</li>
+</ul>
+<h3>Woher kommen Klischees in KI-Ergebnissen?</h3>
+<p>Bittest du eine KI um „ein Bild von einer Person, die in der Informatik arbeitet“, bekommst du oft einen jungen Mann mit Brille und Kapuzenpulli. Bei „Pflegekraft“ erscheint dagegen meist eine Frau. Ein <b>Klischee</b> (eine vereinfachte, oft einseitige Vorstellung von einer Gruppe) entsteht hier aus den <b>Trainingsdaten</b> (Türchen 2). Sie stammen zu einem großen Teil aus dem Internet und enthalten die Klischees unserer Gesellschaft.</p>
+<p>Eine Studie zeigte, dass Bildgeneratoren solche Klischees auch dann erzeugen, wenn im Prompt weder Geschlecht noch Herkunft vorkommen. Teilweise waren die Ergebnisse sogar einseitiger als die tatsächliche Verteilung in den Berufen (Bianchi et al., 2023). Das ist nicht harmlos: KI-Bilder und KI-Texte landen in Präsentationen, Werbung und Lernunterlagen. Wer nie Informatikerinnen sieht, hält Informatik vielleicht für „nichts für Mädchen“. Du kannst gegensteuern, indem du im Prompt genau beschreibst, was du brauchst, und Ergebnisse kritisch anschaust.</p>
+<h3>Echt oder KI?</h3>
+<p>KI kann heute Fotos, Stimmen und Videos erzeugen, die echt wirken. Gefälschte Aufnahmen echter Personen heißen <b>Deepfakes</b>. Früher verrieten sich KI-Bilder oft durch Fehler wie sechs Finger oder verschmierte Schrift. Neue Programme machen solche Fehler immer seltener. Auf Bildfehler allein kannst du dich deshalb nicht verlassen. Verlässlicher ist es, die <b>Herkunft</b> zu prüfen:</p>
+<ul>
+<li><b>Quelle:</b> Wer hat das Bild zuerst veröffentlicht? Ein bekanntes Medium oder ein unbekannter Account?</li>
+<li><b>Bestätigung:</b> Berichten seriöse Medien über dasselbe Ereignis?</li>
+<li><b>Rückwärtssuche</b> (eine Bildersuche, bei der du ein Bild statt eines Suchbegriffs eingibst): Mit Google Lens oder Bing findest du, wo das Bild sonst noch vorkommt und seit wann.</li>
+<li><b>Herkunftsnachweis:</b> Manche Kameras und KI-Programme speichern im Bild digitale <b>Inhaltsnachweise</b> (englisch: <i>Content Credentials</i>) darüber, wie es entstanden ist (C2PA, o. D.). Diese Angaben fehlen aber oft oder werden beim Teilen entfernt.</li>
+<li><b>Gefühl:</b> Macht dich ein Bild sofort wütend oder staunend? Genau dann lohnt es sich, vor dem Teilen zu prüfen.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="echt-oder-ki.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Muster aus den Daten – Klischees werden wiederholt“. Sechs gleiche Bildkarten zeigen jeweils einen jungen Mann mit Brille und Kapuzenpulli, darunter steht „6 von 6: jung, männlich, Brille, Kapuzenpulli“. Ein Pfeil führt zur Mitte: „Genauer prompten – vielfältigere Ergebnisse“. Ein ausführlicherer Prompt führt zu sechs unterschiedlichen Personen verschiedenen Alters und Geschlechts. Ein Pfeil führt nach rechts: „Herkunft prüfen – statt nach Bildfehlern suchen“. Ein Handy zeigt einen Beitrag „Schneechaos am Hauptplatz – heute!“ mit einem verschneiten Marktstand, daneben eine Lupe und eine Checkliste: Quelle, Rückwärtssuche, Medien, Inhaltsnachweis." loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<p>Klischees und Fälschungen haben etwas gemeinsam: Ein Ergebnis kann überzeugend aussehen und trotzdem ein falsches Bild der Wirklichkeit zeigen.</p>`,
   aufgabe: `
 <ol>
-<li>Gib Copilot ein: <code>Beschreib in 3 Sätzen, wie eine typische Person aussieht, die (a) in der Informatik, (b) in der Pflege, (c) als Pilot*in arbeitet.</code> (Wenn Copilot bei dir Bilder erzeugen kann, lass stattdessen Bilder erstellen.)</li>
-<li>Markiere alle Klischees: Geschlecht, Alter, Aussehen, Kleidung.</li>
-<li>Schreib einen besseren Prompt, der ein vielfältigeres Ergebnis liefert, und teste ihn.</li>
-</ol>` },
+<li>Spiele 10 Runden auf <a href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">whichfaceisreal.com</a>: Welches Gesicht ist echt? Notiere, wie viele du richtig hattest und woran du dich orientiert hast.</li>
+<li>Gib Copilot ein: <code>Beschreib in 3 Sätzen, wie eine typische Person aussieht, die (a) in der Informatik, (b) in der Pflege, (c) als Pilot*in arbeitet.</code> Markiere alle Klischees und schreib einen besseren Prompt.</li>
+<li>Löse unten die zwei Fälle im <b>Bild-Detektiv</b>. Nutze vor deinem Urteil mindestens drei Prüfschritte. Welcher Prüfschritt hat dir jeweils am meisten verraten?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <cite>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</cite>. ACM. <a href="https://doi.org/10.1145/3593013.3594095" target="_blank" rel="noopener">https://doi.org/10.1145/3593013.3594095</a></p>
+<p>C2PA. (o. D.). <cite>Coalition for Content Provenance and Authenticity</cite>. <a href="https://c2pa.org/" target="_blank" rel="noopener">https://c2pa.org/</a></p>` },
 // ---------------------------------------------------------- 9
 { nr: 9, phase: 2, titel: "Der Interview-Satz",
   text: `
