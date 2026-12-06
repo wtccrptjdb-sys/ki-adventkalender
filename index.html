@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Adventkalender · BORG Linz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <a class="logo" href="https://www.borglinz.at" rel="noopener"><img src="logo.png" alt="BORG Linz" width="760" height="101"></a>
+  <div class="titel">
+    <h1 id="titel">KI-Adventkalender</h1>
+    <p id="untertitel"></p>
+  </div>
+</header>
+
+<main>
+  <p class="hinweis" id="hinweis"></p>
+  <div class="gebaeude-wrap">
+    <svg id="gebaeude" viewBox="-270 130 1780 980" role="img" aria-label="Schulgebäude mit 24 Türchen: 22 Fenster und 2 Eingänge"></svg>
+  </div>
+</main>
+
+<footer>
+  <p id="frist"></p>
+  <p><a href="impressum.html">Impressum</a></p>
+</footer>
+
+<dialog id="tuer" aria-labelledby="tuer-titel">
+  <article>
+    <button class="zu-btn" id="schliessen" aria-label="Schließen">✕</button>
+    <div id="tuer-inhalt"></div>
+  </article>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="inhalte.js"></script>
+<script src="codes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

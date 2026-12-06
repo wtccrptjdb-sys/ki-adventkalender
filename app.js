@@ -1,0 +1,530 @@
+(() => {
+"use strict";
+const C = window.KALENDER_CONFIG, T = window.TUERCHEN, P = window.PHASEN, CODES = window.CODES;
+const $ = s => document.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+const params = new URLSearchParams(location.search);
+const VORSCHAU = params.has("vorschau");
+const HEUTE = params.has("datum") ? new Date(params.get("datum") + "T12:00:00") : new Date();
+const FRIST = new Date(C.abgabeBis + "T23:59:59");
+const fristText = FRIST.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+// Farben der Schulzweige (Säulen)
+const ZWEIGE = ["#FFCC33", "#D4917A", "#A57C9E", "#7F95C2", "#FF4D6D", "#4F9EA0", "#9AA66E", "#55B077", "#FF8A5B"];
+// Sonderfarben: 14 braun, 16 gelb (damit keine gleichen Farben nebeneinander stehen)
+const SONDERFARBE = { 6: "#FF4D6D", 24: "#f26b0f", 14: "#D4917A", 16: "#FFCC33" };
+const farbe = nr => SONDERFARBE[nr] || ZWEIGE[(nr * 4) % 9];
+
+// ---------- Speicher (nur lokal)
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("kiadvent-" + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("kiadvent-" + k, JSON.stringify(v)); } catch {} }
+};
+
+const istOffen = nr => VORSCHAU || HEUTE >= new Date(C.jahr, 11, nr);
+const istHeute = nr => HEUTE.getFullYear() === C.jahr && HEUTE.getMonth() === 11 && HEUTE.getDate() === nr;
+
+// ---------- Kopf und Hinweise
+$("#titel").textContent = C.titel;
+$("#untertitel").textContent = C.untertitel;
+document.title = C.titel + " · BORG Linz";
+$("#frist").innerHTML = `Alle Türchen sind bis <b>${fristText}</b> zu bearbeiten.`;
+(() => {
+  const h = $("#hinweis");
+  if (VORSCHAU) h.innerHTML = "<b>Vorschau:</b> Alle Türchen sind geöffnet.";
+  else if (HEUTE < new Date(C.jahr, 11, 1)) h.innerHTML = `Der Kalender startet am <b>1. Dezember ${C.jahr}</b>.`;
+  else if (HEUTE.getFullYear() === C.jahr && HEUTE.getMonth() === 11 && HEUTE.getDate() <= 24)
+    h.innerHTML = '<strong class="gruss">Weihnachtszauber trifft künstliche Intelligenz.</strong>' + ({
+      6: "<span>Auch der Nikolaus hat im BORG Linz vorbeigeschaut und eine besondere KI-Überraschung für dich hinterlassen. Entdecke, was heute hinter der leuchtenden Eingangstür auf dich wartet!</span>",
+      24: "<span>Heute verleiht das Christkind unserem KI-Adventkalender einen letzten Hauch Weihnachtszauber. Hinter der festlich geschmückten Eingangstür wartet eine besondere Überraschung auf dich.</span><span>Wir wünschen dir und deinen Liebsten frohe Weihnachten, erholsame Ferien und viele schöne Momente!</span>"
+    }[HEUTE.getDate()] || "<span>Auch heute verbirgt sich hinter der Fassade des BORG Linz eine neue KI-Überraschung. Entdecke sie!</span>");
+  else if (HEUTE < new Date(C.jahr + 1, 0, 1))   // 25.–31. Dezember
+    h.innerHTML = '<strong class="gruss">24 Türchen, 24 KI-Impulse – und noch unzählige Möglichkeiten!</strong>' +
+      "<span>Unser KI-Adventkalender ist vollständig geöffnet. Nutze die Weihnachtsferien, um verpasste Türchen zu entdecken, neue KI-Tools auszuprobieren und kreativ zu werden.</span>" +
+      "<span>Wir wünschen dir erholsame Ferien und einen guten Rutsch ins neue Jahr!</span>";
+  else if (HEUTE < new Date(C.jahr + 1, 0, 16))  // 1.–15. Jänner
+    h.innerHTML = '<strong class="gruss">Neues Jahr. Neue Ideen. Neue Möglichkeiten.</strong>' +
+      `<span>Willkommen im Jahr ${C.jahr + 1}! Auch im neuen Jahr gibt es rund um künstliche Intelligenz viel zu entdecken. Unser BORG KI-Adventkalender steht dir noch bis zum 15. Jänner zur Verfügung.</span>` +
+      `<span>Lass dich inspirieren, experimentiere und starte mit neuen digitalen Ideen ins Jahr ${C.jahr + 1}!</span>`;
+  else h.innerHTML = "Alle Türchen sind offen. Klick auf ein Fenster oder einen Eingang.";
+})();
+
+// ---------- Schulgebäude (Aquarell-Zeichnung) mit Fenstern, Schnee und Weihnachtsschmuck
+const svg = $("#gebaeude");
+const el = (tag, attrs, parent = svg) => {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+};
+const bogen = (x, y, w, h) => { const r = w / 2; return `M${x},${y + h} V${y + r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h} Z`; };
+const eck = (x, y, w, h) => `M${x},${y} h${w} v${h} h${-w} Z`;
+const TINTE = "#2b2b2b", SCHATTEN = "#c4d7e3";
+let zufallsSaat = 1;
+const zufall = () => { zufallsSaat = (zufallsSaat * 16807) % 2147483647; return (zufallsSaat - 1) / 2147483646; };
+const tagIst = (m, d) => HEUTE.getFullYear() === C.jahr && HEUTE.getMonth() === m && HEUTE.getDate() === d;
+const abTag = (m, d) => VORSCHAU || HEUTE >= new Date(C.jahr, m, d);
+
+// Fenster des Bildes (Pixelkoordinaten der Zeichnung): x, y, Breite, Höhe, Nummer
+const OBEN = [131, 266, 420, 540, 661, 850, 1069], MITTE = [131, 265, 420, 539, 661, 849, 1068], ERD = [85, 171, 384, 487, 591, 695, 1013, 1113];
+const FENSTER = [
+  ...OBEN.map((x, i) => ({ x, y: 503, w: 37, h: 74, bogen: true, nr: [14, 3, 19, 8, 22, 1, 11][i] })),
+  ...MITTE.map((x, i) => ({ x, y: 665, w: 39, h: 81, nr: [5, 20, 9, 15, 2, 23, 12][i] })),
+  ...ERD.map((x, i) => ({ x, y: 851, w: 36, h: 81, nr: [17, 18, 10, 4, 21, 13, 7, 16][i] }))
+];
+const TUEREN = [{ nr: 6, x: 263, y: 828, w: 47, h: 143 }, { nr: 24, x: 838, y: 828, w: 61, h: 160 }];
+let L = {};
+
+function zeichne() {
+  svg.innerHTML = ""; zufallsSaat = 11;
+  const defs = el("defs", {});
+  const fl = (id, base, scale, blur) => {
+    const f = el("filter", { id, x: "-10%", y: "-10%", width: "120%", height: "120%" }, defs);
+    el("feTurbulence", { type: "fractalNoise", baseFrequency: base, numOctaves: 3, seed: 4, result: "n" }, f);
+    el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale, xChannelSelector: "R", yChannelSelector: "G", result: "d" }, f);
+    if (blur) el("feGaussianBlur", { in: "d", stdDeviation: blur }, f);
+  };
+  fl("aquarell", "0.045", 5, 0.5);
+  fl("tinte", "0.06", 2.2, 0);
+  const gl = (id, s) => { const f = el("filter", { id, x: "-200%", y: "-200%", width: "500%", height: "500%" }, defs); el("feGaussianBlur", { stdDeviation: s }, f); };
+  gl("glow", 4.5); gl("glowGross", 11); gl("glowKlein", 1.4); gl("glowMini", .9);
+  // Tuschekontur wie beim Gebäude (für Tannen und Stiefel)
+  const ko = (id, r) => {
+    const f = el("filter", { id, x: "-4%", y: "-4%", width: "108%", height: "108%" }, defs);
+    el("feMorphology", { in: "SourceAlpha", operator: "dilate", radius: r, result: "d" }, f);
+    el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.09", numOctaves: 2, seed: 3, result: "n" }, f);
+    el("feDisplacementMap", { in: "d", in2: "n", scale: 1.4, xChannelSelector: "R", yChannelSelector: "G", result: "dd" }, f);
+    el("feFlood", { "flood-color": "#242424", result: "c" }, f);
+    el("feComposite", { in: "c", in2: "dd", operator: "in", result: "rand" }, f);
+    const m = el("feMerge", {}, f); el("feMergeNode", { in: "rand" }, m); el("feMergeNode", { in: "SourceGraphic" }, m);
+  };
+  ko("konturBaum", .9); ko("konturStiefel", .9);
+  { const f = el("filter", { id: "saeulenGlow", x: "-60%", y: "-20%", width: "220%", height: "140%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 14 }, f); }
+  { const f = el("filter", { id: "saeulenGlowGross", x: "-120%", y: "-40%", width: "340%", height: "180%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 32 }, f); }
+  { const f = el("filter", { id: "weich", x: "-5%", y: "-30%", width: "110%", height: "160%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 1.3 }, f); }
+  const rg = (id, a, b) => { const g = el("radialGradient", { id, cx: ".35", cy: ".3", r: ".75" }, defs); el("stop", { offset: "0", "stop-color": a }, g); el("stop", { offset: "1", "stop-color": b }, g); return g; };
+  const tg = el("linearGradient", { id: "tanne", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el("stop", { offset: "0", "stop-color": "#5c9a6a" }, tg); el("stop", { offset: "1", "stop-color": "#2f5f40" }, tg);
+  const il = el("radialGradient", { id: "innenlicht", cx: ".5", cy: ".55", r: ".6" }, defs);
+  el("stop", { offset: "0", "stop-color": "#fffbe6", "stop-opacity": ".6" }, il); el("stop", { offset: "1", "stop-color": "#fffbe6", "stop-opacity": "0" }, il);
+
+  L = {
+    hinten: el("g", {}), bild: el("g", {}), glas: el("g", {}), deko: el("g", { "pointer-events": "none" }),
+    nummern: el("g", { "pointer-events": "none" }), vorne: el("g", { "pointer-events": "none" }), himmel: el("g", { "pointer-events": "none" })
+  };
+
+  // Säulen der Schulzweige (aus der Schulgrafik), in config.js abschaltbar
+  if (C.saeulen !== false) {
+    // Höhenverlauf wie in der Schulgrafik (gelb niedrig, olivgrün am höchsten)
+    const tops = [360, 319, 264, 281, 308, 256, 210, 233, 246];
+    ZWEIGE.forEach((f, i) => { const x = -60 + i * 160, r = 48, y = tops[i];
+      const d = `M${x},1000 V${y + r} A${r},${r} 0 0 1 ${x + 2 * r},${y + r} V1000 Z`;
+      const sg = el("g", { class: "saeule", "data-mitte": x + r, style: `--verz:${-(i * .4).toFixed(1)}s` }, L.hinten);
+      el("path", { d, fill: f, filter: "url(#saeulenGlowGross)", class: "halo weit" }, sg);
+      el("path", { d, fill: f, filter: "url(#saeulenGlow)", class: "halo" }, sg);
+      el("path", { d, fill: f }, sg);
+      el("path", { d, fill: "#fff", class: "glanz" }, sg); });
+  }
+  // Schneeboden mit Wegen zu den Eingängen (Aquarell, Schnee wie am Fuß der Tannen)
+  el("image", { href: "boden.webp", x: -270, y: 1008, width: 1780, height: 102 }, L.hinten);
+
+  el("image", { href: "gebaeude.webp", x: 10, y: 365, width: 1235, height: 665 }, L.bild);
+
+  FENSTER.forEach(fenster);
+  TUEREN.forEach(tuer);
+  dachSchnee();
+  baum(-95, 1034, 460, 1);
+  baum(1340, 1034, 492, 2);
+  stiefel();
+  portalLichter();
+  kranz(868.5, 908);
+  christkindStarten();
+}
+
+function heiligenschein(d) {
+  el("path", { d, fill: "none", stroke: "#ffcf3a", "stroke-width": 16, filter: "url(#glowGross)", class: "licht tag" }, L.deko);
+  el("path", { d, fill: "none", stroke: "#fff2a6", "stroke-width": 5, filter: "url(#glow)", class: "licht tag" }, L.deko);
+}
+
+function fenster(f) {
+  const form = f.bogen ? bogen(f.x, f.y, f.w, f.h) : eck(f.x, f.y, f.w, f.h);
+  if (istHeute(f.nr)) heiligenschein(f.bogen ? bogen(f.x - 9, f.y - 9, f.w + 18, f.h + 18) : eck(f.x - 9, f.y - 9, f.w + 18, f.h + 18));
+  const grp = el("g", { class: "fenster" + (istHeute(f.nr) ? " heute" : ""), tabindex: 0, role: "button", "aria-label": `Türchen ${f.nr}` }, L.glas);
+  el("path", { d: form, class: "glas", fill: farbe(f.nr), opacity: .62 }, grp);
+  el("path", { d: form, fill: "url(#innenlicht)" }, grp);
+  el("rect", { x: f.x - 8, y: f.y - 8, width: f.w + 16, height: f.h + 16, fill: "transparent" }, grp);
+  nummer(f.nr, f.x + f.w / 2, f.y + f.h / 2, 15);
+  verbinde(grp, f.nr);
+}
+
+function tuer(t) {
+  const form = bogen(t.x, t.y, t.w, t.h);
+  if (istHeute(t.nr)) heiligenschein(bogen(t.x - 10, t.y - 10, t.w + 20, t.h + 12));
+  const grp = el("g", { class: "eingang" + (istHeute(t.nr) ? " heute" : ""), tabindex: 0, role: "button", "aria-label": `Spezial-Türchen ${t.nr}` }, L.glas);
+  el("path", { d: form, class: "glas", fill: farbe(t.nr), opacity: .45, style: "mix-blend-mode:multiply" }, grp);
+  el("rect", { x: t.x - 8, y: t.y - 8, width: t.w + 16, height: t.h + 16, fill: "transparent" }, grp);
+  // Tür 6: Nummer auf Höhe und in Größe der Erdgeschoß-Fenster (z. B. 18, 10);
+  // Tür 24: kleinere Nummer, damit der Kranz rundherum sichtbar bleibt
+  if (t.nr === 6) nummer(t.nr, t.x + t.w / 2, 851 + 81 / 2, 15);
+  else nummer(t.nr, t.x + t.w / 2, t.y + t.h / 2, t.nr === 24 ? 11.5 : 17);
+  verbinde(grp, t.nr);
+}
+
+function verbinde(grp, nr) {
+  grp.addEventListener("click", () => oeffne(nr, grp));
+  grp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); oeffne(nr, grp); } });
+}
+
+function nummer(nr, cx, cy, r) {
+  el("circle", { cx, cy, r, fill: "#fffdf7", stroke: TINTE, "stroke-width": 1.4 }, L.nummern);
+  const t = el("text", { x: cx, y: cy, "text-anchor": "middle", "dominant-baseline": "central", "font-size": r * 1.08, "font-weight": 800,
+    fill: "#1f2a30", "font-family": "Segoe UI, system-ui, sans-serif" }, L.nummern);
+  t.textContent = nr;
+}
+
+// ---------- Schnee auf den Dächern (folgt genau der Dachkante der Zeichnung)
+function dachSchnee() {
+  // Aquarell-Schnee im Stil der Tannen
+  el("image", { href: "schnee.webp", x: 0, y: 335, width: 1250, height: 125 }, L.deko);
+}
+
+// ---------- Christbäume (Aquarell-Bilder) mit eigener, animierter Lichterkette
+const BAEUME = {
+  1: { datei: "tanne-links.webp", w: 1002, h: 1308, schmal: 1, lichter: [[0.51,0.1791],[0.4517,0.1979],[0.4223,0.2248],[0.4656,0.2363],[0.5358,0.2603],[0.568,0.265],[0.5878,0.2718],[0.5699,0.2837],[0.5088,0.3121],[0.4715,0.3262],[0.454,0.3333],[0.3838,0.3388],[0.4216,0.3514],[0.4922,0.3778],[0.5801,0.3801],[0.5615,0.3844],[0.6196,0.3951],[0.6033,0.4092],[0.5472,0.4373],[0.4773,0.4485],[0.5385,0.46],[0.4848,0.4622],[0.4469,0.4738],[0.2766,0.4773],[0.4137,0.4865],[0.3242,0.4875],[0.3389,0.4942],[0.6619,0.5112],[0.6451,0.5149],[0.5981,0.5322],[0.4339,0.5347],[0.417,0.541],[0.5423,0.5461],[0.5279,0.5552],[0.5039,0.5604],[0.4564,0.579],[0.3858,0.5992],[0.2451,0.612],[0.3147,0.6192],[0.2283,0.6218],[0.2862,0.6225],[0.2439,0.6263],[0.2618,0.6258],[0.3042,0.6299],[0.367,0.6439],[0.7009,0.6505],[0.6639,0.6626],[0.4335,0.6652],[0.6452,0.6725],[0.7239,0.6722],[0.6246,0.6752],[0.6025,0.6796],[0.5033,0.6834],[0.5756,0.686],[0.3222,0.7717],[0.471,0.7828],[0.3887,0.7878],[0.4566,0.7885]] },
+  2: { datei: "tanne-rechts.webp", w: 605, h: 1369, schmal: 1, kontur: "konturBaum", lichter: [[0.5069,0.1748],[0.556,0.1926],[0.5935,0.1997],[0.5463,0.2073],[0.4365,0.2358],[0.4689,0.2409],[0.5006,0.2486],[0.5629,0.268],[0.5904,0.2678],[0.5567,0.3144],[0.4893,0.3275],[0.4272,0.3453],[0.3891,0.3549],[0.4619,0.3882],[0.531,0.4041],[0.6442,0.4105],[0.6865,0.4223],[0.6012,0.4175],[0.5893,0.4577],[0.4911,0.477],[0.3375,0.4835],[0.3772,0.4831],[0.4117,0.4854],[0.2985,0.4857],[0.3711,0.5318],[0.4356,0.5413],[0.5049,0.5599],[0.5426,0.5618],[0.6322,0.567],[0.5791,0.5704],[0.3343,0.5986],[0.2309,0.6023],[0.3077,0.6042],[0.2117,0.6104],[0.3723,0.6185],[0.4463,0.635],[0.6013,0.6592],[0.7431,0.6596],[0.7955,0.6627],[0.6561,0.6654],[0.6958,0.6689],[0.2481,0.7132],[0.2693,0.7314],[0.55,0.7385],[0.342,0.7411],[0.4102,0.7561],[0.4452,0.7605],[0.4862,0.7697],[0.5754,0.7704],[0.8286,0.7705],[0.7627,0.7735],[0.8009,0.7713],[0.6204,0.7753],[0.5414,0.7829],[0.4594,0.7822],[0.7045,0.7857],[0.4057,0.8327],[0.693,0.8391],[0.3142,0.8463],[0.4699,0.8474],[0.6431,0.8684],[0.7265,0.8729]] }
+};
+function baum(cx, basis, hoehe, nr) {
+  const b = BAEUME[nr], breite = hoehe * b.w / b.h * b.schmal, x0 = cx - breite / 2, y0 = basis - hoehe, g = L.vorne;
+  el("image", { href: b.datei, x: x0, y: y0, width: breite, height: hoehe, preserveAspectRatio: "none", ...(b.kontur ? { filter: `url(#${b.kontur})` } : {}) }, g);
+  b.lichter.forEach(([fx, fy], i) => {
+    const x = x0 + fx * breite, y = y0 + fy * hoehe, gr = (i * 7 + nr) % 3;
+    // nur ein enger, pulsierender Schein – das gezeichnete Lämpchen bleibt scharf sichtbar
+    el("circle", { cx: x, cy: y, r: 4.2, fill: "#ffd84a", filter: "url(#glowKlein)", class: "licht schein g" + gr }, g);
+  });
+}
+
+function lichter_birne(g, x, y, gruppe) {
+  el("circle", { cx: x, cy: y, r: 13, fill: "#ffd34d", filter: "url(#glow)", class: "licht g" + gruppe }, g);
+  el("circle", { cx: x, cy: y, r: 4, fill: "#fff1b8", stroke: "#b8902c", "stroke-width": .7, class: "birne g" + gruppe }, g);
+}
+
+// ---------- Nikolaus: gefüllte Stiefel direkt vor Tür 6
+function stiefel() {
+  const H = 70, B = H * 309 / 300;
+  el("image", { href: "stiefel.webp", x: 286.5 - B / 2, y: 977 - H, width: B, height: H, filter: "url(#konturStiefel)" }, L.vorne);
+}
+
+// ---------- Lichterkette rund um das rechteckige Portal von Tür 24 (wie bei den Tannen)
+function portalLichter() {
+  const g = el("g", {}, L.deko), L0 = 821, R0 = 916, O = 812, U = 996;
+  // seitlich gerade herunter, oben in drei sanften Bögen durchhängend
+  const w = (R0 - L0) / 3;
+  let d = `M${L0 - 1},${U} C${L0 - 3},${U - 50} ${L0 + 1},${O + 50} ${L0},${O}`;
+  for (let i = 0; i < 3; i++) d += ` Q${L0 + w * (i + .5)},${O + 14} ${L0 + w * (i + 1)},${O}`;
+  d += ` C${R0 - 1},${O + 50} ${R0 + 3},${U - 50} ${R0 + 1},${U}`;
+  el("path", { d, fill: "none", stroke: "#5f5640", "stroke-width": 1.3, "stroke-linecap": "round" }, g);
+  const kabel = el("path", { d, fill: "none", stroke: "#f4eed6", "stroke-width": .8, "stroke-linecap": "round" }, g);
+  const len = kabel.getTotalLength(), n = Math.round(len / 9);
+  for (let i = 0; i <= n; i++) {
+    const p = kabel.getPointAtLength(i / n * len), gr = (i * 7) % 3;
+    el("circle", { cx: p.x, cy: p.y, r: 5.5, fill: "#ffc928", filter: "url(#glowKlein)", class: "licht g" + gr }, g);
+    el("circle", { cx: p.x, cy: p.y, r: 2.5, fill: "#fff4c6", stroke: "#7d6a32", "stroke-width": .5 }, g);
+  }
+}
+
+// ---------- Weihnachtskranz an Tür 24, mit Kugeln und Lichterkette
+function kranz(cx, cy) {
+  // Aquarell-Kranz (Grün an die Tannen angeglichen), mit animierter Lichterkette
+  const g = L.deko, B = 60, H = B * 690 / 700, x0 = cx - B / 2, y0 = cy - H * .54;
+  el("image", { href: "kranz.webp", x: x0, y: y0, width: B, height: H, filter: "url(#konturStiefel)" }, g);
+  // Lichterkette: pulsierender Schein über den gezeichneten Lämpchen, wie bei den Tannen
+  [[0.269,0.210],[0.489,0.257],[0.727,0.230],[0.224,0.381],[0.846,0.417],[0.916,0.391],[0.256,0.612],[0.317,0.691],[0.440,0.772],[0.533,0.778],[0.589,0.736],[0.757,0.801]].forEach(([fx, fy], i) => {
+    const x = x0 + fx * B, y = y0 + fy * H;
+    el("circle", { cx: x, cy: y, r: 2.3, fill: "#ffd23a", filter: "url(#glowMini)", class: "licht schein g" + (i * 7 % 3) }, g);
+  });
+}
+
+// ---------- Christkind (24.–26. Dezember): fliegt über das Gebäude, streut goldenen Glitzer,
+// danach beginnen die Säulen der Schulzweige dezent zu pulsieren und zu leuchten
+let christkindLauf = null;
+function christkindStarten() {
+  if (christkindLauf) { cancelAnimationFrame(christkindLauf); christkindLauf = null; }
+  const von = new Date((C.christkind?.von || `${C.jahr}-12-24`) + "T00:00:00"), bis = new Date((C.christkind?.bis || `${C.jahr}-12-26`) + "T23:59:59");
+  if (!(params.has("christkind") || (HEUTE >= von && HEUTE <= bis))) return;
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const B = 220, H = B * 457 / 900, LX = B * 45 / 900, LY = H * 255 / 457;   // Laterne
+  const g = el("g", {}, L.himmel), ck = el("g", {}, g);
+  el("circle", { cx: LX, cy: LY, r: 12, fill: "#ffd34d", filter: "url(#glowGross)", class: "licht" }, ck);
+  el("image", { href: "christkind.webp", x: 0, y: 0, width: B, height: H }, ck);
+  const funken = el("g", {}, L.himmel);
+  const saeulen = [...svg.querySelectorAll(".saeule")];
+  if (ruhig) { g.setAttribute("transform", "translate(560,215)"); saeulen.forEach(z => z.classList.add("leuchtet")); return; }
+  const teilchen = [], DAUER = 11000, PAUSE = 4000;
+  let start = performance.now(), zuletzt = start;
+  const gold = ["#f2c230", "#e0a521", "#ffd95a", "#d4a017", "#ffe98a", "#c99312"];
+  const stern = "M0,-1 L.22,-.22 L1,0 L.22,.22 L0,1 L-.22,.22 L-1,0 L-.22,-.22 Z";
+  function schritt(t) {
+    const dt = Math.min(50, t - zuletzt); zuletzt = t;
+    const p = ((t - start) % (DAUER + PAUSE)) / DAUER;
+    if (p <= 1) {
+      const x = 1530 - p * (1530 + B + 280), y = 212 + Math.sin(p * Math.PI * 3) * 14 + Math.sin(p * Math.PI) * 10;
+      // ohne Drehung und auf ganze Bildschirmpixel gerundet, damit die Grafik scharf bleibt
+      const px = 1780 / (svg.clientWidth * (window.devicePixelRatio || 1));
+      g.setAttribute("transform", `translate(${(Math.round(x / px) * px).toFixed(3)},${(Math.round(y / px) * px).toFixed(3)})`); g.style.display = "";
+      // Säule beginnt zu leuchten, sobald das Christkind (Laterne) darüber ist
+      saeulen.forEach(z => { if (!z.classList.contains("leuchtet") && x + LX < +z.dataset.mitte) z.classList.add("leuchtet"); });
+      for (let i = 0; i < 6; i++) {
+        const ausLaterne = Math.random() < .55;
+        const sx = x + (ausLaterne ? LX + (Math.random() - .5) * 14 : 60 + Math.random() * (B - 70));
+        const sy = y + (ausLaterne ? LY + 18 + Math.random() * 6 : H * .55 + Math.random() * H * .4);
+        const f = gold[Math.floor(Math.random() * gold.length)], gr = 1.4 + Math.random() * 2.6;
+        const c = Math.random() < .3
+          ? el("path", { d: stern, fill: f, transform: `translate(${sx},${sy}) scale(${gr * 1.6})` }, funken)
+          : el("circle", { r: gr, fill: f }, funken);
+        teilchen.push({ c, stern: c.tagName === "path", gr, x: sx, y: sy, vx: .02 + Math.random() * .04, vy: .015 + Math.random() * .04, leben: 0, max: 5500 + Math.random() * 3000 });
+      }
+    } else g.style.display = "none";
+    for (let i = teilchen.length - 1; i >= 0; i--) {
+      const s = teilchen[i];
+      s.leben += dt; s.vy = Math.min(s.vy + .0001 * dt, .18); s.x += s.vx * dt * .3 + Math.sin((s.leben + i * 50) / 320) * .22; s.y += s.vy * dt;
+      if (s.y > 1028) { s.y = 1028; s.vx = 0; s.vy = 0; }
+      const a = Math.max(0, 1 - s.leben / s.max) * (.55 + .45 * Math.sin(s.leben / 80 + i));
+      if (s.stern) s.c.setAttribute("transform", `translate(${s.x.toFixed(1)},${s.y.toFixed(1)}) scale(${(s.gr * 1.6).toFixed(2)}) rotate(${(s.leben / 12) % 360})`);
+      else { s.c.setAttribute("cx", s.x.toFixed(1)); s.c.setAttribute("cy", s.y.toFixed(1)); }
+      s.c.setAttribute("opacity", a.toFixed(2));
+      if (s.leben > s.max) { s.c.remove(); teilchen.splice(i, 1); }
+    }
+    christkindLauf = requestAnimationFrame(schritt);
+  }
+  christkindLauf = requestAnimationFrame(schritt);
+}
+
+function neuZeichnen() { zeichne(); }
+
+
+// ---------- Türchen öffnen
+const dlg = $("#tuer");
+$("#schliessen").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.classList.add("zeigen");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("zeigen"), 2600);
+}
+
+function oeffne(nr, ausloeser) {
+  if (!istOffen(nr)) {
+    toast(`Geduld! Türchen ${nr} öffnet sich am ${nr}. Dezember.`);
+    if (ausloeser) { ausloeser.classList.remove("wackeln"); void ausloeser.getBBox?.(); ausloeser.classList.add("wackeln"); }
+    return;
+  }
+  const t = T.find(x => x.nr === nr);
+  const ph = P[t.phase];
+  const link = C.forms[nr];
+  const vorbei = HEUTE > FRIST;
+  let quiz = "";
+  if (nr !== 24) {
+    quiz = `<div class="quiz"><p><b>Quiz zu Türchen ${nr}</b> · zählt zur Mitarbeit · bis ${fristText}<br>
+      Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!</p>
+      ${vorbei ? `<span class="knopf" aria-disabled="true">Abgabe beendet</span>`
+        : link ? `<a class="knopf" href="${link}" target="_blank" rel="noopener">Zum Quiz (Microsoft Forms)</a>`
+        : `<span class="knopf" aria-disabled="true">Quiz-Link folgt</span>`}</div>`;
+  }
+  $("#tuer-inhalt").innerHTML = `
+    <span class="badge" style="background:${t.phase ? ph.farbe : farbe(nr)}">${t.phase ? "Phase " + t.phase + ": " + ph.name : "Spezial-Türchen"}</span>
+    <p class="tuer-nr">Türchen ${nr}</p>
+    <h2 id="tuer-titel">${t.titel}</h2>
+    ${t.text}
+    ${t.aufgabe ? `<h3>Deine Aufgabe</h3><div class="aufgabe">${t.aufgabe}</div>` : ""}
+    <div id="spezial"></div>
+    ${quiz}`;
+  if (t.spezial === "nikolaus") nikolausSpiel($("#spezial"));
+  if (t.spezial === "escape") escapeRoom($("#spezial"));
+  history.replaceState(null, "", "#tuer-" + nr);
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
+}
+
+// ---------- Nikolaus-Spiel (Reinforcement Learning mit Lob und Rute)
+function nikolausSpiel(box) {
+  const B = 5, H = 4, START = [0, 3], ZIEL = [4, 0];
+  const HIND = new Set(["1,1", "2,2", "3,1", "3,3"]);
+  const ZUEGE = [[0, -1, "↑"], [1, 0, "→"], [0, 1, "↓"], [-1, 0, "←"]];
+  let wert, pos, letzter, feedbacks, spur, laeuft = false;
+  box.innerHTML = `<div class="spiel"><h3>🎅 Trainiere den Nikolaus-Roboter</h3>
+    <p>Der Roboter 🤖 soll den Geschenkesack 🎁 finden. Er weiß anfangs nichts und probiert zufällig. Nach jedem Schritt entscheidest du:
+    <b>🍫 Lob</b>, wenn der Schritt gut war, oder <b>🪵 Rute</b>, wenn er schlecht war (falsche Richtung oder gegen ein Hindernis).
+    Wenn du genug trainiert hast, lass ihn <b>allein laufen</b>.</p>
+    <div class="feld" style="grid-template-columns:repeat(${B},1fr)"></div>
+    <p class="spiel-status" aria-live="polite"></p>
+    <div class="spiel-knoepfe">
+      <button class="knopf" data-r="1">🍫 Lob</button>
+      <button class="knopf" data-r="-1">🪵 Rute</button>
+    </div>
+    <div class="spiel-knoepfe">
+      <button class="knopf zweit" data-a="allein">Allein laufen lassen</button>
+      <button class="knopf zweit" data-a="neu">Alles vergessen</button>
+    </div>
+    <p class="zaehler"></p></div>`;
+  const feld = box.querySelector(".feld"), stat = box.querySelector(".spiel-status"), zaehl = box.querySelector(".zaehler");
+  const lobBtns = box.querySelectorAll("[data-r]");
+  const key = (x, y) => x + "," + y;
+
+  function reset() {
+    wert = {}; for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) wert[key(x, y)] = [0, 0, 0, 0];
+    feedbacks = 0; pos = [...START]; spur = new Set(); schritt();
+  }
+  function bester(k) { const w = wert[k]; const m = Math.max(...w); const i = w.map((v, j) => v === m ? j : -1).filter(j => j >= 0); return i[Math.floor(Math.random() * i.length)]; }
+  function waehle(k) {
+    const e = wert[k].map(v => Math.exp(1.6 * v)); const s = e.reduce((a, b) => a + b);
+    let r = Math.random() * s; for (let i = 0; i < 4; i++) { r -= e[i]; if (r <= 0) return i; } return 3;
+  }
+  function bewege(p, a) {
+    const n = [p[0] + ZUEGE[a][0], p[1] + ZUEGE[a][1]];
+    if (n[0] < 0 || n[1] < 0 || n[0] >= B || n[1] >= H || HIND.has(key(...n))) return [p, true];
+    return [n, false];
+  }
+  function malen() {
+    feld.innerHTML = "";
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
+      const d = document.createElement("div"), k = key(x, y);
+      d.className = "zelle" + (HIND.has(k) ? " hindernis" : "") + (spur.has(k) ? " spur" : "");
+      if (x === pos[0] && y === pos[1]) d.textContent = "🤖";
+      else if (x === ZIEL[0] && y === ZIEL[1]) d.textContent = "🎁";
+      else if (HIND.has(k)) d.textContent = (x + y) % 2 ? "⛄" : "🌲";
+      else if (Math.max(...wert[k]) > 0) d.innerHTML = `<span class="pfeil">${ZUEGE[wert[k].indexOf(Math.max(...wert[k]))][2]}</span>`;
+      feld.appendChild(d);
+    }
+    zaehl.textContent = `Feedbacks bisher: ${feedbacks}`;
+  }
+  function schritt() {
+    if (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) pos = [...START];
+    const k = key(...pos), a = waehle(k);
+    const [n, crash] = bewege(pos, a);
+    letzter = { k, a };
+    spur.add(k); pos = n; malen();
+    stat.textContent = crash ? `💥 ${ZUEGE[a][2]} – autsch, gegen eine Wand oder ein Hindernis!`
+      : (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) ? `🎁 ${ZUEGE[a][2]} – Geschenkesack erreicht!` : `Der Roboter geht ${ZUEGE[a][2]}. Gut oder schlecht?`;
+    lobBtns.forEach(b => b.disabled = false);
+  }
+  lobBtns.forEach(b => b.addEventListener("click", () => {
+    if (laeuft) return;
+    wert[letzter.k][letzter.a] += Number(b.dataset.r); feedbacks++;
+    lobBtns.forEach(x => x.disabled = true);
+    if (pos[0] === ZIEL[0] && pos[1] === ZIEL[1]) spur = new Set();
+    setTimeout(schritt, 250);
+  }));
+  box.querySelector('[data-a="neu"]').addEventListener("click", () => { if (!laeuft) reset(); });
+  box.querySelector('[data-a="allein"]').addEventListener("click", () => {
+    if (laeuft) return; laeuft = true; lobBtns.forEach(x => x.disabled = true);
+    pos = [...START]; spur = new Set(); let n = 0; malen(); stat.textContent = "Der Roboter läuft allein …";
+    const iv = setInterval(() => {
+      const k = key(...pos); spur.add(k); const [p] = bewege(pos, bester(k)); pos = p; n++; malen();
+      const ziel = pos[0] === ZIEL[0] && pos[1] === ZIEL[1];
+      if (ziel || n >= 16) {
+        clearInterval(iv); laeuft = false;
+        stat.textContent = ziel ? `🎉 Geschafft in ${n} Schritten! Du hast ${feedbacks}-mal Lob oder Rute gegeben.`
+          : "😕 Er hat sich verlaufen. Trainiere weiter und versuch es nochmal!";
+        setTimeout(() => { spur = new Set(); schritt(); }, 2200);
+      }
+    }, 380);
+  });
+  reset();
+}
+
+// ---------- Escape-Room
+async function pruefsumme(w) {
+  let n = w.toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CODES.salz + n));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function escapeRoom(box) {
+  const RAEUME = [
+    { name: "Raum 1 · Das KI-Labor", phase: 1, tuer: [1, 2, 3, 4, 5, 6, 7, 8],
+      raetsel: "Ich klinge überzeugend, bin aber erfunden. Welcher Fachbegriff (Türchen 7) bin ich?" },
+    { name: "Raum 2 · Die Prompt-Werkstatt", phase: 2, tuer: [9, 10, 11, 12, 13, 14, 15],
+      raetsel: "Computer speichern Buchstaben als Zahlen. Entschlüssle: <code>01001011 01001001</code><br><small>Tipp: Das sind zwei Binärzahlen. Rechne sie in Dezimalzahlen um (wie bei Türchen 16). 65 = A, 66 = B, 67 = C …</small>" },
+    { name: "Raum 3 · Die Lernzentrale", phase: 3, tuer: [16, 17, 18, 19, 20, 21, 22, 23],
+      raetsel: "Geheimschrift: <code>PHQVFK</code><br><small>Tipp: Jeder Buchstabe wurde um 3 Stellen im Alphabet nach hinten verschoben (A wurde zu D). Schieb ihn zurück!</small>" }
+  ];
+  const daten = LS.get("escape", { codes: {}, raetsel: {}, geloest: [], name: "" });
+  if (!window.crypto?.subtle) { box.innerHTML = "<p><b>Der Escape-Room braucht eine sichere Verbindung (https).</b> Öffne die Seite über den Link deiner Lehrkraft.</p>"; return; }
+
+  function render() {
+    box.innerHTML = RAEUME.map((r, i) => {
+      const geloest = daten.geloest.includes(i + 1), gesperrt = i > 0 && !daten.geloest.includes(i);
+      return `<section class="raum ${geloest ? "geloest" : ""} ${gesperrt ? "gesperrt" : ""}" data-raum="${i + 1}">
+        <h3>${geloest ? "🔓" : "🔒"} ${r.name}</h3>
+        <p>${gesperrt ? "Löse zuerst den vorigen Raum." : geloest ? "Gelöst! Weiter zum nächsten Raum." : `Gib die Codewörter der Türchen ${r.tuer[0]}–${r.tuer[r.tuer.length - 1]} ein und löse das Rätsel.`}</p>
+        <div class="codes">${r.tuer.map(n => `<div><label for="c${n}">Türchen ${n}</label>
+          <input id="c${n}" data-tuer="${n}" value="${(daten.codes[n] || "").replace(/"/g, "")}" autocomplete="off" ${gesperrt || geloest ? "disabled" : ""}></div>`).join("")}</div>
+        <div class="raetsel"><p><b>Rätsel:</b> ${r.raetsel}</p>
+          <input data-raetsel="${i + 1}" aria-label="Lösung des Rätsels" value="${(daten.raetsel[i + 1] || "").replace(/"/g, "")}" autocomplete="off" ${gesperrt || geloest ? "disabled" : ""}></div>
+        ${gesperrt || geloest ? "" : `<button class="knopf" data-pruefen="${i + 1}">Tür öffnen</button> <span class="meldung" aria-live="polite"></span>`}
+      </section>`;
+    }).join("") + (daten.geloest.length === 3 ? zertifikat() : "");
+    box.querySelectorAll("[data-pruefen]").forEach(b => b.addEventListener("click", () => pruefen(Number(b.dataset.pruefen))));
+    const name = box.querySelector(".zert-name");
+    if (name) {
+      name.addEventListener("input", () => { daten.name = name.value; LS.set("escape", daten); });
+      box.querySelector("[data-drucken]").addEventListener("click", () => window.print());
+    }
+  }
+
+  async function pruefen(r) {
+    const sec = box.querySelector(`[data-raum="${r}"]`);
+    let alle = true;
+    for (const inp of sec.querySelectorAll("input[data-tuer]")) {
+      const n = inp.dataset.tuer; daten.codes[n] = inp.value.trim();
+      const ok = inp.value.trim() && (await pruefsumme(inp.value)) === CODES.tuer[n];
+      inp.classList.toggle("ok", !!ok); inp.classList.toggle("falsch", !ok); if (!ok) alle = false;
+    }
+    const ri = sec.querySelector("input[data-raetsel]");
+    daten.raetsel[r] = ri.value.trim();
+    const rok = ri.value.trim() && (await pruefsumme(ri.value)) === CODES.raetsel[r];
+    ri.classList.toggle("ok", !!rok); ri.classList.toggle("falsch", !rok);
+    LS.set("escape", daten);
+    if (alle && rok) {
+      daten.geloest.push(r); LS.set("escape", daten);
+      toast(r < 3 ? `🔓 ${RAEUME[r - 1].name} ist gelöst!` : "🎉 Du bist entkommen!");
+      render();
+      box.querySelector(r < 3 ? `[data-raum="${r + 1}"]` : ".zertifikat")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      sec.querySelector(".meldung").textContent = "Noch nicht ganz. Rot markierte Felder prüfen!";
+    }
+  }
+
+  function zertifikat() {
+    const d = new Date().toLocaleDateString("de-AT");
+    return `<div class="zertifikat">
+      <p>🎓</p><h3>Abschlusszertifikat</h3>
+      <p>KI-Adventkalender · Informatik · BORG Linz</p>
+      <input class="zert-name" placeholder="Dein Name" value="${(daten.name || "").replace(/"/g, "")}" aria-label="Dein Name für das Zertifikat">
+      <p>hat alle drei Räume des KI-Escape-Rooms gelöst:<br><b>KI verstehen · Prompten & prüfen · KI zum Lernen nutzen</b></p>
+      <div class="zert-farben">${ZWEIGE.map(f => `<i style="background:${f}"></i>`).join("")}</div>
+      <p><i>Der wichtigste Teil jeder KI-Nutzung bist du: der Mensch, der denkt, prüft und entscheidet.</i></p>
+      <p>${d}</p>
+      <button class="knopf" data-drucken>Zertifikat drucken / als PDF speichern</button>
+    </div>`;
+  }
+  render();
+}
+
+// ---------- Start
+neuZeichnen();
+// Auf schmalen Bildschirmen zum Fenster des Tages scrollen
+requestAnimationFrame(() => {
+  const wrap = $(".gebaeude-wrap"), h = svg.querySelector(".heute");
+  if (h && wrap.scrollWidth > wrap.clientWidth) {
+    const r = h.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    wrap.scrollLeft += r.left + r.width / 2 - (w.left + w.width / 2);
+  }
+});
+const vonHash = () => { const m = location.hash.match(/^#tuer-(\d+)$/); if (m && !dlg.open) oeffne(Number(m[1])); };
+window.addEventListener("hashchange", vonHash);
+vonHash();
+})();

@@ -1,0 +1,139 @@
+:root{
+  --orange:#f26b0f; --mint:#e4f2f0; --text:#1f2a30; --grau:#5d6b72;
+  --glas:#c9d5db; --fassade:#f6f3ea; --linie:#3a3a3a;
+}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);
+  background:#fff;min-height:100vh}
+a{color:#b84d00}
+
+
+
+
+
+.kopf{max-width:1320px;margin:0 auto;padding:1.2rem 1.2rem .4rem}
+.logo{display:block;width:fit-content;margin-left:auto}
+.logo img{display:block;height:auto;width:clamp(150px,22vw,260px)}
+.titel{text-align:center;margin-top:.6rem}
+.titel h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text)}
+.titel p{margin:.1rem 0 0;color:var(--grau)}
+main{max-width:1320px;margin:0 auto;padding:0 1.2rem 2rem}
+.hinweis{margin:.6rem auto 0;color:var(--grau);text-align:center;max-width:900px}
+.hinweis b{color:var(--orange)}
+.gebaeude-wrap{margin:.4rem auto 0;overflow-x:auto}
+@media (max-width:700px){#gebaeude{min-width:760px}}
+#gebaeude{width:100%;height:auto;display:block}
+#gebaeude .fenster,#gebaeude .eingang{cursor:pointer;outline:none}
+#gebaeude .fenster:focus-visible .glas,#gebaeude .eingang:focus-visible .glas{stroke:var(--orange);stroke-width:5}
+#gebaeude .fenster:hover .glas,#gebaeude .eingang:hover .glas{filter:brightness(1.08)}
+#gebaeude .heute .glas{animation:leuchten 3.6s ease-in-out infinite}
+@keyframes leuchten{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3) saturate(1.2)}}
+#gebaeude .licht.tag{animation-duration:3.6s}
+.wackeln{animation:wackeln .35s}
+@keyframes wackeln{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){#gebaeude .heute .glas,.wackeln{animation:none}}
+
+
+
+footer{text-align:center;color:var(--grau);font-size:.9rem;padding:1rem 1.2rem 2.5rem}
+footer p{margin:.2rem 0}
+
+dialog{border:none;border-radius:18px;padding:0;max-width:760px;width:calc(100% - 1.5rem);max-height:calc(100vh - 2rem);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,40,45,.55)}
+dialog article{padding:1.6rem 1.6rem 2rem;position:relative}
+.zu-btn{position:sticky;top:0;float:right;font-size:1.3rem;border:none;background:#eef2f3;border-radius:50%;width:2.4rem;height:2.4rem;cursor:pointer}
+.badge{display:inline-block;color:#fff;font-weight:700;font-size:.82rem;padding:.2rem .7rem;border-radius:99px;letter-spacing:.02em}
+.tuer-nr{font-size:.95rem;color:var(--grau);margin:.6rem 0 0}
+dialog h2{margin:.1rem 0 1rem;font-size:1.6rem;line-height:1.2}
+dialog h3{margin:1.6rem 0 .4rem;font-size:1.15rem;color:#b84d00}
+.zitat{background:#fff7ef;border-left:4px solid var(--orange);padding:.6rem .9rem;border-radius:0 8px 8px 0;font-style:italic}
+code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;font-family:ui-monospace,Consolas,monospace;white-space:normal}
+.aufgabe{background:#f4f8f7;border-radius:12px;padding:.4rem 1rem .8rem}
+.aufgabe ol{padding-left:1.3rem} .aufgabe li{margin:.5rem 0}
+.quiz{margin-top:1.6rem;padding:1rem 1.1rem;border:2px dashed var(--orange);border-radius:12px;background:#fffaf5}
+.quiz p{margin:.2rem 0 .7rem}
+.knopf{display:inline-block;font:inherit;font-weight:700;background:var(--orange);color:#fff;border:none;border-radius:10px;padding:.65rem 1.2rem;text-decoration:none;cursor:pointer}
+.knopf:hover{background:#d85d06}
+.knopf[aria-disabled=true],.knopf:disabled{background:#b9c3c7;cursor:not-allowed}
+.knopf.zweit{background:#fff;color:#b84d00;border:2px solid var(--orange)}
+
+#toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(150%);background:#1f2a30;color:#fff;padding:.7rem 1.2rem;border-radius:10px;transition:transform .25s,opacity .25s;z-index:10;max-width:90vw;opacity:0;pointer-events:none}
+#toast.zeigen{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Nikolaus-Spiel */
+.spiel{margin-top:1.4rem;background:#fff2f1;border-radius:14px;padding:1rem}
+.spiel h3{margin-top:0}
+.feld{display:grid;gap:4px;margin:.6rem auto;max-width:360px}
+.zelle{aspect-ratio:1;background:#fff;border-radius:8px;display:grid;place-items:center;font-size:1.7rem;border:1px solid #f0d6d3}
+.zelle.hindernis{background:#e8eef0}
+.zelle.spur{background:#fff8d9}
+.zelle .pfeil{font-size:.8rem;color:#c46;opacity:.55}
+.spiel-knoepfe{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0}
+.spiel-status{text-align:center;min-height:1.6em;font-weight:600}
+.zaehler{text-align:center;color:var(--grau);font-size:.92rem}
+
+/* Escape-Room */
+.raum{border:2px solid #dfe6e8;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;background:#fff}
+.raum.gesperrt{opacity:.55}
+.raum.geloest{border-color:#55b077;background:#f2fbf6}
+.raum h3{margin:0 0 .3rem}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.5rem;margin:.7rem 0}
+.codes label{font-size:.82rem;color:var(--grau);display:block}
+.codes input,.raetsel input,.zert-name{font:inherit;width:100%;padding:.4rem .5rem;border:2px solid #cbd5d9;border-radius:8px;text-transform:uppercase}
+.codes input.ok,.raetsel input.ok{border-color:#2f9e60;background:#effaf3}
+.codes input.falsch,.raetsel input.falsch{border-color:#d9534f;background:#fff3f2}
+.raetsel{margin:.8rem 0}
+.zertifikat{border:6px double var(--orange);border-radius:12px;padding:1.6rem;text-align:center;margin-top:1rem;background:#fffdf9}
+.zertifikat h3{font-size:1.6rem;color:var(--orange);margin:.2rem 0}
+.zert-name{text-transform:none;max-width:22rem;text-align:center;margin:.4rem auto}
+.zert-farben{display:flex;justify-content:center;gap:6px;margin:.8rem 0}
+.zert-farben i{width:14px;height:44px;border-radius:7px;display:block}
+
+@media print{
+  body *{visibility:hidden}
+  .zertifikat,.zertifikat *{visibility:visible}
+  .zertifikat{position:fixed;inset:2cm;margin:0}
+  .zertifikat button{display:none}
+  dialog{box-shadow:none}
+}
+@media (max-width:560px){dialog article{padding:1.2rem 1rem 1.6rem} body{font-size:16px}}
+
+/* Lichter */
+#gebaeude .licht{animation:gluehen 2.8s ease-in-out infinite}
+#gebaeude .birne{animation:birne 2.8s ease-in-out infinite}
+#gebaeude .g1{animation-delay:-.93s} #gebaeude .g2{animation-delay:-1.87s}
+@keyframes gluehen{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes birne{0%,100%{fill:#f3e2a6}50%{fill:#fffbe8}}
+#gebaeude .licht.tag{animation-duration:3.2s}
+#gebaeude .stern{animation:funkeln 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes funkeln{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){#gebaeude .licht,#gebaeude .birne,#gebaeude .stern{animation:none;opacity:1}}
+
+/* Säulen der Schulzweige: leuchten dezent, nachdem das Christkind darüber geflogen ist */
+#gebaeude .saeule .halo, #gebaeude .saeule .glanz { opacity: 0 }
+#gebaeude .saeule.leuchtet .halo { animation: saeuleHalo 2.8s ease-in-out infinite; animation-delay: var(--verz) }
+#gebaeude .saeule.leuchtet .glanz { animation: saeuleGlanz 2.8s ease-in-out infinite; animation-delay: var(--verz) }
+#gebaeude .saeule.leuchtet { animation: saeuleHell 2.8s ease-in-out infinite; animation-delay: var(--verz) }
+@keyframes saeuleHalo { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+@keyframes saeuleGlanz { 0%, 100% { opacity: 0 } 50% { opacity: .2 } }
+@keyframes saeuleHell { 0%, 100% { filter: brightness(1) saturate(1) } 50% { filter: brightness(1.12) saturate(1.2) } }
+@media (prefers-reduced-motion: reduce) {
+  #gebaeude .saeule.leuchtet .halo { animation: none; opacity: .7 }
+  #gebaeude .saeule.leuchtet { animation: none }
+  #gebaeude .saeule.leuchtet .glanz { animation: none }
+}
+
+/* Impressum */
+footer a{color:inherit}
+.text-seite{max-width:760px;margin:0 auto;padding:2rem 1.2rem;line-height:1.6}
+.text-seite h1{margin:.6rem 0 1rem}
+.text-seite h2{font-size:1.1rem;margin:1.8rem 0 .4rem}
+.text-seite a{color:#c4500a}
+
+/* Tagesgruß */
+.hinweis .gruss{display:block;color:var(--orange);font-size:1.15rem;margin-bottom:.2rem}
+.hinweis span{display:block}
+
+/* Christbaum-Lichter: Schein über dem gezeichneten Lämpchen */
+#gebaeude .schein{mix-blend-mode:screen}
