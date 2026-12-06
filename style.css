@@ -305,3 +305,12 @@ footer a{color:inherit}
 .feedback .fragen.spalte{display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .feedback .fragen.spalte .knopf{max-width:640px;width:100%;text-align:left}
 .feedback .erklaerbox ul{text-align:left}
+.mythos .ki-antwort{max-width:640px;margin:.5rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem;text-align:left}
+.mythos .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.mythos .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.mythos .spiel-status{font-weight:400;max-width:660px;margin:.6rem auto}
+.mythos .details{max-width:640px;margin:.6rem auto;text-align:left;padding-left:1.4rem}
+.mythos .details li{margin:.5rem 0;padding:.4rem .5rem;background:#fdfaf1;border-radius:8px}
+.mythos .details .detail{display:block;font-weight:600}
+.mythos .details .spiel-knoepfe{justify-content:flex-start;margin:.3rem 0}
+.mythos .details small{display:block;color:#4a433b;font-size:.95em}

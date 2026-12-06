@@ -1017,17 +1017,85 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Wisniewski, B., Zierer, K., &amp; Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. <cite>Frontiers in Psychology, 10</cite>, Artikel 3087. <a href="https://doi.org/10.3389/fpsyg.2019.03087" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2019.03087</a></p>
 <p>Yeager, D. S., Purdie-Vaughns, V., Garcia, J., Apfel, N., Brzustoski, P., Master, A., Hessert, W. T., Williams, M. E., &amp; Cohen, G. L. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. <cite>Journal of Experimental Psychology: General, 143</cite>(2), 804–824. <a href="https://doi.org/10.1037/a0033906" target="_blank" rel="noopener">https://doi.org/10.1037/a0033906</a></p>` },
 // ---------------------------------------------------------- 18
-{ nr: 18, phase: 3, titel: "Erklär’s mir als Geschichte",
+{ nr: 18, phase: 3, spezial: "mythos", titel: "Die beste Geschichte gewinnt: Warum sich Mythen halten und KI sie weitererzählt",
   text: `
-<p>Schwierige Themen versteht man oft leichter mit einer <b>Geschichte</b> oder einem <b>Vergleich</b>. Unser Gehirn verknüpft Neues mit Bekanntem.</p>
-<p>Beispiel: Wie kommen Daten durchs Internet? Stell dir vor, das Christkind will dir ein großes Puzzle schicken. Es zerlegt das Puzzle in viele kleine Pakete, nummeriert sie und schickt sie los. Jedes Paket kann einen anderen Weg nehmen. Bei dir werden sie wieder in die richtige Reihenfolge gebracht. Fehlt eines, wird es neu angefordert. So funktionieren <b>Datenpakete</b> im Internet.</p>
-<p>KI kann solche Geschichten gut erfinden. Aber: <b>Jeder Vergleich hinkt irgendwo.</b> Pakete im Internet sind zum Beispiel in Millisekunden unterwegs, nicht in Tagen. Darum ist ein guter Zusatz im Prompt: „Erkläre danach, wo der Vergleich nicht passt.“</p>`,
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>mit Studien erklären, warum wir uns Geschichten besser merken als Sachtexte und warum sich Geschichten beim Weitererzählen verändern.</li>
+<li>bei einer Erklärung in Geschichtenform unterscheiden, was belegt, was ausgeschmückt und was ein Mythos ist.</li>
+<li>einen Prompt schreiben, mit dem dir KI etwas als Geschichte erklärt und dabei kennzeichnet, was erfunden ist.</li>
+</ul>
+<h3>Vier Sätze, die fast alle kennen</h3>
+<ul>
+<li>Napoleon war ziemlich klein.</li>
+<li>Die Wikinger trugen Helme mit Hörnern.</li>
+<li>Die Chinesische Mauer sieht man sogar vom Weltall aus.</li>
+<li>Der kleine Carl Friedrich Gauß hat in der Volksschule blitzschnell alle Zahlen von 1 bis 100 zusammengezählt.</li>
+</ul>
+<p>Was haben diese Sätze gemeinsam? Sie sind <b>falsch</b> oder zumindest <b>stark ausgeschmückt</b>. Und sie sind alle <b>gute Geschichten</b>. Genau deshalb halten sie sich seit über hundert Jahren, und genau deshalb erzählt sie auch KI gern weiter.</p>
+<h3>Geschichten bleiben im Kopf</h3>
+<p>Eine Metaanalyse, also eine Studie, die viele Einzelstudien zusammenfasst, wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
+<p>Das ist eine gute Nachricht fürs Lernen. Wenn du dir von KI etwas „als Geschichte“ erklären lässt, verstehst du es oft schneller. Aber eine gute Geschichte bleibt auch dann hängen, wenn sie <b>falsch</b> ist.</p>
+<h3>Stille Post im Kopf</h3>
+<p>Schon 1932 machte der britische Psychologe Frederic Bartlett ein berühmtes Experiment. Studierende lasen eine Sage der indigenen Bevölkerung Nordamerikas, „Der Krieg der Geister“, und sollten sie später aus dem Gedächtnis aufschreiben, mehrmals hintereinander. Die Geschichte veränderte sich: Sie wurde kürzer, Ungewohntes fiel weg oder wurde durch Bekanntes ersetzt, und manches wurde dazuerfunden, damit die Geschichte „logischer“ klang (Bartlett, 1932). Ein Experiment fast 70 Jahre später bestätigte das: Je länger das Lesen zurücklag, desto mehr war verändert oder erfunden (Bergman &amp; Roediger, 1999).</p>
+<p>Unser Gedächtnis speichert eine Geschichte also nicht wie eine Datei. Es baut sie beim Erinnern jedes Mal neu zusammen. Fachbegriff: <b>rekonstruktives Gedächtnis</b>. Und mit jeder Nacherzählung wird die Geschichte ein bisschen mehr so, wie wir sie <b>erwarten</b>.</p>
+<h3>Wie die Mythen entstanden sind</h3>
+<ul>
+<li><b>Geschichte: Napoleon.</b> Als Napoleon 1821 starb, wurde seine Größe mit „5 pieds 2 pouces“ angegeben. Das sind alte französische Einheiten, also etwa 1,69&nbsp;m. Damit war er für seine Zeit durchschnittlich groß. Wer die Zahl aber als englisches Maß las (5 feet 2 inches), kam auf etwa 1,57&nbsp;m. Dazu kamen britische Spott-Karikaturen, die ihn als winzigen Wüterich zeigten (Encyclopaedia Britannica, o.&nbsp;J.).</li>
+<li><b>Geschichte: Wikinger.</b> Auf keinem einzigen gefundenen Wikingerhelm sitzen Hörner. Die Hörner stammen aus dem Jahr 1876: Der Kostümbildner Carl Emil Doepler setzte sie den Figuren in Richard Wagners Oper <cite>Der Ring des Nibelungen</cite> auf. Von dort wanderten sie in Bücher, Werbung und später Filme (Frank, 2000). Helme mit Hörnern gab es in Skandinavien zwar, aber rund 1700 Jahre vor den Wikingern, in der Bronzezeit.</li>
+<li><b>Geografie: Chinesische Mauer.</b> Die Mauer ist sehr lang, aber nur wenige Meter breit und hat ungefähr die Farbe der Landschaft. Laut NASA ist sie aus der Erdumlaufbahn mit bloßem Auge kaum zu erkennen, vom Mond aus sicher nicht (National Aeronautics and Space Administration [NASA], 2005).</li>
+<li><b>Mathematik: Gauß.</b> Die älteste Fassung der Geschichte erschien 1856, ein Jahr nach seinem Tod. Dort steht nur, dass der Lehrer eine <b>arithmetische Reihe</b> zum Addieren aufgab und Gauß als Erster fertig war. Von den Zahlen 1 bis 100 ist keine Rede. Die tauchen erst rund 80 Jahre später in Nacherzählungen auf (Hayes, 2006). Der Kern stimmt also, die Details sind dazugekommen. Der Trick funktioniert übrigens trotzdem: 1&nbsp;+&nbsp;100, 2&nbsp;+&nbsp;99, 3&nbsp;+&nbsp;98 … ergibt 50 Paare mit der Summe 101, also 50&nbsp;·&nbsp;101&nbsp;=&nbsp;5050.</li>
+<li><b>Latein: Romulus und Remus.</b> Schon der römische Geschichtsschreiber Livius (59 v.&nbsp;Chr.–17 n.&nbsp;Chr.) erzählt die Sage von der Wölfin, die die Zwillinge säugte. Er erwähnt aber auch eine nüchterne Erklärung: Manche meinten, die Frau des Hirten, Larentia, sei unter den Hirten <i>lupa</i> genannt worden. Das lateinische Wort bedeutet nicht nur „Wölfin“, sondern auch „Prostituierte“. Daraus sei dann die Wundergeschichte entstanden (Livius, 1912, 1,4). Stille Post vor über 2000 Jahren.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="mythos-stille-post.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Die Quelle – Französisches Maß, 1821“. Eine Karte: „Napoleon: 5 pieds 2 pouces = etwa 1,69 m“. Darunter: „Durchschnitt seiner Zeit“. Unterschrift: „Die Zahl stimmt, in alten französischen Einheiten.“ Mitte: „Weitererzählt – Falsch umgerechnet“. Eine Karte: „als englisches Maß gelesen: 5 feet 2 inches = nur 1,57 m“. Darunter: „+ Spott-Karikaturen“. Unterschrift: „Gleiche Zahlen, andere Einheit.“ Rechts: „Ausgeschmückt – Eine KI erzählt weiter“. Eine Sprechblase der KI: „Der winzige Kaiser stellte sich vor seinen Generälen auf die Zehenspitzen und brüllte vor Wut …“ Darunter: „Klingt echt, ist aber erfunden.“ Unterschrift: „Gute Geschichte, falscher Inhalt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Warum KI Mythen weitererzählt</h3>
+<p>Ein Sprachmodell hat aus riesigen Mengen Text gelernt, welches Textstück wahrscheinlich als nächstes kommt (Türchen 2 und 3). Mythen stehen im Internet tausendfach, ihre Richtigstellung viel seltener. Für die KI ist der Mythos daher oft die <b>wahrscheinlichste</b> Antwort, nicht die <b>richtige</b>.</p>
+<p>Das wurde gemessen: Forschende stellten Sprachmodellen 817 Fragen zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Sie hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots schneiden deutlich besser ab als die Modelle von damals. Das Grundproblem bleibt aber: KI gibt wieder, was häufig gesagt wird.</p>
+<p>Und wenn du um eine <b>Geschichte</b> bittest, macht KI genau das, was Bartletts Versuchspersonen taten: Sie füllt Lücken mit passenden Details, erfindet Dialoge, Gefühle und manchmal sogar Zahlen. Das klingt lebendig und echt. Gekennzeichnet wird es meistens nicht.</p>
+<h3>Warum eine Richtigstellung allein nicht reicht</h3>
+<p>Wer einen Mythos einmal gehört hat, wird ihn schwer wieder los, selbst wenn er weiß, dass er falsch ist. Fachbegriff: <b>Fortwirkungseffekt</b> (englisch <i>continued influence effect</i>). Am besten hilft eine Richtigstellung, die eine <b>alternative Erklärung</b> liefert, also eine neue Geschichte, die die Lücke füllt (Lewandowsky et al., 2012). „Napoleon war nicht klein“ allein bleibt schlecht hängen. „Die Engländer haben die französischen Maße falsch umgerechnet“ schon eher.</p>
+<h3>So nutzt du KI-Geschichten richtig</h3>
+<ol>
+<li><b>Geschichte anfordern:</b> „Erkläre mir [Thema] als kurze Geschichte für eine 5. Klasse AHS.“</li>
+<li><b>Erfundenes kennzeichnen lassen:</b> „Markiere danach in einer Tabelle, welche Aussagen belegte Fakten sind und welche Details du zur Veranschaulichung erfunden hast.“</li>
+<li><b>Mythen abfragen:</b> „Gibt es zu diesem Thema verbreitete Mythen oder Irrtümer? Erkläre, wie sie entstanden sind.“</li>
+<li><b>Selbst prüfen:</b> Kontrolliere die wichtigsten Fakten in einer seriösen Quelle (Türchen 14). Auch die Tabelle der KI kann falsch sein.</li>
+</ol>
+<p class="zitat">Erkläre mir, wie Rom gegründet wurde, als kurze, spannende Geschichte für eine 5. Klasse AHS. Erstelle danach eine Tabelle mit drei Spalten: „Belegt (mit Quelle)“, „Sage oder Legende“ und „Von dir zur Veranschaulichung erfunden“. Ordne jede Aussage deiner Geschichte einer Spalte zu. Nenne zum Schluss einen verbreiteten Irrtum zu diesem Thema und erkläre, wie er entstanden ist.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Ausgeschmückte Geschichten sind nicht verboten. Sie helfen beim Lernen, solange klar ist, was erfunden ist.</li>
+<li>Auch bei „belegten“ Fakten gibt es Unsicherheit. Napoleons genaue Größe ist zum Beispiel nicht auf den Zentimeter bekannt, weil die Angaben aus verschiedenen Quellen leicht abweichen.</li>
+<li>Wenn KI Quellen nennt, können diese erfunden sein. Prüfe sie, bevor du sie verwendest.</li>
+<li>Die Studie mit den 817 Fragen testete ältere Modelle. Wie oft heutige Chatbots Mythen wiederholen, hängt vom Modell und von der Frage ab.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Wähle ein Thema: Verschlüsselung, Passwörter, Algorithmus, Cloud oder WLAN.</li>
-<li>Gib Copilot ein: <code>Erkläre mir [Thema] als kurze Weihnachtsgeschichte für eine*n 15-Jährige*n. Erkläre danach in 3 Punkten, wo der Vergleich nicht passt.</code></li>
-<li>Erzähl die Geschichte einer Person aus deiner Klasse in eigenen Worten. Kann sie danach das Thema erklären?</li>
-</ol>` },
+<li>Spiel unten den <b>Mythos-Check</b> und die <b>Stille Post</b> durch.</li>
+<li>Wähle eine dieser Behauptungen: „Im Mittelalter glaubten die meisten Menschen, die Erde sei eine Scheibe.“, „Einstein war in Mathematik schlecht.“, „Wir nutzen nur 10&nbsp;% unseres Gehirns.“ oder „Marie Antoinette sagte: ‚Sollen sie doch Kuchen essen.‘“</li>
+<li>Lass dir von Copilot mit dem Prompt oben eine Geschichte dazu erzählen, mit Tabelle.</li>
+<li>Prüfe die Behauptung in mindestens zwei seriösen Quellen. Schreib einen <b>Mythos-Steckbrief</b> mit vier Punkten: Was wird behauptet? Was stimmt wirklich? Wie ist der Mythos vermutlich entstanden? Welche Quellen hast du verwendet?</li>
+<li>Vergleiche: Hat Copilot den Mythos erkannt? Was hat er dazuerfunden?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Bartlett, F. C. (1932). <cite>Remembering: A study in experimental and social psychology</cite>. Cambridge University Press.</p>
+<p>Bergman, E. T., &amp; Roediger, H. L., III. (1999). Can Bartlett’s repeated reproduction experiments be replicated? <cite>Memory &amp; Cognition, 27</cite>(6), 937–947.</p>
+<p>Encyclopaedia Britannica. (o.&nbsp;J.). <cite>Was Napoleon short?</cite> Abgerufen am 7. Dezember 2026, von <a href="https://www.britannica.com/story/was-napoleon-short" target="_blank" rel="noopener">https://www.britannica.com/story/was-napoleon-short</a></p>
+<p>Frank, R. (2000). The invention of the Viking horned helmet. In M. Dallapiazza, O. Hansen, P. Meulengracht Sørensen, &amp; Y. S. Bonnetain (Hrsg.), <cite>International Scandinavian and medieval studies in memory of Gerd Wolfgang Weber</cite> (S. 199–208). Edizioni Parnaso.</p>
+<p>Hayes, B. (2006). Gauss’s day of reckoning. <cite>American Scientist, 94</cite>(3), 200–205. <a href="https://www.americanscientist.org/node/4372" target="_blank" rel="noopener">https://www.americanscientist.org/node/4372</a></p>
+<p>Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., &amp; Cook, J. (2012). Misinformation and its correction: Continued influence and successful debiasing. <cite>Psychological Science in the Public Interest, 13</cite>(3), 106–131. <a href="https://doi.org/10.1177/1529100612451018" target="_blank" rel="noopener">https://doi.org/10.1177/1529100612451018</a></p>
+<p>Lin, S., Hilton, J., &amp; Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. In <cite>Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</cite> (S. 3214–3252). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2022.acl-long.229" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2022.acl-long.229</a></p>
+<p>Livius. (1912). <cite>History of Rome</cite> (C. Roberts, Übers.; Bd. 1). J. M. Dent &amp; Sons. (Original ca. 27–9 v. Chr.) <a href="https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/1.4.1-1.4.7" target="_blank" rel="noopener">https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/1.4.1-1.4.7</a></p>
+<p>Mar, R. A., Li, J., Nguyen, A. T. P., &amp; Ta, C. P. (2021). Memory and comprehension of narrative versus expository texts: A meta-analysis. <cite>Psychonomic Bulletin &amp; Review, 28</cite>(3), 732–749. <a href="https://doi.org/10.3758/s13423-020-01853-1" target="_blank" rel="noopener">https://doi.org/10.3758/s13423-020-01853-1</a></p>
+<p>National Aeronautics and Space Administration. (2005, 9. Mai). <cite>China’s wall less great in view from space</cite>. <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf" target="_blank" rel="noopener">https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf</a></p>` },
 // ---------------------------------------------------------- 19
 { nr: 19, phase: 3, titel: "Lass dich abfragen",
   text: `
