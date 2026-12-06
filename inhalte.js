@@ -51,9 +51,10 @@ window.TUERCHEN = [
 <p>Merke: Die Antwort klingt flüssig, weil sie wahrscheinlich ist, <b>nicht weil sie geprüft wurde</b>.</p>`,
   aufgabe: `
 <ol>
-<li><b>Sei das Sprachmodell (in der Klasse):</b> Jede*r schreibt auf einen Zettel das nächste Wort zu „Am Christkindlmarkt trinken wir einen heißen …“. Zählt aus: Welches Wort ist am „wahrscheinlichsten“?</li>
 <li><b>Tokens sehen:</b> Öffne <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">platform.openai.com/tokenizer</a> (ohne Anmeldung) und gib „Weihnachtsmarktstandl“ und „Christmas market“ ein. Welches braucht mehr Tokens? Warum könnte das so sein?</li>
-<li><b>Zufall testen:</b> Bitte Copilot zweimal im neuen Chat: <code>Schreib einen Satz über Schnee.</code> Sind die Sätze gleich?</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>` },
 // ---------------------------------------------------------- 4
 { nr: 4, phase: 1, titel: "Echt oder KI?",
