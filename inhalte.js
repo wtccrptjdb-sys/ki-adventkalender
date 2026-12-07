@@ -409,10 +409,11 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>Inhalt, Form und Sprache eines KI-Texts als Hinweise auf eine mögliche Eingabe nutzen.</li>
-<li>begründen, warum mehrere Eingaben zum selben Ergebnis passen können.</li>
-<li>erklären, wie zusätzliche Anweisungen eines KI-Werkzeugs eine Antwort beeinflussen können.</li>
+<li>aus Inhalt, Form und Sprache eines KI-Texts einen möglichen Prompt <b>ableiten</b>.</li>
+<li><b>begründen</b>, warum mehrere Eingaben zum selben Ergebnis passen können.</li>
+<li><b>nennen</b>, was außer deinem Prompt eine KI-Antwort beeinflussen kann.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Eine Freundin zeigt dir ein KI-Gedicht über Kekse. Was hat sie wohl eingegeben? Schreib deine erste Vermutung auf, bevor du weiterliest. Am Ende prüfst du, welche Hinweise im Text für oder gegen deine Vermutung sprechen.</p>
 <h3>Was verrät das Gedicht?</h3>
 <p>Lies dieses Beispielgedicht über die Linzer Torte.</p>
 <p class="zitat">Im Ofen duftet’s, Zimt und Nuss,<br />
@@ -440,13 +441,14 @@ erzeugt mit ChatGPT 6.2.
   aufgabe: `
 <ol type="1">
 <li><b>Schreib einen möglichen Prompt.</b> Notiere je einen Hinweis zum Inhalt, zur Form und zur Sprache des Linzer-Torte-Gedichts.</li>
-<li><b>Teste in Copilot.</b> Verwende deinen Prompt dreimal, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
+<li><b>Teste in Copilot.</b> Verwende deinen Prompt zweimal, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
 <li><b>Spiele den Prompt-Detektiv.</b> Löse die drei Fälle unten. Achte darauf, welche Merkmale für eine Eingabe sprechen. Im Gedichtfall können mehrere Eingaben gut passen.</li>
-<li><b>Tauscht in Zweiergruppen.</b> Eine Person lässt Copilot mit einer eigenen Eingabe einen kurzen Text schreiben und zeigt nur die Antwort. Die andere schlägt einen Prompt vor und begründet ihn anhand des Textes. Vergleicht anschließend beide Eingaben.</li>
+<li><b>Freiwillig, wenn ihr zu zweit seid: Tauscht.</b> Eine Person lässt Copilot mit einer eigenen Eingabe einen kurzen Text schreiben und zeigt nur die Antwort. Die andere schlägt einen Prompt vor und begründet ihn anhand des Textes. Vergleicht anschließend beide Eingaben.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 8 · Prompt schreiben und testen 8 · Prompt-Detektiv 5 · Quiz 9).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2026, 13. April). <em>Machine learning glossary: Generative AI</em>. Google for Developers. <a target="_blank" rel="noopener" href="https://developers.google.com/machine-learning/glossary/generative#temperature">https://developers.google.com/machine-learning/glossary/generative#temperature</a></p>
