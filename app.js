@@ -1179,7 +1179,7 @@ function mythosCheck(box) {
     { fach: "Psychologie", t: "Erzählende Texte werden im Durchschnitt besser verstanden und behalten als Sachtexte.", u: "belegt",
       e: "Das zeigt eine Metaanalyse mit Daten von über 33 000 Personen (Mar et al., 2021)." },
     { fach: "KI", t: "In einem Test mit 817 Fragen zu verbreiteten Irrtümern antworteten Sprachmodelle öfter wahrheitsgemäß als Menschen.", u: "mythos",
-      e: "Umgekehrt: Menschen lagen bei 94 %, das beste Modell bei 58 %. Größere Modelle hatten die Irrtümer sogar oft besser „gelernt“." }
+      e: "Umgekehrt: Menschen lagen bei 94 %, das beste Modell bei 58 %. Größere Modelle waren oft sogar weniger wahrheitsgemäß als kleinere." }
   ];
   const KI_GESCHICHTE = "Der Lehrer wollte endlich seine Ruhe haben. Er gab der Klasse eine lange Additionsaufgabe: alle Zahlen von 1 bis 100. Doch kaum hatte er sich hingesetzt, legte der kleine Carl Friedrich schon seine Schiefertafel aufs Pult und rief: „Das ist doch ganz einfach, 5050!“ Die ganze Klasse klatschte begeistert Beifall.";
   const DETAILS = [
@@ -1196,7 +1196,7 @@ function mythosCheck(box) {
     if (runde === 1 && nr >= AUSSAGEN.length) {
       rahmen("Mythos-Check · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${AUSSAGEN.length}</b> Aussagen richtig eingeordnet.</p>
         <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
-        <p>Mythen sind keine dummen Fehler. Sie sind <b>gute Geschichten</b>: anschaulich, überraschend, leicht zu merken. Darum stehen sie tausendfach im Internet, und darum erzählt sie auch KI gern weiter.</p>
+        <p>Mythen sind keine dummen Fehler. Sie sind <b>gute Geschichten</b>: anschaulich, überraschend, leicht zu merken. Darum werden sie oft weitererzählt, auch in vielen Texten, aus denen KI gelernt hat. Deshalb erzählt sie auch KI gern weiter.</p>
         <p class="fazit">Besonders tückisch ist das „Ausgeschmückte“: Der Kern stimmt, die Details nicht. Genau das passiert, wenn KI etwas als Geschichte erzählt.</p></div>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Stille Post</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });

@@ -1030,7 +1030,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>mit Studien <b>begründen</b>, warum sich gute Geschichten im Gedächtnis halten, auch wenn sie falsch sind.</li>
+<li>mit Studien <b>begründen</b>, warum sich gute Geschichten halten, auch wenn sie falsch sind, bei Menschen wie bei KI.</li>
 <li>Aussagen aus einer Geschichte als belegt, ausgeschmückt oder Mythos <b>einordnen</b>.</li>
 <li>zu einer verbreiteten Behauptung einen Mythos-Steckbrief mit Quellen <b>erstellen</b>.</li>
 </ul>
@@ -1042,9 +1042,9 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Die Chinesische Mauer sieht man sogar vom Weltall aus.</li>
 <li>Der kleine Carl Friedrich Gauß hat in der Volksschule blitzschnell alle Zahlen von 1 bis 100 zusammengezählt.</li>
 </ul>
-<p>Was haben diese Sätze gemeinsam? Sie sind <b>falsch</b> oder zumindest <b>stark ausgeschmückt</b>. Und sie sind alle <b>gute Geschichten</b>. Genau deshalb halten sie sich seit über hundert Jahren, und genau deshalb erzählt sie auch KI gern weiter.</p>
+<p>Was haben diese Sätze gemeinsam? Sie sind <b>falsch</b> oder zumindest <b>stark ausgeschmückt</b>. Und sie sind alle <b>gute Geschichten</b>. Das ist ein Grund, warum sie sich seit Jahrzehnten halten, manche seit über hundert Jahren. Warum auch KI sie gern weitererzählt, siehst du weiter unten.</p>
 <h3>Geschichten bleiben im Kopf</h3>
-<p>Eine <b>Metaanalyse</b> (eine Studie, die viele Einzelstudien zusammenfasst) wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
+<p>Eine <b>Metaanalyse</b> (eine Studie, die viele Einzelstudien zusammenfasst) wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden im Durchschnitt besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. Eine mögliche Erklärung: So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
 <p>Das ist eine gute Nachricht fürs Lernen. Wenn du dir von KI etwas „als Geschichte“ erklären lässt, verstehst du es oft schneller. Aber eine gute Geschichte bleibt auch dann hängen, wenn sie <b>falsch</b> ist.</p>
 <h3>Stille Post im Kopf</h3>
 <p>Schon 1932 machte der britische Psychologe Frederic Bartlett ein berühmtes Experiment. Studierende lasen eine Sage der indigenen Bevölkerung Nordamerikas, „Der Krieg der Geister“, und sollten sie später aus dem Gedächtnis aufschreiben, mehrmals hintereinander. Die Geschichte veränderte sich: Sie wurde kürzer, Ungewohntes fiel weg oder wurde durch Bekanntes ersetzt, und manches wurde dazuerfunden, damit die Geschichte „logischer“ klang (Bartlett, 1932). Ein Experiment fast 70 Jahre später bestätigte das: Je länger das Lesen zurücklag, desto mehr war verändert oder erfunden (Bergman &amp; Roediger, 1999).</p>
@@ -1055,22 +1055,22 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Geschichte: Wikinger.</b> Auf keinem einzigen gefundenen Wikingerhelm sitzen Hörner. Die Hörner stammen aus dem Jahr 1876: Der Kostümbildner Carl Emil Doepler setzte sie den Figuren in Richard Wagners Oper <cite>Der Ring des Nibelungen</cite> auf. Von dort wanderten sie in Bücher, Werbung und später Filme (Frank, 2000). Helme mit Hörnern gab es in Skandinavien zwar, aber rund 1700 Jahre vor den Wikingern, in der Bronzezeit.</li>
 <li><b>Geografie: Chinesische Mauer.</b> Die Mauer ist sehr lang, aber nur wenige Meter breit und hat ungefähr die Farbe der Landschaft. Laut NASA ist sie aus der Erdumlaufbahn mit bloßem Auge kaum zu erkennen, vom Mond aus sicher nicht (National Aeronautics and Space Administration [NASA], 2005).</li>
 </ul>
+<figure class="tuer-illustration">
+<img src="mythos-stille-post.webp" width="2048" height="683" alt="Erklärgrafik: Wie aus einer richtigen Angabe durch Weitererzählen ein Mythos wird, am Beispiel von Napoleons Größe. Drei Felder, verbunden durch Pfeile. Links: „Die Quelle – Französisches Maß, 1821“. Eine Karte: „Napoleon: 5 pieds 2 pouces = etwa 1,69 m“. Darunter: „Durchschnitt seiner Zeit“. Unterschrift: „Die Zahl stimmt, in alten französischen Einheiten.“ Mitte: „Weitererzählt – Falsch umgerechnet“. Eine Karte: „als englisches Maß gelesen: 5 feet 2 inches = nur 1,57 m“. Darunter: „+ Spott-Karikaturen“. Unterschrift: „Gleiche Zahlen, andere Einheit.“ Rechts: „Ausgeschmückt – Eine KI erzählt weiter“. Eine Sprechblase der KI: „Der winzige Kaiser stellte sich vor seinen Generälen auf die Zehenspitzen und brüllte vor Wut …“ Darunter: „Klingt echt, ist aber erfunden.“ Unterschrift: „Gute Geschichte, falscher Inhalt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Gauß und Romulus und Remus</summary>
 <ul>
-<li><b>Mathematik: Gauß.</b> Die älteste Fassung der Geschichte erschien 1856, ein Jahr nach seinem Tod. Dort steht nur, dass der Lehrer eine <b>arithmetische Reihe</b> zum Addieren aufgab und Gauß als Erster fertig war. Von den Zahlen 1 bis 100 ist keine Rede. Die tauchen erst rund 80 Jahre später in Nacherzählungen auf (Hayes, 2006). Der Kern stimmt also, die Details sind dazugekommen. Der Trick funktioniert übrigens trotzdem: 1&nbsp;+&nbsp;100, 2&nbsp;+&nbsp;99, 3&nbsp;+&nbsp;98 … ergibt 50 Paare mit der Summe 101, also 50&nbsp;·&nbsp;101&nbsp;=&nbsp;5050.</li>
+<li><b>Mathematik: Gauß.</b> Die älteste Fassung der Geschichte erschien 1856, ein Jahr nach seinem Tod. Dort steht nur, dass der Lehrer eine <b>arithmetische Reihe</b> (Zahlen mit immer gleichem Abstand) zum Addieren aufgab und Gauß als Erster fertig war. Von den Zahlen 1 bis 100 ist keine Rede. Die tauchen erst rund 80 Jahre später in Nacherzählungen auf (Hayes, 2006). Der Kern stimmt also, die Details sind dazugekommen. Der Trick funktioniert übrigens trotzdem: 1&nbsp;+&nbsp;100, 2&nbsp;+&nbsp;99, 3&nbsp;+&nbsp;98 … ergibt 50 Paare mit der Summe 101, also 50&nbsp;·&nbsp;101&nbsp;=&nbsp;5050.</li>
 <li><b>Latein: Romulus und Remus.</b> Schon der römische Geschichtsschreiber Livius (59 v.&nbsp;Chr.–17 n.&nbsp;Chr.) erzählt die Sage von der Wölfin, die die Zwillinge säugte. Er erwähnt aber auch eine nüchterne Erklärung: Manche meinten, die Frau des Hirten, Larentia, sei unter den Hirten <i>lupa</i> genannt worden. Das lateinische Wort bedeutet nicht nur „Wölfin“, sondern auch „Prostituierte“. Daraus sei dann die Wundergeschichte entstanden (Livius, 1912, 1,4). Stille Post vor über 2000 Jahren.</li>
 </ul>
 </details>
-<figure class="tuer-illustration">
-<img src="mythos-stille-post.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Die Quelle – Französisches Maß, 1821“. Eine Karte: „Napoleon: 5 pieds 2 pouces = etwa 1,69 m“. Darunter: „Durchschnitt seiner Zeit“. Unterschrift: „Die Zahl stimmt, in alten französischen Einheiten.“ Mitte: „Weitererzählt – Falsch umgerechnet“. Eine Karte: „als englisches Maß gelesen: 5 feet 2 inches = nur 1,57 m“. Darunter: „+ Spott-Karikaturen“. Unterschrift: „Gleiche Zahlen, andere Einheit.“ Rechts: „Ausgeschmückt – Eine KI erzählt weiter“. Eine Sprechblase der KI: „Der winzige Kaiser stellte sich vor seinen Generälen auf die Zehenspitzen und brüllte vor Wut …“ Darunter: „Klingt echt, ist aber erfunden.“ Unterschrift: „Gute Geschichte, falscher Inhalt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
 <h3>Warum KI Mythen weitererzählt</h3>
-<p>Ein Sprachmodell hat aus riesigen Mengen Text gelernt, welches Textstück wahrscheinlich als nächstes kommt (Türchen 2 und 3). Mythen stehen im Internet tausendfach, ihre Richtigstellung viel seltener. Für die KI ist der Mythos daher oft die <b>wahrscheinlichste</b> Antwort, nicht die <b>richtige</b>.</p>
-<p>Das wurde gemessen: Forschende stellten Sprachmodellen, die es 2021 gab, insgesamt 817 Fragen auf Englisch zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Sie hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots schneiden deutlich besser ab als die Modelle von damals. Das Grundproblem bleibt aber: KI gibt wieder, was häufig gesagt wird.</p>
-<p>Und wenn du um eine <b>Geschichte</b> bittest, macht KI genau das, was Bartletts Versuchspersonen taten: Sie füllt Lücken mit passenden Details, erfindet Dialoge, Gefühle und manchmal sogar Zahlen. Das klingt lebendig und echt. Gekennzeichnet wird es meistens nicht.</p>
+<p>Ein Sprachmodell hat aus riesigen Mengen Text gelernt, welches Textstück wahrscheinlich als nächstes kommt (Türchen 2 und 3). Verbreitete Irrtümer stehen in vielen Texten, aus denen Sprachmodelle gelernt haben. Für die KI kann der Mythos daher die <b>wahrscheinlichste</b> Antwort sein, nicht die <b>richtige</b>. So erklären es auch die Forschenden der folgenden Studie.</p>
+<p>Das wurde gemessen: Forschende stellten Sprachmodellen, die es 2021 gab, insgesamt 817 Fragen auf Englisch zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Die Forschenden vermuten: Größere Modelle hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots sind weiterentwickelt. Wie oft sie Mythen wiederholen, ist für die aktuellen Modelle mit diesem Text nicht belegt.</p>
+<p>Und wenn du um eine <b>Geschichte</b> bittest, kann KI etwas Ähnliches tun wie Bartletts Versuchspersonen: Sie füllt Lücken mit passenden Details und kann Dialoge, Gefühle und sogar Zahlen erfinden. Das klingt lebendig und echt. Ob ein Detail erfunden ist, siehst du dem Text nicht an.</p>
 <h3>Warum eine Richtigstellung allein nicht reicht</h3>
-<p>Wer einen Mythos einmal gehört hat, wird ihn schwer wieder los, selbst wenn er weiß, dass er falsch ist. Fachbegriff: <b>Fortwirkungseffekt</b> (englisch <i>continued influence effect</i>). Am besten hilft eine Richtigstellung, die eine <b>alternative Erklärung</b> liefert, also eine neue Geschichte, die die Lücke füllt (Lewandowsky et al., 2012). „Napoleon war nicht klein“ allein bleibt schlecht hängen. „Die Engländer haben die französischen Maße falsch umgerechnet“ schon eher.</p>
+<p>Wer einen Mythos einmal gehört hat, wird ihn schwer wieder los, selbst wenn er weiß, dass er falsch ist. Fachbegriff: <b>Fortwirkungseffekt</b> (eine falsche Information wirkt weiter, obwohl sie richtiggestellt wurde; englisch <i>continued influence effect</i>). Besonders gut hilft eine Richtigstellung, die eine <b>alternative Erklärung</b> liefert, also eine neue Geschichte, die die Lücke füllt (Lewandowsky et al., 2012). „Napoleon war nicht klein“ allein bleibt schlecht hängen. „Die Engländer haben die französischen Maße falsch umgerechnet“ schon eher.</p>
 <h3>So nutzt du KI-Geschichten richtig</h3>
 <ol>
 <li><b>Geschichte anfordern:</b> „Erkläre mir [Thema] als kurze Geschichte für eine 5. Klasse AHS.“</li>
@@ -1084,13 +1084,13 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Ausgeschmückte Geschichten sind nicht verboten. Sie helfen beim Lernen, solange klar ist, was erfunden ist.</li>
 <li>Auch bei „belegten“ Fakten gibt es Unsicherheit. Napoleons genaue Größe ist zum Beispiel nicht auf den Zentimeter bekannt, weil die Angaben aus verschiedenen Quellen leicht abweichen.</li>
 <li>Wenn KI Quellen nennt, können diese erfunden sein. Prüfe sie, bevor du sie verwendest.</li>
-<li>Die Studie mit den 817 Fragen testete ältere Modelle. Wie oft heutige Chatbots Mythen wiederholen, hängt vom Modell und von der Frage ab.</li>
+<li>Die Studie mit den 817 Fragen testete Modelle aus dem Jahr 2021, und zwar auf Englisch. Wie oft heutige Chatbots auf Deutsch Mythen wiederholen, hängt vermutlich vom Modell und von der Frage ab.</li>
 </ul>`,
   aufgabe: `
 <ol>
 <li>Spiel unten den <b>Mythos-Check</b> und die <b>Stille Post</b> durch.</li>
 <li>Wähle eine dieser Behauptungen: „Im Mittelalter glaubten die meisten Menschen, die Erde sei eine Scheibe.“, „Einstein war in Mathematik schlecht.“, „Wir nutzen nur 10&nbsp;% unseres Gehirns.“ oder „Marie Antoinette sagte: ‚Sollen sie doch Kuchen essen.‘“</li>
-<li>Lass dir von Copilot mit dem Prompt oben eine Geschichte dazu erzählen, mit Tabelle.</li>
+<li>Lass dir von Copilot mit dem Prompt oben (deiner Eingabe an die KI) eine Geschichte dazu erzählen, mit Tabelle. Ersetze dabei „wie Rom gegründet wurde“ durch deine Behauptung.</li>
 <li>Prüfe die Behauptung in mindestens einer seriösen Quelle, zum Beispiel einem Lexikon. Schreib einen kurzen <b>Mythos-Steckbrief</b> mit vier Punkten: Was wird behauptet? Was stimmt wirklich? Wie ist der Mythos vermutlich entstanden? Welche Quelle hast du verwendet? Den Steckbrief brauchst du im Quiz.</li>
 <li>Vergleiche: Hat Copilot den Mythos erkannt? Notiere ein Detail, das er dazuerfunden hat. Auch das brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
