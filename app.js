@@ -2037,7 +2037,7 @@ function bildDetektiv(box) {
     <path d="M40 70 L100 32 L160 70 Z" fill="#b5473a" stroke="#2b2622" stroke-width="2"/><path d="M32 72 L100 28 L168 72" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
     <rect x="50" y="70" width="100" height="50" fill="#c9a876" stroke="#2b2622" stroke-width="2"/><rect x="78" y="84" width="44" height="36" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/>
     <rect x="0" y="118" width="200" height="12" fill="#fff"/>${[[20,20],[60,14],[140,22],[180,40],[30,50],[170,12],[110,10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join("")}</svg>`;
-  const BAER = `<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#e9f0f4"/>
+  const BAER = `<svg viewBox="0 0 200 130" role="img" aria-label="Zeichnung eines Eisbären im Schnee neben einer Tanne"><rect width="200" height="130" fill="#e9f0f4"/>
     <path d="M0 95 Q60 60 110 80 T200 70 V130 H0 Z" fill="#fff" stroke="#9fb3c0"/><path d="M130 70 L150 30 L170 70 Z" fill="#7a8f6a" stroke="#2b2622" stroke-width="1.5"/><path d="M150 30 L146 22 L154 22 Z" fill="#b5473a"/>
     <ellipse cx="80" cy="92" rx="36" ry="18" fill="#fbf7ea" stroke="#2b2622" stroke-width="2"/><circle cx="48" cy="82" r="13" fill="#fbf7ea" stroke="#2b2622" stroke-width="2"/>
     <circle cx="42" cy="72" r="4" fill="#fbf7ea" stroke="#2b2622" stroke-width="1.5"/><circle cx="44" cy="81" r="1.8" fill="#2b2622"/><circle cx="36" cy="85" r="2.2" fill="#2b2622"/>
@@ -2048,48 +2048,56 @@ function bildDetektiv(box) {
       kurznachweis: `Foto: Christian Wirth, LinzWiki, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Der vollständige Bildnachweis erscheint nach deinem Urteil und steht in den Quellen.`,
       bildnachweis: `Foto: Christian Wirth, <a href="https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg" target="_blank" rel="noopener">„Christkindlmarkt 2009 nachts“</a>, LinzWiki, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Bearbeitet: Schneefall nachträglich hinzugefügt, erstellt mit Claude. Die Bearbeitung steht ebenfalls unter CC BY-SA 3.0.`,
       hinweise: {
-        quelle: "Der Account wurde vor drei Wochen erstellt und hat zwölf Beiträge. Er nennt weder Fotograf*in noch Aufnahmedatum.",
-        rueck: "Die Rückwärtssuche findet dasselbe Foto im LinzWiki. Es wurde am 7. Dezember 2009 aufgenommen, und dort liegt kein einziges Schneeflöckchen.",
-        medien: "Lokale Medien berichten heute über leichten Schneefall in Linz, aber nicht über ein Schneechaos am Hauptplatz.",
-        nachweis: "Das Bild enthält keine Inhaltsnachweise. Das ist häufig, weil solche Angaben beim Teilen oft verloren gehen. Es beweist weder „echt“ noch „KI“.",
-        fehler: "Der Schnee wirkt auf den ersten Blick echt. Wer genau hinsieht, merkt aber: Auf Köpfen, Mützen und Schultern der Menschen liegt kein Schnee." },
+        quelle: "Das Konto wurde in diesem Übungsfall vor drei Wochen erstellt. Es nennt weder Fotograf*in noch Aufnahmedatum.",
+        rueck: "Die nachgestellte Rückwärtssuche führt zum Originalfoto im LinzWiki. Die Aufnahme stammt vom 7. Dezember 2009. Das Original zeigt den Markt ohne den hinzugefügten Schneefall.",
+        medien: "In diesem Übungsfall findest du Berichte über leichten Schneefall, aber keine unabhängige Bestätigung für den Beitrag über ein Schneechaos am Hauptplatz.",
+        nachweis: "Im Übungsfall findest du keinen digitalen Inhaltsnachweis. Aus diesem Hinweis allein lässt sich die Herkunft des Bildes nicht bestimmen.",
+        fehler: "Der Schnee wirkt auf den ersten Blick echt. Auffällig ist, dass auf den Mützen und Schultern der Personen kein Schnee liegen bleibt. Das ist ein Hinweis für die weitere Suche." },
       richtig: "alt",
-      erklaerung: "Das Foto ist echt, aber von 2009, und der Schnee wurde nachträglich hineinbearbeitet. Verraten hat es die Rückwärtssuche: Das Original im LinzWiki zeigt keinen Schnee. Die Medien bestätigen, dass es heute kein Schneechaos gibt." },
+      erklaerung: "Das Foto stammt aus dem Jahr 2009. Der Schnee wurde nachträglich hinzugefügt. Das Datum und der Vergleich mit dem Originalfoto im LinzWiki zeigen, dass der Beitrag eine alte, veränderte Aufnahme verwendet." },
     { konto: "@tierwunder_daily", text: "Unglaublich! Eisbär heute Früh am Pöstlingberg gesichtet! 🐻‍❄️", bild: BAER,
       hinweise: {
-        quelle: "Der Account postet jeden Tag spektakuläre Tierbilder. In der Beschreibung steht klein „digital art“.",
-        rueck: "Die Rückwärtssuche findet keine älteren Versionen des Bildes, nur Kopien von heute.",
-        medien: "Keine Zeitung, kein Radio und kein Zoo berichtet über einen Eisbären in Linz.",
-        nachweis: "Das Bild enthält einen Inhaltsnachweis: „Erstellt mit einem KI-Bildgenerator“.",
-        fehler: "Die Pfoten wirken etwas seltsam, aber das könnte auch an der Bildqualität liegen." },
+        quelle: "Im erfundenen Profil steht „digital art“ (digitale Kunst). Welche Werkzeuge für das Bild verwendet wurden, bleibt dabei offen.",
+        rueck: "Die nachgestellte Rückwärtssuche zeigt weitere Beiträge mit demselben Bild. Wie es entstanden ist, geht aus diesen Treffern nicht hervor.",
+        medien: "In diesem Übungsfall findest du keine unabhängige Bestätigung für die Meldung über einen Eisbären in Linz.",
+        nachweis: "Simulierter Inhaltsnachweis für das Bild im erfundenen Beitrag: „Mit einem KI-Bildgenerator erstellt“. Die Seite zeigt dazu eine Zeichnung als Platzhalter.",
+        fehler: "Die Pfoten in der Zeichnung wirken ungewöhnlich. Die Form allein ist kein verlässlicher Hinweis darauf, wie das Bild im erfundenen Beitrag entstanden ist." },
       richtig: "ki",
-      erklaerung: "Das Bild wurde komplett mit KI erzeugt. Am deutlichsten zeigt das der Inhaltsnachweis. Auch die Quelle („digital art“) und das Fehlen jeder Berichterstattung sprechen dafür." }
+      erklaerung: "Im erfundenen Beitrag wurde das Bild mit KI erzeugt. Darauf weist der simulierte Inhaltsnachweis hin. Die Zeichnung auf dieser Seite stellt das Bild im Beitrag nach. Die Angabe „digitale Kunst“ lässt für sich allein offen, wie ein Bild entstanden ist." }
   ];
   const SCHRITTE = [["quelle", "👤 Quelle ansehen"], ["rueck", "🔎 Rückwärtssuche"], ["medien", "📰 Medien prüfen"], ["nachweis", "🏷️ Inhaltsnachweis"], ["fehler", "🖐️ Nach Bildfehlern suchen"]];
   const URTEIL = [["echt", "Echt und aktuell"], ["alt", "Echtes Foto, aber alt, verändert oder aus dem Zusammenhang gerissen"], ["ki", "Komplett mit KI erzeugt"]];
+  const MINDESTHINWEISE = 3;
   let fall = 0, geprueft;
   function zeige() {
     const f = FAELLE[fall]; geprueft = new Set();
     box.innerHTML = `<div class="spiel werkstatt detektiv">
       <h3>🕵️ Der Bild-Detektiv · Fall ${fall + 1} von ${FAELLE.length}</h3>
-      <p>Dieser Beitrag geht gerade herum. Prüfe ihn, bevor du entscheidest. (Erfundener Beitrag zum Üben.)</p>
+      <p>Prüfe diesen erfundenen Beitrag, bevor du entscheidest. Einige Prüfergebnisse sind für die Übung nachgestellt.</p>
       <div class="post"><b>${f.konto}</b><p>${f.text}</p><div class="post-bild">${f.bild}</div>${f.kurznachweis ? `<p class="bildnachweis">${f.kurznachweis}</p>` : ""}</div>
-      <div class="spiel-knoepfe schritte">${SCHRITTE.map(([k, l]) => `<button class="knopf zweit" data-s="${k}">${l}</button>`).join("")}</div>
+      <div class="spiel-knoepfe schritte">${SCHRITTE.map(([k, l]) => `<button class="knopf zweit" data-s="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
       <ul class="hinweise" aria-live="polite"></ul>
+      <p class="hinweiszaehler" aria-live="polite">Hinweise geöffnet: 0 von ${MINDESTHINWEISE}</p>
       <p><b>Dein Urteil:</b></p>
-      <div class="spiel-knoepfe">${URTEIL.map(([k, l]) => `<button class="knopf" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="spiel-knoepfe">${URTEIL.map(([k, l]) => `<button class="knopf" data-u="${k}" disabled>${l}</button>`).join("")}</div>
       <p class="spiel-status" aria-live="polite"></p></div>`;
     const liste = box.querySelector(".hinweise"), stat = box.querySelector(".spiel-status");
+    const zaehler = box.querySelector(".hinweiszaehler"), urteile = box.querySelectorAll("[data-u]");
     box.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
       if (geprueft.has(b.dataset.s)) return;
       geprueft.add(b.dataset.s); b.setAttribute("aria-pressed", "true");
       liste.insertAdjacentHTML("beforeend", `<li><b>${b.textContent.slice(3)}:</b> ${f.hinweise[b.dataset.s]}</li>`);
+      const genug = geprueft.size >= MINDESTHINWEISE;
+      zaehler.textContent = genug ? `Hinweise geöffnet: ${geprueft.size}. Du kannst jetzt urteilen.`
+        : `Hinweise geöffnet: ${geprueft.size} von ${MINDESTHINWEISE}`;
+      urteile.forEach(u => { u.disabled = !genug; });
     }));
-    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+    urteile.forEach(b => b.addEventListener("click", () => {
+      if (geprueft.size < MINDESTHINWEISE) return;
       const ok = b.dataset.u === f.richtig, n = geprueft.size;
       stat.innerHTML = (ok ? "✅ Richtig! " : "❌ Nicht ganz. ") + f.erklaerung +
         (f.bildnachweis ? `<br><small class="bildnachweis">${f.bildnachweis}</small>` : "") +
-        `<br><small>Du hast ${n} von ${SCHRITTE.length} Prüfschritten genutzt.${n < 2 ? " Ein Urteil nach so wenigen Prüfungen ist riskant." : ""}</small>` +
+        `<br><small>Du hast ${n} von ${SCHRITTE.length} Prüfschritten genutzt.</small>` +
         (fall < FAELLE.length - 1 ? `<br><button class="knopf zweit" data-a="weiter">Nächster Fall</button>` : `<br><button class="knopf zweit" data-a="neu">Noch einmal von vorn</button>`);
       stat.querySelector("button").addEventListener("click", () => { fall = fall < FAELLE.length - 1 ? fall + 1 : 0; zeige(); });
     }));
