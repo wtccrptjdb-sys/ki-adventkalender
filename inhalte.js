@@ -746,8 +746,8 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Floskeln sind auch menschlich:</b> Reden, Werbetexte und Bewerbungen waren schon vor ChatGPT voll davon. Umgekehrt lässt sich eine KI leicht anweisen, keine Floskeln zu verwenden. Ein Text ohne Floskeln beweist also nicht, dass ein Mensch ihn geschrieben hat.</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="floskel-konkret.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Floskel – klingt gut, sagt wenig“. Eine Sprechblase: „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Darunter die Fragen „Wer? Was? Wann? Wie?“ und der Hinweis „Austauschbar für fast jedes Thema.“ Mitte: „Konkret – Beispiel statt Behauptung“. Eine Sprechblase: „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an.“ Darunter „Erfahrung, Ort, Zeit“ und der Hinweis „Aber: Konkret heißt nicht automatisch wahr.“ Rechts: „Geprüft und offengelegt“. Drei Karten mit Häkchen: „Fakten in Quellen geprüft“, „Eigene Beispiele ergänzt“, „KI-Nutzung angegeben“. Darunter: „Die Verantwortung bleibt bei dir.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="floskel-konkret.webp?v=20261207-t15-bild" width="2048" height="683" alt="Links steht die vage Formulierung „Der Advent ist eine besondere Zeit.“ Rechts beschreibt ein Beispiel, wer am ersten Adventsonntag die erste Kerze anzündet. Daneben steht ein Adventkranz mit vier roten Kerzen. Eine Kerze brennt." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Konkret schreiben, aber ehrlich</h3>
 <p>Das Gegenmittel zur Floskel ist <b>Konkretheit</b>: Beispiele, Orte, Zeitpunkte, eigene Erfahrungen. „Der Advent ist eine besondere Zeit“ sagt wenig. „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an“ sagt viel.</p>
