@@ -918,24 +918,18 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>
 <p class="zitat"><b>Zum Einstieg:</b> Denk an die letzte Rückmeldung zu einem deiner Texte, von einer Lehrkraft, einer Mitschülerin, einem Mitschüler oder einer KI. Hat sie dir gesagt, <i>was</i> du beim nächsten Mal anders machen sollst? Behalte die Antwort im Kopf, während du liest.</p>
 <h3>„Verbessere meinen Text“: der falsche Auftrag</h3>
-<p>Du kennst das: Die Erörterung für Deutsch ist fertig, aber du bist unsicher. Also kopierst du sie in den Chatbot und schreibst „Verbessere meinen Text“. Zurück kommt ein glatter, fehlerfreier Text, der klingt wie aus einem Ratgeber. Genauso läuft es oft bei der <i>rédaction</i> in Französisch oder beim Fachtext in Geschichte.</p>
+<p>Du kennst das: Die Erörterung für Deutsch ist fertig, aber du bist unsicher. Also kopierst du sie in den Chatbot und schreibst „Verbessere meinen Text“. Zurück kommt ein glatter, fehlerfreier Text, der klingt wie aus einem Ratgeber.</p>
 <p>Das Problem: Die KI hat deinen Text <b>umgeschrieben</b>. Sie hat dir aber nicht <b>rückgemeldet</b>, was gut und was schwach war. Du weißt also nicht, was du besser machen kannst. Bei der nächsten Schularbeit machst du dieselben Fehler. Außerdem ist der abgegebene Text dann nicht mehr deine eigene Leistung (Türchen 15).</p>
 <h3>Was Feedback bringt: die Forschung</h3>
 <p><b>Feedback</b> ist eine Information darüber, wie weit du von einem Ziel entfernt bist und wie du näher hinkommst (Hattie &amp; Timperley, 2007). Kaum etwas beim Lernen ist so gut erforscht.</p>
 <ul>
-<li>Eine große Auswertung von 435 Studien mit über 61&nbsp;000 Lernenden zeigt: Feedback verbessert das Lernen deutlich. So eine Studie, die viele andere Studien zusammenfasst, heißt <b>Metaanalyse</b>. Am meisten half Feedback, das <b>viel Information</b> enthielt: nicht nur „richtig“ oder „falsch“, sondern auch, warum und wie es besser geht (Wisniewski et al., 2020).</li>
-<li>Aber: Eine ältere Metaanalyse fand, dass Feedback in <b>mehr als einem Drittel der Fälle</b> die Leistung sogar <b>verschlechterte</b>. Das passierte vor allem, wenn sich das Feedback um die Person drehte statt um die Aufgabe (Kluger &amp; DeNisi, 1996).</li>
+<li>Eine große Auswertung von 435 Studien mit über 61&nbsp;000 Lernenden zeigt: Feedback verbessert das Lernen im Durchschnitt deutlich. So eine Studie, die viele andere Studien zusammenfasst, heißt <b>Metaanalyse</b>. Am meisten half Feedback, das <b>viel Information</b> enthielt: nicht nur „richtig“ oder „falsch“, sondern auch, warum und wie es besser geht (Wisniewski et al., 2020).</li>
+<li>Aber: Eine ältere Metaanalyse fand, dass Feedback in <b>mehr als einem Drittel der Fälle</b> die Leistung sogar <b>verschlechterte</b>. Das passierte vor allem, wenn das Feedback die Aufmerksamkeit von der Aufgabe weg auf die eigene Person lenkte (Kluger &amp; DeNisi, 1996).</li>
 <li>Auch Feedback von <b>Mitschüler*innen</b> hilft. Wer sich gegenseitig Rückmeldung gibt, schneidet im Schnitt besser ab als ohne (Double et al., 2020).</li>
 </ul>
 <p>Feedback hilft also nicht automatisch. Es kommt darauf an, <b>wie</b> es formuliert ist.</p>
-<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Drei Fragen, die gutes Feedback beantwortet</summary>
-<ul>
-<li><b>Wo will ich hin?</b> Was ist das Ziel, woran wird mein Text gemessen? Bei einer Erörterung zum Beispiel: eine klare These, Argumente mit Begründung und Beleg, ein Gegenargument und ein begründeter Schluss. Fachbegriff: <b>Feed-up</b>.</li>
-<li><b>Wo stehe ich?</b> Was gelingt schon, was fehlt noch? Am besten mit einem Zitat aus deinem Text. Fachbegriff: <b>Feedback</b>.</li>
-<li><b>Wie geht es weiter?</b> Was ist mein nächster Schritt? Fachbegriff: <b>Feed-forward</b>.</li>
-</ul>
-<p>Diese drei Fragen stammen von den Bildungsforschenden John Hattie und Helen Timperley (2007).</p>
-</details>
+<h3>Drei Fragen, die gutes Feedback beantwortet</h3>
+<p>Die Bildungsforschenden John Hattie und Helen Timperley (2007) nennen drei Fragen: <b>Wo will ich hin?</b> (Ziel und Kriterien, Fachbegriff: Feed-up) · <b>Wo stehe ich?</b> (Was gelingt schon, was fehlt noch? Fachbegriff: Feedback) · <b>Wie geht es weiter?</b> (der nächste Schritt, Fachbegriff: Feed-forward).</p>
 <figure class="tuer-illustration">
 <img src="feedback-schritte.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Wo will ich hin? – Ziel und Kriterien“. Eine Karte „Erörterung: Kriterien“ mit vier Kästchen: These klar, Argument mit Beleg, Gegenargument, Schluss begründet. Unterschrift: „Feed-up: Woran wird mein Text gemessen?“ Mitte: „Wo stehe ich? – Rückmeldung mit Beleg“. Die KI schreibt: „Dein Argument zum Schlafrhythmus ist begründet: ‚… in der Pubertät nach hinten verschiebt‘. Es fehlt ein Beleg.“ Darunter: „Keine Note, kein Umschreiben“. Unterschrift: „Feedback: Was gelingt, was fehlt?“ Rechts: „Wie geht es weiter? – Der nächste Schritt“. Eine Schülerin sagt: „Ich suche selbst eine Quelle und baue den Beleg in meinen Absatz ein.“ Darunter: „Ich überarbeite. Es bleibt mein Text.“ Unterschrift: „Feed-forward: Was mache ich als Nächstes?“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
@@ -966,14 +960,15 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </details>
 <h3>Warum ohne Note?</h3>
 <ul>
-<li>In einem bekannten Experiment bekamen Schüler*innen der 5. und 6. Schulstufe zu ihren Aufgaben entweder nur Kommentare, nur eine Note oder eine Note mit Kommentaren. Nur die Gruppe mit <b>Kommentaren ohne Note</b> wurde besser und blieb interessiert. Kam eine Note dazu, brachten die Kommentare nichts mehr: Diese Gruppe war nicht besser als die Gruppe mit Note allein (Butler, 1988). Wer eine Note sieht, achtet offenbar nur noch auf die Note.</li>
-<li>Dazu kommt: KI-Noten sind unzuverlässig. In einer Studie bewerteten KI-Modelle deutschsprachige Schüleraufsätze. Bei Rechtschreibung und Grammatik urteilten sie ähnlich wie 37 Lehrkräfte. Beim <b>Inhalt</b> lagen sie aber oft daneben und gaben eher zu <b>gute</b> Bewertungen (Seßler et al., 2025).</li>
+<li>In einem bekannten Experiment bekamen Schüler*innen der 5. und 6. Schulstufe zu ihren Aufgaben entweder nur Kommentare, nur eine Note oder eine Note mit Kommentaren. Nur die Gruppe mit <b>Kommentaren ohne Note</b> wurde besser und blieb interessiert. Kam eine Note dazu, brachten die Kommentare nichts mehr: Diese Gruppe war nicht besser als die Gruppe mit Note allein (Butler, 1988). Eine mögliche Erklärung: Wer eine Note sieht, achtet vor allem auf die Note.</li>
+<li>Dazu kommt: KI-Noten sind unzuverlässig. In einer Studie bewerteten KI-Modelle deutschsprachige Schüleraufsätze, verglichen wurde mit den Urteilen von 37 Lehrkräften. Bei Rechtschreibung und Grammatik urteilten die Modelle ähnlich. Beim <b>Inhalt</b> lagen sie aber oft daneben und gaben eher zu <b>gute</b> Bewertungen (Seßler et al., 2025).</li>
 </ul>
 <p>Die Note gibt deine Lehrkraft. Von der KI holst du dir nur Hinweise, mit denen du weiterarbeitest.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was KI-Feedback in einer Studie gebracht hat</summary>
-<p>Richtig eingesetzt hilft KI-Feedback wirklich. In einer Studie in Deutschland schrieben 459 Jugendliche der 10. Schulstufe einen Text auf Englisch, in dem sie für eine Meinung argumentieren sollten. Ein Teil bekam danach Feedback von einer KI und überarbeitete den Text <b>selbst</b>. Diese Gruppe verbesserte ihre Texte stärker, war motivierter und hatte mehr Freude am Überarbeiten als die Gruppe ohne Feedback. Die Unterschiede waren nicht riesig, aber messbar (Meyer et al., 2024). Wichtig: Die KI hat die Texte nicht umgeschrieben. Sie gab nur Rückmeldung nach festen Kriterien.</p>
+<p>Richtig eingesetzt hilft KI-Feedback wirklich. In einer Studie in Deutschland schrieben 459 Jugendliche der Oberstufe einen Text auf Englisch, in dem sie für eine Meinung argumentieren sollten. Ein Teil bekam danach Feedback von einer KI und überarbeitete den Text <b>selbst</b>. Diese Gruppe verbesserte ihre Texte stärker, war motivierter und hatte mehr Freude am Überarbeiten als die Gruppe ohne Feedback. Die Unterschiede waren nicht riesig, aber messbar (Meyer et al., 2024). Wichtig: Die KI hat die Texte nicht umgeschrieben. Sie gab nur Rückmeldung nach festen Kriterien.</p>
 </details>
 <h3>So baust du einen Feedback-Prompt</h3>
+<p>Ein Feedback-Prompt (deine Eingabe an die KI) bittet um Rückmeldung zu deinem Text, nicht um einen neuen Text.</p>
 <ol>
 <li><b>Wer bist du, was ist die Aufgabe?</b> „Ich bin in der 5. Klasse AHS. Das ist meine Erörterung zum Thema …“</li>
 <li><b>Woran soll gemessen werden?</b> Nimm die Kriterien deiner Lehrkraft. Bei der Matura in Deutsch werden Texte in vier Bereichen beurteilt: <b>Inhalt</b>, <b>Textstruktur</b>, <b>Stil und Ausdruck</b> sowie <b>Sprachrichtigkeit</b> (Rechtschreibung und Grammatik).</li>
@@ -994,7 +989,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Feedback ist ein Vorschlag, kein Befehl. Geh jeden Punkt durch und entscheide: <b>übernehmen</b>, <b>anpassen</b> oder <b>ablehnen</b> (mit Begründung). Pass auf diese Fallen auf:</p>
 <ul>
 <li><b>Heimliches Umschreiben:</b> „Ersetze den Satz durch …“ ist kein Feedback. Das ist ein fremder Satz.</li>
-<li><b>Schmeicheln:</b> Chatbots loben gern und sagen dir, was du hören willst (Fachbegriff: <i>Sycophancy</i>, siehe Türchen 6). „Perfekt, keine Schwächen!“ stimmt bei einem Schultext fast nie.</li>
+<li><b>Schmeicheln:</b> Chatbots loben gern und sagen dir, was du hören willst (Fachbegriff: <b>Gefälligkeit</b>, englisch <i>sycophancy</i>, siehe Türchen 6). „Perfekt, keine Schwächen!“ stimmt bei einem Schultext fast nie.</li>
 <li><b>Falsche Fehler:</b> Die KI „korrigiert“ manchmal Richtiges, zum Beispiel österreichische Wörter wie „in der Früh“, „heuer“ oder „Jänner“. Die sind in Österreich korrekt.</li>
 <li><b>Zu allgemein:</b> „Achte mehr auf deinen Stil“ sagt dir nicht, wo und was du ändern sollst.</li>
 <li><b>Datenschutz:</b> Lösch Namen und persönliche Daten, bevor du einen Text einfügst, vor allem die von anderen Personen.</li>
@@ -1016,7 +1011,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 8 · Feedback-Check 4 · Absatz schreiben 3 · Copilot-Feedback prüfen 7 · Quiz 8). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Feedback-Check 4 · Absatz schreiben 3 · Copilot-Feedback prüfen 7 · Quiz 7). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Butler, R. (1988). Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance. <cite>British Journal of Educational Psychology, 58</cite>(1), 1–14. <a href="https://doi.org/10.1111/j.2044-8279.1988.tb00874.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.2044-8279.1988.tb00874.x</a></p>
