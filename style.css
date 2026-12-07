@@ -89,13 +89,58 @@ code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;
 .spiel .schritt-titel{text-align:center;font-weight:700;margin:.7rem 0 .2rem}
 
 /* Escape-Room */
-.raum{border:2px solid #dfe6e8;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;background:#fff}
-.raum.gesperrt{opacity:.55}
-.raum.geloest{border-color:#55b077;background:#f2fbf6}
-.raum h3{margin:0 0 .3rem}
+.raum{border:4px solid #151515;border-radius:16px;margin:1.4rem 0;background:#fff;overflow:visible;position:relative}
+.raum.gesperrt{opacity:.6}
+.raum.gesperrt .raum-kopf{background:#d7dde0}
+.raum-kopf{display:flex;align-items:center;gap:.8rem;background:var(--f);border-bottom:4px solid #151515;border-radius:12px 12px 0 0;padding:.6rem 1rem}
+.raum-kopf h3{margin:0;flex:1;font-size:1.2rem;line-height:1.25}
+.raum-kopf h3 small{display:block;font-size:.85rem;font-weight:600}
+.raum-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:4px solid #151515;font-size:1.5rem}
+.raum-schloss{position:relative;isolation:isolate;font-size:1.9rem}
+.raum.geloest .raum-schloss::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:repeating-conic-gradient(#ffcc33 0 10deg,transparent 10deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%);z-index:-1}
+.raum-innen{padding:.9rem 1.1rem 1.1rem;background:var(--h);border-radius:0 0 12px 12px}
+.raum.gesperrt .raum-innen{background:#f2f4f5}
+.raum-geschafft{font-weight:700;margin:0}
+.raum-schritt{display:flex;gap:.6rem;align-items:flex-start;font-weight:700;margin:.9rem 0 .3rem}
+.raum-schritt span{display:grid;place-items:center;flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:#fff;border:3px solid #151515}
+.code-feld{background:#fff;border:2px solid #151515;border-radius:10px;padding:.35rem .5rem}
+.code-zeile{display:flex;align-items:center;gap:.3rem}
+.code-ok{width:1.4rem;flex:none}
+.code-hilfe{display:block;font-size:.82rem;color:#b3261e}
+.code-hilfe:empty{display:none}
+.raetsel{background:#fff;border:3px solid #151515;border-radius:12px;padding:.7rem .9rem;margin:.4rem 0}
+.raetsel q{font-style:italic}
+.raetsel-label{display:block;font-weight:700;margin-top:.6rem}
+.esc-mail{border:2px dashed #151515;border-radius:10px;padding:.5rem .8rem;background:#fbfbfb}
+.esc-mail-kopf{font-size:.88rem;border-bottom:1px solid #ccc;padding-bottom:.3rem}
+.esc-versteckt{color:#f7f7f7}
+.esc-versteckt::selection{background:#ffcc33;color:#151515}
+.durchleuchtet .esc-versteckt{color:#151515;background:#ffcc33;border-radius:4px;padding:0 .2rem}
+.esc-tipps{margin:.6rem 0}
+.esc-tipp{background:#fff7d6;border-left:5px solid #ffcc33;padding:.4rem .7rem;border-radius:0 8px 8px 0;margin:.4rem 0}
+.esc-fragen{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.6rem}
+.esc-fragen li{display:flex;gap:.7rem;align-items:flex-start;border:2px solid #151515;border-radius:10px;padding:.5rem .6rem;background:#fff}
+.esc-fragen li p{margin:0 0 .4rem}
+.esc-fragen li.richtig{background:#effaf3}
+.esc-buchstabe{display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border:3px solid #151515;border-radius:8px;font-weight:800;font-size:1.3rem;background:#f2f4f5}
+.richtig .esc-buchstabe{background:#ffcc33}
+.esc-antworten{display:flex;flex-wrap:wrap;gap:.4rem}
+.esc-antworten .knopf{padding:.4rem .8rem}
+.esc-antworten .knopf[aria-pressed=true]{background:#2f9e60;border-color:#2f9e60;color:#fff}
+.esc-antworten .knopf.daneben{text-decoration:line-through;opacity:.5}
+.esc-geschichte{display:flex;gap:.8rem;align-items:flex-start;border:4px solid #151515;border-radius:16px;padding:.8rem 1rem;background:#fff7d6}
+.esc-geschichte span{font-size:2rem}
+.esc-geschichte p{margin:0}
+.esc-fortschritt{margin:1rem 0}
+.esc-fortschritt p{margin:0 0 .3rem;font-weight:700}
+.esc-balken{height:18px;border:3px solid #151515;border-radius:10px;background:#fff;overflow:hidden}
+.esc-balken i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#ffcc33 0 12px,#f2b800 12px 24px);transition:width .4s}
+@media (max-width:520px){.raum-kopf{padding:.5rem .7rem;gap:.5rem}.raum-icon{width:42px;height:42px;font-size:1.2rem}.raum-innen{padding:.7rem}.esc-fragen li{flex-direction:column}}
 .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.5rem;margin:.7rem 0}
 .codes label{font-size:.82rem;color:var(--grau);display:block}
-.codes input,.raetsel input,.zert-name{font:inherit;width:100%;padding:.4rem .5rem;border:2px solid #cbd5d9;border-radius:8px;text-transform:uppercase}
+.codes input,.raetsel input,.zert-name{font:inherit;width:100%;box-sizing:border-box;padding:.4rem .5rem;border:2px solid #cbd5d9;border-radius:8px;text-transform:uppercase}
 .codes input.ok,.raetsel input.ok{border-color:#2f9e60;background:#effaf3}
 .codes input.falsch,.raetsel input.falsch{border-color:#d9534f;background:#fff3f2}
 .raetsel{margin:.8rem 0}
@@ -452,3 +497,4 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .escape-seite h2{text-align:center;margin:.2rem 0 1rem}
 .escape-zurueck{margin:0}
 .escape-link{margin-top:1rem}
+.code-zeile input{flex:1;min-width:0}
