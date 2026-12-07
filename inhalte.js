@@ -303,10 +303,12 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, warum eine KI einseitige Vorstellungen wiederholen kann.</li>
-<li>eine Eingabe so überarbeiten, dass sie genauer beschreibt, wen oder was du zeigen möchtest.</li>
-<li>beurteilen, welche Hinweise dir helfen, ein Bild und die Behauptung dazu zu überprüfen.</li>
+<li><b>begründen</b>, warum ein Bildprogramm einseitige Vorstellungen wiederholen kann.</li>
+<li>einen Prompt mit Ziel, Kontext und Erwartungen <b>erstellen</b>, der genauer beschreibt, wen du zeigen möchtest.</li>
+<li>Desinformation, Fehlinformation und Deepfake an Beispielen <b>zuordnen</b>.</li>
+<li><b>bewerten</b>, wie aussagekräftig ein Prüfhinweis für ein Bild und die Behauptung dazu ist.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Stell dir eine Person vor, die in der Informatik arbeitet. Wie sieht sie aus, was hat sie an, was tut sie gerade? Schreib drei Merkmale auf. Du vergleichst sie später mit der Beschreibung von Copilot.</p>
 <h3>Warum sehen KI-Bilder manchmal ähnlich aus?</h3>
 <p>Du bittest eine KI um „ein Bild von einer Person, die in der Informatik arbeitet“. In zwei Versuchen zeigt sie jeweils einen jungen Mann mit Kapuzenpulli. Das kann ein <b>Klischee</b> sein (eine vereinfachte, oft einseitige Vorstellung von einer Gruppe). Bildprogramme lernen Muster aus <b>Trainingsdaten</b> (Beispielen, aus denen das Programm lernt). In einer Studie zeigten mehrere untersuchte Programme bei manchen Berufen einseitige Ergebnisse, auch wenn die Anfrage kein Geschlecht vorgab. Wie oft ein bestimmtes Motiv in den Trainingsdaten vorkam, lässt sich an zwei Bildern allein nicht erkennen (Bianchi et al., 2023).</p>
 <h3>Wie fragst du genauer?</h3>
@@ -332,13 +334,14 @@ erzeugt mit ChatGPT 6.2.
 </ul>`,
   aufgabe: `
 <ol type="1">
-<li><b>Gesichter vergleichen.</b> Spiele zehn Runden auf <a target="_blank" rel="noopener" href="https://www.whichfaceisreal.com/">Which Face Is Real?</a>. Notiere die Zahl deiner richtigen Antworten und beschreibe einen Hinweis, auf den du geachtet hast.</li>
-<li><b>Mit Copilot.</b> Lass Copilot Personen für ein Bild zu Informatik, Pflege und Luftfahrt beschreiben. Notiere, welche Vorstellungen sich wiederholen. Ergänze deinen Prompt um ein genaueres Ziel, den Kontext und deine Erwartungen. Vergleiche, wen die beiden Antworten zeigen oder beschreiben würden.</li>
+<li><b>Mit Copilot.</b> Gib ein: <code>Beschreibe eine Person, die in der Informatik arbeitet, für ein Bild.</code> Notiere Alter, Geschlecht, Kleidung und Tätigkeit und vergleiche mit deinen drei Merkmalen. Ergänze deinen Prompt dann um ein genaueres Ziel, den Kontext und deine Erwartungen. Vergleiche, wen die beiden Antworten beschreiben. Beide Prompts und deinen Vergleich brauchst du im Quiz.</li>
 <li><b>Bild-Detektiv.</b> Öffne in jedem Fall mindestens drei Hinweise. Entscheide erst danach, wie du das Bild und die Behauptung einordnest. Notiere zu jedem Fall den Hinweis, der dein Urteil am besten begründet.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">Freiwillig, wenn du noch Zeit hast: Spiele einige Runden auf <a target="_blank" rel="noopener" href="https://www.whichfaceisreal.com/">Which Face Is Real?</a> und achte darauf, woran du echte Fotos erkennst.</p>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Copilot 5 · Bild-Detektiv 5 · Quiz 11).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <em>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</em> (S. 1493–1504). Association for Computing Machinery. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/3593013.3594095">https://doi.org/10.1145/3593013.3594095</a></p>
