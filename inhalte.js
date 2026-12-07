@@ -396,63 +396,54 @@ erzeugt mit ChatGPT 6.2.
 <p>Zhang, M. J. Q., Knox, W. B., &amp; Choi, E. (2025). <em>Modeling future conversation turns to teach LLMs to ask clarifying questions</em> [Preprint, Version 2]. arXiv. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2410.13788v2">https://arxiv.org/abs/2410.13788v2</a></p>
 <p>Zhang, T., Qin, P., Deng, Y., Huang, C., Lei, W., Liu, J., Jin, D., Liang, H., &amp; Chua, T.-S. (2024). CLAMBER: A benchmark of identifying and clarifying ambiguous information needs in large language models. In L.-W. Ku, A. Martins, &amp; V. Srikumar (Hrsg.), <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em> (S. 10746–10766). Association for Computational Linguistics. <a target="_blank" rel="noopener" href="https://doi.org/10.18653/v1/2024.acl-long.578">https://doi.org/10.18653/v1/2024.acl-long.578</a></p>` },
 // ---------------------------------------------------------- 10
-{ nr: 10, phase: 2, spezial: "promptdetektiv", titel: "Prompt rückwärts erraten: Was ein Ergebnis über seinen Prompt verrät",
+{ nr: 10, phase: 2, spezial: "promptdetektiv", titel: "Welche Eingabe könnte zu diesem Text passen?",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>an einem KI-Text inhaltliche, formale und sprachliche Merkmale als Indizien für den Prompt bestimmen.</li>
-<li>erklären, warum sich aus einem Ergebnis nie eindeutig der Prompt ablesen lässt.</li>
-<li>beschreiben, was ein System-Prompt ist und warum sich auch versteckte Prompts teilweise rekonstruieren lassen.</li>
+<li>Inhalt, Form und Sprache eines KI-Texts als Hinweise auf eine mögliche Eingabe nutzen.</li>
+<li>begründen, warum mehrere Eingaben zum selben Ergebnis passen können.</li>
+<li>erklären, wie zusätzliche Anweisungen eines KI-Werkzeugs eine Antwort beeinflussen können.</li>
 </ul>
-<h3>Reverse Prompting: Spuren im Ergebnis lesen</h3>
-<p>Dieses Gedicht hat eine KI geschrieben:</p>
-<p class="zitat">Im Ofen duftet’s, Zimt und Nuss,<br>die Linzer Torte ist ein Muss.<br>Mit Gitter oben, rot und fein –<br>so schmeckt der Advent daheim.</p>
+<h3>Was verrät das Gedicht?</h3>
+<p>Lies dieses Beispielgedicht über die Linzer Torte.</p>
+<p class="zitat">Im Ofen duftet’s, Zimt und Nuss,<br />
+die Linzer Torte ist ein Muss.<br />
+Mit Gitter oben, rot und fein –<br />
+so schmeckt der Advent daheim.</p>
+<p>Welche Eingabe könnte dazu geführt haben? Ein <b>Prompt</b> (deine Eingabe an die KI) kann ein Thema, eine Form oder einen Ton vorgeben. Bei der <b>Prompt-Rekonstruktion</b> (dem Ableiten einer möglichen Eingabe aus dem Ergebnis) sammelst du <b>Indizien</b> (Hinweise, die eine Vermutung stützen). Man nennt das hier auch <b>Reverse Prompting</b> (vom Ergebnis auf eine mögliche Eingabe zurückschließen).</p>
+<ul>
+<li><b>Inhalt.</b> Die Linzer Torte, Zimt, Nüsse und der Advent geben Hinweise auf das Thema.</li>
+<li><b>Form.</b> Der Text besteht aus vier <b>Versen</b> (Gedichtzeilen). Er ist als <b>Paarreim</b> angelegt (je zwei aufeinanderfolgende Zeilen gehören zusammen). „Nuss“ und „Muss“ bilden das erste Reimpaar. „Fein“ und „daheim“ sind ein <b>unreiner Reim</b> (die Endungen klingen ähnlich, stimmen aber für den Reim nur ungefähr überein). Ein <b>Versmaß</b> (ein Muster aus betonten und unbetonten Silben) lässt sich hier stellenweise regelmäßig lesen.</li>
+<li><b>Sprache.</b> Wörter wie „duftet’s“ und „daheim“ tragen zur gemütlichen Stimmung bei.</li>
+</ul>
+<p>Diese Merkmale geben dir eine Idee für einen möglichen Prompt. Ob jemand den Reim oder die gemütliche Stimmung ausdrücklich verlangt hat, bleibt offen.</p>
 <figure class="tuer-illustration">
-<img src="linzer-torte.webp" width="1600" height="900" alt="Gezeichnete Linzer Torte von schräg oben. Auf der roten Ribiselmarmelade liegt ein Gitter aus Teigstreifen, der Rand ist mit Mandelblättchen verziert. Links liegen Haselnüsse, rechts Zimtstangen. Beschriftungen: Gitter aus Teig, rote Ribiselmarmelade, Nüsse, Zimt." loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="gedicht-und-eingaben.webp" width="2172" height="724" alt="Links steht das vierzeilige Gedicht über die Linzer Torte. In der Mitte stehen drei Hinweise dazu. Der Inhalt ist die Linzer Torte, die Form hat vier Verse und die Sprache wirkt gemütlich. Die Pfeile führen zu zwei möglichen Eingaben. Die erste bittet um einen Vierzeiler über Linzer Torte, die zweite um ein kurzes Adventgedicht über ein Gebäck mit Teiggitter." loading="lazy">
+<figcaption>
+erzeugt mit ChatGPT 6.2.
+</figcaption>
 </figure>
-<p>Kannst du erraten, mit welchem Prompt das Gedicht entstanden ist? Das nennt man <b>Reverse Prompting</b> (umgangssprachlich für das Erraten eines Prompts aus dem fertigen Ergebnis). In der Forschung spricht man von <b>Prompt-Rekonstruktion</b>. Dabei sammelst du <b>Indizien</b> (Hinweise, die etwas wahrscheinlich machen, aber nicht beweisen). Drei Arten helfen dir:</p>
-<ul>
-<li><b>Inhaltliche Indizien:</b> Worum geht es? Linzer Torte, Zimt, Nuss, Advent.</li>
-<li><b>Formale Indizien:</b> Wie ist der Text gebaut? Eine Strophe mit vier Versen. Je zwei aufeinanderfolgende Verse reimen sich. Das ist ein <b>Paarreim</b> (Reimschema aabb). Die Verse folgen meist dem <b>Jambus</b> (einem Versmaß, bei dem auf eine unbetonte Silbe eine betonte folgt): „im O-fen DUF-tet’s, ZIMT und NUSS“.</li>
-<li><b>Sprachliche Indizien:</b> Wie klingt der Text? Gemütlich und weihnachtlich, mit Wörtern wie „daheim“.</li>
-</ul>
-<p>Genaues Hinsehen lohnt sich: „fein“ und „daheim“ reimen sich nur ungefähr, weil „-ein“ und „-eim“ verschieden klingen. Das ist ein <b>unreiner Reim</b>. Im letzten Vers stolpert außerdem der Jambus, weil zwei unbetonte Silben aufeinandertreffen: „so SCHMECKT der Ad-VENT da-HEIM“. Beides spricht dafür, dass der Prompt ein gereimtes Gedicht, aber kein strenges Versmaß verlangt hat. Sicher ist das nicht.</p>
-<h3>Warum der Rückweg nie eindeutig ist</h3>
-<p>Beim Reverse Prompting kommst du nie sicher beim Original an. Dafür gibt es zwei Gründe:</p>
-<ul>
-<li><b>Viele Prompts, ein Ergebnis:</b> „Schreib einen Vierzeiler über die Linzer Torte“ und „Schreib ein kurzes Adventgedicht mit Paarreim über eine österreichische Mehlspeise mit Gitter“ können zu fast gleichen Gedichten führen. Vom Ergebnis aus passen also mehrere Prompts.</li>
-<li><b>Ein Prompt, viele Ergebnisse:</b> Beim <b>Sampling</b> (der Zufallsauswahl des nächsten Tokens nach seiner Wahrscheinlichkeit) entsteht bei jedem Versuch ein etwas anderer Text. Wie stark der Zufall wirkt, steuert die <b>Temperatur</b> (Türchen 3).</li>
-</ul>
-<p>Ein erratener Prompt ist deshalb eine <b>Hypothese</b> (eine begründete Vermutung, die man überprüfen kann). Du prüfst sie, indem du den Prompt testest und das Ergebnis mit dem Original vergleichst. Auch die KI kann dir dabei nicht sicher helfen: Fragst du Copilot, mit welchem Prompt ein Text erzeugt wurde, rät sie ebenfalls. Sie hat keinen Zugriff auf den Chat, in dem der Text entstanden ist.</p>
-<h3>Unsichtbare Anweisungen: der System-Prompt</h3>
-<p>Was eine KI schreibt, hängt nicht nur von deinem Prompt ab. Anbieter und Entwickler*innen von KI-Apps setzen vor jedes Gespräch einen <b>System-Prompt</b> (Anweisungen, die im Kontextfenster stehen, die du aber nicht siehst). Darin steht zum Beispiel, in welchem Ton die KI antworten soll oder worüber sie nicht sprechen darf. Viele Firmen halten ihre System-Prompts geheim.</p>
-<p>Forschende haben gezeigt, dass das nur begrenzt gelingt. Mit Zugriff auf die Wahrscheinlichkeiten, die ein Sprachmodell für das nächste Token berechnet, gewannen sie bei einem Testmodell rund 23 % der versteckten Prompts wörtlich zurück (Morris et al., 2024). Ein anderes Verfahren brauchte nur die gewöhnlichen Antworten einer KI. Es lieferte Prompts, die inhaltlich sehr nahe am Original lagen, auch bei System-Prompts echter KI-Apps (Zhang et al., 2024). Was in einem System-Prompt steht, ist also nicht wirklich geheim. Wie versteckte Anweisungen ausgenutzt werden können, erfährst du in Türchen 11.</p>
-<figure class="tuer-illustration">
-<img src="prompt-rueckwaerts.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Indizien im Ergebnis – inhaltlich, formal, sprachlich“. Das Linzer-Torte-Gedicht liegt unter einer Lupe, darunter drei Karten: inhaltlich (Linzer Torte, Zimt, Nuss), formal (4 Verse, Paarreim aabb) und sprachlich (gemütlich, „daheim“). Mitte: „Kein eindeutiger Rückweg – Prompt und Ergebnis passen nicht 1:1“. Oben führen zwei verschiedene Prompts zu einem Gedicht, beschriftet mit „viele Prompts → ein Ergebnis“. Unten führt ein Prompt zu drei verschiedenen Gedichten, beschriftet mit „ein Prompt → viele Ergebnisse“. Rechts: „Unsichtbare Anweisungen – der System-Prompt“. Hinter einem Chatfenster mit „Dein Prompt“ und „Antwort (geprägt von beidem)“ liegt eine dunkle Karte „System-Prompt: Antworte freundlich und kurz …“. Ein durchgestrichenes Auge zeigt: für dich unsichtbar." loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
-<h3>Grenzen</h3>
-<ul>
-<li>Indizien können täuschen: Ein Paarreim kann auch entstehen, wenn ihn niemand verlangt hat, weil er in Gedichten aus den Trainingsdaten häufig vorkommt.</li>
-<li>Prompt-Rekonstruktion liefert meist ähnliche, selten wörtlich gleiche Prompts.</li>
-<li>Teile eines Ergebnisses können aus einem System-Prompt stammen, den du nicht kennst.</li>
-</ul>`,
+<h3>Warum passen mehrere Eingaben?</h3>
+<p><code>Schreib einen Vierzeiler über Linzer Torte.</code> und <code>Schreib ein kurzes Adventgedicht über ein Gebäck mit Teiggitter.</code> können zu ähnlichen Texten führen. Umgekehrt kann auch dieselbe Eingabe unterschiedliche Ergebnisse liefern. Ein Sprachmodell erzeugt eine Antwort aus <b>Tokens</b> (Textbausteinen). Bei der Auswahl eines passenden Tokens kann je nach Einstellung der Zufall mitspielen (siehe Türchen 3). Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) kann beeinflussen, wie stark wahrscheinliche Möglichkeiten bevorzugt werden (Google, 2026).</p>
+<p>Ein erratener Prompt ist eine <b>Hypothese</b> (eine begründete Vermutung, die du überprüfen kannst). Probiere ihn aus. Vergleiche, ob dein Text dieselben Merkmale aufweist. Damit prüfst du, wie gut deine Vermutung als mögliche Eingabe passt. Eine ähnliche Antwort belegt für sich allein keine bestimmte ursprüngliche Eingabe (Morris et al., 2024; Zhang et al., 2024).</p>
+<h3>Was beeinflusst die Antwort noch?</h3>
+<p>Ein KI-Werkzeug kann dem Sprachmodell zusätzliche Anweisungen weitergeben. Ein <b>System-Prompt</b> (eine übergeordnete Anweisung des KI-Werkzeugs) kann zum Beispiel einfache Sprache vorgeben. In der Unterhaltung sind solche Anweisungen oft nicht sichtbar. Eine besonders einfache Antwort kann daher zur Eingabe, zu einer zusätzlichen Anweisung oder zur üblichen Arbeitsweise des Sprachmodells passen. Aus dem Text allein lässt sich eine solche Vorgabe oft nur vermuten (Zhang et al., 2024).</p>`,
   aufgabe: `
-<ol>
-<li>Schreib einen Prompt, der zum Linzer-Torte-Gedicht geführt haben könnte. Notiere dazu je ein inhaltliches, ein formales und ein sprachliches Indiz.</li>
-<li>Teste deinen Prompt dreimal in Copilot, jedes Mal in einem neuen Chat. Was bleibt gleich, was ändert sich? Wie nah kommst du ans Original?</li>
-<li>Löse unten die drei Fälle im <b>Prompt-Detektiv</b>.</li>
-<li>Tauscht in Zweiergruppen: Eine*r lässt Copilot einen kurzen Text erzeugen, die*der andere rekonstruiert den Prompt und begründet ihn mit Indizien.</li>
+<ol type="1">
+<li><b>Schreib einen möglichen Prompt.</b> Notiere je einen Hinweis zum Inhalt, zur Form und zur Sprache des Linzer-Torte-Gedichts.</li>
+<li><b>Teste in Copilot.</b> Verwende deinen Prompt dreimal, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
+<li><b>Spiele den Prompt-Detektiv.</b> Löse die drei Fälle unten. Achte darauf, welche Merkmale für eine Eingabe sprechen. Im Gedichtfall können mehrere Eingaben gut passen.</li>
+<li><b>Tauscht in Zweiergruppen.</b> Eine Person lässt Copilot mit einer eigenen Eingabe einen kurzen Text schreiben und zeigt nur die Antwort. Die andere schlägt einen Prompt vor und begründet ihn anhand des Textes. Vergleicht anschließend beide Eingaben.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Morris, J. X., Zhao, W., Chiu, J. T., Shmatikov, V., &amp; Rush, A. M. (2024). Language model inversion. In <cite>The Twelfth International Conference on Learning Representations (ICLR 2024)</cite>. <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/999fcab97007ebef0cda9949550b4a9e-Abstract-Conference.html" target="_blank" rel="noopener">https://proceedings.iclr.cc/paper_files/paper/2024/hash/999fcab97007ebef0cda9949550b4a9e-Abstract-Conference.html</a></p>
-<p>Zhang, C., Morris, J. X., &amp; Shmatikov, V. (2024). Extracting prompts by inverting LLM outputs. In <cite>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</cite> (S. 14753–14777). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.emnlp-main.819" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.emnlp-main.819</a></p>` },
+<p>Google. (2026, 13. April). <em>Machine learning glossary: Generative AI</em>. Google for Developers. <a target="_blank" rel="noopener" href="https://developers.google.com/machine-learning/glossary/generative#temperature">https://developers.google.com/machine-learning/glossary/generative#temperature</a></p>
+<p>Morris, J. X., Zhao, W., Chiu, J. T., Shmatikov, V., &amp; Rush, A. M. (2024). <em>Language model inversion</em> [Konferenzbeitrag]. The Twelfth International Conference on Learning Representations. <a target="_blank" rel="noopener" href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/999fcab97007ebef0cda9949550b4a9e-Abstract-Conference.html">https://proceedings.iclr.cc/paper_files/paper/2024/hash/999fcab97007ebef0cda9949550b4a9e-Abstract-Conference.html</a></p>
+<p>Zhang, C., Morris, J. X., &amp; Shmatikov, V. (2024). Extracting prompts by inverting LLM outputs. In Y. Al-Onaizan, M. Bansal, &amp; Y.-N. Chen (Hrsg.), <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em> (S. 14753–14777). Association for Computational Linguistics. <a target="_blank" rel="noopener" href="https://doi.org/10.18653/v1/2024.emnlp-main.819">https://doi.org/10.18653/v1/2024.emnlp-main.819</a></p>` },
 // ---------------------------------------------------------- 11
 { nr: 11, phase: 2, spezial: "injection", titel: "Prompt-Injection: Wenn Text zum Befehl wird",
   text: `

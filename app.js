@@ -2208,12 +2208,12 @@ function injectionLabor(box) {
 function promptDetektiv(box) {
   const FAELLE = [
     { art: "WhatsApp-Nachricht",
-      text: "Hey Leute! 🎄 Am Freitag, 18.12., steigt um 17 Uhr unsere Klassen-Weihnachtsfeier im Werkraum. Bringt Kekse oder Punsch mit 🍪 und denkt ans Wichtelgeschenk (max. 10 €)! Wer ist dabei? 👍",
+      text: "Hey Leute! 🎄 Am Freitag, 18.12., steigt um 17 Uhr unsere Klassen-Weihnachtsfeier im Werkraum. Bringt Kekse oder Punsch mit 🍪 und denkt ans Wichtelgeschenk (max. € 10,00)! Wer ist dabei? 👍",
       optionen: [
-        { p: "Schreib eine kurze, lockere WhatsApp-Nachricht an meine Klasse: Weihnachtsfeier am Freitag, 18.12., 17 Uhr im Werkraum. Alle bringen Kekse oder Punsch und ein Wichtelgeschenk bis 10 € mit. Mit Emojis.", w: "passt",
-          dafuer: "Alle Details (Datum, Uhrzeit, Ort, 10 €) stehen im Prompt. Lockerer Ton und Emojis sind verlangt.", dagegen: "Nichts Wesentliches." },
+        { p: "Schreib eine kurze, lockere WhatsApp-Nachricht an meine Klasse über unsere Weihnachtsfeier am Freitag, 18.12., um 17 Uhr im Werkraum. Alle bringen Kekse oder Punsch und ein Wichtelgeschenk bis € 10,00 mit. Mit Emojis.", w: "passt",
+          dafuer: "Der Prompt nennt Datum, Uhrzeit, Ort und die Preisgrenze von € 10,00. Der lockere Ton und die Emojis passen ebenfalls.", dagegen: "Die Schlussfrage ist eine mögliche Ergänzung." },
         { p: "Schreib eine WhatsApp-Nachricht an meine Klasse über unsere Weihnachtsfeier.", w: "schwach",
-          dafuer: "Textsorte und Thema passen.", dagegen: "Datum, Uhrzeit, Ort und Budget stehen nicht im Prompt. Die KI hätte sie erfinden müssen. Genaue Angaben im Ergebnis stammen meist aus dem Prompt." },
+          dafuer: "Textsorte und Thema passen.", dagegen: "Datum, Uhrzeit, Ort und Preisrahmen stehen nicht in dieser Eingabe. Woher diese Angaben stammen, bleibt offen." },
         { p: "Schreib eine offizielle Einladung der Schulleitung zur Weihnachtsfeier am 18.12. um 17 Uhr.", w: "nein",
           dafuer: "Datum und Uhrzeit passen.", dagegen: "„Hey Leute!“, Emojis und „Wer ist dabei?“ passen nicht zu einem offiziellen Schreiben." },
         { p: "Erstelle eine Liste mit allem, was wir zur Weihnachtsfeier mitbringen müssen.", w: "nein",
@@ -2221,8 +2221,8 @@ function promptDetektiv(box) {
     { art: "Erklärung",
       text: "Stell dir vor, dein Handy ist ein fleißiger Ratefuchs 🦊. Wenn du „Frohe …“ tippst, rät es, welches Wort als Nächstes kommt, meistens „Weihnachten“! Das kann es, weil es vorher ganz, ganz viele Texte gelesen hat.",
       optionen: [
-        { p: "Erkläre in drei Sätzen, wie Next-Token-Prediction in Transformer-Modellen funktioniert.", w: "nein",
-          dafuer: "Inhaltlich geht es tatsächlich um die Vorhersage des nächsten Wortes.", dagegen: "Kein einziger Fachbegriff, dafür ein Tiervergleich und kindliche Sprache wie „ganz, ganz viele“." },
+        { p: "Erkläre in drei Sätzen für Leute mit KI-Vorkenntnissen, wie ein Sprachmodell den nächsten Textbaustein vorhersagt.", w: "nein",
+          dafuer: "Wortvorschläge am Handy sind ein Beispiel für die Vorhersage einer Textfortsetzung.", dagegen: "Der Vergleich mit einem Fuchs und die einfache Wortwahl passen gut zu jüngeren Kindern." },
         { p: "Erkläre Volksschulkindern in drei Sätzen mit einem anschaulichen Vergleich, wie die Wortvorschläge am Handy funktionieren.", w: "passt",
           dafuer: "Drei Sätze, ein Vergleich (Ratefuchs), einfache Sprache für Kinder, Thema Handy-Wortvorschläge.", dagegen: "Nichts Wesentliches." },
         { p: "Schreib eine kurze Weihnachtsgeschichte über einen Fuchs.", w: "nein",
@@ -2235,9 +2235,9 @@ function promptDetektiv(box) {
         { p: "Schreib ein lustiges Weihnachtsgedicht für Kinder mit Kreuzreim.", w: "nein",
           dafuer: "Kinderpunsch passt zu Kindern.", dagegen: "Das Gedicht ist ruhig, nicht lustig. Es hat Paarreim (aabb), keinen Kreuzreim (abab)." },
         { p: "Schreib ein Wintergedicht mit vier Versen und Paarreim aus der Ich-Perspektive.", w: "passt",
-          dafuer: "Vier Verse, Paarreim, Ich-Perspektive, Winter: alles formal erfüllt.", dagegen: "Die ruhige Stimmung ist nicht verlangt, könnte aber zufällig entstanden sein." },
+          dafuer: "Das Gedicht hat vier Verse, einen Paarreim und eine Ich-Perspektive. Es spielt im Winter.", dagegen: "Welche Stimmung das Gedicht haben soll, lässt diese Eingabe offen." },
         { p: "Schreib ein kurzes, gemütliches Gedicht über einen ruhigen Winterabend zu Hause.", w: "passt",
-          dafuer: "Gemütlich, ruhig, Winterabend, zu Hause: alles inhaltlich und sprachlich erfüllt.", dagegen: "Paarreim und Ich-Perspektive sind nicht verlangt, kommen in solchen Gedichten aber häufig vor." },
+          dafuer: "Das Gedicht beschreibt einen gemütlichen, ruhigen Winterabend zu Hause.", dagegen: "Die Eingabe lässt Reimschema und Perspektive offen. Beides kann das Sprachmodell ergänzen." },
         { p: "Schreib ein Gedicht über eine Schneeballschlacht mit Freunden.", w: "nein",
           dafuer: "Schnee kommt vor.", dagegen: "Keine Freunde, keine Action: Das Ich liegt allein und ruhig im Bett." } ],
       zwei: true }
@@ -2248,7 +2248,7 @@ function promptDetektiv(box) {
     const f = FAELLE[fall];
     box.innerHTML = `<div class="spiel werkstatt pdetektiv">
       <h3>🔍 Der Prompt-Detektiv · Fall ${fall + 1} von ${FAELLE.length}</h3>
-      <p>Diesen Text (${f.art}) hat eine KI erzeugt. Welcher Prompt steckt am wahrscheinlichsten dahinter? (Erfundene Beispiele.)</p>
+      <p>Schau dir den Beispieltext an (${f.art}). Welche der vorgeschlagenen Eingaben erklärt seine Merkmale am besten?</p>
       <blockquote class="ergebnis-text">${f.text}</blockquote>
       <div class="fragen">${f.optionen.map((o, i) => `<button class="knopf zweit" data-o="${i}">„${o.p}“</button>`).join("")}</div>
       <div class="auswertung" aria-live="polite"></div></div>`;
@@ -2257,7 +2257,7 @@ function promptDetektiv(box) {
       box.querySelectorAll("[data-o]").forEach(x => x.disabled = true);
       b.setAttribute("aria-pressed", "true");
       const kopf = wahl.w === "passt"
-        ? (f.zwei ? "✅ Gut begründbar! Aber Achtung: Hier passen <b>zwei</b> Prompts gleich gut. Der eine beschreibt die Form, der andere die Stimmung. Aus dem Ergebnis allein lässt sich nicht entscheiden, welcher es war. Nur Testen hilft, und selbst dann bleibt der Zufall beim Sampling." : "✅ Richtig! Dieser Prompt erklärt alle Indizien im Text.")
+        ? (f.zwei ? "✅ Gut begründbar! Hier passen <b>zwei</b> Prompts. Der eine beschreibt die Form, der andere die Stimmung. Ein Test zeigt, ob die Eingabe ähnliche Texte liefern kann. Welche Eingabe ursprünglich verwendet wurde, bleibt offen." : "✅ Diese Eingabe passt am besten zu den sichtbaren Merkmalen des Textes.")
         : wahl.w === "schwach" ? "🤔 Nicht ganz. Einige Indizien passen, wichtige aber nicht." : "❌ Eher nicht. Mehrere Indizien sprechen dagegen.";
       box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${kopf}</p>
         <p><b>Alle Prompts im Indizien-Check:</b></p>
