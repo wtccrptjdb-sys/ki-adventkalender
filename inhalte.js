@@ -130,10 +130,12 @@ window.TUERCHEN = [
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, wie ein Agent aus Belohnungen lernt.</li>
-<li>Spielbaumsuche und Lernen aus Rückmeldungen an einem Beispiel unterscheiden.</li>
-<li>im Keksdosen-Versuch erklären, was Erkunden und Lernrate verändern.</li>
+<li>die Begriffe <i>Agent</i>, <i>Aktion</i>, <i>Belohnung</i> und <i>Zustand</i> den Teilen eines Beispiels <b>zuordnen</b>.</li>
+<li>Programme danach <b>einordnen</b>, ob sie vorausrechnen, aus Belohnungen lernen oder beides verbinden.</li>
+<li>aus dem Keksdosen-Versuch <b>ableiten</b>, warum ein Agent ohne Erkunden die beste Dose verpassen kann.</li>
+<li>mit der Lernrate <b>berechnen</b>, wie sich eine Schätzung nach einem Griff verändert.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Wie hast du dein letztes Videospiel gelernt? Hat dir jemand alle Regeln erklärt, oder hast du ausprobiert und auf die Punkte geachtet? Genau dieses Ausprobieren mit Punkten steckt hinter dem Lernen durch Belohnung.</p>
 <h3>Wie lernt ein Programm durch Belohnung?</h3>
 <p><b>Reinforcement Learning</b> (bestärkendes Lernen) ist eine Form des maschinellen Lernens. Ein <b>Agent</b> (das handelnde und lernende Programm) führt in einer <b>Umgebung</b> (zum Beispiel einem Spiel) eine <b>Aktion</b> (eine Handlung) aus und erhält eine <b>Belohnung</b> (eine Zahl als Rückmeldung). Aus vielen Versuchen lernt er, welche Handlungen über längere Zeit mehr Belohnung bringen. Beim Spamfilter aus Türchen 1 waren die E-Mails vor dem Training als „Spam“ oder „kein Spam“ markiert. Hier liefert der Ausgang der Handlung die Rückmeldung (Sutton &amp; Barto, 2018).</p>
 <p>Beim Brettspiel <b>Go</b> (einem Spiel, bei dem zwei Personen mit Steinen möglichst viel Gebiet umschließen) ist der <b>Zustand</b> (die aktuelle Spielsituation) zum Beispiel die Stellung der Steine und die Angabe, wer am Zug ist. Die Aktion ist ein Zug. Gibt es erst am Ende einer Partie +1 für einen Sieg oder −1 für eine Niederlage, muss das Programm aus vielen Partien lernen, welche früheren Züge zu solchen Ergebnissen beitragen (Sutton &amp; Barto, 2018).</p>
@@ -141,6 +143,9 @@ window.TUERCHEN = [
 <p>Ein <b>Spielbaum</b> (eine Darstellung möglicher Zugfolgen als Verzweigungen) zeigt, welche Antworten auf einen Zug folgen könnten. Beim Schach wächst die Zahl der Zugfolgen schnell. Viele Schachprogramme rechnen deshalb nur bis zu einer bestimmten Tiefe voraus. Eine <b>Bewertungsfunktion</b> (eine Rechenregel, die eine Stellung mit einer Zahl einschätzt) hilft ihnen, die erreichten Stellungen zu vergleichen. Suche und Lernen lassen sich verbinden. Das Go-Programm AlphaGo lernte aus menschlichen Partien und aus Partien gegen sich selbst. Mit dem Gelernten konnte es seine Suche auf vielversprechende Züge lenken (Russell &amp; Norvig, 2021; Silver et al., 2016).</p>
 <h3>Welche Keksdose wählst du als Nächstes?</h3>
 <p>Im Versuch bringt ein Griff einen Keks (+1 Punkt) oder bleibt leer (0 Punkte). Beim <b>Ausnutzen</b> (Bewährtes nutzen) greift der Agent in eine Dose mit der höchsten bisherigen Schätzung. Beim <b>Erkunden</b> (zufällig auswählen) kann er auch eine andere Dose ausprobieren. Vielleicht liefert sie auf Dauer öfter Kekse. Die <b>Lernrate</b> (wie stark das neueste Ergebnis die bisherige Schätzung verändert) steuert, wie sehr ein einzelner Griff nachwirkt (Sutton &amp; Barto, 2018).</p>
+<p>So rechnet der Agent nach jedem Griff (Sutton &amp; Barto, 2018):</p>
+<p class="zitat"><b>Neue Schätzung = alte Schätzung + Lernrate × (Ergebnis − alte Schätzung)</b><br>
+Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel: Die Schätzung für Dose A steht auf 0&nbsp;%, der Agent bekommt einen Keks, die Lernrate ist 0,2. Neue Schätzung = 0 + 0,2 × (100 − 0) = <b>20&nbsp;%</b>.</p>
 <figure class="tuer-illustration">
 <img src="spielbaum-lerngrafik-borg.webp" width="2172" height="724" alt="Links verzweigen drei Schachzüge zu je zwei bewerteten Stellungen. In der Mitte geht eine Aktion vom Agenten zum Go-Spiel, der neue Zustand und die Belohnung gehen zurück. Rechts stehen drei Keksdosen, eine nie probiert, eine bisher am besten geschätzt und eine selten probiert.">
 <figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
@@ -148,11 +153,13 @@ window.TUERCHEN = [
   aufgabe: `
 <ol>
 <li><b>Keksdosen-Versuch:</b> Starte unten zuerst den Durchlauf ohne Erkunden und dann den Durchlauf mit 20 % Erkunden. Beide laufen über je 50 Runden mit denselben Dosen.</li>
-<li><b>Vergleiche:</b> Lies in der Tabelle ab, welche Dosen der Agent in den beiden Durchläufen ausprobiert hat. Hat er die Dose mit der höchsten Keks-Chance am häufigsten gewählt? Warum kann ein weiterer Versuch anders ausgehen?</li>
+<li><b>Vergleiche:</b> Lies in der Tabelle ab, welche Dosen der Agent in den beiden Durchläufen ausprobiert hat. Wie oft hat er die Dose mit der höchsten Keks-Chance gewählt? <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
+<li><b>Lernrate nachrechnen:</b> Öffne unten „Eigene Einstellungen ausprobieren“, klicke auf „Gleiche Dosen, neu starten“ und dann auf „1 Runde“. Rechne mit der Formel oben nach, ob die neue Schätzung stimmt.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 6 · Keksdosen 6 · Lernrate 3 · Quiz 15).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Russell, S., &amp; Norvig, P. (2021). <cite>Artificial intelligence: A modern approach</cite> (4. Aufl., Global Edition). Pearson. <a href="https://aima.cs.berkeley.edu/~russell/aima/global-index.html" target="_blank" rel="noopener">Inhaltsverzeichnis der Ausgabe</a></p>
