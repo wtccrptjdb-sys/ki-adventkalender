@@ -817,10 +817,12 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>mit Studien erklären, warum KI als Lösungsautomat dem Lernen schaden kann und KI als Tutor nicht.</li>
-<li>den Generierungseffekt, den Testeffekt und lernförderliche Erschwernisse beschreiben.</li>
-<li>einen Tutor-Prompt für ein Schulfach so formulieren, dass die KI Fragen stellt und Hinweise gibt, statt die Lösung zu verraten.</li>
+<li>mit Studien <b>begründen</b>, warum KI als Lösungsautomat dem Lernen schaden kann.</li>
+<li>Lernsituationen dem Generierungseffekt, dem Testeffekt oder den lernförderlichen Erschwernissen <b>zuordnen</b>.</li>
+<li>KI-Antworten danach <b>bewerten</b>, ob sie dir beim Lernen helfen.</li>
+<li>einen Tutor-Prompt für ein Schulfach <b>erstellen</b>, der die KI am Verraten der Lösung hindert.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Denk an deine letzte Hausübung. Hättest du sie von einer KI erledigen lassen können? Und was könntest du dann bei der Schularbeit, wenn keine KI dabei ist?</p>
 <h3>Ab heute: KI zum Lernen, nicht zum Erledigen</h3>
 <p>KI ist längst Teil des Schulalltags: In einer Befragung von 1200 Jugendlichen zwischen 12 und 19 Jahren in Deutschland gaben 74&nbsp;% an, KI für Hausaufgaben oder zum Lernen zu verwenden (Medienpädagogischer Forschungsverbund Südwest, 2025). Du kennst die Situationen:</p>
 <ul>
@@ -838,8 +840,11 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Mit dem normalen Chatbot lösten die Schüler*innen beim Üben 48&nbsp;% mehr Aufgaben richtig als ohne KI. In der anschließenden <b>Prüfung ohne KI</b> schnitten sie aber um 17&nbsp;% <b>schlechter</b> ab als die Gruppe, die nie KI hatte. Viele hatten sich einfach die Lösungen geben lassen.</li>
 <li>Mit dem KI-Tutor lösten sie beim Üben sogar 127&nbsp;% mehr Aufgaben richtig. Den Schaden in der Prüfung gab es mit ihm im Wesentlichen nicht.</li>
 </ul>
-<p>Es kommt also nicht darauf an, <i>ob</i> du KI verwendest, sondern <b>wie</b>. Das bestätigen auch Laborexperimente: Wer KI als <b>Ersatz</b> fürs eigene Lernen verwendet, deckt mehr Stoff ab, versteht ihn aber schlechter. Wer sie <b>ergänzend</b> nutzt, etwa um sich etwas erklären zu lassen, versteht mehr. Dabei schätzten die Lernenden den eigenen Nutzen höher ein, als er tatsächlich war (Lehmann et al., 2025). Umgekehrt kann ein sorgfältig gebauter KI-Tutor sogar sehr gut wirken: In einem Physikkurs an der Harvard University lernten Studierende mit einem solchen Tutor mehr als im aktiven Präsenzunterricht (Kestin et al., 2025).</p>
+<p>Es kommt also nicht darauf an, <i>ob</i> du KI verwendest, sondern <b>wie</b>. Das bestätigen auch Laborexperimente: Wer KI als <b>Ersatz</b> fürs eigene Lernen verwendet, deckt mehr Stoff ab, versteht ihn aber schlechter. Wer sie <b>ergänzend</b> nutzt, etwa um sich etwas erklären zu lassen, versteht mehr. Dabei schätzten die Lernenden den eigenen Nutzen höher ein, als er tatsächlich war (Lehmann et al., 2025).</p>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ein Physik-Tutor und eine Studie zu Aufsätzen</summary>
+<p>Ein sorgfältig gebauter KI-Tutor kann sogar sehr gut wirken: In einem Physikkurs an der Harvard University lernten Studierende mit einem solchen Tutor mehr als im aktiven Präsenzunterricht (Kestin et al., 2025).</p>
 <p>Auch für Aufsätze gibt es erste Hinweise: In einer Studie des MIT konnten Personen, die ihren Aufsatz mit ChatGPT geschrieben hatten, danach kaum einen Satz daraus richtig zitieren. Sie empfanden den Text auch weniger als ihren eigenen (Kosmyna et al., 2025). Die Studie war allerdings klein (54 Personen) und bei Erscheinen noch nicht von Fachleuten begutachtet (<b>Preprint</b>).</p>
+</details>
 <h3>Warum Selbermachen wirkt</h3>
 <ul>
 <li><b>Generierungseffekt:</b> Was du selbst erzeugst, merkst du dir besser als das, was du nur liest (Slamecka &amp; Graf, 1978). Eine selbst gefundene Übersetzung bleibt besser hängen als eine kopierte.</li>
@@ -880,13 +885,13 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
   aufgabe: `
 <ol>
 <li>Probiere unten den <b>Tutor-Check</b> und die <b>Hinweis-Leiter</b> aus.</li>
-<li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite mindestens 10 Minuten mit Copilot als Tutor.</li>
-<li>Prüfe: Hat sich Copilot an das Lösungsverbot gehalten? Wo hat er doch zu viel verraten?</li>
-<li>Erkläre deinen Lösungsweg am Ende in drei Sätzen mit eigenen Worten, ohne in den Chat zu schauen.</li>
+<li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite etwa 8 Minuten mit Copilot als Tutor. Deinen Prompt brauchst du im Quiz.</li>
+<li>Prüfe: Hat sich Copilot an das Lösungsverbot gehalten? Notiere eine Stelle, an der er zu viel verraten hat, oder wie er reagiert hat, als du nach der Lösung gefragt hast. Auch das brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Tutor-Check und Hinweis-Leiter 5 · Copilot als Tutor 8 · Quiz 8). Der Abschnitt „Zum Weiterlesen“ ist freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <cite>Proceedings of the National Academy of Sciences, 122</cite>(26), Artikel e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422633122</a></p>
