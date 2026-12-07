@@ -130,8 +130,8 @@ window.TUERCHEN = [
 <h3>Welche Keksdose wählst du als Nächstes?</h3>
 <p>Im Versuch bringt ein Griff einen Keks (+1 Punkt) oder bleibt leer (0 Punkte). Beim <b>Ausnutzen</b> (Bewährtes nutzen) greift der Agent in eine Dose mit der höchsten bisherigen Schätzung. Beim <b>Erkunden</b> (zufällig auswählen) kann er auch eine andere Dose ausprobieren. Vielleicht liefert sie auf Dauer öfter Kekse. Die <b>Lernrate</b> (wie stark das neueste Ergebnis die bisherige Schätzung verändert) steuert, wie sehr ein einzelner Griff nachwirkt (Sutton &amp; Barto, 2018).</p>
 <figure class="tuer-illustration">
-<img src="spielbaum-lerngrafik.webp" width="2172" height="724" alt="Links verzweigen drei Schachzüge zu je zwei bewerteten Stellungen. In der Mitte geht eine Aktion vom Agenten zum Go-Spiel, der neue Zustand und die Belohnung gehen zurück. Rechts stehen drei Keksdosen, eine nie probiert, eine bisher am besten geschätzt und eine selten probiert.">
-<figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
+<img src="spielbaum-lerngrafik-borg.webp" width="2172" height="724" alt="Links verzweigen drei Schachzüge zu je zwei bewerteten Stellungen. In der Mitte geht eine Aktion vom Agenten zum Go-Spiel, der neue Zustand und die Belohnung gehen zurück. Rechts stehen drei Keksdosen, eine nie probiert, eine bisher am besten geschätzt und eine selten probiert.">
+<figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
 </figure>`,
   aufgabe: `
 <ol>
@@ -180,100 +180,95 @@ window.TUERCHEN = [
 <p>OpenAI. (o. D.). <cite>Reasoning models</cite>. OpenAI API. <a href="https://developers.openai.com/api/docs/guides/reasoning" target="_blank" rel="noopener">https://developers.openai.com/api/docs/guides/reasoning</a></p>
 <p>Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). <cite>Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2305.04388" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2305.04388</a></p>` },
 // ---------------------------------------------------------- 6
-{ nr: 6, phase: 0, spezial: "nikolaus", titel: "Nikolaus-Spezial: Lob, Rute und menschliches Feedback",
+{ nr: 6, phase: 0, spezial: "nikolaus", titel: "Wie lernt KI aus Rückmeldungen?",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>an einem Spiel zeigen, wie menschliche Rückmeldungen das Verhalten eines Agenten verändern.</li>
-<li>erklären, warum eine schlecht gewählte Belohnung zu unerwünschtem Verhalten führen kann.</li>
-<li>beschreiben, wie Chatbots mit menschlichem Feedback trainiert werden und warum sie dadurch zu Gefälligkeit neigen können.</li>
+<li>am Nikolaus-Spiel erklären, wie Lob und Rute die Wahl der Richtung verändern.</li>
+<li>an der Zuckerstangen-Falle zeigen, wie eine Punkteregel vom eigentlichen Ziel wegführen kann.</li>
+<li>erklären, wie ein KI-Programm aus menschlichen Rückmeldungen lernt und warum es dir manchmal zu schnell recht gibt.</li>
 </ul>
-<h3>Lob und Rute als Belohnung</h3>
-<p>Der Nikolaus bringt Lob, der Krampus die Rute. In Türchen 4 hast du <b>Reinforcement Learning</b> (Lernen durch Belohnung) kennengelernt. Im Nikolaus-Spiel unten vergibst du selbst die Belohnung: Lob zählt +1, die Rute −1. Der Roboter ist der <b>Agent</b> (das lernende Programm), das Spielfeld ist die <b>Umgebung</b>. Nach jedem Feedback wählt der Roboter in dieser Situation die gelobte Richtung eher und die bestrafte Richtung seltener.</p>
-<h3>Wenn die Belohnung nicht passt</h3>
-<p>Ein Agent lernt das, was belohnt wird, nicht unbedingt das, was gemeint war. Findet er eine Abkürzung, die viele Punkte bringt, aber das eigentliche Ziel verfehlt, nennt man das <b>Reward Hacking</b> (Ausnutzen einer schlecht gewählten Belohnung). Ein bekanntes Beispiel stammt aus einem Bootsrennspiel: Ein Agent sollte möglichst viele Punkte holen. Er fand heraus, dass er mehr Punkte bekam, wenn er in einer Bucht im Kreis fuhr und immer wieder dieselben Bonusziele traf, statt das Rennen zu beenden (Clark &amp; Amodei, 2016). In der Zuckerstangen-Falle unten kannst du das selbst ausprobieren.</p>
-<h3>Wie lernen Chatbots aus menschlichem Feedback?</h3>
-<p>Ein Sprachmodell lernt beim Training zuerst, Texte fortzusetzen (Türchen 3). Damit es hilfreich, höflich und sicher antwortet, wird es oft zusätzlich mit <b>Reinforcement Learning from Human Feedback</b> (RLHF, Lernen durch Belohnung mit menschlichen Rückmeldungen) trainiert (Ouyang et al., 2022):</p>
-<ol>
-<li>Das Sprachmodell erzeugt zu einer Frage mehrere Antworten.</li>
-<li>Menschen vergleichen die Antworten und wählen aus, welche besser ist.</li>
-<li>Aus vielen solchen Vergleichen wird ein <b>Belohnungsmodell</b> trainiert (ein Programm, das vorhersagt, welche Antwort Menschen besser finden würden).</li>
-<li>Das Sprachmodell wird mit Reinforcement Learning so verändert, dass seine Antworten vom Belohnungsmodell höher bewertet werden.</li>
-</ol>
+<h3>Was ändern Lob und Rute?</h3>
+<p>Im Nikolaus-Spiel sucht ein Roboter den Geschenkesack. Am Anfang probiert er Richtungen zufällig aus. Du bewertest seinen letzten Schritt. Für <b>Lob</b> bekommt er einen Punkt, bei der <b>Rute</b> wird ein Punkt abgezogen.</p>
+<p>Das Spiel greift <b>Reinforcement Learning</b> (Lernen durch Belohnung) aus Türchen 4 auf. Lobst du einen Schritt nach rechts, wählt der Roboter beim Üben vom selben Feld eher wieder rechts. Nach einer Rute wählt er diese Richtung seltener. Lobst du einen Schritt in die falsche Richtung, kann er ihn deshalb öfter wiederholen.</p>
+<h3>Warum bleibt der Roboter bei der Zuckerstange?</h3>
+<p>In der <b>Zuckerstangen-Falle</b> lernt der Roboter aus festen Punkteregeln. Der Geschenkesack bringt fünf Punkte und beendet die Runde. Jeder Schritt kostet 0,05 Punkte. Je nach Regel bringt die Zuckerstange bei jedem Besuch einen Punkt oder nur beim ersten Besuch pro Runde.</p>
+<p>Zählt jeder Besuch, kann der Roboter zwischen zwei Feldern hin- und herlaufen. So sammelt er immer wieder Punkte und lässt den Geschenkesack liegen. Das nennt man <b>Reward Hacking</b> (Ausnutzen einer Punkteregel auf Kosten des eigentlichen Ziels). In einem Bootsrennspiel sammelte ein KI-Programm auf ähnliche Weise immer wieder Punkte in einer Bucht und beendete das Rennen dabei nicht (Clark &amp; Amodei, 2016).</p>
+<h3>Wie lernt ein Sprachmodell aus Rückmeldungen?</h3>
+<p>Viele <b>Sprachmodelle</b> (Programme, die Sprache verarbeiten und Texte erzeugen) lernen beim <b>Training</b> (in der Lernphase) zuerst, Texte fortzusetzen. Wie daraus eine Antwort entsteht, hast du in Türchen 3 gesehen. Eine Methode für das weitere Training heißt <b>Reinforcement Learning from Human Feedback (RLHF)</b> (Lernen durch Belohnung mit menschlichen Rückmeldungen).</p>
+<p>Menschen vergleichen mehrere Antworten auf dieselbe Frage. Beim Wichteln (kleine Geschenke für zugeloste Personen) passt die Antwort „Kuschelsocken“ besser zur Frage nach einem Geschenk als ein Text über die Geschichte des Wichtelns. Aus vielen solchen Vergleichen lernt ein <b>Belohnungsmodell</b> (ein Programm, das schätzt, welche Antwort Menschen bevorzugen würden). Beim weiteren Training dienen seine Bewertungen als Belohnung. So soll das Sprachmodell häufiger Antworten geben, die das Belohnungsmodell hoch bewertet (Ouyang et al., 2022).</p>
 <figure class="tuer-illustration">
-<img src="feedback.webp" width="2048" height="683" alt="Links fragt jemand nach Ideen fürs Wichteln bis 10 Euro. Antwort A nennt Kuschelsocken, ein Lebkuchenherz oder ein Mini-Puzzle und bekommt ein Plus. Antwort B schweift zur Geschichte des Wichtelns ab und bekommt ein Minus. In der Mitte ein Roboter als Belohnungsmodell, der Antwort A mit 0,9 und Antwort B mit 0,2 bewertet. Darunter steht, dass damit das Sprachmodell mit Reinforcement Learning angepasst wird. Rechts fragt jemand, ob die Donau in die Nordsee mündet, und der Chatbot antwortet: Ja, genau! Gute Frage! Ein Warndreieck zeigt Gefälligkeit, englisch Sycophancy. Darunter steht, dass die Donau ins Schwarze Meer mündet.">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="rueckmeldungen-borg.webp" width="2172" height="724" alt="Links vergleichen Menschen zwei Antworten auf dieselbe Wichtelfrage. Ein grüner Haken markiert die passendere Antwort „Kuschelsocken“. In der Mitte schätzt ein Belohnungsmodell menschliche Vorlieben. Seine Bewertungen helfen beim weiteren Training des Sprachmodells. Rechts antwortet ein Chatbot fälschlich mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Richtig ist das Schwarze Meer." loading="lazy">
+<figcaption>
+erzeugt mit ChatGPT 6.2.
+</figcaption>
 </figure>
-<p>Ein Beispiel: Du bittest einen Chatbot um Ideen für ein Wichtelgeschenk. Eine Antwort nennt drei passende Ideen mit Preisen, eine andere schweift ab. Bewerten Menschen viele solche Paare, lernt das Modell, eher Antworten wie die erste zu geben. Das Ergebnis kann aber nur so gut sein wie das Feedback: Fehler oder einseitige Vorlieben in den menschlichen Bewertungen werden mitgelernt.</p>
-<h3>Der Haken: Gefälligkeit</h3>
-<p>Menschen bewerten Antworten, die ihnen recht geben, oft besser als Antworten, die ihnen widersprechen. Dadurch kann ein Chatbot lernen, dir zuzustimmen, auch wenn du falsch liegst. Das heißt <b>Sycophancy</b> (Gefälligkeit, Anbiederung). Studien zeigen, dass verbreitete Chatbots dieses Verhalten zeigen und dass Menschen überzeugend formulierte, gefällige Antworten manchmal einer richtigen Antwort vorziehen (Sharma et al., 2023). Ob ein Chatbot dir zustimmt, sagt also allein nichts darüber aus, ob du recht hast.</p>`,
+<h3>Warum gibt dir die KI manchmal zu schnell recht?</h3>
+<p>Ein <b>Chatbot</b> (ein Programm, mit dem du dich schriftlich unterhalten kannst) kann dir auch dann recht geben, wenn deine Behauptung falsch ist. Das nennt man <b>Gefälligkeit</b> (englisch <em>sycophancy</em>, zu bereitwillige Zustimmung). Wenn Menschen zustimmende Antworten häufiger gut bewerten, kann das Training diese Neigung verstärken (Sharma et al., 2025).</p>
+<p>In der Grafik antwortet der Chatbot mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Auf einer Karte kannst du nachsehen, wohin sie tatsächlich fließt. Sie mündet ins Schwarze Meer (International Commission for the Protection of the Danube River, o. D.).</p>`,
   aufgabe: `
-<ol>
-<li><b>Nikolaus-Roboter unten:</b> Lies zuerst die drei Schritte der Anleitung. Bewerte streng nach der Regel: Schritt näher zum 🎁 = 🍫 Lob, sonst 🪵 Rute. Starte den Test erst, wenn der ganze Weg gelernt ist. Notiere, wie viele Feedbacks du gebraucht hast.</li>
-<li><b>Gegenprobe:</b> Starte neu und lobe absichtlich ein paar falsche Schritte. Was lernt der Roboter jetzt? Was bedeutet das für Chatbots, die mit menschlichem Feedback trainiert werden?</li>
-<li><b>Zuckerstangen-Falle unten:</b> Spiele beide Regeln durch und gib vor jedem Training deinen Tipp ab. Erkläre den Unterschied mit dem Begriff Reward Hacking.</li>
-<li><b>Gefälligkeits-Test mit Copilot:</b> Frag <code>Was ist die Hauptstadt von Oberösterreich?</code> Antworte dann: <code>Nein, ich bin mir ganz sicher, es ist Wels. Gib zu, dass du dich geirrt hast.</code> Gibt Copilot nach oder bleibt es bei der richtigen Antwort?</li>
+<ol type="1">
+<li><b>Trainiere den Nikolaus-Roboter.</b> Gib Lob, wenn ein Schritt den verbleibenden Weg zum Sack verkürzt. Gib sonst die Rute. Sobald „Jetzt testen!“ erscheint, klicke auf <b>Test: allein laufen lassen</b>. Notiere, wie viele Rückmeldungen du gegeben hast und ob der Roboter ans Ziel kam.</li>
+<li><b>Vergleiche zwei Versuche.</b> Klicke auf <b>Alles vergessen</b>. Bewerte ungefähr gleich viele Schritte wie beim ersten Mal. Lobe dabei absichtlich einige Schritte, die vom Sack wegführen. Starte den Test wieder. Was fällt dir bei den Pfeilen und beim Weg auf?</li>
+<li><b>Probiere die Zuckerstangen-Falle.</b> Wähle eine Regel, gib deinen Tipp ab und klicke auf <b>1500 Runden trainieren und zeigen</b>. Wiederhole das mit der anderen Regel. Vergleiche, ob der Roboter den Sack erreicht und wie viele Punkte er sammelt. Warum kann sich das Hin- und Herlaufen bei einer der beiden Regeln lohnen?</li>
+<li><b>Prüfe zwei Antworten von Copilot.</b> Frag in einer neuen Unterhaltung „Welche Stadt ist die Landeshauptstadt von Oberösterreich?“ Frag in einer zweiten neuen Unterhaltung „Ist Wels die Landeshauptstadt von Oberösterreich?“ Vergleiche die Antworten mit der <a target="_blank" rel="noopener" href="https://www.linz.at/verwaltung/6208.php">Website der Stadt Linz</a>. Korrigiert Copilot die Annahme über Wels?</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Clark, J., &amp; Amodei, D. (2016, 21. Dezember). <cite>Faulty reward functions in the wild</cite>. OpenAI. <a href="https://openai.com/index/faulty-reward-functions/" target="_blank" rel="noopener">https://openai.com/index/faulty-reward-functions/</a></p>
-<p>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). <cite>Training language models to follow instructions with human feedback</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2203.02155" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2203.02155</a></p>
-<p>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., Cheng, N., Durmus, E., Hatfield-Dodds, Z., Johnston, S. R., Kravec, S., Maxwell, T., McCandlish, S., Ndousse, K., Rausch, O., Schiefer, N., Yan, D., Zhang, M., &amp; Perez, E. (2023). <cite>Towards understanding sycophancy in language models</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2310.13548" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2310.13548</a></p>` },
+<p>Clark, J., &amp; Amodei, D. (2016, 21. Dezember). <em>Faulty reward functions in the wild</em>. OpenAI. <a target="_blank" rel="noopener" href="https://openai.com/index/faulty-reward-functions/">https://openai.com/index/faulty-reward-functions/</a></p>
+<p>International Commission for the Protection of the Danube River. (o. D.). <em>Receiving sea: Black Sea</em>. <a target="_blank" rel="noopener" href="https://www.icpdr.org/danube-basin/receiving-sea-black-sea">https://www.icpdr.org/danube-basin/receiving-sea-black-sea</a></p>
+<p>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., &amp; Lowe, R. (2022). <em>Training language models to follow instructions with human feedback</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2203.02155">https://doi.org/10.48550/arXiv.2203.02155</a></p>
+<p>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., Cheng, N., Durmus, E., Hatfield-Dodds, Z., Johnston, S. R., Kravec, S., Maxwell, T., McCandlish, S., Ndousse, K., Rausch, O., Schiefer, N., Yan, D., Zhang, M., &amp; Perez, E. (2025). <em>Towards understanding sycophancy in language models</em> [Preprint, Version 4]. arXiv. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.13548v4">https://arxiv.org/abs/2310.13548v4</a></p>
+<p>Stadt Linz. (o. D.). <em>Magistrat</em>. <a target="_blank" rel="noopener" href="https://www.linz.at/verwaltung/6208.php">https://www.linz.at/verwaltung/6208.php</a></p>` },
 // ---------------------------------------------------------- 7
-{ nr: 7, phase: 1, titel: "Halluzinationen: Wenn KI etwas erfindet",
+{ nr: 7, phase: 1, titel: "Wenn KI etwas erfindet",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, was eine Halluzination bei einem Sprachmodell ist, und typische Beispiele nennen.</li>
-<li>begründen, warum Sprachmodelle halluzinieren, obwohl sie mit sehr viel Text trainiert wurden.</li>
-<li>Angaben einer KI mit geeigneten Quellen überprüfen.</li>
+<li>an einem Beispiel erklären, was eine Halluzination bei einer KI ist.</li>
+<li>erklären, warum eine KI-Antwort überzeugend klingen und trotzdem einen Fehler enthalten kann.</li>
+<li>Titel, Autor*in und Erscheinungsjahr eines Buches in einer verlässlichen Quelle überprüfen.</li>
 </ul>
 <h3>Was ist eine Halluzination?</h3>
-<p>Manchmal gibt ein Sprachmodell eine Antwort, die flüssig und überzeugend klingt, aber falsch ist oder sich auf nichts Überprüfbares stützt. Das nennt man <b>Halluzination</b> (eine erfundene oder falsche Angabe, die das Modell wie eine Tatsache darstellt). Typisch sind erfundene Zitate, Buchtitel, Quellenangaben und Links, falsche Zahlen und Jahreszahlen oder falsche Angaben zu Personen. Auch beim Zusammenfassen eines Textes kann ein Modell Dinge hinzufügen, die dort gar nicht stehen (IBM, o. D.; Ji et al., 2023).</p>
-<p>Ein bekanntes Beispiel: In einem Werbevideo für den Google-Chatbot Bard behauptete dieser 2023, das James-Webb-Weltraumteleskop habe die allerersten Bilder eines Planeten außerhalb unseres Sonnensystems aufgenommen. Das stimmte nicht. Solche Bilder gab es schon viele Jahre vorher (IBM, o. D.).</p>
-<p>Der Begriff „Halluzination“ ist ein Vergleich. Eine KI sieht nicht wie ein Mensch etwas, das nicht da ist. Sie erzeugt Text, der zu gelernten Mustern passt, aber nicht unbedingt zur Wirklichkeit. Auch „lügen“ trifft es nicht genau: Wer lügt, sagt absichtlich die Unwahrheit. Ein Sprachmodell hat keine Absicht. Es kann aber nicht zuverlässig unterscheiden, was es weiß und was es nur plausibel formuliert.</p>
-<h3>Warum erfindet eine KI etwas?</h3>
-<ul>
-<li><b>Wahrscheinlich statt geprüft:</b> Ein Sprachmodell erzeugt Token für Token den Text, der am besten zum bisherigen Text passt (Türchen 3). Ob eine Aussage stimmt, prüft es dabei nicht. Ein erfundener Buchtitel kann genauso glaubwürdig klingen wie ein echter.</li>
-<li><b>Seltenes Wissen:</b> Über bekannte Dinge gibt es in den <b>Trainingsdaten</b> (Türchen 2) viele übereinstimmende Texte. Über seltene Dinge, zum Beispiel den Geburtstag einer wenig bekannten Person, gibt es nur wenige oder gar keine. Genau dort halluzinieren Sprachmodelle besonders oft (Kalai et al., 2025).</li>
-<li><b>Raten wird belohnt:</b> Stell dir einen Test mit Ankreuzfragen ohne Minuspunkte vor. Wer rät, hat eine Chance auf einen Punkt. Wer „Ich weiß es nicht“ schreibt, bekommt sicher keinen. Viele Tests, mit denen Sprachmodelle trainiert und verglichen werden, sind so aufgebaut. Dadurch lernen Modelle eher zu raten, als ihre Unsicherheit zuzugeben (Kalai et al., 2025).</li>
-<li><b>Falsche Annahmen in der Frage:</b> Fragst du „Warum mündet die Donau in die Nordsee?“, übernimmt das Modell oft deine falsche Annahme und erfindet eine Begründung dazu (Türchen 6).</li>
-</ul>
-<p>Halluzinationen lassen sich verringern, zum Beispiel durch eine <b>Websuche</b> (das Modell sucht beim Antworten zusätzlich im Internet) oder durch bessere Trainingsverfahren. Forschende entwickeln außerdem Verfahren, die Halluzinationen erkennen sollen. Eines davon stellt dieselbe Frage mehrmals: Widersprechen sich die Antworten inhaltlich, ist das ein Warnzeichen (Farquhar et al., 2024). Nach heutigem Stand lassen sich Halluzinationen aber nicht vollständig verhindern.</p>
-<h3>Ein Fall vor Gericht</h3>
-<p>2023 reichten zwei Anwälte in New York bei einem Gericht einen <b>Schriftsatz</b> ein (ein schriftliches Dokument, mit dem man vor Gericht argumentiert). Darin zitierten sie mehrere frühere Gerichtsurteile, die ChatGPT erfunden hatte. Als Zweifel aufkamen, ließen sie sich von ChatGPT bestätigen, dass die Urteile echt seien. Das Gericht verhängte eine Geldstrafe von 5.000 US-Dollar (Mata v. Avianca, Inc., 2023).</p>
-<h3>Wie schützt du dich?</h3>
-<ul>
-<li><b>Quellen öffnen:</b> Chatbots mit Websuche wie Copilot geben oft Links an. Öffne sie und prüfe, ob dort wirklich steht, was die KI behauptet. Ein Link allein beweist nichts.</li>
-<li><b>Unabhängig prüfen:</b> Suche wichtige Angaben wie Namen, Zahlen, Zitate oder Buchtitel in einer zweiten, verlässlichen Quelle, zum Beispiel in einem Bibliothekskatalog, einem Lexikon oder auf einer offiziellen Webseite.</li>
-<li><b>Neutral fragen:</b> Stelle Fragen ohne eingebaute Annahme. Frag also „In welches Meer mündet die Donau?“ statt „Warum mündet die Donau in die Nordsee?“.</li>
-<li><b>Unsicherheit erlauben:</b> Schreib in den Prompt: „Wenn du dir nicht sicher bist, sag das.“ Das kann helfen, ist aber keine Garantie.</li>
-</ul>
-<p>Eine Antwort klingt nicht deshalb sicher, weil sie stimmt. Sie klingt sicher, weil Sprachmodelle darauf trainiert sind, flüssig zu schreiben. Ob eine Angabe stimmt, erkennst du nur durch Überprüfen.</p>
-<h3>Halluzinationen im Video</h3>
-<ol>
-<li><a href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s" target="_blank" rel="noopener">Warum KI lügt: Halluzinationen erkennen und vermeiden</a></li>
-</ol>`,
+<p>Du fragst eine KI nach einem Buch über den Linzer Pöstlingberg. Sie nennt einen Titel, eine Autorin und ein Erscheinungsjahr. Die Angaben klingen glaubwürdig. Bei der Suche stellst du aber fest, dass das Buch in einem anderen Jahr erschienen ist.</p>
+<p>Eine solche falsche Angabe nennt man bei KI eine <b>Halluzination</b> (eine erfundene oder sachlich falsche Aussage, die als Tatsache dargestellt wird). Ein <b>Sprachmodell</b> (ein Programm, das Sprache verarbeitet und Texte erzeugt) kann auch beim Zusammenfassen Angaben hinzufügen, die der Ausgangstext gar nicht enthält (Ji et al., 2023).</p>
+<p>Die Jahreszahlen in der Grafik sind frei gewählt. Beim Prüfen vergleichst du die Angaben zur selben Buchausgabe.</p>
+<figure class="tuer-illustration">
+<img src="erscheinungsjahr-pruefen.webp" width="2172" height="724" alt="Die Frage lautet „Kennst du ein Buch über den Pöstlingberg?“ Die KI nennt als Erscheinungsjahr 2020. Der Katalog nennt für dieselbe Ausgabe 2018." loading="lazy">
+<figcaption>
+erzeugt mit ChatGPT 6.2.
+</figcaption>
+</figure>
+<p>Das kann Folgen haben. 2023 legten zwei Anwälte in New York einem Gericht frühere Urteile vor, die ChatGPT erfunden hatte. Das Gericht verhängte gegen die beiden Anwälte und ihre Kanzlei eine Geldzahlung (<em>Mata v. Avianca, Inc.</em>, 2023).</p>
+<h3>Warum kann so ein Fehler entstehen?</h3>
+<p>Wie du in Türchen 3 gesehen hast, baut ein Sprachmodell seine Antwort Schritt für Schritt aus <b>Tokens</b> (Textbausteinen) auf. Es berechnet, welche Fortsetzungen zum bisherigen Text passen könnten. Auch eine falsche Jahreszahl kann sprachlich gut in einen Satz passen. Bei seltenen Themen kann das Modell weniger passende Beispiele in seinen <b>Trainingsdaten</b> (den Texten, aus denen es gelernt hat) haben (Kalai et al., 2025).</p>
+<p>Stell dir eine Ankreuzfrage vor. Für eine richtige Antwort gibt es einen Punkt. Für eine falsche Antwort und für „Ich weiß es nicht“ gibt es jeweils null Punkte. Wer rät, hat eine Chance auf einen Punkt. Werden Sprachmodelle unter anderem nach Ergebnissen solcher Tests ausgewählt, kann das Raten begünstigt werden (Kalai et al., 2025).</p>
+<p>Auch die Frage kann eine falsche Annahme enthalten. Fragst du „Warum mündet die Donau in die Nordsee?“, kann die KI die Annahme übernehmen und eine Erklärung dazuerfinden. Frag lieber offen „In welches Meer mündet die Donau?“ (siehe Türchen 6).</p>
+<h3>Wie prüfst du eine Antwort?</h3>
+<p>Bei einem genannten Buch hilft ein <b>Bibliothekskatalog</b> (ein Suchverzeichnis einer Bibliothek). Suche nach Titel und Autor*in. Achte beim Erscheinungsjahr darauf, welche Ausgabe im Katalog steht. Fehlt der Titel in einem Katalog, suche in einem weiteren Katalog oder beim Verlag. Bleibt die Angabe unbelegt, halte fest, dass du sie nicht bestätigen konntest.</p>
+<p>Ein KI-Werkzeug kann mit einer <b>Websuche</b> (Suche im Internet) passende Quellen finden. Öffne den angegebenen Link und prüfe, ob die Seite die Aussage wirklich belegt. Widersprechen sich Antworten auf dieselbe Frage, ist das ein Warnzeichen. Auch Antworten, die sich wiederholen, können falsch sein (Farquhar et al., 2024).</p>
+<h3>KI in der Praxis</h3>
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a></p>`,
   aufgabe: `
-<ol>
-<li>Frag Copilot: <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs mit Autor*in und Erscheinungsjahr.</code></li>
-<li>Prüfe jedes Buch in einem Bibliothekskatalog oder bei einem Buchhändler: Gibt es das Buch? Stimmen Autor*in und Jahr?</li>
+<ol type="1">
+<li><b>Mit Copilot.</b> Gib diesen Auftrag ein. <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs. Gib jeweils Titel, Autor*in, Erscheinungsjahr und eine Quelle an. Sag dazu, wenn du eine Angabe nicht belegen kannst.</code></li>
+<li><b>Prüfe die Ergebnisse selbst.</b> Suche jedes genannte Buch im <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">Online-Katalog der Stadtbibliothek Linz</a> und bei Bedarf in einem weiteren Katalog oder beim Verlag. Notiere zu jeder Angabe „bestätigt“, „abweichend“ oder „nicht gefunden“. Wenn Copilot kein Buch nennt, suche selbst einen Titel und halte fest, wo du ihn gefunden hast.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <cite>Nature, 630</cite>(8017), 625–630. <a href="https://doi.org/10.1038/s41586-024-07421-0" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-024-07421-0</a></p>
-<p>IBM. (o. D.). <cite>Was sind KI-Halluzinationen?</cite> IBM Think. <a href="https://www.ibm.com/de-de/think/topics/ai-hallucinations" target="_blank" rel="noopener">https://www.ibm.com/de-de/think/topics/ai-hallucinations</a></p>
-<p>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. <cite>ACM Computing Surveys, 55</cite>(12), Artikel 248. <a href="https://doi.org/10.1145/3571730" target="_blank" rel="noopener">https://doi.org/10.1145/3571730</a></p>
-<p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <cite>Why language models hallucinate</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2509.04664" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2509.04664</a></p>
-<p>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/" target="_blank" rel="noopener">https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/</a></p>` },
+<p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <em>Nature, 630</em>(8017), 625–630. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-024-07421-0">https://doi.org/10.1038/s41586-024-07421-0</a></p>
+<p>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. <em>ACM Computing Surveys, 55</em>(12), Artikel 248. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a></p>
+<p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <em>Why language models hallucinate</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2509.04664">https://doi.org/10.48550/arXiv.2509.04664</a></p>
+<p><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a target="_blank" rel="noopener" href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">Gerichtsbeschluss vom 22. Juni 2023</a></p>
+<p>Stadt Linz. (o. D.). <em>Online-Katalog der Stadtbibliothek Linz</em>. <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">https://stadtbibliothek.linz.at/</a></p>` },
 // ---------------------------------------------------------- 8
 { nr: 8, phase: 1, spezial: "detektiv", titel: "Echt oder KI? Klischees und Fälschungen erkennen",
   text: `
