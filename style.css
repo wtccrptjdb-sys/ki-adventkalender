@@ -504,8 +504,10 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .zert-anleitung{font-size:.9rem;color:var(--grau)}
 @media print{.zert-anleitung{display:none}}
 /* Karten-Spiele (Türchen 1, 2) */
-.regelgelernt .ki-antwort,.wasweiss .ki-antwort,.probe .ki-antwort{max-width:620px;margin:.6rem auto;background:#fff;border:3px solid #151515;border-radius:12px;padding:.8rem 1rem;font-weight:600;text-align:center}
-.regelgelernt .fragen,.wasweiss .fragen,.probe .fragen{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.6rem 0}
-.regelgelernt .knopf.loesung,.wasweiss .knopf.loesung,.probe .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
-.regelgelernt .knopf.falsch,.wasweiss .knopf.falsch,.probe .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
+.regelgelernt .ki-antwort,.wasweiss .ki-antwort,.probe .ki-antwort,.injkarten .ki-antwort{max-width:620px;margin:.6rem auto;background:#fff;border:3px solid #151515;border-radius:12px;padding:.8rem 1rem;font-weight:600;text-align:center}
+.regelgelernt .fragen,.wasweiss .fragen,.probe .fragen,.injkarten .fragen{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.6rem 0}
+.regelgelernt .knopf.loesung,.wasweiss .knopf.loesung,.probe .knopf.loesung,.injkarten .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.regelgelernt .knopf.falsch,.wasweiss .knopf.falsch,.probe .knopf.falsch,.injkarten .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
 .probe .bauch{display:inline-block;margin-top:.5rem;padding:.2rem .6rem;background:#fff4c2;border:2px dashed #151515;border-radius:8px;font-weight:700}
+
+.sp-teil+.sp-teil{margin-top:1.5rem}

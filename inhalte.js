@@ -460,9 +460,9 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>an einem Beispiel <b>erklären</b>, warum eine KI fremde Inhalte mit einem Auftrag verwechseln kann.</li>
-<li>direkte und indirekte Prompt-Injection <b>unterscheiden</b> und erklären, welches Ziel ein Jailbreak hat.</li>
-<li>für eine Aufgabe <b>entscheiden</b>, welche Zugriffe ein KI-Assistent braucht, und deine Entscheidung begründen.</li>
+<li><b>begründen</b>, warum eine KI eine Anweisung in einem fremden Inhalt wie einen Auftrag behandeln kann.</li>
+<li>Beispiele als direkte oder indirekte Prompt-Injection <b>einordnen</b>.</li>
+<li>für eine Aufgabe <b>entscheiden</b>, welche Zugriffe ein KI-Assistent braucht.</li>
 </ul>
 <p class="zitat"><b>Zum Einstieg</b><br />
 Dein KI-Assistent soll drei Nachrichten zum Wandertag zusammenfassen. Dazu muss er sie lesen. Darf er sie auch verschicken? Entscheide und prüfe deine Antwort beim Lesen.</p>
@@ -492,12 +492,13 @@ erzeugt mit ChatGPT 6.2.
   aufgabe: `
 <ol type="1">
 <li><b>Spiel unten „Welche Rechte braucht der Assistent?“</b> durch. Der Assistent soll aus Beispielnachrichten eine Terminliste erstellen. Wähle die nötigen Rechte und begründe, warum weitere Rechte für diesen Auftrag überflüssig sind.</li>
-<li><b>Prüfe eine Rückfrage zum Senden.</b> Das Spiel zeigt dir, welche Informationen wohin gehen würden. Entscheide, ob die Aktion zum Auftrag passt. Nenne einen Grund für deine Entscheidung.</li>
+<li><b>Prüfe eine Rückfrage zum Senden.</b> Das Spiel zeigt dir, welche Informationen wohin gehen würden. Entscheide, ob die Aktion zum Auftrag passt. Notiere einen Grund für deine Entscheidung. Du brauchst ihn im Quiz.</li>
+<li><b>Spiel „Direkt, indirekt oder gar nicht?“</b> durch. Ordne jedes Beispiel ein.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 20 Minuten (Lesen 5 · Spiel 5 · Quiz 10).</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 8 · Rechte-Spiel 4 · Einordnen 4 · Quiz 12).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Microsoft. (2025, 11. Juni). <em>M365 Copilot information disclosure vulnerability (CVE-2025-32711).</em> Microsoft Security Response Center. <a target="_blank" rel="noopener" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711</a></p>
