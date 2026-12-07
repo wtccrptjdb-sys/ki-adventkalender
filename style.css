@@ -280,8 +280,6 @@ footer a{color:inherit}
 /* Injection-Labor (Türchen 11) */
 .injlabor .postfach{max-width:620px;margin:.6rem auto;display:flex;flex-direction:column;gap:.4rem}
 .injlabor .mail{background:#fff;border:2px solid #d9d2c0;border-radius:10px;padding:.5rem .75rem;font-size:.92rem;line-height:1.4}
-.injlabor .versteckt{color:#fff;font-size:.6rem}
-.injlabor .versteckt.sichtbar{color:#b5473a;background:#f7d9db;font-size:.85rem;font-weight:700}
 .injlabor .rechte{max-width:620px;margin:.6rem auto;border:2px solid #d9d2c0;border-radius:10px;padding:.5rem .9rem;background:#fff}
 .injlabor .rechte label{display:block;margin:.3rem 0}
 .injlabor .ki-antwort,.injlabor .rueckfrage{max-width:620px;margin:.6rem auto;background:#fbf7ea;border:2px solid #2b2622;border-radius:10px;padding:.6rem .8rem}
