@@ -94,10 +94,12 @@ window.TUERCHEN = [
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, was Tokens sind und wie aus ihnen eine Antwort entsteht.</li>
-<li>an einem Satz zeigen, warum der Zusammenhang für die Wortwahl wichtig ist.</li>
-<li>erklären, warum dieselbe Eingabe zu unterschiedlichen Antworten führen kann.</li>
+<li>mit einem Tokenizer <b>ermitteln</b>, aus wie vielen Tokens ein Ausdruck besteht.</li>
+<li>an einem Satzanfang <b>begründen</b>, warum ein Sprachmodell eine Fortsetzung wahrscheinlicher findet als eine andere.</li>
+<li>in einem Satz den Hinweis <b>nennen</b>, der zeigt, worauf sich ein Fürwort wie „er“ oder „sie“ bezieht.</li>
+<li><b>ableiten</b>, wie sich eine niedrigere oder höhere Temperatur auf die Antworten eines Sprachmodells auswirkt.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> In Türchen 2 hast du gesehen: Ein Sprachmodell schreibt, was in seinen Trainingsdaten häufig vorkommt. Aber wie entsteht ein ganzer Satz? Ergänze im Kopf: „Am Christkindlmarkt trinke ich heißen …“ Welches Wort fällt dir zuerst ein? Genau so eine Vorhersage macht ein Sprachmodell, Baustein für Baustein.</p>
 <h3>Wie entsteht eine Antwort?</h3>
 <p>Ein <b>Token</b> (ein Textbaustein) kann ein ganzes Wort, ein Wortteil oder ein Satzzeichen sein. Es kann auch ein Leerzeichen enthalten. Wie der Text aufgeteilt wird, hängt vom <b>Tokenizer</b> (dem Programm zum Zerlegen des Textes) ab (Google, 2026b).</p>
 <p>Ein Sprachmodell berechnet anhand deiner Eingabe und der bisherigen Antwort, welche Tokens als Nächstes wahrscheinlich sind. Ein Token wird ausgewählt und angehängt. Dann berechnet das Modell die Möglichkeiten für den nächsten Schritt. Nach „Am Christkindlmarkt trinke ich heißen …“ wäre „Tee“ eine mögliche Fortsetzung. Die Grafik zeigt vereinfacht, wie ein Stück Text dazukommt.</p>
@@ -110,12 +112,13 @@ window.TUERCHEN = [
 <p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>`,
   aufgabe: `
 <ol>
-<li><b>Werkstatt unten:</b> Ziehe zehnmal mit niedriger und zehnmal mit hoher Temperatur. Was verändert sich? Probiere danach bei der Girlande beide Satzenden aus.</li>
-<li><b>Tokens sehen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ einzeln ein. Verwende für beide denselben Tokenizer. Welcher Ausdruck braucht mehr Tokens? Warum könnte das so sein?</li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li><b>Werkstatt unten:</b> Ziehe zehnmal mit niedriger und zehnmal mit hoher Temperatur. Zähle jeweils, wie oft „Punsch“ kommt. Probiere danach bei der Girlande beide Satzenden aus: Welches Wort entscheidet, worauf sich „sie“ bezieht?</li>
+<li><b>Tokens sehen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ einzeln ein. Verwende für beide denselben Tokenizer. <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Darin arbeitest du auch mit Copilot.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Werkstatt 5 · Tokenizer 3 · Quiz mit Copilot 17).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2026a, 2. Jänner). <cite>LLMs: What's a large language model?</cite> Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p>
