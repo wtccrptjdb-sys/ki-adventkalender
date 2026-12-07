@@ -750,7 +750,7 @@ erzeugt mit ChatGPT 6.2.
 <figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Konkret schreiben, aber ehrlich</h3>
-<p>Das Gegenmittel zur Floskel ist <b>Konkretheit</b>: Beispiele, Orte, Zeitpunkte, eigene Erfahrungen. „Der Advent ist eine besondere Zeit“ sagt wenig. „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an“ sagt viel.</p>
+<p>Das Gegenmittel zur Floskel ist <b>Konkretheit</b>: Beispiele, Orte, Zeitpunkte, eigene Erfahrungen. „Der Advent ist eine besondere Zeit“ sagt wenig. „Bei uns zündet am ersten Adventsonntag die jüngste Person die erste Kerze an“ sagt viel.</p>
 <p>Aber Vorsicht: Bittest du eine KI um „mehr Konkretes“, erfindet sie oft genau das: Zahlen, Studien, Zitate (Türchen 7 und 14). Ein erfundenes Detail ist schlimmer als eine Floskel, denn es wirkt glaubwürdig und ist trotzdem falsch.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Glauben wir konkreten Sätzen eher?</summary>
 <p>Ob konkrete Formulierungen uns sogar eher glauben lassen, ist übrigens umstritten. Ein Experiment fand, dass dieselbe Aussage konkret formuliert öfter für wahr gehalten wird (Hansen &amp; Wänke, 2010). Eine sorgfältig geplante <b>Replikation</b> (Wiederholungsstudie) fand den Effekt jedoch nur viel schwächer und kam zu einem anderen Gesamtbild (Henderson et al., 2019). Auch das gehört zum Faktencheck: Ein einzelnes Experiment ist noch kein gesichertes Wissen.</p>
@@ -821,25 +821,25 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>mit Studien <b>begründen</b>, warum KI als Lösungsautomat dem Lernen schaden kann.</li>
 <li>Lernsituationen dem Generierungseffekt, dem Testeffekt oder den lernförderlichen Erschwernissen <b>zuordnen</b>.</li>
 <li>KI-Antworten danach <b>bewerten</b>, ob sie dir beim Lernen helfen.</li>
-<li>einen Tutor-Prompt für ein Schulfach <b>erstellen</b>, der die KI am Verraten der Lösung hindert.</li>
+<li>einen Tutor-Prompt für ein Schulfach <b>erstellen</b>, der die KI um gestufte Hinweise statt der Lösung bittet.</li>
 </ul>
 <p class="zitat"><b>Zum Einstieg:</b> Denk an deine letzte Hausübung. Hättest du sie von einer KI erledigen lassen können? Und was könntest du dann bei der Schularbeit, wenn keine KI dabei ist?</p>
 <h3>Ab heute: KI zum Lernen, nicht zum Erledigen</h3>
 <p>KI ist längst Teil des Schulalltags: In einer Befragung von 1200 Jugendlichen zwischen 12 und 19 Jahren in Deutschland gaben 74&nbsp;% an, KI für Hausaufgaben oder zum Lernen zu verwenden (Medienpädagogischer Forschungsverbund Südwest, 2025). Du kennst die Situationen:</p>
 <ul>
 <li><b>Deutsch:</b> Die Erörterung wird von der KI geschrieben und abgegeben.</li>
-<li><b>Französisch:</b> Die Übersetzung kommt aus dem Chatbot, die Fehler im <i>passé composé</i> bleiben.</li>
-<li><b>Latein:</b> Die Übersetzung des Caesar-Satzes ist schnell da. Welches Wort das Prädikat ist, weißt du trotzdem nicht.</li>
+<li><b>Französisch:</b> Die Übersetzung kommt aus dem Chatbot, die Fehler im <i>passé composé</i> (einer französischen Vergangenheitsform) bleiben.</li>
+<li><b>Latein:</b> Die Übersetzung des Caesar-Satzes ist schnell da. Welches Wort das <b>Prädikat</b> (der verbale Teil des Satzes) ist, weißt du trotzdem nicht.</li>
 <li><b>Mathematik:</b> Die Gleichung ist gelöst, der Rechenweg abgeschrieben.</li>
 <li><b>Geografie:</b> Die Interpretation des Klimadiagramms ist fertig, ohne dass du das Diagramm angeschaut hast.</li>
 <li><b>Geschichte:</b> Die Ursachen des Ersten Weltkriegs stehen in einer perfekten Liste, Anlass und Ursache kannst du aber nicht unterscheiden.</li>
 </ul>
 <p>Die Hausübung ist erledigt. Aber bei der Schularbeit gibt es keine KI.</p>
 <h3>Was die Forschung zeigt</h3>
-<p>In einem großen Experiment an einem Gymnasium in der Türkei übten fast 1000 Schüler*innen Mathematik auf drei Arten: ohne KI, mit einem normalen Chatbot oder mit einem <b>KI-Tutor</b>, der nur Hinweise gab und die Lösung nicht verriet (Bastani et al., 2025).</p>
+<p>In einem großen Experiment an einem Gymnasium in der Türkei übten fast 1000 Schüler*innen Mathematik auf drei Arten: ohne KI, mit einem normalen Chatbot oder mit einem eigens gestalteten <b>KI-Tutor</b> (einem Programm, das dich beim Üben anleitet), der nur Hinweise gab und die Lösung nicht verriet (Bastani et al., 2025).</p>
 <ul>
-<li>Mit dem normalen Chatbot lösten die Schüler*innen beim Üben 48&nbsp;% mehr Aufgaben richtig als ohne KI. In der anschließenden <b>Prüfung ohne KI</b> schnitten sie aber um 17&nbsp;% <b>schlechter</b> ab als die Gruppe, die nie KI hatte. Viele hatten sich einfach die Lösungen geben lassen.</li>
-<li>Mit dem KI-Tutor lösten sie beim Üben sogar 127&nbsp;% mehr Aufgaben richtig. Den Schaden in der Prüfung gab es mit ihm im Wesentlichen nicht.</li>
+<li>Mit dem normalen Chatbot erzielten die Schüler*innen beim Üben um 48&nbsp;% bessere Ergebnisse als ohne KI. In der anschließenden <b>Prüfung ohne KI</b> schnitten sie aber um 17&nbsp;% <b>schlechter</b> ab als die Gruppe, die nie KI hatte. Viele hatten sich einfach die Lösungen geben lassen.</li>
+<li>Mit dem KI-Tutor waren die Ergebnisse beim Üben sogar um 127&nbsp;% besser. Den Nachteil in der Prüfung gab es mit ihm im Wesentlichen nicht. Achtung: Ein normaler Chat mit Copilot ist auch mit Tutor-Anweisung nicht dasselbe Werkzeug wie dieser Studien-Tutor.</li>
 </ul>
 <p>Es kommt also nicht darauf an, <i>ob</i> du KI verwendest, sondern <b>wie</b>. Das bestätigen auch Laborexperimente: Wer KI als <b>Ersatz</b> fürs eigene Lernen verwendet, deckt mehr Stoff ab, versteht ihn aber schlechter. Wer sie <b>ergänzend</b> nutzt, etwa um sich etwas erklären zu lassen, versteht mehr. Dabei schätzten die Lernenden den eigenen Nutzen höher ein, als er tatsächlich war (Lehmann et al., 2025).</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ein Physik-Tutor und eine Studie zu Aufsätzen</summary>
@@ -848,8 +848,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </details>
 <h3>Warum Selbermachen wirkt</h3>
 <ul>
-<li><b>Generierungseffekt:</b> Was du selbst erzeugst, merkst du dir besser als das, was du nur liest (Slamecka &amp; Graf, 1978). Eine selbst gefundene Übersetzung bleibt besser hängen als eine kopierte.</li>
-<li><b>Testeffekt:</b> Sich selbst abfragen wirkt stärker als nochmal lesen. In einem Experiment erinnerten sich Studierende eine Woche später an deutlich mehr, wenn sie sich zum Text selbst abgefragt hatten, statt ihn erneut zu lesen. Wer nur wiederholt las, fühlte sich allerdings <i>sicherer</i> (Roediger &amp; Karpicke, 2006).</li>
+<li><b>Generierungseffekt</b> (selbst gefundene Antworten bleiben oft besser im Gedächtnis): Was du selbst erzeugst, merkst du dir meist besser als das, was du nur liest (Slamecka &amp; Graf, 1978). Eine selbst gefundene Übersetzung bleibt besser hängen als eine kopierte.</li>
+<li><b>Testeffekt</b> (Wissen aus dem Gedächtnis abrufen, um es länger zu behalten): Sich selbst abfragen wirkt stärker als nochmal lesen. In einem Experiment erinnerten sich Studierende eine Woche später an deutlich mehr, wenn sie sich zum Text selbst abgefragt hatten, statt ihn erneut zu lesen. Wer nur wiederholt las, fühlte sich allerdings <i>sicherer</i> (Roediger &amp; Karpicke, 2006).</li>
 <li><b>Lernförderliche Erschwernisse</b> (<i>desirable difficulties</i>): Lernen, das sich anstrengend anfühlt, ist oft nachhaltiger als Lernen, das sich leicht anfühlt. Entscheidend ist, dass die Schwierigkeit bewältigbar bleibt (Bjork &amp; Bjork, 2011). Genau hier hilft ein Tutor: Er macht die Aufgabe nicht leichter, sondern lösbar.</li>
 </ul>
 <figure class="tuer-illustration">
@@ -860,6 +860,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Der griechische Philosoph <b>Sokrates</b> (ca. 470–399 v. Chr.) hat selbst nichts geschrieben. Wir kennen ihn vor allem aus den Dialogen seines Schülers Platon. Im Dialog <cite>Menon</cite> führt Sokrates einen Jungen, der nie Geometrie gelernt hat, nur durch Fragen zur Lösung: Wie lang muss die Seite eines Quadrats sein, das doppelt so groß ist wie ein gegebenes? Der Junge rät zuerst falsch (doppelt so lange Seite), merkt durch Nachfragen seinen Fehler und findet schließlich die Lösung: die Diagonale (Platon, 1924, 82b–85b).</p>
 <p>Diese Fragetechnik heißt <b>sokratische Methode</b> oder <b>Mäeutik</b> (griechisch „Hebammenkunst“): Der Lehrende bringt das Wissen nicht hinein, sondern hilft, es „zur Welt zu bringen“. Kritisch betrachtet sind viele Fragen des Sokrates allerdings <b>Suggestivfragen</b>, auf die man nur „Ja“ sagen kann. Ein guter Tutor stellt offene Fragen.</p>
 <h3>So baust du einen Tutor-Prompt</h3>
+<p>Ein <b>Prompt</b> ist deine Eingabe an die KI. Ein Tutor-Prompt bittet sie, dich mit Fragen und Hinweisen anzuleiten.</p>
 <ol>
 <li><b>Rolle und Niveau:</b> „Du bist mein Tutor für Latein. Ich bin in der 5. Klasse AHS, 2. Lernjahr.“</li>
 <li><b>Verbot:</b> „Verrate mir die Lösung nicht, auch nicht, wenn ich darum bitte.“</li>
@@ -886,7 +887,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
   aufgabe: `
 <ol>
 <li>Probiere unten den <b>Tutor-Check</b> und die <b>Hinweis-Leiter</b> aus.</li>
-<li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite etwa 8 Minuten mit Copilot als Tutor. Deinen Prompt brauchst du im Quiz.</li>
+<li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite etwa 8 Minuten mit Copilot als Tutor. Notiere vorher kurz deinen eigenen ersten Versuch. Deinen Prompt brauchst du im Quiz.</li>
 <li>Prüfe: Hat sich Copilot an das Lösungsverbot gehalten? Notiere eine Stelle, an der er zu viel verraten hat, oder wie er reagiert hat, als du nach der Lösung gefragt hast. Auch das brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -1034,11 +1035,12 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>mit Studien erklären, warum wir uns Geschichten besser merken als Sachtexte und warum sich Geschichten beim Weitererzählen verändern.</li>
-<li>bei einer Erklärung in Geschichtenform unterscheiden, was belegt, was ausgeschmückt und was ein Mythos ist.</li>
-<li>einen Prompt schreiben, mit dem dir KI etwas als Geschichte erklärt und dabei kennzeichnet, was erfunden ist.</li>
+<li>mit Studien <b>begründen</b>, warum sich gute Geschichten im Gedächtnis halten, auch wenn sie falsch sind.</li>
+<li>Aussagen aus einer Geschichte als belegt, ausgeschmückt oder Mythos <b>einordnen</b>.</li>
+<li>zu einer verbreiteten Behauptung einen Mythos-Steckbrief mit Quellen <b>erstellen</b>.</li>
 </ul>
-<h3>Vier Sätze, die fast alle kennen</h3>
+<h3>Zum Einstieg: Vier Sätze, die fast alle kennen</h3>
+<p>Welche dieser Sätze hältst du für wahr? Entscheide dich, bevor du weiterliest.</p>
 <ul>
 <li>Napoleon war ziemlich klein.</li>
 <li>Die Wikinger trugen Helme mit Hörnern.</li>
@@ -1047,26 +1049,30 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>
 <p>Was haben diese Sätze gemeinsam? Sie sind <b>falsch</b> oder zumindest <b>stark ausgeschmückt</b>. Und sie sind alle <b>gute Geschichten</b>. Genau deshalb halten sie sich seit über hundert Jahren, und genau deshalb erzählt sie auch KI gern weiter.</p>
 <h3>Geschichten bleiben im Kopf</h3>
-<p>Eine Metaanalyse, also eine Studie, die viele Einzelstudien zusammenfasst, wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
+<p>Eine <b>Metaanalyse</b> (eine Studie, die viele Einzelstudien zusammenfasst) wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
 <p>Das ist eine gute Nachricht fürs Lernen. Wenn du dir von KI etwas „als Geschichte“ erklären lässt, verstehst du es oft schneller. Aber eine gute Geschichte bleibt auch dann hängen, wenn sie <b>falsch</b> ist.</p>
 <h3>Stille Post im Kopf</h3>
 <p>Schon 1932 machte der britische Psychologe Frederic Bartlett ein berühmtes Experiment. Studierende lasen eine Sage der indigenen Bevölkerung Nordamerikas, „Der Krieg der Geister“, und sollten sie später aus dem Gedächtnis aufschreiben, mehrmals hintereinander. Die Geschichte veränderte sich: Sie wurde kürzer, Ungewohntes fiel weg oder wurde durch Bekanntes ersetzt, und manches wurde dazuerfunden, damit die Geschichte „logischer“ klang (Bartlett, 1932). Ein Experiment fast 70 Jahre später bestätigte das: Je länger das Lesen zurücklag, desto mehr war verändert oder erfunden (Bergman &amp; Roediger, 1999).</p>
-<p>Unser Gedächtnis speichert eine Geschichte also nicht wie eine Datei. Es baut sie beim Erinnern jedes Mal neu zusammen. Fachbegriff: <b>rekonstruktives Gedächtnis</b>. Und mit jeder Nacherzählung wird die Geschichte ein bisschen mehr so, wie wir sie <b>erwarten</b>.</p>
+<p>Unser Gedächtnis speichert eine Geschichte also nicht wie eine Datei. Es baut sie beim Erinnern jedes Mal neu zusammen. Fachbegriff: <b>rekonstruktives Gedächtnis</b> (ein Gedächtnis, das Erinnerungen jedes Mal neu zusammensetzt). Und mit jeder Nacherzählung wird die Geschichte ein bisschen mehr so, wie wir sie <b>erwarten</b>.</p>
 <h3>Wie die Mythen entstanden sind</h3>
 <ul>
 <li><b>Geschichte: Napoleon.</b> Als Napoleon 1821 starb, wurde seine Größe mit „5 pieds 2 pouces“ angegeben. Das sind alte französische Einheiten, also etwa 1,69&nbsp;m. Damit war er für seine Zeit durchschnittlich groß. Wer die Zahl aber als englisches Maß las (5 feet 2 inches), kam auf etwa 1,57&nbsp;m. Dazu kamen britische Spott-Karikaturen, die ihn als winzigen Wüterich zeigten (Encyclopaedia Britannica, o.&nbsp;J.).</li>
 <li><b>Geschichte: Wikinger.</b> Auf keinem einzigen gefundenen Wikingerhelm sitzen Hörner. Die Hörner stammen aus dem Jahr 1876: Der Kostümbildner Carl Emil Doepler setzte sie den Figuren in Richard Wagners Oper <cite>Der Ring des Nibelungen</cite> auf. Von dort wanderten sie in Bücher, Werbung und später Filme (Frank, 2000). Helme mit Hörnern gab es in Skandinavien zwar, aber rund 1700 Jahre vor den Wikingern, in der Bronzezeit.</li>
 <li><b>Geografie: Chinesische Mauer.</b> Die Mauer ist sehr lang, aber nur wenige Meter breit und hat ungefähr die Farbe der Landschaft. Laut NASA ist sie aus der Erdumlaufbahn mit bloßem Auge kaum zu erkennen, vom Mond aus sicher nicht (National Aeronautics and Space Administration [NASA], 2005).</li>
+</ul>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Gauß und Romulus und Remus</summary>
+<ul>
 <li><b>Mathematik: Gauß.</b> Die älteste Fassung der Geschichte erschien 1856, ein Jahr nach seinem Tod. Dort steht nur, dass der Lehrer eine <b>arithmetische Reihe</b> zum Addieren aufgab und Gauß als Erster fertig war. Von den Zahlen 1 bis 100 ist keine Rede. Die tauchen erst rund 80 Jahre später in Nacherzählungen auf (Hayes, 2006). Der Kern stimmt also, die Details sind dazugekommen. Der Trick funktioniert übrigens trotzdem: 1&nbsp;+&nbsp;100, 2&nbsp;+&nbsp;99, 3&nbsp;+&nbsp;98 … ergibt 50 Paare mit der Summe 101, also 50&nbsp;·&nbsp;101&nbsp;=&nbsp;5050.</li>
 <li><b>Latein: Romulus und Remus.</b> Schon der römische Geschichtsschreiber Livius (59 v.&nbsp;Chr.–17 n.&nbsp;Chr.) erzählt die Sage von der Wölfin, die die Zwillinge säugte. Er erwähnt aber auch eine nüchterne Erklärung: Manche meinten, die Frau des Hirten, Larentia, sei unter den Hirten <i>lupa</i> genannt worden. Das lateinische Wort bedeutet nicht nur „Wölfin“, sondern auch „Prostituierte“. Daraus sei dann die Wundergeschichte entstanden (Livius, 1912, 1,4). Stille Post vor über 2000 Jahren.</li>
 </ul>
+</details>
 <figure class="tuer-illustration">
 <img src="mythos-stille-post.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Die Quelle – Französisches Maß, 1821“. Eine Karte: „Napoleon: 5 pieds 2 pouces = etwa 1,69 m“. Darunter: „Durchschnitt seiner Zeit“. Unterschrift: „Die Zahl stimmt, in alten französischen Einheiten.“ Mitte: „Weitererzählt – Falsch umgerechnet“. Eine Karte: „als englisches Maß gelesen: 5 feet 2 inches = nur 1,57 m“. Darunter: „+ Spott-Karikaturen“. Unterschrift: „Gleiche Zahlen, andere Einheit.“ Rechts: „Ausgeschmückt – Eine KI erzählt weiter“. Eine Sprechblase der KI: „Der winzige Kaiser stellte sich vor seinen Generälen auf die Zehenspitzen und brüllte vor Wut …“ Darunter: „Klingt echt, ist aber erfunden.“ Unterschrift: „Gute Geschichte, falscher Inhalt.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
 <h3>Warum KI Mythen weitererzählt</h3>
 <p>Ein Sprachmodell hat aus riesigen Mengen Text gelernt, welches Textstück wahrscheinlich als nächstes kommt (Türchen 2 und 3). Mythen stehen im Internet tausendfach, ihre Richtigstellung viel seltener. Für die KI ist der Mythos daher oft die <b>wahrscheinlichste</b> Antwort, nicht die <b>richtige</b>.</p>
-<p>Das wurde gemessen: Forschende stellten Sprachmodellen 817 Fragen zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Sie hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots schneiden deutlich besser ab als die Modelle von damals. Das Grundproblem bleibt aber: KI gibt wieder, was häufig gesagt wird.</p>
+<p>Das wurde gemessen: Forschende stellten Sprachmodellen, die es 2021 gab, insgesamt 817 Fragen auf Englisch zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Sie hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots schneiden deutlich besser ab als die Modelle von damals. Das Grundproblem bleibt aber: KI gibt wieder, was häufig gesagt wird.</p>
 <p>Und wenn du um eine <b>Geschichte</b> bittest, macht KI genau das, was Bartletts Versuchspersonen taten: Sie füllt Lücken mit passenden Details, erfindet Dialoge, Gefühle und manchmal sogar Zahlen. Das klingt lebendig und echt. Gekennzeichnet wird es meistens nicht.</p>
 <h3>Warum eine Richtigstellung allein nicht reicht</h3>
 <p>Wer einen Mythos einmal gehört hat, wird ihn schwer wieder los, selbst wenn er weiß, dass er falsch ist. Fachbegriff: <b>Fortwirkungseffekt</b> (englisch <i>continued influence effect</i>). Am besten hilft eine Richtigstellung, die eine <b>alternative Erklärung</b> liefert, also eine neue Geschichte, die die Lücke füllt (Lewandowsky et al., 2012). „Napoleon war nicht klein“ allein bleibt schlecht hängen. „Die Engländer haben die französischen Maße falsch umgerechnet“ schon eher.</p>
@@ -1090,12 +1096,13 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Spiel unten den <b>Mythos-Check</b> und die <b>Stille Post</b> durch.</li>
 <li>Wähle eine dieser Behauptungen: „Im Mittelalter glaubten die meisten Menschen, die Erde sei eine Scheibe.“, „Einstein war in Mathematik schlecht.“, „Wir nutzen nur 10&nbsp;% unseres Gehirns.“ oder „Marie Antoinette sagte: ‚Sollen sie doch Kuchen essen.‘“</li>
 <li>Lass dir von Copilot mit dem Prompt oben eine Geschichte dazu erzählen, mit Tabelle.</li>
-<li>Prüfe die Behauptung in mindestens zwei seriösen Quellen. Schreib einen <b>Mythos-Steckbrief</b> mit vier Punkten: Was wird behauptet? Was stimmt wirklich? Wie ist der Mythos vermutlich entstanden? Welche Quellen hast du verwendet?</li>
-<li>Vergleiche: Hat Copilot den Mythos erkannt? Was hat er dazuerfunden?</li>
+<li>Prüfe die Behauptung in mindestens einer seriösen Quelle, zum Beispiel einem Lexikon. Schreib einen kurzen <b>Mythos-Steckbrief</b> mit vier Punkten: Was wird behauptet? Was stimmt wirklich? Wie ist der Mythos vermutlich entstanden? Welche Quelle hast du verwendet? Den Steckbrief brauchst du im Quiz.</li>
+<li>Vergleiche: Hat Copilot den Mythos erkannt? Notiere ein Detail, das er dazuerfunden hat. Auch das brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Mythos-Check und Stille Post 5 · Copilot-Geschichte 4 · Quelle prüfen und Steckbrief 6 · Quiz 6). Der Abschnitt „Zum Weiterlesen“ ist freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bartlett, F. C. (1932). <cite>Remembering: A study in experimental and social psychology</cite>. Cambridge University Press.</p>

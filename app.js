@@ -1026,16 +1026,16 @@ function tutorTraining(box) {
     const verraten = hinweise >= LEITER.length;
     let ende = "";
     if (geloest || verraten) {
-      ende = `<div class="erklaerbox">${geloest && hinweise === 0 ? `<h4>🏆 Ganz allein gelöst!</h4><p>Du hast keinen einzigen Hinweis gebraucht. Das ist der Generierungseffekt in Reinform: Was du selbst erarbeitest, behältst du am besten.</p>`
+      ende = `<div class="erklaerbox">${geloest && hinweise === 0 ? `<h4>🏆 Ganz allein gelöst!</h4><p>Du hast keinen einzigen Hinweis gebraucht. Das ist der Generierungseffekt: Was du selbst erarbeitest, behältst du oft besser.</p>`
         : geloest && !verraten ? `<h4>✅ Gelöst mit ${hinweise} ${hinweise === 1 ? "Hinweis" : "Hinweisen"}</h4><p>Genau so arbeitet ein guter Tutor: So viel Hilfe wie nötig, so wenig wie möglich. Den entscheidenden Schritt hast du selbst gemacht.</p>`
         : `<h4>📋 Die Lösung wurde verraten</h4><p>Das ist kein Drama, aber jetzt hast du die Lösung <i>gelesen</i>, nicht <i>erarbeitet</i>. Genau das passierte in der Studie aus der Türkei: Übungen gelöst, Prüfung schlechter. Probier es nochmal und hol dir höchstens zwei Hinweise.</p>`}
         <p><b>Letzter Schritt, der wichtigste:</b> Erkläre dir selbst laut oder schriftlich, <i>warum</i> du auf beiden Seiten dasselbe tun darfst. Mach dann die Probe: Setze x = 7 in beide Seiten ein. Kommt jeweils 23 heraus?</p>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zum Tutor-Check</button><button class="knopf" data-neu>Hinweis-Leiter neu starten</button></div></div>`;
     }
-    rahmen("Hinweis-Leiter: Mathematik", `<p>Löse die Gleichung selbst. Hol dir nur dann einen Hinweis, wenn du wirklich nicht weiterkommst. Jeder Hinweis ist etwas konkreter als der vorige, der letzte verrät die Lösung.</p>
+    rahmen("Hinweis-Leiter: Mathematik", `<p>Löse die Gleichung selbst. Hol dir nur dann einen Hinweis, wenn du wirklich nicht weiterkommst. Jeder Hinweis ist etwas konkreter als der vorige. Nach drei Hinweisen kannst du dir bewusst die Lösung anzeigen lassen.</p>
       <div class="ki-antwort" style="text-align:center;font-size:1.3em"><b>4x − 5 = 2x + 9</b></div>
       <ul class="leiter">${LEITER.slice(0, hinweise).map(h => `<li>${h}</li>`).join("")}</ul>
-      ${geloest || verraten ? "" : `<div class="spiel-knoepfe eingabe"><label>x = <input type="text" inputmode="numeric" size="5" aria-label="Deine Lösung für x"></label><button class="knopf" data-pruefen>Prüfen</button><button class="knopf zweit" data-hinweis>💡 Hinweis ${hinweise + 1} von ${LEITER.length}</button></div>
+      ${geloest || verraten ? "" : `<div class="spiel-knoepfe eingabe"><label>x = <input type="text" inputmode="numeric" size="5" aria-label="Deine Lösung für x"></label><button class="knopf" data-pruefen>Prüfen</button><button class="knopf zweit" data-hinweis>${hinweise < LEITER.length - 1 ? `💡 Hinweis ${hinweise + 1} von ${LEITER.length - 1}` : "📋 Lösung anzeigen"}</button></div>
       <p class="spiel-status" aria-live="polite">${versuche ? "✘ Das stimmt noch nicht. Mach die Probe: Setz deine Zahl links und rechts ein. Kommt dasselbe heraus?" : ""}</p>`}
       <p class="zaehler">Hinweise verwendet: ${hinweise} · Versuche: ${versuche}</p>${ende}`);
     box.querySelector("[data-hinweis]")?.addEventListener("click", () => { hinweise++; zeige(); });
@@ -1174,7 +1174,7 @@ function mythosCheck(box) {
       e: "Der Kern stimmt: Er löste eine lange Additionsaufgabe als Erster. Die Zahlen 1 bis 100 kamen aber erst rund 80 Jahre später in die Geschichte." },
     { fach: "Latein", t: "Livius erzählt die Sage von der Wölfin, nennt aber auch eine nüchterne Erklärung dafür.", u: "belegt",
       e: "Richtig. Livius schreibt, manche meinten, die Hirtenfrau Larentia sei „lupa“ genannt worden. Daraus sei die Wundergeschichte entstanden." },
-    { fach: "Latein", t: "Romulus hat Rom nachweislich am 21. April 753 v. Chr. gegründet.", u: "ausgeschmueckt",
+    { fach: "Latein", t: "Romulus hat Rom nachweislich am 21. April 753 v. Chr. gegründet.", u: "mythos",
       e: "Rom ist eine sehr alte Siedlung, aber Romulus ist eine Sagengestalt, und das genaue Datum haben Römer erst Jahrhunderte später errechnet." },
     { fach: "Psychologie", t: "Erzählende Texte werden im Durchschnitt besser verstanden und behalten als Sachtexte.", u: "belegt",
       e: "Das zeigt eine Metaanalyse mit Daten von über 33 000 Personen (Mar et al., 2021)." },
