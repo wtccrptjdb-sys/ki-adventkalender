@@ -571,8 +571,8 @@ erzeugt mit ChatGPT 6.2.
 <p>Wenn du schreibst „Du bist Johannes Kepler“, übernimmt die KI eine <b>Persona</b> (eine Rolle, die sie im Gespräch spielt). Forschende beschreiben solche Chatbots am besten als Rollenspieler: Das Sprachmodell <b>simuliert</b> eine Figur (ahmt sie nach). Es ist nicht Kepler, hat keine Erinnerungen und keine eigenen Erlebnisse (Shanahan et al., 2023). Es setzt den Text so fort, wie es zu dieser Rolle wahrscheinlich passt (Türchen 2).</p>
 <p>Über Kepler ist vieles überliefert, aber längst nicht alles: Was er an einem bestimmten Tag gegessen, gedacht oder gesagt hat, wissen wir meist nicht. Solche Lücken füllt die KI mit Details, die plausibel klingen, aber erfunden sind (Türchen 7).</p>
 <figure class="tuer-illustration">
-<img src="kepler-rollenspiel.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Rollenspiel – Die KI spielt Johannes Kepler“. Ein Bildschirm mit der Aufschrift KI, darüber eine Sprechblase: „Ich bin Johannes Kepler, Linz, im Jahr 1620.“ Darunter: „Sie erinnert sich an nichts, sie setzt Text fort.“ Mitte: „Mischung – Belegtes, Falsches und Erfundenes“. Drei Karten: grün mit Häkchen „Harmonices mundi, Linz 1619“, rot mit Kreuz „Planeten ziehen auf Kreisen“, grau mit Fragezeichen „Lieblingsessen: Linzer Torte“. Darunter: „Alles klingt gleich überzeugend.“ Rechts: „Faktencheck – In anderen Quellen nachprüfen“. Ein Fenster mit den Reitern Lexikon, Primärquelle und Fachbuch und einer Lupe. Darunter: „Urteil: belegt, falsch oder nicht überprüfbar.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="kepler-quelle.webp" width="2000" height="667" alt="Erklärgrafik in zwei Feldern. Links: „KI-Rollenspiel“. Ein alter Bildschirm mit dem Namen Kepler und der Sprechblase: „Mein Buch erschien 1619 in Linz.“ Pfeil nach rechts zu „Quelle prüfen“: ein aufgeschlagenes altes Buch mit Lupe und einer Karte „Harmonices mundi, Linz, 1619“ mit grünem Häkchen „Belegt“." loading="lazy">
+<figcaption>erstellt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Typische Fehler im KI-Rollenspiel</h3>
 <ul>
