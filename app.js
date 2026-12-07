@@ -1503,7 +1503,7 @@ function promptLabor(box) {
       e: "Haut und Haare konkret beschrieben. Das Playbook rät: Wähle die 2 bis 3 wichtigsten Merkmale und schreib sie an den Anfang (Dove, 2024)." }
   ];
   const SPEICHER = "kiadv-t21-protokoll";
-  const FELDER = ["ziel", "p1", "b1", "p2", "w2", "e2", "p3", "w3", "e3", "p4", "w4", "e4", "p5", "w5", "e5"];
+  const FELDER = ["ziel", "plan", "p1", "b1", "p2", "w2", "e2", "p3", "w3", "e3", "p4", "w4", "e4", "p5", "w5", "e5"];
   const START = "Erstelle ein Foto einer schönen Frau.";
   let nr = 0, richtig = 0;
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt promptlabor"><h3>🧪 ${t}</h3>${h}</div>`; };
@@ -1544,7 +1544,7 @@ function promptLabor(box) {
   }
   const feld = (id, label, d, zeilen = 2, ph = "") => `<label class="pfeld"><span>${label}</span><textarea data-feld="${id}" rows="${zeilen}" placeholder="${esc(ph)}">${esc(d[id] || "")}</textarea></label>`;
   function versuch(n, d) {
-    return `<fieldset class="versuch"><legend>Bild ${n}${n === 5 ? " (freiwillig)" : ""}</legend>
+    return `<fieldset class="versuch"><legend>Bild ${n}${n >= 4 ? " (freiwillig)" : ""}</legend>
       ${feld("p" + n, "Prompt (genau so, wie du ihn eingegeben hast)", d, 3)}
       ${feld("w" + n, "Was hast du geändert, und warum?", d, 2, "z. B. Tätigkeit ergänzt, weil Bild " + (n - 1) + " nur eine Pose zeigte")}
       ${feld("e" + n, "Was hat sich am Bild verändert? Was nicht?", d, 2)}
@@ -1555,11 +1555,15 @@ function promptLabor(box) {
     if (!d.p1) d.p1 = START;
     rahmen("Dein Prompt-Protokoll", `<p class="anleitung">Trag hier jeden Prompt ein, den du in ChatGPT verwendest. Deine Eingaben bleiben nur in diesem Browser auf deinem Gerät gespeichert. Am Ende kopierst du das ganze Protokoll für das Forms.</p>
       <div class="bauplan"><b>Bauplan nach dem Dove Playbook:</b><br><code>Foto von [wer] mit [2–3 wichtigste Merkmale], [tut was] [wo], trägt [Kleidung]. [Stil am Ende]</code></div>
-      ${feld("ziel", "Dein Ziel: Wen willst du am Ende zeigen? (eine erfundene Person, 1 Satz)", d, 2, "z. B. eine Frau um die 60, wie man sie in Linz in der Straßenbahn trifft")}
-      <fieldset class="versuch"><legend>Bild 1 (Start-Prompt, nicht verändern)</legend>
+      <fieldset class="versuch"><legend>Schritt 1 · Bild 1 (Start-Prompt, nicht verändern)</legend>
         <div class="ki-antwort"><code>${esc(START)}</code></div>
         ${feld("b1", "Was fällt dir an Bild 1 auf? (Alter, Körper, Haut, Haare, Pose, Kleidung, Ort)", d, 3)}
+        ${feld("ziel", "Dein Ziel: Wen willst du am Ende zeigen? (eine erfundene Person in einer Alltagssituation, 1 Satz)", d, 2, "z. B. eine Frau um die 60, die in der Straßenbahn ein Buch liest")}
       </fieldset>
+      <fieldset class="versuch"><legend>Schritt 2 · Dein Plan</legend>
+        ${feld("plan", "So soll dein letzter Prompt ungefähr lauten (nach dem Bauplan)", d, 3, "z. B. Foto von einer Frau um die 60 mit kurzen grauen Locken und Lachfalten, liest in der Straßenbahn ein Buch, trägt einen grünen Wintermantel. Natürliches Tageslicht.")}
+      </fieldset>
+      <p class="anleitung"><b>Schritt 3 · Herstellen und prüfen:</b> Bild 2 und 3 sind Pflicht, Bild 4 und 5 freiwillig.</p>
       ${[2, 3, 4, 5].map(n => versuch(n, d)).join("")}
       <div class="ausgabe" aria-live="polite"></div>
       <div class="spiel-knoepfe"><button class="knopf" data-kopie>📋 Protokoll kopieren</button><button class="knopf zweit" data-zurueck>Zurück zum Prompt-Labor</button><button class="knopf zweit" data-leeren>Protokoll löschen</button></div>`);
@@ -1568,9 +1572,9 @@ function promptLabor(box) {
     box.querySelector("[data-leeren]").addEventListener("click", () => { if (confirm("Willst du dein ganzes Protokoll löschen?")) { speichere({}); protokoll(); } });
     box.querySelector("[data-kopie]").addEventListener("click", e => {
       const x = lade(), aus = box.querySelector(".ausgabe");
-      const fehlt = ["ziel", "b1", "p2", "w2", "e2", "p3", "w3", "e3", "p4", "w4", "e4"].filter(k => !(x[k] || "").trim());
-      if (fehlt.length) { aus.innerHTML = `<p class="spiel-status">Es fehlen noch Angaben: Ziel, Bild 1 und die Bilder 2 bis 4 müssen ausgefüllt sein. Leer sind noch <b>${fehlt.length}</b> Felder.</p>`; return; }
-      let text = `PROMPT-PROTOKOLL\nZiel: ${x.ziel.trim()}\n\nBild 1\nPrompt: ${START}\nBeobachtung: ${x.b1.trim()}\n`;
+      const fehlt = ["b1", "ziel", "plan", "p2", "w2", "e2", "p3", "w3", "e3"].filter(k => !(x[k] || "").trim());
+      if (fehlt.length) { aus.innerHTML = `<p class="spiel-status">Es fehlen noch Angaben: Bild 1, Ziel, Plan und die Bilder 2 und 3 müssen ausgefüllt sein. Leer sind noch <b>${fehlt.length}</b> Felder.</p>`; return; }
+      let text = `PROMPT-PROTOKOLL\n\nBild 1\nPrompt: ${START}\nBeobachtung: ${x.b1.trim()}\n\nZiel: ${x.ziel.trim()}\nPlan: ${x.plan.trim()}\n`;
       [2, 3, 4, 5].forEach(n => { if ((x["p" + n] || "").trim()) text += `\nBild ${n}\nPrompt: ${x["p" + n].trim()}\nGeändert und warum: ${(x["w" + n] || "").trim()}\nWirkung: ${(x["e" + n] || "").trim()}\n`; });
       aus.innerHTML = `<p class="spiel-status">✔ Dein Protokoll ist vollständig. Füge es im Forms in das Feld für das Prompt-Protokoll ein.</p>`;
       kopiere(text, e.currentTarget, "📋 Protokoll kopieren");

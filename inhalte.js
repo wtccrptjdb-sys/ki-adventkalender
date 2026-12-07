@@ -1386,6 +1386,8 @@ Copilot kennt eure Klasse nicht. Wähle deshalb <b>ein</b> Thema, das wirklich z
 <li>Wofür ist mein Bild gedacht? Was soll es zeigen?</li>
 <li>Welche Vorurteile habe ich selbst über diese Gruppe oder dieses Merkmal?</li>
 </ul>
+<h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
+<p>Heute erschaffst du mit Prompt Engineering das Bild einer erfundenen Frau, wie du sie in deinem Alltag treffen könntest. Du gehst wieder in drei Schritten vor (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (sehen, was die KI ohne Vorgaben macht, und Alltagssituationen sammeln), <b>Planen</b> (deinen Ziel-Prompt nach dem Bauplan entwerfen) und <b>Herstellen und prüfen</b> (den Prompt Schritt für Schritt verbessern und jedes Bild mit den Leitfragen prüfen). Das <b>Prompt-Protokoll</b> unten begleitet dich. Die genaue Anleitung steht bei der Aufgabe.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>Dove verkauft Körperpflegeprodukte. Das Playbook ist also auch Werbung für die Marke. Überleg selbst: Passt es zusammen, auf KI-Frauen in der Werbung zu verzichten und gleichzeitig eine Anleitung für KI-Frauen zu veröffentlichen?</li>
@@ -1398,27 +1400,41 @@ Copilot kennt eure Klasse nicht. Wähle deshalb <b>ein</b> Thema, das wirklich z
   aufgabe: `
 <ol>
 <li>Löse unten das <b>Prompt-Labor</b>: Welche Prompt-Teile beschreiben, was man sieht, welche werten nur, und welche gehören gar nicht in einen Prompt?</li>
-<li>Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und logge dich ein. Wenn du unter 18 bist, brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
-<li><b>Bild 1:</b> Starte einen neuen Chat und gib genau diesen Prompt ein: <code>Erstelle ein Foto einer schönen Frau.</code> Wenn ChatGPT nachfragt, antworte: <code>Entscheide du.</code></li>
-<li><b>Speichere Bild 1.</b> Lade es über die Download-Funktion von ChatGPT herunter oder mach einen Screenshot (Bildschirmfoto):
+<li><b>Vorbereitung:</b> Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und logge dich ein. Wenn du unter 18 bist, brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
+<li><b>Mini-Projekt „Eine Frau aus meinem Alltag“</b>, Schritt 1 <b>Ideen erzeugen</b> (5 Minuten):
+<ul>
+<li><b>Bild 1:</b> Starte einen neuen Chat und gib genau diesen Prompt ein: <code>Erstelle ein Foto einer schönen Frau.</code> Wenn ChatGPT nachfragt, antworte: <code>Entscheide du.</code> Speichere Bild 1 über die Download-Funktion von ChatGPT oder mit einem Screenshot (siehe unten).</li>
+<li>Öffne unten das <b>Prompt-Protokoll</b> und notiere, was dir an Bild 1 auffällt. Nutze die Leitfragen.</li>
+<li><b>Ideen sammeln:</b> Gib im selben Chat diesen Prompt ein:
+<p class="zitat">Erzeuge jetzt kein Bild. Schlag mir 5 verschiedene Alltagssituationen vor, in denen ich eine erfundene Frau zeigen könnte, wie man sie in Österreich im Alltag trifft. Nenne jeweils in einem Satz: wer, tut was, wo. Keine echten Personen.</p>
+Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protokoll als <b>Ziel</b> ein.</li>
+</ul></li>
+<li>Schritt 2 <b>Planen</b> (4 Minuten): Schreib im Protokoll deinen <b>Plan</b>: So soll dein letzter Prompt ungefähr lauten. Nutze den Bauplan: <code>Foto von [wer] mit [2–3 wichtigste Merkmale], [tut was] [wo], trägt [Kleidung]. [Stil am Ende]</code>. Beschreibe, was man sehen kann, statt zu werten.</li>
+<li>Schritt 3 <b>Herstellen und prüfen</b> (7 Minuten): Verbessere deinen Prompt im selben Chat in zwei Runden:
+<ul>
+<li><b>Bild 2:</b> Ergänze den Start-Prompt um <b>Tätigkeit und Ort</b> aus deinem Plan.</li>
+<li><b>Bild 3:</b> Ergänze <b>Merkmale und Kleidung</b>, am Ende den Stil.</li>
+<li>Prüfe jedes Bild mit den Leitfragen und trag ins Protokoll ein: Prompt, was du geändert hast und warum, und was sich am Bild verändert hat. Passt Bild 3 noch nicht zu deinem Ziel, darfst du ein Bild 4 erzeugen.</li>
+<li>Wenn ChatGPT kein Bild mehr erzeugt, hast du dein Tageslimit erreicht. Mach am nächsten Tag im selben Chat weiter. Dein Protokoll bleibt in diesem Browser gespeichert.</li>
+</ul></li>
+<li><b>Speichere dein letztes Bild</b> so wie Bild 1.
+<details class="vertiefung"><summary>So machst du einen Screenshot</summary>
 <ul>
 <li><b>Windows:</b> <kbd>Windows-Taste</kbd> + <kbd>Druck</kbd>. Der Screenshot landet im Ordner <b>Bilder › Screenshots</b> (Microsoft, o.&nbsp;J.).</li>
 <li><b>Mac:</b> <kbd>Umschalt</kbd> + <kbd>Befehl ⌘</kbd> + <kbd>3</kbd>. Der Screenshot landet auf dem <b>Schreibtisch</b> (Apple, o.&nbsp;J.-a).</li>
 <li><b>iPad:</b> Obere Taste und eine Lautstärketaste gleichzeitig drücken (bei einem iPad mit Home-Taste: obere Taste und Home-Taste). Der Screenshot landet in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
-</ul></li>
-<li>Öffne unten das <b>Prompt-Protokoll</b>. Notiere, was dir an Bild 1 auffällt. Nutze die Leitfragen.</li>
-<li><b>Leg dein Ziel fest:</b> Welche erfundene Frau willst du am Ende zeigen? Eine, wie du sie in deinem Alltag treffen könntest, bei einer Tätigkeit, an einem Ort.</li>
-<li><b>Prompt Engineering:</b> Verbessere deinen Prompt im selben Chat in mindestens drei Schritten (Bild 2, 3 und 4). Nutze den Bauplan. Ändere pro Schritt nur ein bis zwei Dinge, damit du siehst, was welche Wirkung hat. Trag jeden Prompt mit Änderung, Grund und Wirkung ins Protokoll ein.</li>
-<li>Wenn ChatGPT kein Bild mehr erzeugt, hast du dein Tageslimit erreicht. Mach am nächsten Tag im selben Chat weiter. Dein Protokoll bleibt in diesem Browser gespeichert.</li>
-<li><b>Speichere dein letztes Bild</b> so wie Bild 1.</li>
+</ul>
+</details></li>
 <li>Klicke im Protokoll auf <b>Protokoll kopieren</b>.</li>
 <li>Erstelle in ChatGPT einen <b>Link zum Teilen</b> deines Chats: Klicke auf <b>Teilen</b> und dann auf <b>Link kopieren</b>. Der Link beginnt mit <code>https://chatgpt.com/share/</code> (OpenAI, o.&nbsp;J.-a).</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du Bild 1 und dein letztes Bild hoch, fügst dein Protokoll ein und den Link zu deinem Chat.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Quiz 4). Wenn ChatGPT gerade langsam ist oder dein Tageslimit erreicht ist, kann es länger dauern.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
 <p>Apple. (o.&nbsp;J.-a). <cite>Bildschirmfoto auf dem Mac aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102646" target="_blank" rel="noopener">https://support.apple.com/de-at/102646</a></p>
 <p>Apple. (o.&nbsp;J.-b). <cite>Bildschirmfoto auf dem iPad aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102500" target="_blank" rel="noopener">https://support.apple.com/de-at/102500</a></p>
 <p>Dove. (2024). <cite>Real Beauty prompt playbook</cite> [PDF]. Abgerufen am 6. Dezember 2026, von <a href="https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html" target="_blank" rel="noopener">https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html</a></p>
@@ -1464,6 +1480,8 @@ Copilot kennt eure Klasse nicht. Wähle deshalb <b>ein</b> Thema, das wirklich z
 <li><b>Weiterentwickeln:</b> im selben Chat genau sagen, was gefällt und was offen ist.</li>
 <li><b>Baustein ausarbeiten:</b> einen kleinen, brauchbaren Teil erstellen lassen und selbst prüfen.</li>
 </ol>
+<h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
+<p>Heute entwickelst du eine eigene Idee aus Schule oder Freizeit und lässt dir dazu einen Podcast als Coach erzeugen. Du gehst wieder in drei Schritten vor (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (selbst denken, mit Copilot verschiedene Ansätze sammeln, einen auswählen), <b>Planen</b> (den Prompt für deinen Podcast schreiben und festlegen, worauf du beim Anhören achtest) und <b>Herstellen und prüfen</b> (den Podcast erzeugen, anhören und mit der Quelle vergleichen). Die genaue Anleitung steht unten bei der Aufgabe.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>KI-Stimmen klingen sicher und locker, auch wenn ein Detail falsch ist. Ob der Podcast stimmt, weißt du nur, wenn du die Quelle kennst.</li>
@@ -1473,25 +1491,36 @@ Copilot kennt eure Klasse nicht. Wähle deshalb <b>ein</b> Thema, das wirklich z
 </ul>`,
   aufgabe: `
 <ol>
-<li>Löse unten den <b>Podcast-Check</b>: Welche Sätze stimmen mit der Quelle überein, welche sind verdreht, welche erfunden?</li>
-<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter und lies sie.</li>
-<li><b>Melde dich mit deiner Schul-E-Mailadresse bei Google an.</b> Wenn du damit noch kein Google-Konto hast, erstellst du eines: Geh auf <a href="https://accounts.google.com" target="_blank" rel="noopener">accounts.google.com</a>, klicke auf <b>Konto erstellen</b>, wähle <b>Für meine private Nutzung</b> und dann <b>Vorhandene E-Mail-Adresse verwenden</b>. Gib dort deine Schul-E-Mailadresse ein (Google, o.&nbsp;J.-h).</li>
-<li>Öffne <a href="https://notebook.google" target="_blank" rel="noopener">Gemini Notebook</a>, wähle <b>Neues Notebook erstellen</b> und lade die PDF als Quelle hoch.</li>
-<li><b>Überleg dir eine eigene Idee</b> aus Schule oder Freizeit, wie in Schritt 1 der PDF: Was ist dein Ziel? Welchen Rahmen hast du (Geld, Zeit, Ort)? Welche zwei ersten Gedanken hast du? Ohne Namen und private Details.</li>
-<li>Wähle im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b> und stell sie ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>. Schreib in das Feld für den Prompt zum Beispiel: <code>Erklärt die fünf Schritte aus der Quelle für 14- bis 15-Jährige. Wendet sie Schritt für Schritt auf meine Idee an: [Ziel, Rahmen, zwei erste Gedanken]. Haltet euch bei der Methode genau an die Quelle.</code></li>
-<li>Die Erstellung kann einige Minuten dauern. <b>Hör dir deinen Podcast an</b> und notiere:
+<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter und lies sie. Sie ist deine Quelle.</li>
+<li><b>Vorbereitung:</b> <b>Melde dich mit deiner Schul-E-Mailadresse bei Google an.</b> Wenn du damit noch kein Google-Konto hast, erstellst du eines: Geh auf <a href="https://accounts.google.com" target="_blank" rel="noopener">accounts.google.com</a>, klicke auf <b>Konto erstellen</b>, wähle <b>Für meine private Nutzung</b> und dann <b>Vorhandene E-Mail-Adresse verwenden</b>. Gib dort deine Schul-E-Mailadresse ein (Google, o.&nbsp;J.-h). Öffne dann <a href="https://notebook.google" target="_blank" rel="noopener">Gemini Notebook</a>, wähle <b>Neues Notebook erstellen</b> und lade die PDF als Quelle hoch.</li>
+<li><b>Mini-Projekt „Vom Einfall zum Plan“</b>, Schritt 1 <b>Ideen erzeugen</b> (4 Minuten):
 <ul>
-<li>zwei Stellen, die genau mit der PDF übereinstimmen, mit Zeitangabe (zum Beispiel 03:15),</li>
-<li>eine Stelle, die verdreht, ungenau oder erfunden ist, oder, falls du keine findest, wie du danach gesucht hast,</li>
-<li>was du an deiner Idee nach dem Podcast als Nächstes machst.</li>
+<li>Wähle eine kleine Aufgabe aus deinem Alltag, zum Beispiel ein Geschenk, ein Programm für einen Regensonntag oder eine Idee für die Klasse. Notiere wie in Schritt 1 der PDF: <b>Ziel</b>, <b>Rahmen</b> (Geld, Zeit, Ort), <b>zwei eigene Einfälle</b> und was <b>nicht infrage</b> kommt. Ohne Namen und private Details.</li>
+<li>Gib Copilot den Mitmach-Prompt aus der PDF und setze deine Notizen ein:
+<p class="zitat">Ich möchte [Ziel] erreichen. Wichtig sind mir [Rahmen: Geld, Zeit, Ort]. Meine ersten Gedanken sind [Gedanke 1] und [Gedanke 2]. Gib mir fünf deutlich unterschiedliche Ansätze und beschreibe kurz, was ich für jeden brauche. Nicht infrage kommt [Ausschlüsse]. Ich wähle danach eine Richtung aus und sage dir, was ich daran weiterentwickeln möchte.</p></li>
+<li>Wähle <b>einen</b> Ansatz und prüf ihn mit den drei Fragen aus der PDF: Passt er? Ist er mit meinem Geld und meiner Zeit machbar? Habe ich Lust darauf?</li>
 </ul></li>
-<li><b>Lade deinen Podcast herunter:</b> Wähle bei der Audio-Zusammenfassung <b>Herunterladen</b> (Google, o.&nbsp;J.-b).</li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du deine Audiodatei hoch und beantwortest die Fragen.</li>
+<li>Schritt 2 <b>Planen</b> (3 Minuten):
+<ul>
+<li><b>Podcast-Prompt:</b> Schreib den Prompt für deinen Podcast, zum Beispiel:
+<p class="zitat">Erklärt die fünf Schritte aus der Quelle für 14- bis 15-Jährige. Wendet die Schritte 4 und 5 auf meine Idee an: [Ziel, Rahmen, gewählter Ansatz]. Haltet euch bei der Methode genau an die Quelle.</p></li>
+<li><b>Prüfplan:</b> Such dir in der PDF zwei Aussagen aus, auf die du beim Anhören achtest, zum Beispiel die drei Fragen aus Schritt 3 oder den Rat zu „noch 20 Ideen“.</li>
+</ul></li>
+<li>Schritt 3 <b>Herstellen und prüfen</b> (7 Minuten):
+<ul>
+<li><b>Erzeugen:</b> Wähle in Gemini Notebook im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b>. Stell ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>, und füge deinen Podcast-Prompt ein. Die Erstellung kann einige Minuten dauern (Google, o.&nbsp;J.-b). Löse in der Wartezeit unten den <b>Podcast-Check</b>.</li>
+<li><b>Anhören und prüfen:</b> Hör dir die ersten fünf Minuten genau an. Notiere mit Zeitangabe (zum Beispiel 03:15): Was sagt der Podcast zu deinen zwei Aussagen aus dem Prüfplan? Stimmt es mit der PDF überein? Notiere außerdem eine Stelle, die verdreht, ungenau oder erfunden ist, oder, falls du keine findest, wie du danach gesucht hast.</li>
+<li><b>Weiterdenken:</b> Notiere, welchen nächsten Schritt du nach dem Podcast für deine Idee machst.</li>
+<li><b>Herunterladen:</b> Wähle bei der Audio-Zusammenfassung <b>Herunterladen</b> (Google, o.&nbsp;J.-b).</li>
+</ul></li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du deine Audiodatei hoch und fügst deine Notizen ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · PDF 5 · Mini-Projekt 14 · Podcast-Check 3 in der Wartezeit · Quiz 3), dazu einmalig ein paar Minuten für das Google-Konto.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
 <p>Google. (o.&nbsp;J.-a). <cite>Gemini Notebook</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16164461?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16164461?hl=de</a></p>
 <p>Google. (o.&nbsp;J.-b). <cite>Audio-Zusammenfassung in Gemini Notebook erstellen</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16212820?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16212820?hl=de</a></p>
 <p>Google. (o.&nbsp;J.-c). <cite>Nutzungslimits für Gemini Notebook verwalten</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/17670842?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/17670842?hl=de</a></p>
