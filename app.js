@@ -380,10 +380,12 @@ function oeffne(nr, ausloeser) {
     const sp = $("#spezial");
     // Escape-Room öffnet sich in neuem Fenster; vorschau/datum für Tests mitnehmen
     const q = ["escape"]; if (VORSCHAU) q.push("vorschau"); if (params.has("datum")) q.push("datum=" + encodeURIComponent(params.get("datum")));
-    sp.innerHTML = `<div class="cc-teil"></div><div class="bl-teil"></div>
-      <div class="quiz escape-link"><p><b>🔐 Das Finale: Der KI-Escape-Room</b><br>
+    sp.innerHTML = `<div class="quiz escape-link"><p><b>🔐 Das Finale: Der KI-Escape-Room</b><br>
       Gib deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat. Der Escape-Room öffnet sich in einem <b>neuen Fenster</b>.</p>
       <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>`;
+  }
+  if (t.spezial === "vibe") {
+    const sp = $("#spezial"); sp.innerHTML = '<div class="cc-teil"></div><div class="bl-teil"></div>';
     codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil"));
   }
   if (t.spezial === "regelgelernt") regelOderGelernt($("#spezial"));
@@ -409,7 +411,6 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "musik") musikCheck($("#spezial"));
   if (t.spezial === "prompt") promptLabor($("#spezial"));
   if (t.spezial === "podcast") podcastCheck($("#spezial"));
-  if (t.spezial === "recht") rechtCheck($("#spezial"));
   videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
@@ -1624,26 +1625,22 @@ function podcastCheck(box) {
   zeige();
 }
 
-// ---------- Darf ich das? (Türchen 23): Fälle zu AI Act, Bildrechten und Urheberrecht, dazu Kennzeichnungs-Werkstatt
+// ---------- Darf ich das? (Türchen 23): Fälle zu Bildrechten und Urheberrecht, dazu Kennzeichnungs-Werkstatt
 function rechtCheck(box) {
   const ART = { ok: "✅ Passt", label: "🏷️ Nur mit Kennzeichnung", stopp: "⛔ Lass es" };
   const FAELLE = [
     { t: "Du lädst ein Foto deiner Sitznachbarin in eine KI-App, damit sie darauf 40 Jahre älter aussieht. Gefragt hast du sie nicht.", u: "stopp",
       e: "Ohne Zustimmung lädst du kein Foto eines anderen Menschen hoch: Du schickst ihr Gesicht an eine fremde Firma, und sie wurde nicht gefragt. Zeigst du das Ergebnis dann herum und stellt es sie bloß, verletzt das ihr Recht am eigenen Bild (§ 78 UrhG)." },
     { t: "Für dein Referat erzeugst du ein fotorealistisches Bild einer erfundenen Forscherin im Labor.", u: "label",
-      e: "Eine erfundene Person ohne echtes Foto als Vorlage: gut so. Aber Achtung, auch ein fotorealistisches Bild einer erfundenen Person gilt als Deepfake (RTR, o. J.-a). Schreib also dazu, dass es von einer KI stammt, damit dein Publikum Bescheid weiß." },
-    { t: "Ein Bild zeigt einen Drachen, der Feuer speiend über den Linzer Hauptplatz fliegt.", u: "ok",
-      e: "Das ist kein Deepfake im Sinn des AI Act: Was erkennbar unrealistisch ist und etwa den Naturgesetzen widerspricht, ist kein Deepfake (RTR, o. J.-b). Ein Hinweis auf KI ist trotzdem fair." },
-    { t: "Die Stadt veröffentlicht auf ihrer Website ein KI-Foto vom tief verschneiten Hauptplatz, das wie ein echtes Foto wirkt.", u: "label",
-      e: "Ein echter Ort, der fälschlich als echt erscheinen kann: ein Deepfake. Die Stadt setzt KI für ihre Arbeit ein, ist also Betreiberin, und muss seit 2. August 2026 offenlegen, dass das Bild künstlich erzeugt ist (Art. 50 Abs. 4 AI Act)." },
+      e: "Eine erfundene Person ohne echtes Foto als Vorlage: gut so. Weil das Bild wie ein echtes Foto wirkt, schreib dazu, dass es von einer KI stammt. So wird dein Publikum nicht getäuscht." },
     { t: "Eine App bietet an, Personen auf hochgeladenen Fotos „auszuziehen“.", u: "stopp",
       e: "Seit 2. Dezember 2026 sind KI-Systeme in der EU verboten, die ohne ausdrückliche Zustimmung realistische Nacktbilder echter, erkennbarer Personen erzeugen (Art. 5 Abs. 1 lit. ba AI Act). Bei Minderjährigen kann schon das Herstellen solcher Bilder strafbar sein (§ 207a StGB; Saferinternet.at, 2026)." },
-    { t: "Eine Influencerin mit bezahlten Kooperationen postet ein fotorealistisches KI-Video, in dem sie scheinbar mit einem bekannten Fußballprofi plaudert.", u: "label",
-      e: "Das ist ein Deepfake. Für rein private Nutzung gilt der AI Act nicht, aber diese Ausnahme ist eng: Wer mit Social Media regelmäßig Geld verdient, kann beruflich handeln und muss dann kennzeichnen (RTR, o. J.-b). Ob der Fußballprofi so gezeigt werden will, ist eine weitere Frage." },
     { t: "Du nimmst ein Foto aus einem Online-Artikel, lässt eine KI die Farben verbessern und stellst es auf die Website der Schülerzeitung.", u: "stopp",
       e: "Wer ein Foto aufnimmt, entscheidet allein, wer es vervielfältigen, verbreiten und online stellen darf (§ 74 UrhG). Die KI-Bearbeitung ändert daran nichts. Besser: selbst fotografieren, um Erlaubnis fragen oder ein Bild mit freier Lizenz verwenden." },
     { t: "Du verkaufst ein KI-Bild und schreibst dazu: „© by me, weil ich den Prompt geschrieben habe.“", u: "stopp",
-      e: "Urheber:in ist, wer ein Werk geschaffen hat (§ 10 UrhG), und das kann nur ein Mensch sein. Eine KI kann keine Urheberin sein. Ob an einem KI-Bild Rechte bestehen, lässt sich nicht pauschal sagen, und was du damit darfst, steht meist in den Nutzungsbedingungen des Anbieters (RTR, o. J.-b). Ein „© by me“ ist also eine Behauptung, die du nicht belegen kannst." }
+      e: "Urheber:in ist, wer ein Werk geschaffen hat (§ 10 UrhG), und das kann nur ein Mensch sein. Eine KI kann keine Urheberin sein. Ob an einem KI-Bild Rechte bestehen, lässt sich nicht pauschal sagen, und was du damit darfst, steht meist in den Nutzungsbedingungen des Anbieters (RTR, o. J.-b). Ein „© by me“ ist also eine Behauptung, die du nicht belegen kannst." },
+    { t: "Für die Weihnachtskarte an deine Familie erzeugst du ein Comic-Bild von einem erfundenen Schneemann mit Schal.", u: "ok",
+      e: "Ein gezeichneter, erfundener Schneemann für die eigene Familie: Hier wird niemand getäuscht und niemandes Rechte sind betroffen. Ein Hinweis auf KI ist trotzdem fair." }
   ];
   let nr = 0, richtig = 0;
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt recht"><h3>⚖️ ${t}</h3>${h}</div>`; };
@@ -1722,7 +1719,7 @@ function rechtCheck(box) {
   zeige();
 }
 
-// ---------- Code-Check (Türchen 24): fehlerhafte Zeile finden und richtige Reparatur wählen
+// ---------- Code-Check (Türchen 23): fehlerhafte Zeile finden und richtige Reparatur wählen
 function codeCheck(box) {
   const ART = { bug: "🐞 Bug: Das Programm rechnet oder prüft falsch.", luecke: "🔓 Sicherheitslücke: Andere können das Programm ausnutzen." };
   // Jede Codezeile: [Code, was die Zeile auf Deutsch bedeutet]. Jede Reparatur: [Beschreibung, Code oder ""]
@@ -1829,12 +1826,12 @@ function codeCheck(box) {
   zeige();
 }
 
-// ---------- Bau-Lotse (Türchen 24): Schritt für Schritt zum eigenen Tic-Tac-Toe
+// ---------- Bau-Lotse (Türchen 23): Schritt für Schritt zum eigenen Spiel (Tic-Tac-Toe, 4 gewinnt, virtuelles Haustier)
 function bauLotse(box) {
-  const PROMPT = "Erstelle ein Tic-Tac-Toe-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎄, Spieler 2 ist ⛄. Zeig an, wer gerade dran ist. Wenn jemand drei in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const PROMPT_TTT = "Erstelle ein Tic-Tac-Toe-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎄, Spieler 2 ist ⛄. Zeig an, wer gerade dran ist. Wenn jemand drei in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
   const GANZ = " Gib mir danach bitte die ganze Datei noch einmal, nicht nur die geänderten Zeilen.";
   // Klickfolgen sind Feldnummern 1–9 (oben links = 1, unten rechts = 9)
-  const TESTS = [
+  const TESTS_TTT = [
     { name: "Waagrecht gewinnen", klick: "1 → 4 → 2 → 5 → 3", soll: "🎄 hat oben eine Reihe (1, 2, 3). Es wird angezeigt, dass 🎄 gewonnen hat." },
     { name: "Diagonal gewinnen", klick: "2 → 1 → 3 → 5 → 4 → 9", soll: "⛄ hat die Diagonale (1, 5, 9). Es wird angezeigt, dass ⛄ gewonnen hat." },
     { name: "Unentschieden", klick: "1 → 2 → 3 → 5 → 4 → 6 → 8 → 7 → 9", soll: "Alle Felder sind voll, niemand hat drei in einer Reihe. Es wird „Unentschieden!“ angezeigt." },
@@ -1844,19 +1841,66 @@ function bauLotse(box) {
     { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und 🎄 ist dran." },
   ];
   const HAENGER = [
-    ["Ich sehe nur Text, kein Spiel.", "Deine Datei heißt wahrscheinlich <code>tictactoe.html.txt</code>. Speichere sie im Editor noch einmal mit <i>Datei → Speichern unter</i>. Wähle bei <i>Dateityp</i> unbedingt „Alle Dateien“."],
-    ["Statt 🎄 und ⛄ stehen komische Zeichen da.", "Schreib Copilot diese Nachricht und ersetze dann den Code im Editor durch den neuen (siehe Station 5):", "Bitte füge <meta charset=\"utf-8\"> in den Kopf ein." + GANZ],
+    ["Ich sehe nur Text, kein Spiel.", "Deine Datei heißt wahrscheinlich <code>DATEI.txt</code>. Speichere sie im Editor noch einmal mit <i>Datei → Speichern unter</i>. Wähle bei <i>Dateityp</i> unbedingt „Alle Dateien“."],
+    ["Statt der Emojis stehen komische Zeichen da.", "Schreib Copilot diese Nachricht und ersetze dann den Code im Editor durch den neuen (siehe Station 5):", "Bitte füge <meta charset=\"utf-8\"> in den Kopf ein." + GANZ],
     ["Der Code hört mitten drin auf.", "Copilot hat zu früh aufgehört. Ein vollständiger Code endet mit <code>&lt;/html&gt;</code>. Schreib Copilot:", "Dein Code ist unvollständig. Gib mir bitte die ganze HTML-Datei noch einmal, von <!DOCTYPE html> bis </html>."],
     ["Copilot gibt mir mehrere Code-Kästen.", "Du brauchst alles in einer einzigen Datei. Schreib Copilot:", "Bitte alles in eine einzige HTML-Datei: CSS in <style>, JavaScript in <script>." + GANZ],
     ["Die Seite bleibt leer, oder beim Klicken passiert nichts.", "Schreib Copilot, was du siehst:", "Wenn ich die Datei im Browser öffne, bleibt die Seite leer oder es passiert beim Klicken nichts. Bitte finde den Fehler." + GANZ],
     ["Ich finde meine Datei nicht mehr.", "Speichere im Editor noch einmal mit <i>Datei → Speichern unter</i> und wähle links den <b>Desktop</b>. Dann findest du die Datei auf dem Startbildschirm."],
   ];
-  const IDEEN = [
+  const IDEEN_TTT = [
     ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft 🎄 und wie oft ⛄ gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
     ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die drei Felder der Gewinnreihe goldgelb aufleuchten."],
     ["❄️ Schneeflocken", "Lass im Hintergrund langsam Schneeflocken fallen. Sie dürfen das Spielfeld nicht verdecken und die Klicks nicht stören."],
     ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer ⛄ und setzt auf ein zufälliges freies Feld."],
   ];
+  const PROMPT_VIER = "Erstelle ein 4-gewinnt-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Das Spielfeld hat 7 Spalten und 6 Reihen. Über jeder Spalte steht ihre Nummer von 1 bis 7. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎁, Spieler 2 ist ⭐. Ein Klick auf eine Spalte lässt den Stein in das unterste freie Feld dieser Spalte fallen. Zeig an, wer gerade dran ist. Wenn jemand vier in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Danach kann man keine Steine mehr setzen. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  // Klickfolgen sind Spaltennummern 1–7 (links = 1), 🎁 beginnt
+  const TESTS_VIER = [
+    { name: "Senkrecht gewinnen", klick: "1 → 2 → 1 → 2 → 1 → 2 → 1", soll: "🎁 hat in Spalte 1 vier Steine übereinander. Es wird angezeigt, dass 🎁 gewonnen hat." },
+    { name: "Waagrecht gewinnen", klick: "1 → 1 → 2 → 2 → 3 → 3 → 4", soll: "🎁 hat unten vier nebeneinander (Spalten 1 bis 4). Es wird angezeigt, dass 🎁 gewonnen hat." },
+    { name: "Stein fällt nach unten", klick: "4", soll: "Der 🎁 liegt ganz unten in Spalte 4, nicht oben." },
+    { name: "Diagonal gewinnen", fies: 1, klick: "1 → 2 → 2 → 3 → 3 → 4 → 3 → 4 → 4 → 7 → 4", soll: "🎁 hat eine schräge Reihe von links unten nach rechts oben (Spalten 1 bis 4). Es wird angezeigt, dass 🎁 gewonnen hat." },
+    { name: "Volle Spalte", fies: 1, klick: "1 → 1 → 1 → 1 → 1 → 1, danach noch einmal 1", soll: "Spalte 1 ist nach sechs Steinen voll. Der siebte Klick ändert nichts, und 🎁 ist weiter dran." },
+    { name: "Klick nach dem Sieg", fies: 1, klick: "1 → 2 → 1 → 2 → 1 → 2 → 1, danach 5", soll: "🎁 hat gewonnen. Der Klick auf Spalte 5 darf nichts mehr ändern." },
+    { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und 🎁 ist dran." },
+  ];
+  const IDEEN_VIER = [
+    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft 🎁 und wie oft ⭐ gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
+    ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die vier Felder der Gewinnreihe goldgelb aufleuchten."],
+    ["⬇️ Steine fallen sichtbar", "Lass jeden Stein sichtbar von oben in sein Feld fallen. Klicks während des Fallens dürfen nichts kaputt machen."],
+    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer ⭐ und wählt eine zufällige Spalte, die noch nicht voll ist."],
+  ];
+  const PROMPT_TIER = "Erstelle ein virtuelles Haustier als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Das Haustier ist ein Rentier 🦌. Es hat vier Werte von 0 bis 100, die als Balken mit Zahl angezeigt werden: Satt, Sauber, Fröhlich und Ausgeschlafen. Am Anfang steht jeder Wert auf 50. Es gibt fünf Knöpfe: „Füttern“ erhöht Satt um 20. „Streicheln“ erhöht Fröhlich um 20. „Baden“ erhöht Sauber um 20. „Schlafen“ lässt das Rentier 10 Sekunden schlafen (zeig 💤), danach steht Ausgeschlafen auf 100; während es schläft, bewirken die anderen Knöpfe nichts. Nach jedem dritten Füttern macht das Rentier einen Haufen 💩. Solange ein Haufen da ist, sinkt Sauber doppelt so schnell. „Haufen wegmachen“ entfernt den Haufen. Alle 5 Sekunden sinkt jeder Wert um 5. Kein Wert darf unter 0 oder über 100 gehen. Wenn ein Wert 0 erreicht, zeig eine passende Warnung, zum Beispiel „Ich habe Hunger!“. Darunter kommt ein Knopf „Neues Spiel“, der alles auf den Anfang setzt. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const TESTS_TIER = [
+    { name: "Füttern", klick: "„Neues Spiel“, dann 1 × Füttern", soll: "Satt steigt um 20, also von etwa 50 auf etwa 70." },
+    { name: "Nicht über 100", fies: 1, klick: "„Neues Spiel“, dann 3 × schnell Füttern", soll: "Satt steht höchstens auf 100, nie auf 110." },
+    { name: "Haufen", klick: "„Neues Spiel“, dann 3 × Füttern", soll: "Ein Haufen 💩 erscheint." },
+    { name: "Haufen wegmachen", klick: "Nach Test 3: „Haufen wegmachen“", soll: "Der Haufen ist weg." },
+    { name: "Wegmachen ohne Haufen", fies: 1, klick: "„Neues Spiel“, dann „Haufen wegmachen“", soll: "Nichts geht kaputt: keine Fehlermeldung, kein Wert ändert sich falsch." },
+    { name: "Schlafen sperrt Knöpfe", fies: 1, klick: "„Neues Spiel“, dann Schlafen, sofort danach Füttern", soll: "Während 💤 zu sehen ist, ändert Füttern nichts. Nach dem Aufwachen steht Ausgeschlafen auf 100." },
+    { name: "Nicht unter 0", fies: 1, klick: "„Neues Spiel“, dann etwa eine Minute nichts tun", soll: "Alle Werte sinken, aber keiner unter 0. Bei 0 erscheint eine Warnung." },
+    { name: "Neues Spiel", klick: "Irgendetwas klicken, dann „Neues Spiel“", soll: "Alle Werte stehen wieder auf 50, kein Haufen ist zu sehen." },
+  ];
+  const IDEEN_TIER = [
+    ["🏷️ Name geben", "Füge ein Eingabefeld hinzu, in dem man dem Rentier einen Namen gibt. Der Name steht über dem Rentier. Speichere ihn nicht."],
+    ["😊 Gesicht zeigt die Laune", "Zeig neben dem Rentier ein Gesicht: 😊, wenn alle Werte über 50 sind, 😐 sonst, und 😢, wenn ein Wert unter 20 ist."],
+    ["🌙 Tag und Nacht", "Während das Rentier schläft, wird der Hintergrund dunkelblau mit Sternen, danach wieder hell."],
+    ["⚽ Spielen", "Füge einen Knopf „Spielen“ hinzu: Er erhöht Fröhlich um 15, senkt aber Ausgeschlafen um 10."],
+  ];
+  const feldTTT = `<div class="lotse-feld" aria-label="Spielfeld mit den Feldnummern 1 bis 9: oben 1, 2, 3; Mitte 4, 5, 6; unten 7, 8, 9">${[1,2,3,4,5,6,7,8,9].map(n => `<span>${n}</span>`).join("")}</div>`;
+  const SPIELE = {
+    ttt: { knopf: "🎄 Tic-Tac-Toe", titel: "Dein Weihnachts-Tic-Tac-Toe", das: "das Tic-Tac-Toe", datei: "tictactoe.html", prompt: PROMPT_TTT, tests: TESTS_TTT, ideen: IDEEN_TTT,
+      kopf: feldTTT, kopfText: "So sind die Felder <b>nummeriert</b>. 🎄 beginnt immer. Klicke die Felder genau in der angegebenen Reihenfolge an.",
+      fehler: "Mein Tic-Tac-Toe hat einen Fehler. Die Felder sind von 1 (oben links) bis 9 (unten rechts) nummeriert. Ich habe so geklickt:" },
+    vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "das 4 gewinnt", datei: "viergewinnt.html", prompt: PROMPT_VIER, tests: TESTS_VIER, ideen: IDEEN_VIER,
+      kopf: "", kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). 🎁 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
+      fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
+    tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein virtuelles Haustier", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
+      kopf: "", kopfText: "Mach die Schritte genau wie angegeben. Die Zahlen müssen nicht exakt stimmen, aber die Richtung muss passen. Für Test 7 brauchst du etwas Geduld.",
+      fehler: "Mein virtuelles Haustier hat einen Fehler. Ich habe Folgendes gemacht:" },
+  };
+  let spiel = "ttt", G = SPIELE.ttt, TESTS = G.tests, IDEEN = G.ideen;
   const ST = [
     { t: "Beschreiben", f: "#f26d6f", h: "#fbd0d0", i: "💬" },
     { t: "Speichern", f: "#f5c341", h: "#fde7a6", i: "💾" },
@@ -1865,19 +1909,18 @@ function bauLotse(box) {
     { t: "Verbessern", f: "#4fcfa3", h: "#c6f1e1", i: "🔧" },
     { t: "Code-Lupe", f: "#f29a4a", h: "#fde0c4", i: "🔎" },
   ];
-  let s = 0; const erg = TESTS.map(() => null), was = TESTS.map(() => "");
+  let s = 0, erg = TESTS.map(() => null), was = TESTS.map(() => "");
   const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const kopierKarte = (txt, label = "Prompt", id = "") => `<div class="lotse-prompt"><div class="lp-kopf">${label}<button type="button" class="knopf lp-kopieren" data-kopie>📋 Kopieren</button></div><p ${id}>${esc(txt)}</p></div>`;
-  const fehlerPrompt = i => `Mein Tic-Tac-Toe hat einen Fehler. Die Felder sind von 1 (oben links) bis 9 (unten rechts) nummeriert. Ich habe so geklickt: ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
+  const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
   const ERSETZEN = `<ol class="lotse-liste"><li>Klicke bei Copilot beim neuen Code auf den Knopf zum <b>Kopieren</b>.</li><li>Klicke im Editor in deinen alten Code und drück <i>Strg + A</i>. Jetzt ist alles markiert.</li><li>Drück <i>Strg + V</i>. Der neue Code ersetzt den alten.</li><li>Speichere mit <i>Strg + S</i>.</li><li>Lade das Spiel im Browser neu: <i>F5</i>.</li></ol>`;
-  const feld = `<div class="lotse-feld" aria-label="Spielfeld mit den Feldnummern 1 bis 9: oben 1, 2, 3; Mitte 4, 5, 6; unten 7, 8, 9">${[1,2,3,4,5,6,7,8,9].map(n => `<span>${n}</span>`).join("")}</div>`;
   function inhalt() {
     if (s === 0) return `<p>Du brauchst: <b>Copilot</b> (mit deinem Schulkonto), den <b>Editor</b> von Windows und einen <b>Browser</b>, zum Beispiel Edge oder Chrome.</p>
       <ol class="lotse-liste"><li>Klicke unten beim Prompt auf <b>📋 Kopieren</b>.</li>
       <li>Öffne Copilot und melde dich mit deinem <b>Schulkonto</b> an.</li>
       <li>Klicke in das Eingabefeld, füge den Prompt mit <i>Strg + V</i> ein und drück <i>Enter</i>.</li>
       <li>Warte, bis Copilot fertig ist. Du bekommst einen langen Kasten mit Code und darunter eine kurze Erklärung.</li></ol>
-      ${kopierKarte(PROMPT)}
+      ${kopierKarte(G.prompt)}
       <p class="lotse-tipp">💡 Lies den Prompt durch, bevor du ihn abschickst: Welcher Satz sorgt dafür, dass dein Spiel keine Daten speichert oder verschickt?</p>
       <p class="lotse-tipp">🔍 Wenn das Spiel später läuft: Hat Copilot gebaut, was im Prompt steht? Oder hat es eigene Ideen dazugegeben?</p>`;
     if (s === 1) return `<p>Jetzt machst du aus dem Code eine Datei, die dein Browser öffnen kann.</p>
@@ -1885,28 +1928,28 @@ function bauLotse(box) {
       <li>Klicke bei Copilot beim Code-Kasten auf den Knopf zum <b>Kopieren</b>.</li>
       <li>Öffne den <b>Editor</b>: Klicke auf <i>Start</i>, tippe „Editor“ und öffne ihn. Füge den Code mit <i>Strg + V</i> ein.</li>
       <li>Klicke auf <i>Datei → Speichern unter</i>. Wähle links den <b>Desktop</b>.</li>
-      <li>Ganz wichtig: Stelle bei <i>Dateityp</i> <b>„Alle Dateien“</b> ein. Schreib als Dateinamen <code>tictactoe.html</code> und klicke auf <i>Speichern</i>.</li>
-      <li>Mach auf dem Desktop einen <b>Doppelklick</b> auf <code>tictactoe.html</code>. Dein Spiel öffnet sich im Browser. 🎉</li></ol>
+      <li>Ganz wichtig: Stelle bei <i>Dateityp</i> <b>„Alle Dateien“</b> ein. Schreib als Dateinamen <code>${G.datei}</code> und klicke auf <i>Speichern</i>.</li>
+      <li>Mach auf dem Desktop einen <b>Doppelklick</b> auf <code>${G.datei}</code>. Dein Spiel öffnet sich im Browser. 🎉</li></ol>
       <p class="lotse-tipp">💡 Lass den Editor offen. Du brauchst ihn später noch.</p>
       <h4 class="lotse-h">🆘 Hängst du? Klicke auf dein Problem:</h4>
-      ${HAENGER.map(([q, a, p]) => `<details class="lotse-hilfe"><summary>${q}</summary><p>${a}</p>${p ? kopierKarte(p, "Nachricht an Copilot") : ""}</details>`).join("")}`;
+      ${HAENGER.map(([q, a, p]) => `<details class="lotse-hilfe"><summary>${q}</summary><p>${a.replace("DATEI", G.datei)}</p>${p ? kopierKarte(p, "Nachricht an Copilot") : ""}</details>`).join("")}`;
     if (s === 2) {
       const ok = erg.filter(x => x === true).length, nein = erg.filter(x => x === false).length;
-      return `<div class="lotse-test-kopf">${feld}<div><p>So sind die Felder <b>nummeriert</b>. 🎄 beginnt immer.</p>
-      <p>Klicke <b>vor jedem Test</b> auf „Neues Spiel“ und dann die Felder genau in der angegebenen Reihenfolge an. Vergleiche: Passiert, was passieren <b>sollte</b>? Klicke dann auf ✅ oder ❌.</p>
+      return `<div class="lotse-test-kopf">${G.kopf}<div><p>${G.kopfText}</p>
+      <p>Starte <b>jeden Test</b> mit „Neues Spiel“, außer es steht anders da. Vergleiche: Passiert, was passieren <b>sollte</b>? Klicke dann auf ✅ oder ❌.</p>
       <p>Der Text muss nicht wortwörtlich gleich sein. Wichtig ist, dass man klar sieht, was passiert ist. 🔥 markiert die fiesen Testfälle.</p></div></div>
-      <table class="lotse-tests"><thead><tr><th>Test und Klickfolge</th><th>Was sollte passieren?</th><th>Stimmt's?</th></tr></thead><tbody>
+      <table class="lotse-tests"><thead><tr><th>Test und Schritte</th><th>Was sollte passieren?</th><th>Stimmt's?</th></tr></thead><tbody>
       ${TESTS.map((t, i) => `<tr class="${erg[i] === true ? "ja" : erg[i] === false ? "nein" : ""}"><td><b>${i + 1}. ${t.fies ? "🔥 " : ""}${t.name}</b><br><span class="lt-klick">${t.klick}</span></td><td>${t.soll}</td>
         <td class="lt-knoepfe"><button type="button" data-t="${i}" data-w="1" aria-pressed="${erg[i] === true}" aria-label="Test ${i + 1} stimmt">✅</button><button type="button" data-t="${i}" data-w="0" aria-pressed="${erg[i] === false}" aria-label="Test ${i + 1} stimmt nicht">❌</button></td></tr>`).join("")}
       </tbody></table>
-      <p class="lotse-tipp">💡 „Neues Spiel“ funktioniert nicht? Dann lade die Seite vor jedem Test mit <i>F5</i> neu. Hake Test 7 dann mit ❌ ab.</p>
+      <p class="lotse-tipp">💡 „Neues Spiel“ funktioniert nicht? Dann lade die Seite vor jedem Test mit <i>F5</i> neu. Hake den Test „Neues Spiel“ dann mit ❌ ab.</p>
       <p class="spiel-status" aria-live="polite">${ok + nein === 0 ? "Noch nichts getestet." : `✅ ${ok} stimmt · ❌ ${nein} stimmt nicht · ${TESTS.length - ok - nein} offen`}${nein ? "<br>Bei Station 5 wartet für jeden ❌ eine fertige Nachricht an Copilot." : ""}</p>`;
     }
     if (s === 3) return `<p>Du kennst dein Spiel schon sehr gut. Darum fallen dir manche Dinge nicht mehr auf. Andere Menschen sehen sie sofort.</p>
       <div class="lotse-zwei"><div class="lotse-box"><h4>🧑 Echte Testperson</h4><p>Lass eine Person aus deiner Klasse dein Spiel spielen. <b>Erklär ihr nichts</b>, schau nur zu. Notiere:</p>
       <ul><li>Wo zögert sie, oder wo klickt sie daneben?</li><li>Was hat sie anders erwartet?</li><li>Was würde sie sich wünschen?</li></ul></div>
       <div class="lotse-box"><h4>🤖 KI-Testperson</h4><p>Du kannst Copilot auch eine Rolle spielen lassen, so wie Kepler in Türchen 13. Aber Achtung: Copilot <b>spielt nicht wirklich</b>, es liest nur deinen Code und stellt sich das Spielen vor. Schick diese Nachricht im selben Chat:</p>
-      ${kopierKarte("Stell dir vor, du bist 12 Jahre alt und spielst das Tic-Tac-Toe, das du mir gerade geschrieben hast, zum ersten Mal. Beschreib in einfachen Worten Schritt für Schritt, was du machst und wo du hängen bleiben könntest. Nenne höchstens drei Probleme.", "Nachricht an Copilot")}</div></div>
+      ${kopierKarte(`Stell dir vor, du bist 12 Jahre alt und spielst ${G.das}, das du mir gerade geschrieben hast, zum ersten Mal. Beschreib in einfachen Worten Schritt für Schritt, was du machst und wo du hängen bleiben könntest. Nenne höchstens drei Probleme.`, "Nachricht an Copilot")}</div></div>
       <p class="lotse-tipp">⚖️ Vergleiche: Hat die KI-Testperson dasselbe bemerkt wie der echte Mensch? Was hat nur der Mensch bemerkt? Wem glaubst du mehr, und warum?</p>`;
     if (s === 4) {
       const nein = erg.map((x, i) => x === false ? i : -1).filter(i => i >= 0);
@@ -1918,20 +1961,21 @@ function bauLotse(box) {
         <p class="lotse-tipp">🔁 Mach danach <b>alle Tests noch einmal</b>. Eine Änderung kann etwas kaputt machen, das vorher funktioniert hat.</p>
         <div class="spiel-knoepfe"><button type="button" class="knopf zweit" data-neutest>🔁 Testprotokoll leeren und neu testen</button></div>`;
     }
-    return `<p>Jetzt schaust du der KI auf die Finger. Öffne deine Datei im <b>Editor</b>. Ist sie schon offen? Gut. Sonst: Rechtsklick auf <code>tictactoe.html</code> → <i>Öffnen mit</i> → <i>Editor</i>.</p>
+    return `<p>Jetzt schaust du der KI auf die Finger. Öffne deine Datei im <b>Editor</b>. Ist sie schon offen? Gut. Sonst: Rechtsklick auf <code>${G.datei}</code> → <i>Öffnen mit</i> → <i>Editor</i>.</p>
       <ol class="lotse-liste">
       <li><b>Wie lang ist dein Code?</b> Klicke in den Code und drück <i>Strg + Ende</i>. Unten im Editor steht jetzt, in welcher Zeile du bist. Das ist die Zahl der Zeilen. Siehst du unten keine Leiste? Dann klicke auf <i>Ansicht → Statusleiste</i>.</li>
       <li><b>Ändere selbst etwas:</b> Drück <i>Strg + F</i> und such nach <code>Neues Spiel</code>. Ersetze nur diese beiden Wörter durch <code>Noch eine Runde</code>. Alles rundherum bleibt genau so. Kommt „Neues Spiel“ mehrmals vor? Mit <i>F3</i> springst du zur nächsten Stelle. Ändere alle. Speichere mit <i>Strg + S</i> und lade das Spiel im Browser mit <i>F5</i> neu. Steht jetzt „Noch eine Runde“ auf dem Knopf? Notiere, in welcher Zeile du das geändert hast.</li>
       <li><b>Für Mutige:</b> Such nach <code>background</code>. Dahinter steht eine Farbe, zum Beispiel <code>background: #0b3d2e;</code> oder <code>background: white;</code>. Ersetze nur die Farbe zwischen Doppelpunkt und Strichpunkt durch <code>darkred</code>. Speichern, neu laden, staunen.</li>
       <li><b>Lies die Erklärung von Copilot</b>, also die drei Sätze unter dem Code. Findest du die Teile im Code wieder?</li></ol>
       <p class="lotse-tipp">😬 Kaputt gemacht? Kein Problem: Kopier den Code noch einmal aus Copilot und ersetze alles (siehe Station 5).</p>
-      <p class="lotse-tipp">🏁 Geschafft! Du hast beschrieben, generiert, getestet und verbessert. Wenn du schnell bist, bau jetzt <b>4 gewinnt</b> mit 🎁 gegen ⭐ und überleg dir zuerst selbst drei fiese Testfälle.</p>`;
+      <p class="lotse-tipp">🏁 Geschafft! Du hast beschrieben, generiert, getestet und verbessert. Wenn du schnell bist, bau ein zweites Spiel aus der Auswahl oben und überleg dir zuerst selbst drei fiese Testfälle.</p>`;
   }
   function zeige() {
     const st = ST[s];
     box.innerHTML = `<div class="spiel lotse" style="--f:${st.f};--h:${st.h}">
-      <h3>🧭 Bau-Lotse: Dein Weihnachts-Tic-Tac-Toe</h3>
-      <p class="lotse-intro">Sechs Stationen, eine nach der anderen. Klicke unten auf „Weiter“, wenn du eine Station geschafft hast.</p>
+      <h3>🧭 Bau-Lotse: ${G.titel}</h3>
+      <p class="lotse-intro">Wähle zuerst dein Spiel. Dann geht es durch sechs Stationen, eine nach der anderen. Klicke unten auf „Weiter“, wenn du eine Station geschafft hast.</p>
+      <div class="lotse-ideen" role="group" aria-label="Spiel wählen">${Object.entries(SPIELE).map(([k, x]) => `<button type="button" class="knopf zweit${k === spiel ? " gewaehlt" : ""}" data-spiel="${k}" aria-pressed="${k === spiel}">${x.knopf}</button>`).join("")}</div>
       <ol class="lotse-stationen">${ST.map((x, i) => `<li><button type="button" data-s="${i}" class="${i === s ? "aktiv" : ""}" style="--f:${x.f}" aria-current="${i === s ? "step" : "false"}"><span class="ls-icon">${x.i}</span><span class="ls-t">${i + 1} · ${x.t}</span></button></li>`).join("")}</ol>
       <div class="lotse-karte"><div class="lk-kopf"><span class="lk-sticker">${st.i}</span><span>Station ${s + 1} von ${ST.length}: <b>${st.t}</b></span></div>
       <div class="lk-inhalt">${inhalt()}</div>
@@ -1946,6 +1990,11 @@ function bauLotse(box) {
       box.querySelectorAll("[data-idee]").forEach(x => x.classList.toggle("gewaehlt", x === b));
       box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + GANZ, "Nachricht an Copilot");
       binde();
+    }));
+    box.querySelectorAll("[data-spiel]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.spiel === spiel) return;
+      spiel = b.dataset.spiel; G = SPIELE[spiel]; TESTS = G.tests; IDEEN = G.ideen;
+      erg = TESTS.map(() => null); was = TESTS.map(() => ""); s = 0; zeige();
     }));
     const nt = box.querySelector("[data-neutest]"); if (nt) nt.addEventListener("click", () => { erg.fill(null); was.fill(""); geh(2); });
     binde();

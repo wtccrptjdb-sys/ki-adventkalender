@@ -1452,134 +1452,39 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <p>TechCrunch. (2026, 16. Juli). <cite>Google continues its renaming streak by turning NotebookLM to Gemini Notebook</cite>. <a href="https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/</a></p>
 <p>Wang, B. (2024, 11. September). <cite>NotebookLM now lets you listen to a conversation about your sources</cite>. Google. <a href="https://blog.google/technology/ai/notebooklm-audio-overviews/" target="_blank" rel="noopener">https://blog.google/technology/ai/notebooklm-audio-overviews/</a></p>` },
 // ---------------------------------------------------------- 23
-{ nr: 23, phase: 3, spezial: "recht", titel: "Echte Menschen, echte Rechte: KI-Bilder, AI Act und Urheberrecht",
+{ nr: 23, phase: 3, spezial: "vibe", titel: "Vibe Coding: Dein eigenes Weihnachtsspiel",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>die vier <b>Risikostufen</b> des <b>AI Act</b> erklären und erkennen, ob ein KI-Bild ein <b>Deepfake</b> ist.</li>
-<li>begründen, warum du <b>keine Fotos von echten Menschen</b> in KI-Werkzeuge hochlädst.</li>
-<li>ein KI-Bild richtig <b>kennzeichnen</b> und einschätzen, wem es gehört.</li>
+<li>bei einem Programm <b>unterscheiden</b>, ob es nur läuft, ob es richtig funktioniert oder ob es sicher ist.</li>
+<li>für ein Spiel einen fiesen Testfall <b>formulieren</b>.</li>
+<li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
-<h3>Ein Foto genügt</h3>
-<p>Mit KI-Apps kann man Menschen auf Fotos digital „ausziehen“. Solche gefälschten Nacktbilder heißen <b>Deepnudes</b>. Dafür können schon öffentliche Porträtfotos reichen, zum Beispiel von einem Instagram-Profil. Für die Betroffenen ist es egal, ob ein Bild echt ist oder von einer KI stammt: Die Folgen sind dieselben (Saferinternet.at, 2026). Schätzungen zufolge sind 98&nbsp;% aller Deepfake-Videos im Internet pornografisch, und 99&nbsp;% davon betreffen Frauen (Saferinternet.at, 2024).</p>
-<p>Wie du gefälschte Bilder erkennst, hast du in Türchen 8 gelernt. Heute geht es um die Frage: <b>Was ist erlaubt, und was nicht?</b></p>
-<h3>Der AI Act: Je gefährlicher, desto strenger</h3>
-<p>Der <b>AI Act</b> (auf Deutsch: KI-Verordnung) ist ein Gesetz der Europäischen Union. Er gilt direkt in allen EU-Staaten, also auch in Österreich (RTR, o.&nbsp;J.-b). Seine Grundidee: KI-Systeme werden nach ihrem Risiko in vier Stufen eingeteilt. Je größer die Gefahr für Menschen, desto strenger die Regeln (RTR, o.&nbsp;J.-c).</p>
-<figure class="tuer-illustration">
-<img src="ki-ai-act.webp" width="2048" height="980" alt="Erklärgrafik zu den vier Risikostufen des AI Act, als vier farbige Streifen untereinander. Rot: „Inakzeptables Risiko (verboten)“, seit 2. 2. 2025. Verboten, weil die Gefahr für Menschen zu groß ist, zum Beispiel Social Scoring oder Emotionserkennung in der Schule. Neu seit 2. 12. 2026: KI-Nacktbilder ohne Zustimmung. Gelb: „Hohes Risiko (strenge Anforderungen)“, für Schule und Job ab 2. 12. 2027. Erlaubt, aber mit strengen Auflagen, zum Beispiel Kontrolle durch Menschen; zum Beispiel KI, die Lernergebnisse bewertet, Bewerbungen sichtet oder Schummeln bei Prüfungen erkennen soll. Blau: „Begrenztes Risiko (Transparenzpflichten)“, seit 2. 8. 2026. Erlaubt, aber man muss offenlegen, dass KI im Spiel ist; Chatbots müssen sagen, dass sie eine KI sind; KI-Bilder werden markiert, Deepfakes gekennzeichnet. Grün: „Minimales oder kein Risiko (keine besonderen Pflichten)“. Alle anderen KI-Systeme, zum Beispiel Videospiele oder Spam-Filter; freiwillige Verhaltensregeln sind erwünscht. Unten die Quellen: Verordnung (EU) 2024/1689 in der Fassung der Verordnung (EU) 2026/1744 und RTR KI-Servicestelle." loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
-<p>Die Regeln gelten nicht alle auf einmal, sondern Schritt für Schritt (Art. 113 AI Act; RTR, o.&nbsp;J.-d):</p>
-<ul>
-<li><b>seit 2. Februar 2025:</b> die ersten <b>Verbote</b>. Verboten ist zum Beispiel KI, die Menschen nach ihrem Sozialverhalten bewertet und sie dadurch benachteiligt (<b>Social Scoring</b>), oder KI, die in Schulen und am Arbeitsplatz die Gefühle von Menschen erkennen soll. Ausnahmen gibt es nur aus medizinischen oder Sicherheitsgründen (Art. 5 AI Act).</li>
-<li><b>seit 2. August 2026:</b> die <b>Transparenzpflichten</b>, also die Regeln zur Kennzeichnung (Art. 50 AI Act).</li>
-<li><b>seit 2. Dezember 2026:</b> ein neues Verbot von KI-Systemen, die ohne Zustimmung realistische Nacktbilder oder sexuelle Darstellungen von erkennbaren Menschen erzeugen (Art. 5 Abs. 1 lit. ba AI Act). Es kam im Juli 2026 mit einer Änderung des AI Act dazu, dem <b>Digital Omnibus</b> (Verordnung (EU) 2026/1744; RTR, o.&nbsp;J.-b).</li>
-<li><b>ab 2. Dezember 2027:</b> die Regeln für <b>Hochrisiko-KI</b> in Bereichen wie Schule und Arbeit. Dazu zählt KI, die Lernergebnisse bewertet, bei Prüfungen Schummeln erkennen soll oder Bewerbungen sichtet (Anhang III AI Act).</li>
-</ul>
-<h3>Was ist ein Deepfake?</h3>
-<p>Der AI Act sagt: Ein <b>Deepfake</b> ist „ein durch KI erzeugter oder manipulierter Bild-, Ton- oder Videoinhalt, der wirklichen Personen, Gegenständen, Orten, Einrichtungen oder Ereignissen ähnelt und einer Person fälschlicherweise als echt oder wahrheitsgemäß erscheinen würde“ (Art. 3 Z 60 AI Act). Die EU-Kommission prüft das mit vier Fragen (RTR, o.&nbsp;J.-b):</p>
-<ol>
-<li><b>Ähnelt</b> der Inhalt merklich einem echten Motiv? Gleich aussehen muss er nicht.</li>
-<li><b>Könnte es so existieren?</b> Was den Naturgesetzen widerspricht, ist kein Deepfake. Ein Drache über dem Hauptplatz ist also keiner.</li>
-<li>Zeigt es eine Person, einen Gegenstand, einen Ort, eine Einrichtung oder ein Ereignis? Auch Tiere zählen dazu.</li>
-<li><b>Könnte man es für echt halten?</b> Ob jemand täuschen <i>wollte</i>, ist egal. Es kommt darauf an, wer das Bild sieht, zum Beispiel Kinder.</li>
-</ol>
-<p><b>Wichtig:</b> Auch ein fotorealistisches Bild einer <b>erfundenen</b> Person gilt als Deepfake (RTR, o.&nbsp;J.-a). Keine Deepfakes sind dagegen Cartoons, sprechende Tiere in einer Werbung oder eine reine Farbkorrektur (RTR, o.&nbsp;J.-b).</p>
-<h3>Wer muss kennzeichnen?</h3>
-<ul>
-<li><b>Anbieter</b>, also die Firmen hinter den Bildgeneratoren, müssen alles, was ihre KI erzeugt, <b>maschinenlesbar</b> markieren. Ein Computer soll erkennen können, dass der Inhalt künstlich ist (Art. 50 Abs. 2 AI Act). Das gilt auch, wenn du die KI nur privat nutzt (RTR, o.&nbsp;J.-b).</li>
-<li><b>Betreiber</b>, also zum Beispiel Firmen, Vereine, Behörden oder Schulen, die KI für ihre Arbeit einsetzen, müssen Deepfakes <b>sichtbar</b> kennzeichnen (Art. 50 Abs. 4 AI Act). Der Hinweis muss klar sein, spätestens wenn man den Inhalt zum ersten Mal sieht (Art. 50 Abs. 5 AI Act). Bei Kunst, Satire oder erkennbar erfundenen Geschichten reicht ein Hinweis, der das Werk nicht stört.</li>
-<li><b>Privatpersonen</b> müssen meistens nicht kennzeichnen. Der AI Act gilt nicht, wenn du KI nur für private Zwecke nutzt (Art. 2 Abs. 10 AI Act). Ein Beispiel: ein KI-Bild auf einer Weihnachtskarte für deine Familie. Diese Ausnahme ist aber eng. Wer mit Social Media regelmäßig Geld verdient, kann beruflich handeln (RTR, o.&nbsp;J.-b).</li>
-</ul>
-<p><b>So sieht eine Kennzeichnung aus:</b> Die EU stellt ein Symbol zur Verfügung, das alle frei verwenden dürfen. Es besteht aus dem Kürzel <b>„AI“</b> und dem Zusatz <b>„GENERATED“</b> für Inhalte, die komplett von KI erzeugt sind, oder <b>„MODIFIED“</b> für Inhalte, die mit KI verändert wurden. Es soll gut sichtbar direkt im Bild stehen, zum Beispiel <b>rechts oben</b>. Eine Mindestgröße gibt es nicht, man muss es aber gut lesen können (RTR, o.&nbsp;J.-b). Zusätzlich hilft ein Hinweis im Alternativtext des Bildes, damit auch Screenreader die Kennzeichnung vorlesen (RTR, o.&nbsp;J.-a).</p>
-<p>Unser Rat: Kennzeichne KI-Bilder von Menschen <b>immer</b>, auch wenn du es rechtlich nicht müsstest. Auch die RTR hält eine freiwillige Kennzeichnung für sinnvoll, damit niemand getäuscht wird (RTR, o.&nbsp;J.-b).</p>
-<figure class="tuer-illustration">
-<img src="ki-recht.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Hochladen? – Fotos echter Menschen: Stopp“. Ein Porträtfoto mit einer schematischen Person, darüber ein rotes Verbotsschild. Darunter: „Kein Upload ohne Zustimmung“. Unterschrift: „Ihr Gesicht gehört ihnen, nicht der KI-Firma.“ Mitte: „2 · Deepfake? – Vier Fragen aus dem AI Act“. Eine Checkliste mit vier Häkchen: „Ähnelt es etwas Echtem?“, „Könnte es so existieren?“, „Person, Ort, Ding, Ereignis?“, „Könnte man es für echt halten?“. Darunter: „4 × ja = Deepfake“. Unterschrift: „Ob man täuschen wollte, ist egal.“ Rechts: „3 · Kennzeichnen – Sichtbar, sofort, zum Beispiel rechts oben“. Ein Landschaftsbild mit Bergen und Sonne, rechts oben ein Label „AI GENERATED“. Darunter: „Firmen und Behörden: Pflicht“. Unterschrift: „Für dich nicht immer Pflicht, aber immer fair.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
-<h3>Keine Fotos von echten Menschen hochladen</h3>
-<p>Das ist die wichtigste Regel dieses Türchens. Lade keine Fotos von Mitschüler:innen, Freund:innen, Lehrer:innen, Familienmitgliedern oder Fremden in KI-Werkzeuge hoch, auch nicht „nur zum Spaß“. Dafür gibt es vier Gründe:</p>
-<ul>
-<li><b>Das Foto gehört nicht nur dir.</b> Beim Hochladen schickst du das Gesicht eines anderen Menschen an eine fremde Firma. Was die Firma damit machen darf, legt sie in ihren Nutzungs- und Datenschutzbedingungen fest. Die Person auf dem Foto wurde nicht gefragt.</li>
-<li><b>Recht am eigenen Bild:</b> Bilder von Menschen dürfen nicht öffentlich gezeigt oder verbreitet werden, wenn das ihre berechtigten Interessen verletzt (§ 78 UrhG). Das ist vor allem dann so, wenn jemand bloßgestellt wird. Betroffene können klagen. Sie können verlangen, dass das Bild nicht mehr gezeigt wird, und Schadenersatz fordern (Saferinternet.at, 2026).</li>
-<li><b>KI-Nacktbilder sind verboten und können strafbar sein.</b> Apps, die das machen, sind seit 2. Dezember 2026 in der EU verboten (Art. 5 Abs. 1 lit. ba AI Act). Solche Bilder ohne Einwilligung zu veröffentlichen, ist in Österreich grundsätzlich unzulässig, egal ob echt oder KI-erzeugt. Zeigen sie Minderjährige, kann schon das Herstellen oder Besitzen strafbar sein (§ 207a StGB). Wird so ein Bild in einer Klassengruppe geteilt, kann das außerdem <b>Cybermobbing</b> sein (§ 107c StGB; Saferinternet.at, 2026).</li>
-<li><b>Drohen ist eine Straftat.</b> Wer droht, solche Bilder zu verbreiten, kann sich wegen gefährlicher Drohung, Nötigung oder Erpressung strafbar machen (§§ 105, 107, 144 StGB; Saferinternet.at, 2026).</li>
-</ul>
-<p><b>Wenn es dich oder jemanden, den du kennst, trifft:</b> Du bist nicht schuld. Hol dir Hilfe bei einer erwachsenen Person, der du vertraust. Melde den Inhalt direkt bei der Plattform. <b>Achtung:</b> Mach von Nacktbildern Minderjähriger <b>keine Screenshots</b> und leite sie nicht weiter, auch nicht als Beweis. Schon ein Screenshot kann strafrechtlich problematisch sein. Notiere stattdessen Plattform, Benutzername, Link, Datum und Uhrzeit. Wenn die Plattform nicht reagiert, hilft die <b>Internet Ombudsstelle</b> (ombudsstelle.at). Straftaten kann man bei jeder Polizeidienststelle anzeigen (Saferinternet.at, 2026).</p>
-<h3>Wem gehört ein KI-Bild?</h3>
-<ul>
-<li><b>Urheber:in ist immer ein Mensch.</b> Das Urheberrecht schützt „eigentümliche geistige Schöpfungen“ (§ 1 UrhG). Urheber:in ist, wer ein Werk geschaffen hat (§ 10 UrhG), und das kann nur ein Mensch sein. Eine KI kann nach derzeitiger Rechtslage keine Urheberin sein. Ob an einem KI-Bild trotzdem Rechte bestehen, lässt sich nicht pauschal sagen. Was du mit dem Bild machen darfst, steht meist in den Nutzungsbedingungen des Anbieters (RTR, o.&nbsp;J.-b).</li>
-<li><b>Fremde Fotos gehören anderen.</b> Wer ein Foto aufnimmt, entscheidet allein, wer es vervielfältigen, verbreiten oder online stellen darf (§ 74 UrhG). Willst du ein fremdes Foto verbreiten oder online stellen, zum Beispiel in der Schülerzeitung, brauchst du deshalb in der Regel eine Erlaubnis. Das gilt auch, wenn du es vorher mit KI verbesserst.</li>
-<li><b>Training mit fremden Werken:</b> Werke dürfen automatisiert ausgewertet werden, um Muster zu finden. Das nennt man <b>Text und Data Mining</b>. Der Rechteinhaber kann das aber verbieten. Bei Werken im Internet muss das Verbot maschinenlesbar sein (§ 42h Abs. 6 UrhG). Anbieter großer KI-Modelle müssen seit 2. August 2025 eine Strategie haben, wie sie das Urheberrecht und solche Verbote einhalten (Art. 53 Abs. 1 lit. c AI Act; RTR, o.&nbsp;J.-b).</li>
-</ul>
-<h3>Grenzen</h3>
-<ul>
-<li>Dieses Türchen ist keine Rechtsberatung. Gesetze ändern sich, und manche Fragen, etwa ob an KI-Bildern Rechte bestehen, lassen sich nicht pauschal beantworten.</li>
-<li>Eine maschinenlesbare Markierung kann beim Teilen verloren gehen (Türchen 8). Deshalb ist der sichtbare Hinweis so wichtig.</li>
-<li>Der AI Act regelt vor allem Firmen und Einrichtungen. Für dich gelten trotzdem das Recht am eigenen Bild, das Urheberrecht, der Datenschutz und das Strafrecht.</li>
-</ul>`,
-  aufgabe: `
-<ol>
-<li>Löse unten <b>Darf ich das?</b>: Passt das, braucht es eine Kennzeichnung, oder lässt du es besser bleiben?</li>
-<li><b>Erzeuge ein KI-Bild einer erfundenen Person</b> mit Copilot oder ChatGPT, zum Beispiel für ein Plakat zum Tag der offenen Tür. Beschreibe sie im Prompt so, dass das Bild wie ein echtes Foto wirkt. <b>Lade dabei kein Foto eines echten Menschen hoch</b>, auch keines von dir selbst.</li>
-<li>Speichere das Bild (wie in Türchen 21).</li>
-<li>Öffne unten die <b>Kennzeichnungs-Werkstatt</b>, wähle dein Bild aus und setze das passende Label. Speichere das gekennzeichnete Bild.</li>
-<li><b>Prüfe dein Bild</b> mit den vier Fragen aus dem Abschnitt „Was ist ein Deepfake?“: Ist es ein Deepfake? Begründe in zwei Sätzen.</li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du dein gekennzeichnetes Bild hoch und beantwortest die Fragen.</li>
-<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
-<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
-  quellen: `
-<h3>Quellen nach APA 7</h3>
-<p>RTR. (o.&nbsp;J.-a). <cite>AI Act: Transparenzpflichten</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html</a></p>
-<p>RTR. (o.&nbsp;J.-b). <cite>FAQ</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html</a></p>
-<p>RTR. (o.&nbsp;J.-c). <cite>Risikostufen von KI-Systemen</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html</a></p>
-<p>RTR. (o.&nbsp;J.-d). <cite>Zeitplan des AI Act</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Zeitplan.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Zeitplan.de.html</a></p>
-<p>Safer-Internet-Fachstelle digitaler Kinderschutz (ÖIAT). (2024). <cite>Fact Sheet: Deepfakes und sexualisierte Gewalt. Was bedeutet das für den Kinderschutz im Internet?</cite> [PDF]. Saferinternet.at. <a href="https://www.saferinternet.at/fileadmin/categorized/Materialien/Factsheet_Deepfakes_und_sexualisierte_Gewalt.pdf" target="_blank" rel="noopener">https://www.saferinternet.at/fileadmin/categorized/Materialien/Factsheet_Deepfakes_und_sexualisierte_Gewalt.pdf</a></p>
-<p>Safer-Internet-Fachstelle digitaler Kinderschutz (ÖIAT). (2026). <cite>FAQ-Sammlung: Rechtliche Fragen und Antworten zu Cybergewalt an Minderjährigen</cite> [PDF]. Saferinternet.at. <a href="https://www.saferinternet.at/fileadmin/categorized/Materialien/Rechtliche_FAQs_Cybergewalt.pdf" target="_blank" rel="noopener">https://www.saferinternet.at/fileadmin/categorized/Materialien/Rechtliche_FAQs_Cybergewalt.pdf</a></p>
-<p>Strafgesetzbuch (StGB), BGBl. Nr. 60/1974 idgF, §§ 105, 107, 107c, 144, 207a. <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002296" target="_blank" rel="noopener">https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002296</a></p>
-<p>Urheberrechtsgesetz (UrhG), BGBl. Nr. 111/1936 idgF, §§ 1, 10, 42h, 74, 78. <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848" target="_blank" rel="noopener">https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848</a></p>
-<p>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz), ABl. L, 2024/1689, in der Fassung der Verordnung (EU) 2026/1744, Art. 2, 3, 5, 50, 53, 113 und Anhang III. Gelesen im AI Act Explorer des Future of Life Institute. Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/de/ai-act-explorer/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/de/ai-act-explorer/</a></p>
-<p>Verordnung (EU) 2026/1744 des Europäischen Parlaments und des Rates vom 8. Juli 2026 (Digital Omnibus zu KI). Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/</a></p>` },
-// ---------------------------------------------------------- 24
-{ nr: 24, phase: 0, spezial: "escape", titel: "Finale: Vibe Coding und der KI-Escape-Room",
-  text: `
-<p>Frohe Weihnachten! Du hast 23 Türchen geschafft. Heute baust du mit KI dein eigenes kleines Spiel. Danach wartet der Escape-Room.</p>
-<h3>Lernziele</h3>
-<p>Nach diesem Türchen kannst du …</p>
-<ul>
-<li>erklären, was <b>Vibe Coding</b> ist und wie eine KI aus deinen Worten <b>Code</b> macht.</li>
-<li>mit Copilot ein kleines Spiel bauen und es in mehreren <b>Runden</b> testen und verbessern.</li>
-<li>unterscheiden, ob ein Programm nur <b>läuft</b>, ob es <b>richtig funktioniert</b> und ob es <b>sicher</b> ist. Und du kannst begründen, warum ein Mensch das prüfen muss.</li>
-</ul>
+<h3>Zum Einstieg: Programmieren ohne Programmieren?</h3>
+<p>Stell dir vor, du schreibst Copilot nur einen Satz: „Bau mir ein Tic-Tac-Toe mit Christbaum gegen Schneemann.“ Und wenige Sekunden später kannst du spielen. Was meinst du: Funktioniert dieses Spiel dann sicher richtig? Notiere deine Vermutung, bevor du weiterliest.</p>
 <h3>Programmieren mit Worten</h3>
-<p><b>Code</b> sind Anweisungen, die einem Computer ganz genau sagen, was er tun soll. Man schreibt sie in einer <b>Programmiersprache</b>. Ein Spiel, das im Browser läuft, besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-d):</p>
-<ul>
-<li><b>HTML</b> legt fest, <b>was</b> auf der Seite ist: Überschriften, Texte, Bilder, Knöpfe.</li>
-<li><b>CSS</b> legt fest, <b>wie es aussieht</b>: Farben, Schriften, Abstände.</li>
-<li><b>JavaScript</b> legt fest, <b>was passiert</b>, zum Beispiel wenn du auf etwas klickst.</li>
-</ul>
-<p>Beim klassischen Programmieren schreibst du jede Zeile selbst. Beim <b>Vibe Coding</b> beschreibst du dagegen in ganz normaler Sprache, was dein Programm können soll. Eine KI schreibt dann den Code für dich.</p>
-<p>Das englische Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Gemeint ist: Man nutzt eine KI, die man mit normaler Sprache steuert, um Code schreiben zu lassen. Den Begriff hat laut Collins der KI-Forscher <b>Andrej Karpathy</b> erfunden. Er meinte damit, sich ganz den „Vibes“ (englisch für Stimmung, Gefühl) hinzugeben und zu vergessen, dass es den Code überhaupt gibt. Das IT-Magazin The Register meint dazu: Wer programmieren kann, mag das so machen. Für Anfänger:innen ist es eher riskant (The Register, 2025).</p>
-<p>Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>schaust genau hin</b>.</p>
+<p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-d): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
+<p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
 <h3>Wie aus deinen Worten Code wird</h3>
-<p>Aus Türchen 2 und 3 weißt du: Ein Sprachmodell lernt aus sehr vielen Beispielen. Dann schreibt es Token für Token eine <b>wahrscheinliche</b> Fortsetzung. Für ein Sprachmodell ist Code auch nur Text. Wenn es mit sehr viel Code trainiert wurde, kann es also auch Code schreiben.</p>
-<p>Ein frühes Beispiel ist das Sprachmodell <b>Codex</b> aus dem Jahr 2021. Es wurde zusätzlich mit Code trainiert, den Menschen auf der Plattform GitHub öffentlich geteilt hatten. Eine Version davon steckte damals im Programmierhelfer <b>GitHub Copilot</b>. In einem Test mit kleinen Programmieraufgaben löste Codex 28,8&nbsp;% richtig, also nicht einmal jede dritte. Das Sprachmodell GPT-3 ohne dieses Zusatztraining löste 0&nbsp;% (Chen et al., 2021). Heutige Modelle sind neuer, aber das Prinzip ist gleich geblieben: Die KI schreibt <b>wahrscheinlichen</b> Code. Ob er <b>richtig</b> ist, ist damit noch nicht gesagt.</p>
+<p>Aus Türchen 2 und 3 weißt du: Ein Sprachmodell schreibt Token für Token eine <b>wahrscheinliche</b> Fortsetzung. Für ein Sprachmodell ist Code auch nur Text. Das frühe Modell <b>Codex</b> aus dem Jahr 2021 wurde zusätzlich mit öffentlich geteiltem Code trainiert. In einem Test mit kleinen Programmieraufgaben löste es 28,8&nbsp;% richtig (Chen et al., 2021). Heutige Modelle sind besser, aber das Prinzip ist gleich: Die KI schreibt <b>wahrscheinlichen</b> Code. Ob er <b>richtig</b> ist, ist damit noch nicht gesagt.</p>
 <h3>Bauen in Runden</h3>
-<p>Weil die KI wahrscheinlichen und nicht sicher richtigen Code schreibt, arbeitest du in Runden: beschreiben, Code erzeugen lassen, testen, verbessern. Und dann geht es wieder von vorne los. Fachleute nennen das <b>iterative Entwicklung</b>: Man wiederholt die Arbeitsschritte absichtlich und verbessert dasselbe Produkt mehrmals. Diese Idee ist viel älter als KI-Werkzeuge (Agile Alliance, o.&nbsp;J.).</p>
+<p>Darum arbeitest du in Runden: beschreiben, Code erzeugen lassen, testen, verbessern, und wieder von vorne. Fachleute nennen das <b>iterative Entwicklung</b> (Arbeitsschritte absichtlich wiederholen und dasselbe Produkt mehrmals verbessern; Agile Alliance, o.&nbsp;J.).</p>
 <figure class="tuer-illustration">
-<img src="vibe-coding-kreislauf.webp" width="2048" height="930" alt="Erklärgrafik: vier farbige Karten nebeneinander, verbunden durch Pfeile. Darüber ein gelbes Band: „Du entscheidest: Läuft es? Funktioniert es richtig? Ist es sicher?“ Karte 1, rot, „Beschreiben“, mit Sprechblase: Sag der KI in Alltagssprache, was dein Spiel können soll, und was es nicht tun soll, zum Beispiel keine Daten speichern. Karte 2, gelb, „Generieren“, mit Code-Fenster: Die KI schreibt den Code Stück für Stück als wahrscheinlichste Fortsetzung. Sieht fertig aus, ist aber noch nicht geprüft. Karte 3, blau, „Testen“, mit Checkliste und Lupe: Spiel selbst und lass echte Menschen spielen. Fiese Testfälle: besetztes Feld, Sieg im letzten Zug, Neustart. Karte 4, grün, „Verbessern“, mit Werkzeug: Beschreib ein Problem genau: was du gemacht hast, was du erwartet hast und was passiert ist. Dann wieder testen, Runde für Runde. Ein gepunkteter Pfeil führt von Karte 4 zurück zu Karte 1: „Nächste Runde: Arbeitsschritte geplant wiederholen nennt man iterative Entwicklung.“" loading="lazy">
+<img src="vibe-coding-kreislauf.webp" width="2048" height="930" alt="Erklärgrafik: Wie du mit KI in Runden ein Spiel baust. Vier farbige Karten nebeneinander, verbunden durch Pfeile. Darüber ein gelbes Band: „Du entscheidest: Läuft es? Funktioniert es richtig? Ist es sicher?“ Karte 1, rot, „Beschreiben“, mit Sprechblase: Sag der KI in Alltagssprache, was dein Spiel können soll, und was es nicht tun soll, zum Beispiel keine Daten speichern. Karte 2, gelb, „Generieren“, mit Code-Fenster: Die KI schreibt den Code Stück für Stück als wahrscheinlichste Fortsetzung. Sieht fertig aus, ist aber noch nicht geprüft. Karte 3, blau, „Testen“, mit Checkliste und Lupe: Spiel selbst und lass echte Menschen spielen. Fiese Testfälle: besetztes Feld, Sieg im letzten Zug, Neustart. Karte 4, grün, „Verbessern“, mit Werkzeug: Beschreib ein Problem genau: was du gemacht hast, was du erwartet hast und was passiert ist. Dann wieder testen, Runde für Runde. Ein gepunkteter Pfeil führt von Karte 4 zurück zu Karte 1: „Nächste Runde: Arbeitsschritte geplant wiederholen nennt man iterative Entwicklung.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
-<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> hat drei Teile:</p>
-<ol>
-<li>Was mache ich?</li>
-<li>Was <i>sollte</i> passieren?</li>
-<li>Was passiert <i>wirklich</i>?</li>
-</ol>
-<p>Wenn 2 und 3 nicht zusammenpassen, hast du einen <b>Bug</b> gefunden, also einen Fehler im Programm. Besonders wertvoll sind <b>fiese Testfälle</b>. Das sind Situationen, an die man beim Bauen leicht nicht denkt, zum Beispiel ein Klick auf ein Feld, das schon besetzt ist.</p>
-<h3>Gefühlt schneller, gemessen langsamer</h3>
+<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> hat drei Teile: Was mache ich? Was <i>sollte</i> passieren? Was passiert <i>wirklich</i>? Passen die letzten beiden nicht zusammen, hast du einen <b>Bug</b> gefunden (einen Fehler im Programm). Besonders wertvoll sind <b>fiese Testfälle</b>: Situationen, an die man beim Bauen leicht nicht denkt, zum Beispiel ein Klick auf ein Feld, das schon besetzt ist.</p>
+<h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
+<ul>
+<li><b>Läuft es?</b> Das Programm startet ohne Fehlermeldung.</li>
+<li><b>Funktioniert es richtig?</b> Es macht auch in fiesen Fällen, was es soll. Ein Beispiel: In JavaScript zählen die Monate ab 0, der Dezember ist Monat 11. Wer 12 schreibt, landet ohne Fehlermeldung im Jänner des nächsten Jahres (Mozilla, o.&nbsp;J.-b).</li>
+<li><b>Ist es sicher?</b> Niemand kann es ausnutzen, um an fremde Daten zu kommen oder Schaden anzurichten. Eine solche Schwachstelle heißt <b>Sicherheitslücke</b>. Prüfungen, die nur im Browser stattfinden, kann man leicht umgehen (Mozilla, o.&nbsp;J.-a).</li>
+</ul>
+<h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
+<p>Heute baust du dein eigenes Spiel, wie in Türchen 19 in drei Schritten (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (mehrere Möglichkeiten sammeln, eine auswählen), <b>Planen</b> (festlegen, was dein Spiel tun soll und wie du es testest) und <b>Herstellen und prüfen</b> (bauen lassen, testen, verbessern). Du hast drei Spiele zur Wahl: <b>Tic-Tac-Toe</b>, <b>4 gewinnt</b> oder ein <b>virtuelles Haustier</b>, das du fütterst, streichelst, badest, schlafen legst und dessen Haufen du wegmachst. Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ist KI-Code schneller und sicher?</summary>
+<h4>Gefühlt schneller, gemessen langsamer</h4>
 <p>Macht KI das Programmieren schneller? Das Forschungsinstitut METR hat das 2025 überprüft. 16 erfahrene Programmierer:innen bearbeiteten 246 echte Aufgaben in großen Projekten, die sie seit Jahren kannten. Per Zufall wurde festgelegt, bei welchen Aufgaben sie KI benutzen durften und bei welchen nicht.</p>
 <ul>
 <li><b>Vorher</b> schätzten sie: Mit KI sind wir 24&nbsp;% schneller.</li>
@@ -1587,38 +1492,34 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Danach</b> glaubten sie trotzdem noch, sie seien mit KI 20&nbsp;% schneller gewesen (Becker et al., 2025).</li>
 </ul>
 <p>Die Forschenden sagen selbst: Das ist nur eine <b>Momentaufnahme</b>. Es ging um Profis in ihren eigenen, sehr großen Projekten, mit KI-Werkzeugen aus dem Frühjahr 2025. Für Anfänger:innen oder kleine Spiele sagt die Studie nichts aus. Eine Lehre gilt aber für alle: <b>Ein Gefühl ist kein Beweis.</b> Man muss nachmessen und nachprüfen.</p>
-<h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
-<p>Wenn ein Programm startet, heißt das noch lange nicht, dass alles stimmt. Prüfe es in drei Stufen:</p>
-<ul>
-<li><b>Läuft es?</b> Das Programm startet ohne Fehlermeldung.</li>
-<li><b>Funktioniert es richtig?</b> Es macht auch in fiesen Fällen, was es soll. Ein Beispiel: In JavaScript zählen die Monate ab 0. Der Dezember ist also der Monat 11. Wer 12 schreibt, landet im Jänner des nächsten Jahres, und zwar ohne Fehlermeldung (Mozilla, o.&nbsp;J.-b).</li>
-<li><b>Ist es sicher?</b> Niemand kann es ausnutzen, um an fremde Daten zu kommen oder Schaden anzurichten. Eine solche Schwachstelle nennt man <b>Sicherheitslücke</b>. Wichtig zu wissen: Prüfungen, die nur im Browser stattfinden, kann man leicht umgehen (Mozilla, o.&nbsp;J.-a).</li>
-</ul>
+<h4>Sicherheitslücken in KI-Code</h4>
 <p>Die Firma Veracode hat über 100 Sprachmodelle mit 80 Programmieraufgaben getestet. Bei diesen Aufgaben kann man leicht eine Sicherheitslücke einbauen. Laut Veracode schrieben die Modelle zwar Code, der funktionierte. In <b>45&nbsp;%</b> der Fälle wählten sie aber eine unsichere Lösung (Veracode, 2025). Bedenke dabei: Veracode ist selbst eine Firma für Software-Sicherheit. Solche Ergebnisse passen also zu ihrem Geschäft.</p>
 <p>Wie das in echt aussehen kann, zeigt ein Fall aus 2026. Mit der Vibe-Coding-Plattform Lovable wurde eine App gebaut, mit der man Prüfungsfragen erstellen und Noten ansehen konnte. Ein Sicherheitsforscher fand darin 16 Sicherheitslücken. Nach seinen Angaben waren die Daten von 18&nbsp;697 Nutzer:innen ungeschützt, darunter 4&nbsp;538 Konten von Schüler:innen und Studierenden. Fremde hätten ohne Anmeldung Konten löschen und Prüfungsabgaben bewerten können. Lovable erklärte, dass ein Teil des Codes nicht von Lovable stammte und dass die betroffenen Daten nicht bei Lovable gespeichert waren (The Register, 2026). Wer welchen Fehler gemacht hat, ist also nicht geklärt. Klar ist nur: Niemand hat gründlich genug geprüft, bevor echte Menschen ihre Daten eingegeben haben.</p>
+</details>
 <h3>Grenzen</h3>
 <ul>
 <li><b>Du bist verantwortlich, nicht die KI.</b> Wenn du Code verwendest, den du nicht getestet hast, weißt du nicht, was er wirklich tut.</li>
-<li><b>Tests finden Fehler, aber sie beweisen nicht, dass es keine gibt.</b> Du kannst nur prüfen, woran du gedacht hast. Darum hilft es, wenn auch andere Menschen dein Programm ausprobieren.</li>
-<li><b>Klein ist gut.</b> Ein Spiel wie Tic-Tac-Toe kannst du komplett durchtesten. Bei einer App mit Anmeldung, Passwörtern und den Daten anderer Menschen reicht Vibe Coding allein nicht. Dafür braucht es Fachleute für Sicherheit.</li>
+<li><b>Tests finden Fehler, aber sie beweisen nicht, dass es keine gibt.</b> Darum hilft es, wenn auch andere Menschen dein Programm ausprobieren.</li>
+<li><b>Klein ist gut.</b> Tic-Tac-Toe kannst du komplett durchtesten. Bei einer App mit Anmeldung, Passwörtern und Daten anderer Menschen reicht Vibe Coding allein nicht.</li>
 <li><b>Keine persönlichen Daten in den Prompt.</b> Dein Spiel braucht weder deinen Namen noch die Namen deiner Mitschüler:innen.</li>
-<li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren. Die Schule muss es dafür aber einrichten (Microsoft, 2025).</li>
-<li><b>Die Zahlen sind Momentaufnahmen.</b> KI-Werkzeuge ändern sich schnell. Die Studien zeigen, wie es zu einem bestimmten Zeitpunkt war, nicht wie es immer ist.</li>
-</ul>
-<h3>Das Finale: Der KI-Escape-Room</h3>
-<p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume des Escape-Rooms, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel.</p>
-<p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>. Den Escape-Room öffnest du ganz unten mit dem Knopf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</p>
-<p>Du hast ein Codewort vergessen? Kein Problem: Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
+<li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren, wenn die Schule es eingerichtet hat (Microsoft, 2025).</li>
+</ul>`,
   aufgabe: `
 <ol>
 <li>Löse unten den <b>Code-Check</b>: Fünf kleine Programme, die eine KI geschrieben haben könnte. Läuft alles richtig? Und ist es sicher?</li>
-<li>Öffne darunter den <b>Bau-Lotsen</b> und bau dein eigenes <b>Weihnachts-Tic-Tac-Toe</b>. Er führt dich durch sechs Stationen: beschreiben, speichern, testen, Testperson, verbessern und Code-Lupe. Bei jeder Station findest du Prompts zum Kopieren und Hilfe, falls du hängst.</li>
-<li><b>Notiere</b> dabei dein <b>Testprotokoll</b>, was deiner Testperson aufgefallen ist, welche Verbesserung du gewählt hast und in welcher Zeile du selbst etwas geändert hast.</li>
-<li><b>Für Schnelle:</b> Bau in einer neuen Datei <b>4 gewinnt</b> mit 🎁 gegen ⭐. Überleg dir zuerst selbst drei fiese Testfälle.</li>
-<li><b>Escape-Room:</b> Klicke ganz unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster. Gib dort deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat.</li>
-</ol>`,
+<li><b>Mini-Projekt „Mein Weihnachtsspiel“</b>, Schritt 1 <b>Ideen erzeugen</b> (3 Minuten): Wähle im <b>Bau-Lotsen</b> eines der drei Spiele. Gib Copilot dann diesen Prompt (deine Eingabe an die KI) und ersetze [Spiel] durch dein Spiel:
+<p class="zitat">Ich baue mit dir ein [Spiel] als Browserspiel. Schlag mir 5 verschiedene Ideen vor, wie ich es weihnachtlich und persönlich gestalten kann, zum Beispiel mit anderen Figuren, Farben oder einer kleinen Zusatzregel. Jede Idee in einem Satz. Das Spiel soll keine Daten speichern oder verschicken.</p>
+Wähle <b>eine</b> Idee aus.</li>
+<li>Schritt 2 <b>Planen</b> (3 Minuten): Schreib selbst auf: <b>Was soll dein Spiel tun?</b> (zwei Sätze, mit deiner Idee) und <b>einen eigenen fiesen Testfall</b> mit allen drei Teilen: Was mache ich? Was sollte passieren? Was passiert wirklich? (Den dritten Teil füllst du nach dem Test aus.)</li>
+<li>Schritt 3 <b>Herstellen und prüfen</b> (11 Minuten): Geh im Bau-Lotsen durch die Stationen <b>Beschreiben</b>, <b>Speichern</b>, <b>Testen</b> und <b>Verbessern</b>. Ergänze den Prompt in Station 1 um deine Idee. Mach die vorgegebenen Testfälle und deinen eigenen. Klappt etwas nicht, nimm die fertige Nachricht an Copilot aus Station 5.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort fügst du deinen Plan und dein Testergebnis ein.</li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 6 · Code-Check 3 · Mini-Projekt 17 · Quiz 4). Die Stationen Testperson und Code-Lupe im Bau-Lotsen und der Abschnitt „Zum Weiterlesen“ sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
 <p>Agile Alliance. (o.&nbsp;J.). <cite>Iterative development</cite>. Agile Glossary. Abgerufen am 7. Dezember 2026, von <a href="https://agilealliance.org/glossary/iterative-development/" target="_blank" rel="noopener">https://agilealliance.org/glossary/iterative-development/</a></p>
 <p>Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <cite>Measuring the impact of early-2025 AI on experienced open-source developer productivity</cite> (arXiv:2507.09089). arXiv. <a href="https://doi.org/10.48550/arXiv.2507.09089" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2507.09089</a></p>
 <p>Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. de O., Kaplan, J., Edwards, H., Burda, Y., Joseph, N., Brockman, G., Ray, A., Puri, R., Krueger, G., Petrov, M., Khlaaf, H., Sastry, G., Mishkin, P., Chan, B., Gray, S., … Zaremba, W. (2021). <cite>Evaluating large language models trained on code</cite> (arXiv:2107.03374). arXiv. <a href="https://doi.org/10.48550/arXiv.2107.03374" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2107.03374</a></p>
@@ -1630,6 +1531,20 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <p>The Register. (2025, 6. November). <cite>'Vibe coding' named Word of the Year. Developers everywhere faceplant</cite>. <a href="https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/" target="_blank" rel="noopener">https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/</a></p>
 <p>The Register. (2026, 27. Februar). <cite>Lovable-hosted app littered with basic flaws exposed 18K users, researcher claims</cite>. <a href="https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities" target="_blank" rel="noopener">https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities</a></p>
 <p>Veracode. (2025, 30. Juli). <cite>AI-generated code poses major security risks in nearly half of all development tasks, Veracode research reveals</cite> [Pressemitteilung]. <a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" target="_blank" rel="noopener">https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/</a></p>
-<p>W3Schools. (o.&nbsp;J.). <cite>HTML security</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://www.w3schools.com/html/html_advanced_security.asp" target="_blank" rel="noopener">https://www.w3schools.com/html/html_advanced_security.asp</a></p>`
-}
+<p>W3Schools. (o.&nbsp;J.). <cite>HTML security</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://www.w3schools.com/html/html_advanced_security.asp" target="_blank" rel="noopener">https://www.w3schools.com/html/html_advanced_security.asp</a></p>` },
+// ---------------------------------------------------------- 24
+{ nr: 24, phase: 0, spezial: "escape", titel: "Finale: Der KI-Escape-Room",
+  text: `
+<p>Frohe Weihnachten! Du hast 23 Türchen geschafft: Du weißt, wie KI lernt und schreibt, wie du sie gut fragst, wie du ihre Antworten prüfst und wie du mit ihr eigene Projekte baust. Heute zeigst du, was du kannst.</p>
+<h3>Der KI-Escape-Room</h3>
+<p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume des Escape-Rooms, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel.</p>
+<p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>. Den Escape-Room öffnest du ganz unten mit dem Knopf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</p>
+<p>Du hast ein Codewort vergessen? Kein Problem: Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
+  aufgabe: `
+<ol>
+<li>Klicke ganz unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</li>
+<li>Gib dort deine Codewörter aus den Türchen 1 bis 23 ein.</li>
+<li>Löse die drei Rätsel und hol dir dein Abschlusszertifikat.</li>
+</ol>`,
+  quellen: `` }
 ];
