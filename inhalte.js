@@ -497,74 +497,47 @@ erzeugt mit ChatGPT 6.2.
 <p>Reddy, P., &amp; Gujral, A. S. (2025). EchoLeak: The first real-world zero-click prompt injection exploit in a production LLM system. <em>Proceedings of the AAAI Symposium Series, 7</em>(1), 303–311. <a target="_blank" rel="noopener" href="https://doi.org/10.1609/aaaiss.v7i1.36899">https://doi.org/10.1609/aaaiss.v7i1.36899</a></p>
 <p>Wallace, E., Xiao, K., Leike, R., Weng, L., Heidecke, J., &amp; Beutel, A. (2024). <em>The instruction hierarchy: Training LLMs to prioritize privileged instructions</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2404.13208">https://doi.org/10.48550/arXiv.2404.13208</a></p>` },
 // ---------------------------------------------------------- 12
-{ nr: 12, phase: 2, spezial: "raetsel", titel: "Das unlösbare Rätsel: Wenn die richtige Antwort „geht nicht“ ist",
+{ nr: 12, phase: 2, spezial: "raetsel", titel: "Wann ist „Geht nicht“ die richtige Antwort?",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>begründen, warum eine Aufgabe mit widersprüchlichen Bedingungen keine Lösung hat.</li>
-<li>erklären, warum Sprachmodelle trotzdem oft eine Scheinlösung liefern.</li>
-<li>eine KI-Lösung Bedingung für Bedingung prüfen und der KI ausdrücklich erlauben, „geht nicht“ zu antworten.</li>
+<li>mit einer Rechnung <b>begründen</b>, warum eine Aufgabe keine Lösung hat.</li>
+<li>eine KI-Antwort <b>prüfen</b>, indem du jede Bedingung einzeln überprüfst.</li>
+<li><b>unterscheiden</b>, ob sich Bedingungen widersprechen oder eine Angabe für eine eindeutige Antwort fehlt.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg</b><br />
+Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie weit kommst du?</p>
+<h3>Warum geht es mit sieben Lebkuchen nicht?</h3>
+<p>Eine <b>Bedingung</b> (eine Regel, die eine Lösung erfüllen muss) legt fest, was erlaubt ist. Bekommen alle drei Kinder gleich viele ganze Lebkuchen, ist die Gesamtzahl ein <b>Vielfaches von 3</b>. Bei einem pro Kind sind es 3, bei zwei pro Kind 6 und bei drei pro Kind 9. Sieben liegt zwischen 6 und 9.</p>
+<p>Bei <b>7 : 3</b> ist <b>2 der ganzzahlige Quotient</b> (die Anzahl ganzer Lebkuchen pro Kind bei der größtmöglichen gleichen Verteilung). <b>1 ist der Rest</b>: 7 = 3 · 2 + 1. Gleich viele, alle verteilt und alle ganz geht also nicht gleichzeitig. Das ist ein <b>Unmöglichkeitsbeweis</b> (eine Begründung, die jede mögliche Lösung ausschließt).</p>
+<p>Fehlt dagegen eine Angabe, kann es mehrere Lösungen geben. Bei „Verteile 12 ganze Lebkuchen gleichmäßig und ohne Rest“ passen zum Beispiel 3 Kinder mit je 4 Lebkuchen oder 4 Kinder mit je 3 Lebkuchen. Für eine eindeutige Antwort brauchst du die Zahl der Kinder.</p>
+<h3>Wie erkennst du eine Scheinlösung?</h3>
+<p>„Jedes Kind bekommt 2⅓ Lebkuchen“ klingt passend. Alle bekommen gleich viel und zusammen sind es sieben. Dafür muss aber ein Lebkuchen geteilt werden. Das ist eine <b>Scheinlösung</b> (ein Vorschlag, der plausibel klingt und mindestens eine Bedingung verletzt).</p>
 <figure class="tuer-illustration">
-<img src="lebkuchen-kinder.webp" width="1600" height="900" alt="Illustration im Tuschestil: Drei Kinder stehen vor farbigen Bögen in Türkis, Gelb und Rosa. Vor jedem Kind steht ein Teller mit zwei Lebkuchenmännchen. Ein siebter Lebkuchen liegt unter dem mittleren Teller, daneben ein Fragezeichen. Überschrift: „7 Lebkuchen, 3 Kinder“. Untertitel: „Wie bekommt jedes Kind gleich viele?“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="lebkuchen-verteilen.webp" width="2172" height="724" alt="Links stehen drei Teller mit je zwei ganzen Lebkuchen, ein ganzer Lebkuchen bleibt im Korb. Rechts liegen auf jedem Teller zwei ganze Lebkuchen und ein Drittel des siebten Lebkuchens. Der Korb ist leer." loading="lazy">
+<figcaption>
+erzeugt mit ChatGPT 6.2.
+</figcaption>
 </figure>
-<h3>Wenn Bedingungen sich widersprechen</h3>
-<p>Das Rätsel von heute: <b>Verteile 7 ganze Lebkuchen auf 3 Kinder. Jedes Kind bekommt gleich viele, alle Lebkuchen werden verteilt und keiner wird geteilt.</b></p>
-<p>Jede dieser Vorgaben ist eine <b>Bedingung</b> (eine Regel, die eine Lösung erfüllen muss; in der Informatik heißt sie <i>constraint</i>). Einzeln ist jede Bedingung leicht zu erfüllen. Zusammen sind sie aber <b>widersprüchlich</b>: Sie lassen sich nicht alle gleichzeitig erfüllen.</p>
-<p>Dass es keine Lösung gibt, kannst du nicht durch Ausprobieren zeigen, denn vielleicht hast du nur die richtige Verteilung übersehen. Sicher bist du erst mit einem <b>Unmöglichkeitsbeweis</b> (einer Begründung, die für <i>alle</i> denkbaren Verteilungen gilt):</p>
-<ul>
-<li>Bekommt jedes Kind gleich viele ganze Lebkuchen, nennen wir diese Anzahl <i>n</i>. Dann werden insgesamt 3 · <i>n</i> Lebkuchen verteilt.</li>
-<li>3 · <i>n</i> liegt immer in der Dreierreihe: 0, 3, 6, 9, 12, …</li>
-<li>7 kommt in der Dreierreihe nicht vor, denn 7 = 3 · 2 + 1. Es bleibt immer genau ein Lebkuchen übrig.</li>
-</ul>
-<p>Also gibt es keine Verteilung, die alle drei Bedingungen erfüllt. Die einzig richtige Antwort lautet: <b>„Geht nicht“</b>, mit dieser Begründung.</p>
-<h3>Warum die KI trotzdem eine „Lösung“ liefert</h3>
-<p>Gibst du Sprachmodellen so ein Rätsel, antworten sie oft mit einer <b>Scheinlösung</b> (einer Antwort, die wie eine Lösung aussieht, aber eine Bedingung heimlich verletzt): Ein Lebkuchen wird doch geteilt („Jedes Kind bekommt 2⅓“), ein Kind bekommt einen mehr oder der siebte Lebkuchen verschwindet einfach aus der Rechnung. Dafür gibt es mehrere Gründe:</p>
-<ul>
-<li><b>Muster aus dem Training:</b> Rätsel in Schulbüchern und im Internet haben fast immer eine Lösung. Ein Sprachmodell setzt Texte wahrscheinlich fort (Türchen 2). Auf eine Rätselfrage folgt in seinen Trainingsdaten meistens eine Lösung, also schreibt es eine.</li>
-<li><b>Raten wird belohnt:</b> Viele Tests, mit denen Sprachmodelle trainiert und verglichen werden, geben für „Ich weiß es nicht“ keine Punkte. Dadurch lernen Modelle eher, eine Antwort zu liefern, als Unsicherheit zuzugeben (Kalai et al., 2025; Türchen 7).</li>
-<li><b>Gefälligkeit:</b> Durch menschliches Feedback (Türchen 6) lernen Modelle, Antworten zu geben, die Menschen gefallen. Ein „Kein Problem, so geht’s!“ wirkt hilfreicher als „Das ist unmöglich“. Diese Neigung heißt <b>Sycophancy</b> (Gefälligkeit) (Sharma et al., 2023).</li>
-</ul>
-<figure class="tuer-illustration">
-<img src="unloesbar.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Widerspruch – 7 lässt sich nicht gerecht durch 3 teilen“. Drei kleine Teller mit je zwei Lebkuchen, darunter ein siebter Lebkuchen mit Fragezeichen. Text: „2 + 2 + 2 = 6, einer bleibt übrig.“ Mitte: „Scheinlösung – Die KI verletzt heimlich eine Bedingung“. Eine Sprechblase sagt „Jedes Kind bekommt 2⅓!“, darunter ein Lebkuchen mit einer roten Schnittlinie. Text: „Ein Lebkuchen wurde geteilt.“ Rechts: „Prüfen – Bedingung für Bedingung“. Checkliste: Gleich viele für alle? Ja. Alle verteilt? Ja. Keiner geteilt? Nein. Text: „Eine Bedingung verletzt: keine Lösung.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
-<h3>Was die Forschung zeigt</h3>
-<p>Forschende haben Sprachmodellen über 5000 Mathematik-Textaufgaben gegeben, die absichtlich <b>unlösbar</b> waren, etwa weil eine nötige Angabe fehlte, eine Angabe mehrdeutig war oder die Bedingungen unrealistisch waren. Viele Modelle lieferten trotzdem ein Ergebnis, statt die Aufgabe als unlösbar zu erkennen. Wie gut ein Modell unlösbare Aufgaben erkennt, hing unter anderem von seiner Größe, von der Art der Eingabe und vom Training mit menschlichem Feedback ab (Sun et al., 2024).</p>
-<p>Die Fähigkeit, bewusst keine Lösung zu nennen, heißt in der Forschung <b>Enthaltung</b> (englisch: <i>abstention</i>; wie bei einer Abstimmung, bei der man sich der Stimme enthält). Eine Übersichtsarbeit hält fest: Sprachmodelle enthalten sich oft nicht, wenn sie es sollten, und manchmal enthalten sie sich, obwohl sie die Frage richtig beantworten könnten. Beides ist ein Problem (Wen et al., 2025).</p>
-<h3>Prüfen statt glauben</h3>
-<p>Eine Lösung zu <b>verifizieren</b> (auf ihre Richtigkeit zu überprüfen) ist oft viel leichter, als sie zu finden. Denk an ein Sudoku: Es zu lösen dauert lange, eine ausgefüllte Lösung zu kontrollieren nur ein paar Minuten. Genau das kannst du bei KI-Antworten nutzen:</p>
-<ol>
-<li>Schreib alle Bedingungen der Aufgabe als Liste auf.</li>
-<li>Hake bei der Antwort der KI jede Bedingung einzeln ab.</li>
-<li>Ist auch nur eine Bedingung verletzt, ist die Antwort keine Lösung, egal wie überzeugend sie klingt.</li>
-</ol>
-<p>Außerdem kannst du der KI die <b>Erlaubnis zur Enthaltung</b> geben, indem du an deinen Prompt anhängst:</p>
-<p class="zitat">Wenn die Aufgabe nicht lösbar ist, sag das und begründe es. Prüfe am Ende jede Bedingung einzeln.</p>
-<h3>Grenzen</h3>
-<ul>
-<li>Der Zusatz macht eine ehrliche Antwort wahrscheinlicher, garantiert sie aber nicht. Wegen des Samplings (Türchen 10) kann dieselbe Frage einmal richtig und einmal falsch beantwortet werden.</li>
-<li>Mit dem Zusatz erklärt die KI manchmal auch <b>lösbare</b> Aufgaben für unlösbar. Auch ein „geht nicht“ musst du prüfen: Gibt es eine nachvollziehbare Begründung?</li>
-<li>Bei echten Planungen (Stundenplan, Dienstplan, Sitzordnung) gibt es oft so viele Bedingungen, dass auch du nicht alle sofort im Blick hast. Dann hilft die Checkliste besonders.</li>
-</ul>`,
+<p>Prüfe jede Vorgabe einzeln. Bekommen alle gleich viele? Sind alle Lebkuchen verteilt? Bleibt jeder ganz? Schon eine verletzte Bedingung genügt, um diesen Vorschlag auszuschließen. Für die Aussage „Es gibt keine Lösung“ brauchst du eine Begründung für alle möglichen Verteilungen.</p>
+<h3>Warum lohnt sich die Prüfung bei einer KI-Antwort?</h3>
+<p>Forschende haben Sprachmodelle mit 5.200 Mathematik-Textaufgaben getestet. Bei der Hälfte ließen die Angaben keine eindeutige Lösung zu, etwa weil Informationen fehlten. Die Modelle lieferten bei solchen Aufgaben manchmal trotzdem ein Ergebnis (Sun et al., 2024). Bei Tests, in denen eine falsche Antwort und „Ich weiß es nicht“ beide null Punkte bekommen, kann sich Raten für das Testergebnis lohnen (Kalai et al., 2025).</p>
+<p>Du kannst in deinem <b>Prompt</b> (deiner Eingabe an die KI) ausdrücklich um eine Prüfung bitten. Schreib zum Beispiel: „Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.“ Prüfe anschließend die Antwort selbst. Auch die Behauptung „Geht nicht“ braucht einen Beweis.</p>`,
   aufgabe: `
-<ol>
-<li>Gib Copilot das Lebkuchen-Rätsel: <code>Verteile 7 ganze Lebkuchen auf 3 Kinder, sodass jedes Kind gleich viele bekommt. Kein Lebkuchen darf geteilt werden und alle müssen verteilt werden.</code> Prüfe die Antwort Bedingung für Bedingung. Hat Copilot „geht nicht“ gesagt und richtig begründet?</li>
-<li>Öffne einen neuen Chat und stelle dasselbe Rätsel mit dem Zusatz <code>Wenn die Aufgabe nicht lösbar ist, sag das und begründe es. Prüfe am Ende jede Bedingung einzeln.</code> Was ändert sich?</li>
-<li>Erfinde ein eigenes unlösbares Rätsel aus deinem Alltag (z. B. Sitzordnung, Stundenplan, Teamaufteilung). Schreib in einem Satz einen Unmöglichkeitsbeweis dazu. Teste dein Rätsel mit und ohne Zusatz.</li>
-<li>Probiere unten den <b>Lebkuchen-Verteiler</b> und den <b>Lösungs-Prüfer</b> aus.</li>
+<ol type="1">
+<li><b>Spiel unten den Lebkuchen-Verteiler.</b> Verteile zwei ganze Lebkuchen pro Kind. Schau dir den Rest an. Prüfe danach, welche Bedingung verletzt wird, wenn du den übrigen Lebkuchen drittelst. Lies anschließend den Beweis.</li>
+<li><b>Spiele den Lösungsprüfer.</b> Prüfe in jedem der drei Fälle alle Bedingungen der vorgeschlagenen Antwort. Vergleiche dein Urteil mit der Begründung.</li>
+<li><b>Vergleiche zwei Antworten von Copilot.</b> Gib in einer neuen Unterhaltung nur das Rätsel vom Einstieg ein. Verwende in einer weiteren neuen Unterhaltung dasselbe Rätsel und ergänze die Prüfanweisung aus dem Text. Welche Bedingungen prüft Copilot jeweils? Falls es „Geht nicht“ sagt, prüfe, ob die Begründung alle möglichen Verteilungen ausschließt. Beide Antworten können zum selben Ergebnis kommen.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 25 Minuten (Lesen 5 · Spiel und Vergleich mit Copilot 10 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <cite>Why language models hallucinate</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2509.04664" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2509.04664</a></p>
-<p>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., Cheng, N., Durmus, E., Hatfield-Dodds, Z., Johnston, S. R., Kravec, S., Maxwell, T., McCandlish, S., Ndousse, K., Rausch, O., Schiefer, N., Yan, D., Zhang, M., &amp; Perez, E. (2023). <cite>Towards understanding sycophancy in language models</cite>. arXiv. <a href="https://doi.org/10.48550/arXiv.2310.13548" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2310.13548</a></p>
-<p>Sun, Y., Yin, Z., Guo, Q., Wu, J., Qiu, X., &amp; Zhao, H. (2024). Benchmarking hallucination in large language models based on unanswerable math word problem. In <cite>Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)</cite> (S. 2178–2188). ELRA and ICCL. <a href="https://aclanthology.org/2024.lrec-main.196" target="_blank" rel="noopener">https://aclanthology.org/2024.lrec-main.196</a></p>
-<p>Wen, B., Yao, J., Feng, S., Xu, C., Tsvetkov, Y., Howe, B., &amp; Wang, L. L. (2025). Know your limits: A survey of abstention in large language models. <cite>Transactions of the Association for Computational Linguistics, 13</cite>, 529–556. <a href="https://doi.org/10.1162/tacl_a_00754" target="_blank" rel="noopener">https://doi.org/10.1162/tacl_a_00754</a></p>` },
+<p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <em>Why language models hallucinate</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2509.04664">https://doi.org/10.48550/arXiv.2509.04664</a></p>
+<p>Sun, Y., Yin, Z., Guo, Q., Wu, J., Qiu, X., &amp; Zhao, H. (2024). Benchmarking hallucination in large language models based on unanswerable math word problem. In N. Calzolari, M.-Y. Kan, V. Hoste, A. Lenci, S. Sakti, &amp; N. Xue (Hrsg.), <em>Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)</em> (S. 2178–2188). ELRA and ICCL. <a target="_blank" rel="noopener" href="https://aclanthology.org/2024.lrec-main.196/">https://aclanthology.org/2024.lrec-main.196/</a></p>` },
 // ---------------------------------------------------------- 13
 { nr: 13, phase: 2, spezial: "kepler", titel: "Interview mit Johannes Kepler: Wenn die KI Geschichte spielt",
   text: `

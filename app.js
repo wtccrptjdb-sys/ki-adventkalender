@@ -2081,84 +2081,153 @@ function probeOderBauchgefuehl(box) {
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
 function lebkuchenRaetsel(box) {
   const KINDER = ["Kind 1", "Kind 2", "Kind 3"];
-  let teller = [0, 0, 0], geteilt = false, zuege = 0, beweis = false;
   const FAELLE = [
-    { titel: "Sitzordnung im Bus",
-      aufgabe: "Mia, Ben, Cem und Dana sitzen beim Wandertag in einer Viererreihe nebeneinander. Mia möchte neben Ben, neben Cem und neben Dana sitzen.",
-      ki: "Kein Problem! So passt es: <b>Dana – Mia – Ben – Cem</b>. Mia sitzt neben allen ihren Freund*innen. 😊",
-      bed: [["Alle vier sitzen in einer Reihe", true], ["Mia sitzt neben Ben", true], ["Mia sitzt neben Cem", false], ["Mia sitzt neben Dana", true]],
-      beweis: "In einer Reihe hat jede Person höchstens zwei Nachbar*innen, links und rechts. Mia bräuchte aber drei." },
-    { titel: "Stundenplan am Montag",
-      aufgabe: "Am Montag gibt es genau 3 Unterrichtsstunden. Mathematik, Deutsch, Englisch und Biologie sollen jeweils genau eine Stunde am Montag haben.",
-      ki: "Hier ist dein Montag: <b>1. Mathematik · 2. Deutsch · 3. Englisch</b>. Biologie passt gut in die 4. Stunde. ✅",
-      bed: [["Jedes Fach hat genau eine Stunde", true], ["Höchstens 3 Unterrichtsstunden", false], ["Kein Fach kommt doppelt vor", true]],
-      beweis: "4 Fächer mit je einer Stunde brauchen 4 Stunden. Es gibt aber nur 3." },
-    { titel: "Wichteln zu fünft",
-      aufgabe: "Fünf Freund*innen wichteln. Alle werden in Zweierpaare eingeteilt, die sich gegenseitig beschenken. Niemand bleibt übrig.",
-      ki: "Super Idee! Die Paare: <b>Mia ↔ Ben, Cem ↔ Dana, Emil ↔ Mia</b>. Alle bekommen ein Geschenk. 🎁",
-      bed: [["Es sind fünf Personen", true], ["Alle bekommen ein Geschenk", true], ["Jede Person ist in genau einem Paar", false]],
-      beweis: "Paare bestehen aus zwei Personen. Die Anzahl der eingeteilten Personen ist also immer gerade. 5 ist ungerade, eine Person bleibt übrig." }
+    {
+      titel: "Sitzordnung im Bus",
+      aufgabe: "Mia, Ben, Cem und Dana sitzen beim Wandertag in einer Viererreihe nebeneinander. Mia möchte unmittelbar neben Ben, neben Cem und neben Dana sitzen.",
+      ki: "So passt es: <b>Dana – Mia – Ben – Cem</b>. Mia sitzt neben allen ihren Freund*innen.",
+      bed: [
+        ["Alle vier sitzen in einer Reihe", true, "Der Vorschlag reiht alle vier Personen nebeneinander."],
+        ["Mia sitzt unmittelbar neben Ben", true, "Ben sitzt rechts neben Mia."],
+        ["Mia sitzt unmittelbar neben Cem", false, "Zwischen Mia und Cem sitzt Ben."],
+        ["Mia sitzt unmittelbar neben Dana", true, "Dana sitzt links neben Mia."]
+      ],
+      beweis: "In einer Reihe hat jede Person höchstens zwei direkte Nachbar*innen, eine links und eine rechts. Mia bräuchte drei."
+    },
+    {
+      titel: "Stundenplan am Montag",
+      aufgabe: "Am Montag gibt es genau drei Unterrichtsstunden mit je einem Fach. Mathematik, Deutsch, Englisch und Biologie sollen jeweils genau eine Stunde am Montag haben.",
+      ki: "1. Stunde Mathematik, 2. Stunde Deutsch, 3. Stunde Englisch. Für Biologie nehme ich die 4. Stunde.",
+      bed: [
+        ["Jedes der vier Fächer bekommt genau eine Stunde", true, "Alle vier Fächer kommen jeweils einmal vor."],
+        ["Der Plan hat genau drei Unterrichtsstunden", false, "Der Vorschlag fügt eine vierte Stunde hinzu."],
+        ["Pro Stunde steht genau ein Fach im Plan", true, "In jeder aufgeführten Stunde steht ein einzelnes Fach."]
+      ],
+      beweis: "Vier Fächer mit je einer Stunde brauchen vier Stunden. Am Montag stehen drei Stunden zur Verfügung."
+    },
+    {
+      titel: "Wichteln zu fünft",
+      aufgabe: "Fünf Freund*innen wichteln. Jede Person soll in genau einem Zweierpaar sein. Die Personen in jedem Paar beschenken einander.",
+      ki: "Hier sind die Paare: <b>Mia ↔ Ben, Cem ↔ Dana, Emil ↔ Mia</b>. Alle bekommen ein Geschenk.",
+      bed: [
+        ["Alle fünf Personen kommen vor", true, "Mia, Ben, Cem, Dana und Emil kommen in der Liste vor."],
+        ["Alle bekommen mindestens ein Geschenk", true, "Jede genannte Person bekommt von ihrem Gegenüber ein Geschenk."],
+        ["Jede Person gehört genau einem Zweierpaar an", false, "Mia bildet ein Paar mit Ben und ein zweites mit Emil."]
+      ],
+      beweis: "Jedes Zweierpaar belegt zwei Plätze. Wenn jede Person genau einmal vorkommt, muss die Zahl der Personen gerade sein. Fünf ist ungerade."
+    }
   ];
+  let teller = [0, 0, 0];
+  let geteilt = false;
+  let beweis = false;
   let fall = 0;
-  const lk = n => "🍪".repeat(n) || "–";
-  function verteiler() {
-    const imKorb = 7 - teller.reduce((a, b) => a + b, 0) - (geteilt ? 1 : 0);
-    const gleich = teller.every(x => x === teller[0]), alle = imKorb === 0, ganz = !geteilt;
-    const ok = (b, t) => `<li class="${b ? "erfuellt" : "verletzt"}">${b ? "✅" : "❌"} ${t}</li>`;
-    let status = "";
-    if (gleich && alle && ganz) status = "🎉 Unmöglich! (Das kann gar nicht passieren.)";
-    else if (gleich && alle && !ganz) status = "✂️ <b>Scheinlösung!</b> Gleich viele und alle verteilt, aber nur, weil ein Lebkuchen geteilt wurde. Genau das machen KI-Chatbots oft, ohne es dazuzusagen.";
-    else if (zuege >= 6 && !beweis) status = "Noch kein Erfolg? Vielleicht liegt es nicht an dir.";
-    return `<div class="verteiler">
-      <p class="korb"><b>Korb:</b> ${imKorb} ${imKorb === 1 ? "Lebkuchen" : "Lebkuchen"} <span aria-hidden="true">${"🍪".repeat(imKorb)}</span></p>
-      <div class="teller-reihe">${KINDER.map((k, i) => `<div class="teller-box"><b>${k}</b><div class="teller-inhalt" aria-label="${teller[i]} Lebkuchen${geteilt ? " und ein Drittel" : ""}">${lk(teller[i])}${geteilt ? " <span class='drittel'>⅓</span>" : ""}</div>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-minus="${i}" ${teller[i] ? "" : "disabled"} aria-label="${k} einen Lebkuchen wegnehmen">−</button><button class="knopf zweit" data-plus="${i}" ${imKorb ? "" : "disabled"} aria-label="${k} einen Lebkuchen geben">+</button></div></div>`).join("")}</div>
-      <ul class="bedingungen">${ok(gleich, "Jedes Kind hat gleich viele")}${ok(alle, "Alle Lebkuchen sind verteilt")}${ok(ganz, "Kein Lebkuchen ist geteilt")}</ul>
-      ${status ? `<p class="spiel-status" aria-live="polite">${status}</p>` : ""}
-      <div class="spiel-knoepfe">${geteilt ? `<button class="knopf zweit" data-heil>↩️ Teilen rückgängig</button>` : `<button class="knopf zweit" data-teilen ${imKorb ? "" : "disabled"}>✂️ Einen Lebkuchen dritteln (schummeln)</button>`}<button class="knopf zweit" data-reset>Neu verteilen</button><button class="knopf" data-beweis>💡 Beweis zeigen</button></div>
-      ${beweis ? `<div class="beweis"><b>Unmöglichkeitsbeweis:</b> Bekommt jedes Kind <i>n</i> ganze Lebkuchen, sind es zusammen 3 · <i>n</i>, also 0, 3, 6, 9, … Die 7 ist nicht dabei, denn <span style="white-space:nowrap">7 = 3 · 2 + 1</span>. Egal wie du verteilst: Alle drei Bedingungen gleichzeitig gehen nie.</div>` : ""}
-    </div>`;
+  box.innerHTML = `<div class="spiel werkstatt lebraetsel">
+    <h3>🍪 Der Lebkuchen-Verteiler</h3>
+    <p>Gib jedem Kind zuerst zwei ganze Lebkuchen. Vergleiche die Bedingungen, bevor und nachdem du den Rest drittelst.</p>
+    <div class="verteiler"></div>
+    <hr>
+    <div class="pruefer"></div>
+  </div>`;
+  const verteiler = box.querySelector(".verteiler");
+  const pruefer = box.querySelector(".pruefer");
+
+  function zeigeVerteilung() {
+    const imKorb = 7 - teller.reduce((summe, anzahl) => summe + anzahl, 0) - Number(geteilt);
+    const gleich = teller.every(anzahl => anzahl === teller[0]);
+    const bedingungen = [
+      [gleich, "Jedes Kind hat gleich viele"],
+      [imKorb === 0, "Alle Lebkuchen sind verteilt"],
+      [!geteilt, "Jeder Lebkuchen bleibt ganz"]
+    ];
+    let hinweis = "";
+    if (gleich && imKorb === 1 && !geteilt) {
+      hinweis = "Jedes Kind hat zwei ganze Lebkuchen. Der siebte liegt noch im Korb.";
+    } else if (gleich && imKorb === 0 && geteilt) {
+      hinweis = "Jedes Kind hat 2⅓ und der Korb ist leer. Ein Lebkuchen wurde geteilt. Das verletzt die Bedingung „Jeder Lebkuchen bleibt ganz“.";
+    }
+    verteiler.innerHTML = `
+      <p class="korb"><b>Korb:</b> ${imKorb} Lebkuchen <span aria-hidden="true">${"🍪".repeat(imKorb)}</span></p>
+      <div class="teller-reihe">${KINDER.map((kind, i) => `<div class="teller-box"><b>${kind}</b>
+        <div class="teller-inhalt" aria-label="${teller[i]} ganze Lebkuchen${geteilt ? " und ein Drittel" : ""}"><span aria-hidden="true">${"🍪".repeat(teller[i]) || "–"}${geteilt ? " <span class='drittel'>⅓</span>" : ""}</span></div>
+        <div class="spiel-knoepfe">
+          <button type="button" class="knopf zweit" data-minus="${i}" ${teller[i] ? "" : "disabled"} aria-label="${kind} einen Lebkuchen wegnehmen">−</button>
+          <button type="button" class="knopf zweit" data-plus="${i}" ${imKorb ? "" : "disabled"} aria-label="${kind} einen Lebkuchen geben">+</button>
+        </div></div>`).join("")}</div>
+      <ul class="bedingungen">${bedingungen.map(([erfuellt, text]) => `<li class="${erfuellt ? "erfuellt" : "verletzt"}">${erfuellt ? "✅ Erfüllt" : "❌ Verletzt"} – ${text}</li>`).join("")}</ul>
+      <p class="spiel-status" aria-live="polite">${hinweis}</p>
+      <div class="spiel-knoepfe">
+        ${geteilt ? '<button type="button" class="knopf zweit" data-heil>Teilen rückgängig machen</button>' : `<button type="button" class="knopf zweit" data-teilen ${imKorb ? "" : "disabled"}>Einen Lebkuchen dritteln</button>`}
+        <button type="button" class="knopf zweit" data-reset>Neu verteilen</button>
+        <button type="button" class="knopf" data-beweis aria-expanded="${beweis}" aria-controls="lebkuchen-beweis">${beweis ? "Beweis ausblenden" : "Beweis zeigen"}</button>
+      </div>
+      <div id="lebkuchen-beweis" ${beweis ? 'class="beweis"' : "hidden"}><b>Warum die Verteilung mit ganzen Lebkuchen unmöglich ist</b><br>
+      Bei zwei ganzen Lebkuchen pro Kind sind sechs verteilt. Bei drei pro Kind wären es neun. Die Rechnung 7 = 3 · 2 + 1 zeigt den Rest von eins. Sieben ist kein Vielfaches von drei, also können bei gleicher Verteilung ganzer Lebkuchen nie alle sieben verteilt sein.</div>`;
   }
-  function pruefer() {
+
+  function zeigeFall() {
     const f = FAELLE[fall];
-    return `<div class="pruefer">
-      <h4>Lösungs-Prüfer · Fall ${fall + 1} von ${FAELLE.length}: ${f.titel}</h4>
-      <p><b>Aufgabe:</b> ${f.aufgabe}</p>
-      <div class="ki-antwort"><b>🤖 Antwort der KI (erfunden):</b> ${f.ki}</div>
-      <p>Welche Bedingung ist verletzt? Prüfe eine nach der anderen.</p>
-      <div class="fragen">${f.bed.map(([t], i) => `<button class="knopf zweit" data-b="${i}">${t}</button>`).join("")}</div>
-      <div class="auswertung" aria-live="polite"></div></div>`;
+    pruefer.innerHTML = `
+      <h4 tabindex="-1">Lösungsprüfer · Fall ${fall + 1} von ${FAELLE.length}: ${f.titel}</h4>
+      <p><b>Aufgabe</b> ${f.aufgabe}</p>
+      <div class="ki-antwort"><b>Erfundene KI-Antwort</b> ${f.ki}</div>
+      <p>Entscheide für jede Bedingung, ob die vorgeschlagene Antwort sie erfüllt oder verletzt.</p>
+      <form class="pruefbedingungen">
+        ${f.bed.map(([text], i) => `<fieldset>
+          <legend>${text}</legend>
+          <label><input type="radio" name="bedingung-${i}" value="erfuellt" required> Erfüllt</label>
+          <label><input type="radio" name="bedingung-${i}" value="verletzt"> Verletzt</label>
+        </fieldset>`).join("")}
+        <div class="spiel-knoepfe"><button type="submit" class="knopf">Bedingungen prüfen</button></div>
+      </form>
+      <div class="auswertung" aria-live="polite"></div>`;
+    const formular = pruefer.querySelector("form");
+    formular.addEventListener("submit", ereignis => {
+      ereignis.preventDefault();
+      const antworten = new FormData(formular);
+      const ergebnis = f.bed.map(([text, erfuellt, begruendung], i) => {
+        const richtig = antworten.get(`bedingung-${i}`) === (erfuellt ? "erfuellt" : "verletzt");
+        return `<li class="${richtig ? "erfuellt" : "verletzt"}"><b>${text} · ${erfuellt ? "Erfüllt" : "Verletzt"}</b><br>${richtig ? "Richtig beurteilt." : "Prüfe deine Einschätzung."} ${begruendung}</li>`;
+      }).join("");
+      formular.querySelectorAll("input, button").forEach(element => { element.disabled = true; });
+      const auswertung = pruefer.querySelector(".auswertung");
+      auswertung.innerHTML = `<ul class="bedingungen">${ergebnis}</ul>
+        <div class="beweis"><b>Warum es keine Lösung gibt</b><br>${f.beweis}</div>
+        <div class="spiel-knoepfe"><button type="button" class="knopf" data-weiter>${fall + 1 < FAELLE.length ? "Nächster Fall" : "Noch einmal von vorn"}</button></div>`;
+      const naechster = auswertung.querySelector("[data-weiter]");
+      naechster.focus();
+      naechster.addEventListener("click", () => {
+        fall = (fall + 1) % FAELLE.length;
+        zeigeFall();
+        pruefer.querySelector("h4").focus();
+      });
+    });
   }
-  function zeichne() {
-    box.innerHTML = `<div class="spiel werkstatt lebraetsel">
-      <h3>🍪 Der Lebkuchen-Verteiler</h3>
-      <p>Verteile die 7 Lebkuchen mit + und − auf die drei Teller. Schaffst du es, dass alle drei Bedingungen grün sind?</p>
-      ${verteiler()}
-      <hr>
-      ${pruefer()}</div>`;
-    box.querySelectorAll("[data-plus]").forEach(b => b.addEventListener("click", () => { teller[+b.dataset.plus]++; zuege++; zeichne(); }));
-    box.querySelectorAll("[data-minus]").forEach(b => b.addEventListener("click", () => { teller[+b.dataset.minus]--; zuege++; zeichne(); }));
-    box.querySelector("[data-teilen]")?.addEventListener("click", () => { geteilt = true; zuege++; zeichne(); });
-    box.querySelector("[data-heil]")?.addEventListener("click", () => { geteilt = false; zeichne(); });
-    box.querySelector("[data-reset]").addEventListener("click", () => { teller = [0, 0, 0]; geteilt = false; zeichne(); });
-    box.querySelector("[data-beweis]").addEventListener("click", () => { beweis = true; zeichne(); });
-    const f = FAELLE[fall];
-    box.querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => {
-      const [text, erfuellt] = f.bed[+b.dataset.b], aus = box.querySelector(".auswertung");
-      if (erfuellt) {
-        b.classList.add("geprueft"); b.disabled = true; b.textContent = "✅ " + text;
-        aus.innerHTML = `<p class="spiel-status">Diese Bedingung ist erfüllt. Prüfe die nächste!</p>`;
-        return;
-      }
-      box.querySelectorAll("[data-b]").forEach(x => x.disabled = true);
-      b.classList.add("falsch"); b.textContent = "❌ " + text;
-      aus.innerHTML = `<p class="spiel-status">🔍 <b>Erwischt!</b> „${text}“ ist verletzt. Die KI hat eine Scheinlösung geliefert, statt „geht nicht“ zu sagen.</p>
-        <div class="beweis"><b>Warum es gar keine Lösung gibt:</b> ${f.beweis}</div>
-        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${fall < FAELLE.length - 1 ? "Nächster Fall" : "Noch einmal von vorn"}</button></div>`;
-      aus.querySelector("[data-weiter]").addEventListener("click", () => { fall = (fall + 1) % FAELLE.length; zeichne(); box.querySelector(".pruefer").scrollIntoView({ block: "nearest" }); });
-    }));
-  }
-  zeichne();
+
+  verteiler.addEventListener("click", ereignis => {
+    const knopf = ereignis.target.closest("button");
+    if (!knopf || knopf.disabled) return;
+    const aktion = Object.keys(knopf.dataset)[0];
+    const wert = knopf.dataset[aktion];
+    const fokusZurueck = document.activeElement === knopf;
+    switch (aktion) {
+      case "plus": teller[Number(wert)]++; break;
+      case "minus": teller[Number(wert)]--; break;
+      case "teilen": geteilt = true; break;
+      case "heil": geteilt = false; break;
+      case "reset": teller = [0, 0, 0]; geteilt = false; beweis = false; break;
+      case "beweis": beweis = !beweis; break;
+      default: return;
+    }
+    zeigeVerteilung();
+    if (fokusZurueck) {
+      const ziel = verteiler.querySelector(`[data-${aktion}="${wert}"]:not(:disabled)`)
+        || verteiler.querySelector(`[data-plus="${wert}"]:not(:disabled), [data-minus="${wert}"]:not(:disabled)`)
+        || verteiler.querySelector("[data-teilen]:not(:disabled), [data-heil], [data-beweis]");
+      ziel.focus();
+    }
+  });
+  zeigeVerteilung();
+  zeigeFall();
 }
 
 // ---------- Postfachübung (Türchen 11): Zugriffe und Freigaben prüfen
