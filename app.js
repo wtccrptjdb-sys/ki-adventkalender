@@ -1400,7 +1400,7 @@ function musikCheck(box) {
     { id: "stimme", l: "Stimme", o: [["weiblich", "female vocals"], ["männlich", "male vocals"], ["Duett", "male and female duet"], ["Chor", "choir vocals"], ["ohne Gesang", "instrumental"]] }
   ];
   const INSTR = [["Klavier", "piano"], ["akustische Gitarre", "acoustic guitar"], ["E-Gitarre", "electric guitar"], ["Schlagzeug", "drums"], ["Bass", "bass"], ["Synthesizer", "synthesizer"], ["Streicher", "strings"], ["Blechbläser", "brass"], ["Akkordeon", "accordion"], ["Ukulele", "ukulele"]];
-  const VORLAGE = "[Verse 1]\n(4 Zeilen: Wo seid ihr? Was erlebt ihr im Schulalltag?)\n\n[Chorus]\n(2–4 Zeilen: Was macht eure Klasse aus? Der Refrain wiederholt sich.)\n\n[Verse 2]\n(4 Zeilen: Ein Erlebnis, das nur ihr kennt, ohne Namen)\n\n[Chorus]\n\n[Bridge]\n(2 Zeilen: Ein Blick nach vorn)\n\n[Chorus]";
+  const VORLAGE = "[Verse 1]\n(4 Zeilen zu deinem Thema: Wo seid ihr? Was passiert?)\n\n[Chorus]\n(2–4 Zeilen: Was macht eure Klasse aus?)\n\n[Verse 2]\n(freiwillig: 4 weitere Zeilen, ohne Namen)\n\n[Chorus]\n(denselben Refrain noch einmal einfügen)";
   let nr = 0, richtig = 0, wahl = {}, instr = [];
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt musik"><h3>🎚️ ${t}</h3>${h}</div>`; };
   function kopiere(text, knopf) {

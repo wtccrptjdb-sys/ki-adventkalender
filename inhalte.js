@@ -1283,6 +1283,8 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Und rechtlich?</b> Das US Copyright Office kam 2025 zu dem Schluss, dass ein Prompt allein nicht ausreicht, um Urheber:in des KI-Ergebnisses zu sein, auch nicht nach vielen Verbesserungen. Wer aber selbst etwas Kreatives beiträgt, zum Beispiel einen eigenen Text, kann für diesen Teil geschützt sein (U.S. Copyright Office, 2025).</li>
 <li><b>Für dich heißt das:</b> Deinen selbst geschriebenen Liedtext hast du gemacht. Die Musik dazu hat die KI erzeugt.</li>
 </ul>
+<h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
+<p>Heute machst du deinen eigenen <b>Klassen-Song</b>, wieder in drei Schritten (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (Themen sammeln, eines auswählen), <b>Planen</b> (Liedtext schreiben und festlegen, wie der Song wirken soll) und <b>Herstellen und prüfen</b> (Song erzeugen, anhören, gezielt verbessern). Copilot hilft dir beim Ideensammeln und bei Reimen. Den Liedtext schreibst du selbst: Er ist dein eigener kreativer Beitrag. Die Musik erzeugt Suno. Die genaue Anleitung steht unten bei der Aufgabe.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>Die KI kann nur Klänge erzeugen, die ihren Trainingsdaten ähneln. Ein wirklich neuer Musikstil entsteht so kaum (Türchen 2).</li>
@@ -1292,26 +1294,41 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ul>`,
   aufgabe: `
 <ol>
-<li>Löse unten das <b>Mischpult</b>: Sortiere zuerst, was ins Style-Feld, was ins Lyrics-Feld und was gar nicht in den Prompt gehört.</li>
-<li>Leg <b>mit deiner Schul-E-Mailadresse</b> ein Konto bei <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> an. Wenn du unter 18 bist, brauchst du laut Suno die Zustimmung deiner Eltern.</li>
-<li><b>Schreib einen Liedtext über eure Klasse:</b> mindestens zwei Strophen und einen Refrain, mit den Abschnittsmarken <code>[Verse]</code> und <code>[Chorus]</code>. Was macht eure Klasse aus? Was erlebt ihr zusammen? Ohne vollständige Namen, ohne jemanden bloßzustellen. Du darfst dir von einer KI Ideen oder Reime vorschlagen lassen, aber der Text soll nach euch klingen.</li>
-<li><b>Entscheide, wie dein Song wirken soll.</b> Stell im Mischpult unten Genre, Wirkung, Tempo, Stimme und Instrumente ein. Kopiere den Style in das Style-Feld von Suno und deinen Text in das Lyrics-Feld (Custom-Modus).</li>
-<li>Hör dir das Ergebnis an: Wirkt der Song so, wie du es wolltest? Ändere <b>eine</b> Angabe im Style (zum Beispiel Tempo oder Instrumente) und erzeuge ihn noch einmal. Was hat sich verändert?</li>
-<li><b>Notiere dir für das Forms:</b> Welche Angabe hast du geändert, warum gerade diese, und was hat sich dadurch an der Wirkung verändert? Welche Regel für gute Musik-Prompts leitest du daraus ab?</li>
-<li><b>Mach einen Screenshot</b> (Bildschirmfoto) deiner Eingabe in Suno. Darauf müssen dein Style-Feld und dein Lyrics-Feld zu sehen sein.
+<li>Löse unten das <b>Mischpult</b>, Teil 1: Sortiere, was ins Style-Feld, was ins Lyrics-Feld und was gar nicht in den Prompt gehört.</li>
+<li><b>Vorbereitung:</b> Leg <b>mit deiner Schul-E-Mailadresse</b> ein Konto bei <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> an. Wenn du unter 18 bist, brauchst du laut Suno die Zustimmung deiner Eltern.</li>
+<li><b>Mini-Projekt „Unser Klassen-Song“</b>, Schritt 1 <b>Ideen erzeugen</b> (3 Minuten): Gib Copilot diesen Prompt (deine Eingabe an die KI):
+<p class="zitat">Ich schreibe einen kurzen Song über meine Schulklasse. Schlag mir 5 verschiedene Themen dafür vor, jeweils in einem Satz, zum Beispiel ein gemeinsames Erlebnis, ein typischer Schultag oder etwas, das unsere Klasse besonders macht. Verwende keine Namen.</p>
+Copilot kennt eure Klasse nicht. Wähle deshalb <b>ein</b> Thema, das wirklich zu euch passt, pass es an oder nimm eine eigene Idee.</li>
+<li>Schritt 2 <b>Planen</b> (6 Minuten):
+<ul>
+<li><b>Liedtext:</b> Öffne im Mischpult die <b>Vorlage für deinen Liedtext</b>. Schreib selbst eine Strophe (<code>[Verse 1]</code>, 4 Zeilen) und einen Refrain (<code>[Chorus]</code>, 2 bis 4 Zeilen) zu deinem Thema. Ohne vollständige Namen und ohne jemanden bloßzustellen. Fehlt dir ein Reim, frag Copilot:
+<p class="zitat">Nenne mir 8 deutsche Wörter, die sich auf „[Wort]“ reimen. Schreib keine Liedzeilen für mich.</p></li>
+<li><b>Wirkung:</b> Vervollständige den Satz: <b>„Mein Song soll ___ wirken, weil ___.“</b> Stell dann im Mischpult, Teil 2, Genre, Wirkung, Tempo, Stimme und 1 bis 3 Instrumente passend dazu ein.</li>
+</ul></li>
+<li>Schritt 3 <b>Herstellen und prüfen</b> (7 Minuten):
+<ul>
+<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Kopiere deinen Liedtext ins Lyrics-Feld und deinen Style ins Style-Feld, gib einen Titel ein und erzeuge den Song.</li>
+<li><b>Hör-Check:</b> Hör dir den Song an und beantworte drei Fragen mit Ja oder Nein: Wirkt er so, wie du es geplant hast? Hört man, wo die Strophe aufhört und der Refrain beginnt? Versteht man deinen Text?</li>
+<li><b>Verbessern:</b> Ändere <b>genau eine</b> Angabe im Style, die zu einem Nein passt, zum Beispiel Tempo oder Instrumente. Erzeuge den Song noch einmal und vergleiche beide Versionen.</li>
+<li><b>Notiere dir für das Forms:</b> deinen Wirkungs-Satz, welche Angabe du geändert hast und warum, und was sich dadurch an der Wirkung verändert hat.</li>
+</ul></li>
+<li><b>Mach einen Screenshot</b> (Bildschirmfoto) deiner Eingabe in Suno. Darauf müssen dein Style-Feld und dein Lyrics-Feld zu sehen sein. Kopiere außerdem in Suno den <b>Link zum Teilen</b> deines Songs.
+<details class="vertiefung"><summary>So machst du einen Screenshot</summary>
 <ul>
 <li><b>Windows:</b> Drück <kbd>Windows-Taste</kbd> + <kbd>Druck</kbd>. Der ganze Bildschirm wird fotografiert und automatisch im Ordner <b>Bilder › Screenshots</b> gespeichert (Microsoft, o.&nbsp;J.).<br>Nur einen Ausschnitt fotografierst du mit <kbd>Windows-Taste</kbd> + <kbd>Umschalt</kbd> + <kbd>S</kbd>. Ein solcher Ausschnitt wird in die Zwischenablage kopiert und nur dann in <b>Bilder › Screenshots</b> gespeichert, wenn das automatische Speichern eingeschaltet ist (Microsoft, o.&nbsp;J.). Wenn du ihn dort nicht findest, nimm die erste Variante.</li>
 <li><b>Mac:</b> Drück gleichzeitig <kbd>Umschalt</kbd> + <kbd>Befehl ⌘</kbd> + <kbd>3</kbd>. Der Screenshot liegt danach auf dem <b>Schreibtisch</b> (Apple, o.&nbsp;J.-a).</li>
 <li><b>iPad:</b> Drück gleichzeitig die obere Taste und eine Lautstärketaste und lass beide schnell wieder los. Bei einem iPad mit Home-Taste drückst du stattdessen die obere Taste und die Home-Taste. Der Screenshot ist danach in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
-</ul></li>
-<li>Kopiere in Suno den <b>Link zum Teilen</b> deines Songs. Du brauchst ihn gleich im Forms.</li>
+</ul>
+</details></li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du deinen Screenshot hoch und fügst den Link zu deinem Song ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Mischpult 3 · Mini-Projekt 16 · Quiz 4), dazu einmalig ein paar Minuten für das Suno-Konto.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>404 Media. (2024). <cite>AI music generator Suno admits it was trained on ‘essentially all music files on the internet’</cite>. <a href="https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/" target="_blank" rel="noopener">https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/</a></p>
+<p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
 <p>Apple. (o.&nbsp;J.-a). <cite>Bildschirmfoto auf dem Mac aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102646" target="_blank" rel="noopener">https://support.apple.com/de-at/102646</a></p>
 <p>Apple. (o.&nbsp;J.-b). <cite>Bildschirmfoto auf dem iPad aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102500" target="_blank" rel="noopener">https://support.apple.com/de-at/102500</a></p>
 <p>Copet, J., Kreuk, F., Gat, I., Remez, T., Kant, D., Synnaeve, G., Adi, Y., &amp; Défossez, A. (2023). Simple and controllable music generation. <cite>Advances in Neural Information Processing Systems, 36</cite>. <a href="https://doi.org/10.48550/arXiv.2306.05284" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2306.05284</a></p>
