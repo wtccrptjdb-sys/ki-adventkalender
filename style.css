@@ -382,3 +382,68 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .codecheck .fragen.spalte .knopf{max-width:660px;width:100%;text-align:left}
 .codecheck .fragen.spalte code{background:none;white-space:pre-wrap}
 .finale-titel{margin-top:2rem;text-align:center}
+/* Bau-Lotse (Türchen 24) */
+.lotse{background:#fffdf6;border:4px solid #151515;color:#151515}
+.lotse h3{text-align:center}
+.lotse-stationen{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:0;margin:.4rem 0 1.4rem}
+.lotse-stationen button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:84px;white-space:nowrap;text-align:center;font-size:.82rem;font-weight:700;position:relative;padding-top:6px}
+.lotse-stationen .ls-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;border:4px solid #151515;font-size:1.45rem;box-shadow:0 0 0 0 var(--f);transition:transform .15s}
+.lotse-stationen button:hover .ls-icon,.lotse-stationen button:focus-visible .ls-icon{transform:scale(1.08)}
+.lotse-stationen button:focus-visible{outline:3px solid #f4cf67;border-radius:10px}
+.lotse-stationen .aktiv .ls-icon{background:var(--f);transform:scale(1.15)}
+.lotse-stationen .aktiv:before,.lotse-stationen .aktiv:after{content:"";position:absolute;top:0;width:16px;height:7px;border-radius:4px;background:#ffd83d;border:2.5px solid #151515}
+.lotse-stationen .aktiv:before{left:4px;transform:rotate(35deg)}
+.lotse-stationen .aktiv:after{right:4px;transform:rotate(-35deg)}
+.lotse-karte{max-width:760px;margin:0 auto;background:#fff;border:5px solid #151515;border-radius:22px;overflow:hidden;text-align:left}
+.lk-kopf{display:flex;align-items:center;gap:.7rem;background:var(--f);border-bottom:4px solid #151515;padding:.6rem 1rem;font-size:1.08rem}
+.lk-sticker{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:3.5px solid #151515;font-size:1.3rem}
+.lk-inhalt{padding:.6rem 1.2rem 1rem;line-height:1.5}
+.lk-fuss{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1rem;border-top:3px dashed #151515;background:var(--h)}
+.lk-fuss .knopf{padding:.45rem .9rem}
+.lotse .knopf{border:3px solid #151515}
+.lotse .knopf.zweit{color:#151515;background:#fff}
+.lotse .knopf.zweit.gewaehlt{background:var(--h)}
+.lotse-prompt{background:var(--h);border:3px solid #151515;border-radius:14px;margin:.7rem 0;overflow:hidden}
+.lp-kopf{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .6rem .35rem .9rem;border-bottom:3px solid #151515;background:#fff;font-weight:800;font-size:.9rem}
+.lp-kopieren{font-size:.85rem;padding:.3rem .7rem!important}
+.lotse-prompt p{margin:0;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.lotse-tipp{background:#fff6cf;border-left:7px solid #ffd83d;border-radius:8px;padding:.5rem .8rem;margin:.7rem 0}
+.lotse-liste li{margin:.35rem 0}
+.lotse-h{margin:1rem 0 .4rem}
+.lotse-hilfe{border:3px solid #151515;border-radius:12px;margin:.45rem 0;background:#fff}
+.lotse-hilfe summary{cursor:pointer;font-weight:700;padding:.5rem .8rem}
+.lotse-hilfe[open] summary{background:var(--h);border-bottom:3px solid #151515}
+.lotse-hilfe p{margin:.5rem .8rem}
+.lotse-hilfe .lotse-prompt{margin:.5rem .8rem .8rem}
+.lotse-tests{width:100%;border-collapse:separate;border-spacing:0;border:3px solid #151515;border-radius:12px;overflow:hidden;font-size:.92rem;margin:.6rem 0}
+.lotse-tests th{background:var(--f);text-align:left;padding:.45rem .6rem;border-bottom:3px solid #151515}
+.lotse-tests td{padding:.45rem .6rem;border-bottom:1.5px solid #d6d0c2;vertical-align:middle}
+.lotse-tests tr.ja td{background:#e2f5e9}
+.lotse-tests tr.nein td{background:#fbe0e0}
+.lt-knoepfe{white-space:nowrap}
+.lt-knoepfe button{all:unset;cursor:pointer;font-size:1.15rem;padding:.15rem .3rem;border-radius:8px;border:2.5px solid transparent;opacity:.45}
+.lt-knoepfe button[aria-pressed=true]{opacity:1;border-color:#151515;background:#fff}
+.lt-knoepfe button:hover,.lt-knoepfe button:focus-visible{opacity:1;outline:2px solid #f4cf67}
+.lotse-zwei{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.lotse-box{border:3px solid #151515;border-radius:14px;padding:.2rem .9rem .5rem;background:#fff}
+.lotse-box h4{margin:.6rem 0 .3rem}
+.lotse-ideen{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0}
+@media(max-width:620px){.lotse-tests thead{display:none}.lotse-tests tbody,.lotse-tests{display:block}.lotse-tests tr{display:grid;grid-template-columns:1fr auto;border-bottom:1.5px solid #d6d0c2}.lotse-tests td{border:none;padding:.35rem .6rem}.lotse-tests td:nth-child(2){grid-row:2;color:#3a3a3a}.lotse-tests td:nth-child(2):before{content:"→ "}.lotse-tests td.lt-knoepfe{grid-column:2;grid-row:1/3;align-self:center}.lotse-tests tr.ja{background:#e2f5e9}.lotse-tests tr.nein{background:#fbe0e0}.lotse-tests tr td{background:none!important}.lotse-zwei{grid-template-columns:1fr}.lotse-stationen button{min-width:0;white-space:normal;width:76px;font-size:.74rem}.lotse-tests{font-size:.82rem}}
+.codecheck .cc-de{display:block;font-size:.86em;color:#f4cf67;margin:.1rem 0 .15rem;font-family:inherit;line-height:1.35}
+.codecheck .code button.loesung .cc-de{color:#2f4f22}
+.codecheck .code button.falsch .cc-de{color:#8f2f2a}
+.codecheck .cc-wissen{max-width:640px;margin:.4rem auto .6rem;padding:.55rem .9rem;background:#fff6cf;border-left:7px solid #ffd83d;border-radius:8px;text-align:left;line-height:1.45}
+.codecheck .cc-fixcode{display:block;margin-top:.3rem;font-size:.8em;font-weight:400;opacity:.8;white-space:pre-wrap}
+.lotse-intro{text-align:center;margin:.2rem 0 .6rem}
+.lotse-test-kopf{display:flex;gap:1rem;align-items:flex-start}
+.lotse-test-kopf p{margin:.2rem 0 .5rem}
+.lotse-feld{flex:none;display:grid;grid-template-columns:repeat(3,38px);gap:4px;padding:6px;background:#151515;border-radius:10px;margin-top:.3rem}
+.lotse-feld span{display:grid;place-items:center;height:38px;background:#fff8e7;border-radius:5px;font-weight:800}
+.lt-klick{display:inline-block;margin-top:.2rem;font-family:ui-monospace,Consolas,monospace;font-weight:700;background:var(--h);border:2px solid #151515;border-radius:6px;padding:0 .35rem}
+.lotse-fehler{border:3px dashed #151515;border-radius:14px;padding:.7rem .9rem;margin:.7rem 0}
+.lotse-fehler label{display:block;margin-bottom:.35rem}
+.lotse-fehler input{width:100%;box-sizing:border-box;font:inherit;padding:.45rem .6rem;border:3px solid #151515;border-radius:10px}
+.lotse-fehler input:focus{outline:3px solid #f4cf67}
+@media(max-width:620px){.lotse-test-kopf{flex-direction:column;align-items:center}}
+.lotse-tests th:first-child{width:44%}
+.lt-klick{word-spacing:-.15em}

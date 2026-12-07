@@ -380,8 +380,8 @@ function oeffne(nr, ausloeser) {
   }
   if (t.spezial === "escape") {
     const sp = $("#spezial");
-    sp.innerHTML = `<div class="cc-teil"></div><h3 class="finale-titel">🔐 Das Finale: Der KI-Escape-Room</h3><div class="er-teil"></div>`;
-    codeCheck(sp.querySelector(".cc-teil")); escapeRoom(sp.querySelector(".er-teil"));
+    sp.innerHTML = `<div class="cc-teil"></div><div class="bl-teil"></div><h3 class="finale-titel">🔐 Das Finale: Der KI-Escape-Room</h3><div class="er-teil"></div>`;
+    codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil")); escapeRoom(sp.querySelector(".er-teil"));
   }
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
@@ -1716,31 +1716,70 @@ function rechtCheck(box) {
 
 // ---------- Code-Check (Türchen 24): fehlerhafte Zeile finden und richtige Reparatur wählen
 function codeCheck(box) {
-  const ART = { bug: "🐞 Bug: rechnet oder prüft falsch", luecke: "🔓 Sicherheitslücke: andere können es ausnutzen" };
+  const ART = { bug: "🐞 Bug: Das Programm rechnet oder prüft falsch.", luecke: "🔓 Sicherheitslücke: Andere können das Programm ausnutzen." };
+  // Jede Codezeile: [Code, was die Zeile auf Deutsch bedeutet]. Jede Reparatur: [Beschreibung, Code oder ""]
   const FAELLE = [
     { werkzeug: "Notenrechner", art: "bug",
-      code: ["const noten = [1, 2, 2, 3];", "let summe = 0;", "for (const n of noten) summe += n;", "const schnitt = summe / (noten.length + 1);", "zeige(\"Dein Schnitt: \" + schnitt);"],
-      z: 3, e: "Hier wird durch 5 statt durch 4 geteilt: 8 : 5 = 1,6 statt 8 : 4 = 2. Der Code läuft ohne Fehlermeldung, nur das Ergebnis ist falsch. Das findest du nur mit einem Testfall, den du im Kopf nachrechnen kannst.",
-      fix: ["const schnitt = Math.round(summe / noten.length + 1);", "const schnitt = summe / noten.length;", "const schnitt = (summe + 1) / noten.length;"], r: 1 },
+      wissen: "Der Notenschnitt ist die Summe aller Noten geteilt durch die Anzahl der Noten. Für 1, 2, 2 und 3 also 8 : 4 = 2.",
+      code: [["const noten = [1, 2, 2, 3];", "Merke dir die Noten 1, 2, 2 und 3."],
+        ["let summe = 0;", "Die Summe ist am Anfang 0."],
+        ["for (const n of noten) summe += n;", "Zähle jede Note zur Summe dazu. Die Summe ist jetzt 8."],
+        ["const schnitt = summe / (noten.length + 1);", "Teile die Summe durch die Anzahl der Noten plus 1."],
+        ["zeige(\"Dein Schnitt: \" + schnitt);", "Zeig den Schnitt an."]],
+      z: 3, e: "Es gibt 4 Noten, aber hier wird durch 4 + 1 = 5 geteilt: 8 : 5 = 1,6 statt 8 : 4 = 2. Das Programm läuft ohne Fehlermeldung, nur das Ergebnis ist falsch. So einen Fehler findest du nur, wenn du ein Beispiel selbst nachrechnest.",
+      fix: [["Teile durch die Anzahl der Noten, zähle danach 1 dazu und runde.", "const schnitt = Math.round(summe / noten.length + 1);"],
+        ["Teile die Summe durch die Anzahl der Noten.", "const schnitt = summe / noten.length;"],
+        ["Zähle 1 zur Summe dazu und teile dann durch die Anzahl der Noten.", "const schnitt = (summe + 1) / noten.length;"]], r: 1,
+      fe: "Rechne nach: 8 : 4 + 1 = 3 und (8 + 1) : 4 = 2,25. Nur 8 : 4 = 2 stimmt." },
     { werkzeug: "Weihnachts-Countdown", art: "bug",
-      code: ["const heute = new Date();", "const weihnachten = new Date(2026, 12, 24);", "const ms = weihnachten - heute;", "const tage = Math.ceil(ms / 86400000);", "zeige(\"Noch \" + tage + \" Tage bis Weihnachten\");"],
-      z: 1, e: "In JavaScript zählen die Monate bei 0: 0 ist Jänner, 11 ist Dezember. Die 12 springt ins nächste Jahr, auf den 24. Jänner 2027 (Mozilla, o. J.-b). Der Countdown zeigt also rund einen Monat zu viel.",
-      fix: ["const weihnachten = new Date(2026, 12, 23);", "const weihnachten = new Date(2027, 12, 24);", "const weihnachten = new Date(2026, 11, 24);"], r: 2 },
+      wissen: "In JavaScript zählen die Monate ab 0: 0 ist Jänner, 1 ist Februar … 11 ist Dezember. Eine zu große Zahl rutscht ins nächste Jahr (Mozilla, o.&nbsp;J.-b).",
+      code: [["const heute = new Date();", "Nimm das heutige Datum."],
+        ["const weihnachten = new Date(2026, 12, 24);", "Leg ein Datum fest: Jahr 2026, Monat 12, Tag 24."],
+        ["const ms = weihnachten - heute;", "Rechne aus, wie viel Zeit bis dahin ist, in Millisekunden (Tausendstelsekunden)."],
+        ["const tage = Math.ceil(ms / 86400000);", "Rechne das in Tage um. Ein Tag hat 86&nbsp;400&nbsp;000 Millisekunden."],
+        ["zeige(\"Noch \" + tage + \" Tage bis Weihnachten\");", "Zeig an, wie viele Tage es noch sind."]],
+      z: 1, e: "Monat 12 gibt es in JavaScript nicht, denn Dezember ist 11. Die 12 rutscht ins nächste Jahr: Das Datum ist dann der 24. Jänner 2027 (Mozilla, o.&nbsp;J.-b). Der Countdown zeigt also rund einen Monat zu viel an.",
+      fix: [["Tag 23 statt 24 eintragen.", "const weihnachten = new Date(2026, 12, 23);"],
+        ["Jahr 2027 statt 2026 eintragen.", "const weihnachten = new Date(2027, 12, 24);"],
+        ["Monat 11 statt 12 eintragen.", "const weihnachten = new Date(2026, 11, 24);"]], r: 2,
+      fe: "Mit Monat 12 landest du immer im Jänner des Folgejahres, egal welchen Tag oder welches Jahr du einträgst. Nur Monat 11 ist Dezember." },
     { werkzeug: "Vokabeltrainer", art: "bug",
-      code: ["const vokabel = { frage: \"das Haus\", antwort: \"la maison\" };", "const eingabe = prompt(\"Französisch für \" + vokabel.frage + \"?\");", "if (eingabe === vokabel.antwort) {", "  zeige(\"Richtig! 🎉\");", "} else { zeige(\"Leider falsch.\"); }"],
-      z: 2, e: "„La maison“ mit großem L oder ein Leerzeichen am Ende gilt hier als falsch, weil === jedes Zeichen genau vergleicht. Ein typischer Fall für einen fiesen Testfall.",
-      fix: ["if (eingabe.trim().toLowerCase() === vokabel.antwort) {", "if (eingabe.includes(\"maison\")) {", "if (eingabe == vokabel.antwort) {"], r: 0,
-      fe: "„includes“ würde auch „pas maison“ oder „le maison“ als richtig zählen, und == ändert an Groß- und Kleinschreibung nichts. trim() entfernt Leerzeichen am Rand, toLowerCase() macht alles klein." },
+      wissen: "Teste im Kopf einen fiesen Fall: Was passiert, wenn jemand „La maison“ mit großem L eintippt?",
+      code: [["const vokabel = { frage: \"das Haus\", antwort: \"la maison\" };", "Die Frage ist „das Haus“, die richtige Antwort ist „la maison“."],
+        ["const eingabe = prompt(\"Französisch für \" + vokabel.frage + \"?\");", "Frag: „Französisch für das Haus?“ und merke dir, was eingetippt wird."],
+        ["if (eingabe === vokabel.antwort) {", "Wenn die Eingabe Zeichen für Zeichen genau gleich ist wie „la maison“, …"],
+        ["  zeige(\"Richtig! 🎉\");", "… dann zeig „Richtig! 🎉“."],
+        ["} else { zeige(\"Leider falsch.\"); }", "Sonst zeig „Leider falsch.“"]],
+      z: 2, e: "„La maison“ mit großem L oder mit einem Leerzeichen am Ende zählt hier als falsch, weil jedes Zeichen genau gleich sein muss. Die Antwort ist aber richtig. Ein typischer Fall für einen fiesen Testfall.",
+      fix: [["Entferne zuerst die Leerzeichen am Anfang und am Ende, mach alle Buchstaben klein und vergleiche dann.", "if (eingabe.trim().toLowerCase() === vokabel.antwort) {"],
+        ["Prüfe nur, ob irgendwo „maison“ vorkommt.", "if (eingabe.includes(\"maison\")) {"],
+        ["Vergleiche mit zwei statt mit drei Gleichheitszeichen.", "if (eingabe == vokabel.antwort) {"]], r: 0,
+      fe: "Wenn nur „maison“ vorkommen muss, gilt auch das falsche „le maison“ als richtig. Zwei Gleichheitszeichen ändern nichts an Groß- und Kleinschreibung. Leerzeichen entfernen und alles kleinschreiben löst das Problem." },
     { werkzeug: "Lehrerbereich mit Passwort", art: "luecke",
-      code: ["const pw = prompt(\"Passwort für den Lehrerbereich:\");", "if (pw === \"Linz2026!\") {", "  zeigeAlleNoten();", "} else {", "  zeige(\"Falsches Passwort\");", "}"],
-      z: 1, e: "Das Passwort steht im Quelltext. Probier es bei einer beliebigen Webseite aus: Mit Strg + U zeigt dir der Browser den Quelltext an. Dazu kommt: Prüfungen, die nur im Browser laufen, lassen sich leicht umgehen. Sicherheitsprüfungen gehören deshalb auf einen Server (Mozilla, o. J.-a).",
-      fix: ["Ein längeres Passwort verwenden, zum Beispiel \"Linz2026!Sicher#42\".", "Ein Eingabefeld mit type=\"password\" verwenden, damit niemand beim Tippen mitlesen kann.", "Passwort und Noten auf einen Server legen, der die Anmeldung prüft."], r: 2,
-      fe: "Ein längeres Passwort steht genauso im Quelltext. Und type=\"password\" verbirgt nur die Eingabe beim Tippen (W3Schools, o. J.), das Passwort im Code bleibt trotzdem lesbar." },
+      wissen: "Den Code einer Webseite kann jede Person sehen, die die Seite öffnet. Probier es aus: Öffne irgendeine Webseite und drück Strg + U.",
+      code: [["const pw = prompt(\"Passwort für den Lehrerbereich:\");", "Frag nach dem Passwort und merke dir die Eingabe."],
+        ["if (pw === \"Linz2026!\") {", "Wenn die Eingabe genau „Linz2026!“ ist, …"],
+        ["  zeigeAlleNoten();", "… dann zeig alle Noten an."],
+        ["} else {", "Sonst …"],
+        ["  zeige(\"Falsches Passwort\");", "… zeig „Falsches Passwort“."],
+        ["}", "Ende der Prüfung."]],
+      z: 1, e: "Das Passwort steht direkt im Code, und den Code kann jede Person mit Strg + U lesen. Dazu kommt: Prüfungen, die nur im Browser stattfinden, lassen sich leicht umgehen. Sicherheitsprüfungen gehören deshalb auf einen <b>Server</b>, also einen Computer im Internet, in dessen Code die Besucher:innen der Seite nicht hineinschauen können (Mozilla, o.&nbsp;J.-a).",
+      fix: [["Ein längeres Passwort verwenden, zum Beispiel „Linz2026!Sicher#42“.", ""],
+        ["Ein Passwortfeld verwenden, das die Eingabe beim Tippen versteckt.", ""],
+        ["Passwort und Noten auf einen Server legen, der die Anmeldung prüft.", ""]], r: 2,
+      fe: "Ein längeres Passwort steht genauso im Code. Ein Passwortfeld versteckt nur die Eingabe beim Tippen (W3Schools, o.&nbsp;J.). Das Passwort im Code kann man trotzdem lesen." },
     { werkzeug: "Klassen-Pinnwand", art: "luecke",
-      code: ["const name = document.querySelector(\"#name\").value;", "const text = document.querySelector(\"#text\").value;", "const eintrag = document.createElement(\"li\");", "eintrag.innerHTML = \"<b>\" + name + \"</b>: \" + text;", "liste.append(eintrag);"],
-      z: 3, e: "innerHTML behandelt die Eingabe als HTML-Code. Wer statt eines Textes Code eintippt, kann ihn so auf der Seite ausführen lassen. MDN warnt ausdrücklich davor und empfiehlt für reinen Text textContent (Mozilla, o. J.-c). Ähnlich wie bei Prompt-Injection wird Text zum Befehl (Türchen 11).",
-      fix: ["eintrag.innerHTML = \"<b>\" + name.trim() + \"</b>: \" + text.trim();", "eintrag.textContent = name + \": \" + text;", "eintrag.innerHTML = name + \": \" + text;"], r: 1,
-      fe: "trim() entfernt nur Leerzeichen, der Code in der Eingabe bleibt. textContent zeigt die Eingabe dagegen immer nur als Text an." },
+      wissen: "Denk an Türchen 11, Prompt-Injection: Was passiert, wenn jemand statt einer Nachricht Befehle in das Feld tippt?",
+      code: [["const name = document.querySelector(\"#name\").value;", "Hol den Namen aus dem Eingabefeld."],
+        ["const text = document.querySelector(\"#text\").value;", "Hol die Nachricht aus dem Eingabefeld."],
+        ["const eintrag = document.createElement(\"li\");", "Mach einen neuen Eintrag für die Pinnwand."],
+        ["eintrag.innerHTML = \"<b>\" + name + \"</b>: \" + text;", "Schreib Name und Nachricht in den Eintrag. Mit innerHTML liest der Browser alles als HTML-Code, also als Bauplan für die Seite."],
+        ["liste.append(eintrag);", "Häng den Eintrag an die Pinnwand."]],
+      z: 3, e: "innerHTML liest die Eingabe als HTML-Code. Wer statt einer Nachricht Code eintippt, kann ihn so auf der Seite ausführen lassen. Das nennt man <b>Cross-Site-Scripting</b>. MDN warnt ausdrücklich davor und empfiehlt für reinen Text <code>textContent</code> (Mozilla, o.&nbsp;J.-c). Wie bei der Prompt-Injection in Türchen 11 wird Text zum Befehl.",
+      fix: [["Vorher die Leerzeichen am Rand entfernen.", "eintrag.innerHTML = \"<b>\" + name.trim() + \"</b>: \" + text.trim();"],
+        ["Name und Nachricht als reinen Text einsetzen, mit textContent.", "eintrag.textContent = name + \": \" + text;"],
+        ["Nur den Fettdruck weglassen.", "eintrag.innerHTML = name + \": \" + text;"]], r: 1,
+      fe: "Leerzeichen entfernen oder den Fettdruck weglassen ändert nichts: Mit innerHTML wird die Eingabe weiter als Code gelesen. textContent zeigt sie dagegen immer nur als Text an." },
   ];
   let nr = 0, punkte = 0;
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt codecheck"><h3>🔍 ${t}</h3>${h}</div>`; };
@@ -1749,34 +1788,167 @@ function codeCheck(box) {
     if (nr >= FAELLE.length) {
       rahmen("Code-Check · Auswertung", `<p class="ergebnis">Du hast <b>${punkte} von ${FAELLE.length * 2}</b> Punkten.</p>
         <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
-        <p>Jeder dieser Codes <b>läuft</b>. Trotzdem rechnen drei davon falsch und zwei sind unsicher. Bugs findest du mit <b>Testfällen</b>, Sicherheitslücken mit der Frage: <b>Was könnte jemand anderer damit anstellen?</b></p>
-        <p class="fazit">Alles, was im Browser läuft, kann jede:r lesen. Passwörter und fremde Daten haben dort nichts verloren.</p></div>
+        <p>Jedes dieser Programme <b>läuft</b>. Trotzdem rechnen oder prüfen drei davon falsch, und zwei sind unsicher. Bugs findest du mit <b>Testfällen</b>: Du probierst ein Beispiel aus und vergleichst mit dem, was herauskommen sollte. Sicherheitslücken findest du mit der Frage: <b>Was könnte jemand anderer damit anstellen?</b></p>
+        <p class="fazit">Den Code im Browser kann jede Person lesen. Passwörter und die Daten anderer Menschen haben dort nichts verloren.</p></div>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; punkte = 0; zeige(); });
       return;
     }
     const f = FAELLE[nr];
-    rahmen(`Code-Check · ${nr + 1} von ${FAELLE.length}: ${f.werkzeug}`, `<p class="anleitung">Diesen Code hat eine KI geschrieben. Er läuft ohne Fehlermeldung. <b>Klicke auf die Zeile, in der das Problem steckt.</b></p>
-      <ol class="code" start="1">${f.code.map((c, i) => `<li><button type="button" data-z="${i}"><code>${esc(c)}</code></button></li>`).join("")}</ol>
+    rahmen(`Code-Check · ${nr + 1} von ${FAELLE.length}: ${f.werkzeug}`, `<p class="anleitung">${nr === 0 ? "Diese kleinen Programme hat eine KI geschrieben. Du musst den Code nicht verstehen: Unter jeder Zeile steht auf Deutsch, was sie macht. " : ""}Das Programm läuft ohne Fehlermeldung. <b>Klicke auf die Zeile, in der das Problem steckt.</b></p>
+      <p class="cc-wissen">💡 <b>Gut zu wissen:</b> ${f.wissen}</p>
+      <ol class="code" start="1">${f.code.map(([c, d], i) => `<li><button type="button" data-z="${i}"><code>${esc(c)}</code><span class="cc-de">${d}</span></button></li>`).join("")}</ol>
       <div class="auswertung" aria-live="polite"></div>`);
     box.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
       const ok = +b.dataset.z === f.z; if (ok) punkte++;
       box.querySelectorAll("[data-z]").forEach(x => { x.disabled = true; if (+x.dataset.z === f.z) x.classList.add("loesung"); });
       if (!ok) b.classList.add("falsch");
       const aus = box.querySelector(".auswertung");
-      aus.innerHTML = `<p class="spiel-status">${ok ? "✔ Gefunden!" : `✘ Nicht ganz. Das Problem steckt in Zeile ${f.z + 1}.`} <b>${ART[f.art]}.</b> ${f.e}</p>
+      aus.innerHTML = `<p class="spiel-status">${ok ? "✔ Gefunden!" : `✘ Nicht ganz. Das Problem steckt in Zeile ${f.z + 1}.`} <b>${ART[f.art]}</b> ${f.e}</p>
         <p class="anleitung"><b>Welche Reparatur behebt das Problem wirklich?</b></p>
-        <div class="fragen spalte">${f.fix.map((x, i) => `<button class="knopf zweit" data-f="${i}">${f.art === "bug" || x.includes("=") ? `<code>${esc(x)}</code>` : esc(x)}</button>`).join("")}</div>
+        <div class="fragen spalte">${f.fix.map(([d, c], i) => `<button class="knopf zweit" data-f="${i}">${d}${c ? `<code class="cc-fixcode">${esc(c)}</code>` : ""}</button>`).join("")}</div>
         <div class="fix-auswertung" aria-live="polite"></div>`;
       aus.querySelectorAll("[data-f]").forEach(k => k.addEventListener("click", () => {
         const ok2 = +k.dataset.f === f.r; if (ok2) punkte++;
         aus.querySelectorAll("[data-f]").forEach(x => { x.disabled = true; if (+x.dataset.f === f.r) x.classList.add("loesung"); });
         if (!ok2) k.classList.add("falsch");
-        aus.querySelector(".fix-auswertung").innerHTML = `<p class="spiel-status">${ok2 ? "✔ Richtig repariert!" : "✘ Diese Reparatur hilft nicht."} ${f.fe || ""}</p>
-          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächster Code" : "Auswertung"}</button></div>`;
+        aus.querySelector(".fix-auswertung").innerHTML = `<p class="spiel-status">${ok2 ? "✔ Richtig repariert!" : "✘ Diese Reparatur hilft nicht."} ${f.fe}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächstes Programm" : "Auswertung"}</button></div>`;
         aus.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
       }));
     }));
+  }
+  zeige();
+}
+
+// ---------- Bau-Lotse (Türchen 24): Schritt für Schritt zum eigenen Tic-Tac-Toe
+function bauLotse(box) {
+  const PROMPT = "Erstelle ein Tic-Tac-Toe-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎄, Spieler 2 ist ⛄. Zeig an, wer gerade dran ist. Wenn jemand drei in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const GANZ = " Gib mir danach bitte die ganze Datei noch einmal, nicht nur die geänderten Zeilen.";
+  // Klickfolgen sind Feldnummern 1–9 (oben links = 1, unten rechts = 9)
+  const TESTS = [
+    { name: "Waagrecht gewinnen", klick: "1 → 4 → 2 → 5 → 3", soll: "🎄 hat oben eine Reihe (1, 2, 3). Es wird angezeigt, dass 🎄 gewonnen hat." },
+    { name: "Diagonal gewinnen", klick: "2 → 1 → 3 → 5 → 4 → 9", soll: "⛄ hat die Diagonale (1, 5, 9). Es wird angezeigt, dass ⛄ gewonnen hat." },
+    { name: "Unentschieden", klick: "1 → 2 → 3 → 5 → 4 → 6 → 8 → 7 → 9", soll: "Alle Felder sind voll, niemand hat drei in einer Reihe. Es wird „Unentschieden!“ angezeigt." },
+    { name: "Sieg mit dem letzten Zug", fies: 1, klick: "2 → 1 → 3 → 5 → 6 → 4 → 7 → 8 → 9", soll: "Mit dem 9. Klick ist das Spielfeld voll, aber 🎄 hat rechts eine Reihe (3, 6, 9). Es muss ein Sieg für 🎄 angezeigt werden, nicht „Unentschieden!“." },
+    { name: "Besetztes Feld", fies: 1, klick: "5 → 5", soll: "Beim zweiten Klick passiert nichts: Feld 5 bleibt 🎄, und ⛄ ist weiter dran." },
+    { name: "Klick nach dem Sieg", fies: 1, klick: "1 → 4 → 2 → 5 → 3, danach 9", soll: "🎄 hat gewonnen. Der Klick auf Feld 9 darf nichts mehr ändern: Feld 9 bleibt leer." },
+    { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und 🎄 ist dran." },
+  ];
+  const HAENGER = [
+    ["Ich sehe nur Text, kein Spiel.", "Deine Datei heißt wahrscheinlich <code>tictactoe.html.txt</code>. Speichere sie im Editor noch einmal mit <i>Datei → Speichern unter</i>. Wähle bei <i>Dateityp</i> unbedingt „Alle Dateien“."],
+    ["Statt 🎄 und ⛄ stehen komische Zeichen da.", "Schreib Copilot diese Nachricht und ersetze dann den Code im Editor durch den neuen (siehe Station 5):", "Bitte füge <meta charset=\"utf-8\"> in den Kopf ein." + GANZ],
+    ["Der Code hört mitten drin auf.", "Copilot hat zu früh aufgehört. Ein vollständiger Code endet mit <code>&lt;/html&gt;</code>. Schreib Copilot:", "Dein Code ist unvollständig. Gib mir bitte die ganze HTML-Datei noch einmal, von <!DOCTYPE html> bis </html>."],
+    ["Copilot gibt mir mehrere Code-Kästen.", "Du brauchst alles in einer einzigen Datei. Schreib Copilot:", "Bitte alles in eine einzige HTML-Datei: CSS in <style>, JavaScript in <script>." + GANZ],
+    ["Die Seite bleibt leer, oder beim Klicken passiert nichts.", "Schreib Copilot, was du siehst:", "Wenn ich die Datei im Browser öffne, bleibt die Seite leer oder es passiert beim Klicken nichts. Bitte finde den Fehler." + GANZ],
+    ["Ich finde meine Datei nicht mehr.", "Speichere im Editor noch einmal mit <i>Datei → Speichern unter</i> und wähle links den <b>Desktop</b>. Dann findest du die Datei auf dem Startbildschirm."],
+  ];
+  const IDEEN = [
+    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft 🎄 und wie oft ⛄ gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
+    ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die drei Felder der Gewinnreihe goldgelb aufleuchten."],
+    ["❄️ Schneeflocken", "Lass im Hintergrund langsam Schneeflocken fallen. Sie dürfen das Spielfeld nicht verdecken und die Klicks nicht stören."],
+    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer ⛄ und setzt auf ein zufälliges freies Feld."],
+  ];
+  const ST = [
+    { t: "Beschreiben", f: "#f26d6f", h: "#fbd0d0", i: "💬" },
+    { t: "Speichern", f: "#f5c341", h: "#fde7a6", i: "💾" },
+    { t: "Testen", f: "#5aa8ee", h: "#cfe4fb", i: "🔍" },
+    { t: "Testperson", f: "#a98be8", h: "#e6dcfb", i: "🧑‍🤝‍🧑" },
+    { t: "Verbessern", f: "#4fcfa3", h: "#c6f1e1", i: "🔧" },
+    { t: "Code-Lupe", f: "#f29a4a", h: "#fde0c4", i: "🔎" },
+  ];
+  let s = 0; const erg = TESTS.map(() => null), was = TESTS.map(() => "");
+  const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const kopierKarte = (txt, label = "Prompt", id = "") => `<div class="lotse-prompt"><div class="lp-kopf">${label}<button type="button" class="knopf lp-kopieren" data-kopie>📋 Kopieren</button></div><p ${id}>${esc(txt)}</p></div>`;
+  const fehlerPrompt = i => `Mein Tic-Tac-Toe hat einen Fehler. Die Felder sind von 1 (oben links) bis 9 (unten rechts) nummeriert. Ich habe so geklickt: ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
+  const ERSETZEN = `<ol class="lotse-liste"><li>Klicke bei Copilot beim neuen Code auf den Knopf zum <b>Kopieren</b>.</li><li>Klicke im Editor in deinen alten Code und drück <i>Strg + A</i>. Jetzt ist alles markiert.</li><li>Drück <i>Strg + V</i>. Der neue Code ersetzt den alten.</li><li>Speichere mit <i>Strg + S</i>.</li><li>Lade das Spiel im Browser neu: <i>F5</i>.</li></ol>`;
+  const feld = `<div class="lotse-feld" aria-label="Spielfeld mit den Feldnummern 1 bis 9: oben 1, 2, 3; Mitte 4, 5, 6; unten 7, 8, 9">${[1,2,3,4,5,6,7,8,9].map(n => `<span>${n}</span>`).join("")}</div>`;
+  function inhalt() {
+    if (s === 0) return `<p>Du brauchst: <b>Copilot</b> (mit deinem Schulkonto), den <b>Editor</b> von Windows und einen <b>Browser</b>, zum Beispiel Edge oder Chrome.</p>
+      <ol class="lotse-liste"><li>Klicke unten beim Prompt auf <b>📋 Kopieren</b>.</li>
+      <li>Öffne Copilot und melde dich mit deinem <b>Schulkonto</b> an.</li>
+      <li>Klicke in das Eingabefeld, füge den Prompt mit <i>Strg + V</i> ein und drück <i>Enter</i>.</li>
+      <li>Warte, bis Copilot fertig ist. Du bekommst einen langen Kasten mit Code und darunter eine kurze Erklärung.</li></ol>
+      ${kopierKarte(PROMPT)}
+      <p class="lotse-tipp">💡 Lies den Prompt durch, bevor du ihn abschickst: Welcher Satz sorgt dafür, dass dein Spiel keine Daten speichert oder verschickt?</p>
+      <p class="lotse-tipp">🔍 Wenn das Spiel später läuft: Hat Copilot gebaut, was im Prompt steht? Oder hat es eigene Ideen dazugegeben?</p>`;
+    if (s === 1) return `<p>Jetzt machst du aus dem Code eine Datei, die dein Browser öffnen kann.</p>
+      <ol class="lotse-liste">
+      <li>Klicke bei Copilot beim Code-Kasten auf den Knopf zum <b>Kopieren</b>.</li>
+      <li>Öffne den <b>Editor</b>: Klicke auf <i>Start</i>, tippe „Editor“ und öffne ihn. Füge den Code mit <i>Strg + V</i> ein.</li>
+      <li>Klicke auf <i>Datei → Speichern unter</i>. Wähle links den <b>Desktop</b>.</li>
+      <li>Ganz wichtig: Stelle bei <i>Dateityp</i> <b>„Alle Dateien“</b> ein. Schreib als Dateinamen <code>tictactoe.html</code> und klicke auf <i>Speichern</i>.</li>
+      <li>Mach auf dem Desktop einen <b>Doppelklick</b> auf <code>tictactoe.html</code>. Dein Spiel öffnet sich im Browser. 🎉</li></ol>
+      <p class="lotse-tipp">💡 Lass den Editor offen. Du brauchst ihn später noch.</p>
+      <h4 class="lotse-h">🆘 Hängst du? Klicke auf dein Problem:</h4>
+      ${HAENGER.map(([q, a, p]) => `<details class="lotse-hilfe"><summary>${q}</summary><p>${a}</p>${p ? kopierKarte(p, "Nachricht an Copilot") : ""}</details>`).join("")}`;
+    if (s === 2) {
+      const ok = erg.filter(x => x === true).length, nein = erg.filter(x => x === false).length;
+      return `<div class="lotse-test-kopf">${feld}<div><p>So sind die Felder <b>nummeriert</b>. 🎄 beginnt immer.</p>
+      <p>Klicke <b>vor jedem Test</b> auf „Neues Spiel“ und dann die Felder genau in der angegebenen Reihenfolge an. Vergleiche: Passiert, was passieren <b>sollte</b>? Klicke dann auf ✅ oder ❌.</p>
+      <p>Der Text muss nicht wortwörtlich gleich sein. Wichtig ist, dass man klar sieht, was passiert ist. 🔥 markiert die fiesen Testfälle.</p></div></div>
+      <table class="lotse-tests"><thead><tr><th>Test und Klickfolge</th><th>Was sollte passieren?</th><th>Stimmt's?</th></tr></thead><tbody>
+      ${TESTS.map((t, i) => `<tr class="${erg[i] === true ? "ja" : erg[i] === false ? "nein" : ""}"><td><b>${i + 1}. ${t.fies ? "🔥 " : ""}${t.name}</b><br><span class="lt-klick">${t.klick}</span></td><td>${t.soll}</td>
+        <td class="lt-knoepfe"><button type="button" data-t="${i}" data-w="1" aria-pressed="${erg[i] === true}" aria-label="Test ${i + 1} stimmt">✅</button><button type="button" data-t="${i}" data-w="0" aria-pressed="${erg[i] === false}" aria-label="Test ${i + 1} stimmt nicht">❌</button></td></tr>`).join("")}
+      </tbody></table>
+      <p class="lotse-tipp">💡 „Neues Spiel“ funktioniert nicht? Dann lade die Seite vor jedem Test mit <i>F5</i> neu. Hake Test 7 dann mit ❌ ab.</p>
+      <p class="spiel-status" aria-live="polite">${ok + nein === 0 ? "Noch nichts getestet." : `✅ ${ok} stimmt · ❌ ${nein} stimmt nicht · ${TESTS.length - ok - nein} offen`}${nein ? "<br>Bei Station 5 wartet für jeden ❌ eine fertige Nachricht an Copilot." : ""}</p>`;
+    }
+    if (s === 3) return `<p>Du kennst dein Spiel schon sehr gut. Darum fallen dir manche Dinge nicht mehr auf. Andere Menschen sehen sie sofort.</p>
+      <div class="lotse-zwei"><div class="lotse-box"><h4>🧑 Echte Testperson</h4><p>Lass eine Person aus deiner Klasse dein Spiel spielen. <b>Erklär ihr nichts</b>, schau nur zu. Notiere:</p>
+      <ul><li>Wo zögert sie, oder wo klickt sie daneben?</li><li>Was hat sie anders erwartet?</li><li>Was würde sie sich wünschen?</li></ul></div>
+      <div class="lotse-box"><h4>🤖 KI-Testperson</h4><p>Du kannst Copilot auch eine Rolle spielen lassen, so wie Kepler in Türchen 13. Aber Achtung: Copilot <b>spielt nicht wirklich</b>, es liest nur deinen Code und stellt sich das Spielen vor. Schick diese Nachricht im selben Chat:</p>
+      ${kopierKarte("Stell dir vor, du bist 12 Jahre alt und spielst das Tic-Tac-Toe, das du mir gerade geschrieben hast, zum ersten Mal. Beschreib in einfachen Worten Schritt für Schritt, was du machst und wo du hängen bleiben könntest. Nenne höchstens drei Probleme.", "Nachricht an Copilot")}</div></div>
+      <p class="lotse-tipp">⚖️ Vergleiche: Hat die KI-Testperson dasselbe bemerkt wie der echte Mensch? Was hat nur der Mensch bemerkt? Wem glaubst du mehr, und warum?</p>`;
+    if (s === 4) {
+      const nein = erg.map((x, i) => x === false ? i : -1).filter(i => i >= 0);
+      return (nein.length ? `<p><b>Zuerst die Fehler!</b> Für jeden Test mit ❌ steht hier eine fertige Nachricht an Copilot. Schreib ins Feld, was bei dir passiert ist. Die Nachricht ergänzt sich dann von selbst. Schick immer nur <b>eine</b> Nachricht, also einen Fehler, auf einmal.</p>
+        ${nein.map(i => `<div class="lotse-fehler"><label for="lw${i}"><b>Test ${i + 1} (${TESTS[i].name}):</b> Was ist bei dir passiert?</label><input id="lw${i}" data-was="${i}" type="text" maxlength="200" placeholder="z. B. Es stand „Unentschieden!“ da." value="${esc(was[i]).replace(/"/g, "&quot;")}">${kopierKarte(fehlerPrompt(i), `Nachricht an Copilot zu Test ${i + 1}`, `data-fp="${i}"`)}</div>`).join("")}`
+        : `<p>${erg.every(x => x === true) ? "Alle Tests stimmen! 🎉" : "Du hast noch nicht alle Tests gemacht. Geh am besten zurück zu Station 3."} Wünsch dir <b>eine</b> Verbesserung. Klicke auf eine Idee, dann bekommst du die passende Nachricht an Copilot:</p>
+        <div class="lotse-ideen">${IDEEN.map(([t], i) => `<button type="button" class="knopf zweit" data-idee="${i}">${t}</button>`).join("")}</div><div class="lotse-idee"></div>`)
+        + `<h4 class="lotse-h">So tauschst du den alten Code gegen den neuen aus:</h4>${ERSETZEN}
+        <p class="lotse-tipp">🔁 Mach danach <b>alle Tests noch einmal</b>. Eine Änderung kann etwas kaputt machen, das vorher funktioniert hat.</p>
+        <div class="spiel-knoepfe"><button type="button" class="knopf zweit" data-neutest>🔁 Testprotokoll leeren und neu testen</button></div>`;
+    }
+    return `<p>Jetzt schaust du der KI auf die Finger. Öffne deine Datei im <b>Editor</b>. Ist sie schon offen? Gut. Sonst: Rechtsklick auf <code>tictactoe.html</code> → <i>Öffnen mit</i> → <i>Editor</i>.</p>
+      <ol class="lotse-liste">
+      <li><b>Wie lang ist dein Code?</b> Klicke in den Code und drück <i>Strg + Ende</i>. Unten im Editor steht jetzt, in welcher Zeile du bist. Das ist die Zahl der Zeilen. Siehst du unten keine Leiste? Dann klicke auf <i>Ansicht → Statusleiste</i>.</li>
+      <li><b>Ändere selbst etwas:</b> Drück <i>Strg + F</i> und such nach <code>Neues Spiel</code>. Ersetze nur diese beiden Wörter durch <code>Noch eine Runde</code>. Alles rundherum bleibt genau so. Kommt „Neues Spiel“ mehrmals vor? Mit <i>F3</i> springst du zur nächsten Stelle. Ändere alle. Speichere mit <i>Strg + S</i> und lade das Spiel im Browser mit <i>F5</i> neu. Steht jetzt „Noch eine Runde“ auf dem Knopf? Notiere, in welcher Zeile du das geändert hast.</li>
+      <li><b>Für Mutige:</b> Such nach <code>background</code>. Dahinter steht eine Farbe, zum Beispiel <code>background: #0b3d2e;</code> oder <code>background: white;</code>. Ersetze nur die Farbe zwischen Doppelpunkt und Strichpunkt durch <code>darkred</code>. Speichern, neu laden, staunen.</li>
+      <li><b>Lies die Erklärung von Copilot</b>, also die drei Sätze unter dem Code. Findest du die Teile im Code wieder?</li></ol>
+      <p class="lotse-tipp">😬 Kaputt gemacht? Kein Problem: Kopier den Code noch einmal aus Copilot und ersetze alles (siehe Station 5).</p>
+      <p class="lotse-tipp">🏁 Geschafft! Du hast beschrieben, generiert, getestet und verbessert. Wenn du schnell bist, bau jetzt <b>4 gewinnt</b> mit 🎁 gegen ⭐ und überleg dir zuerst selbst drei fiese Testfälle.</p>`;
+  }
+  function zeige() {
+    const st = ST[s];
+    box.innerHTML = `<div class="spiel lotse" style="--f:${st.f};--h:${st.h}">
+      <h3>🧭 Bau-Lotse: Dein Weihnachts-Tic-Tac-Toe</h3>
+      <p class="lotse-intro">Sechs Stationen, eine nach der anderen. Klicke unten auf „Weiter“, wenn du eine Station geschafft hast.</p>
+      <ol class="lotse-stationen">${ST.map((x, i) => `<li><button type="button" data-s="${i}" class="${i === s ? "aktiv" : ""}" style="--f:${x.f}" aria-current="${i === s ? "step" : "false"}"><span class="ls-icon">${x.i}</span><span class="ls-t">${i + 1} · ${x.t}</span></button></li>`).join("")}</ol>
+      <div class="lotse-karte"><div class="lk-kopf"><span class="lk-sticker">${st.i}</span><span>Station ${s + 1} von ${ST.length}: <b>${st.t}</b></span></div>
+      <div class="lk-inhalt">${inhalt()}</div>
+      <div class="lk-fuss"><button type="button" class="knopf zweit" data-zurueck ${s === 0 ? "disabled" : ""}>← Zurück</button><span>${s + 1}/${ST.length}</span><button type="button" class="knopf" data-weiter ${s === ST.length - 1 ? "disabled" : ""}>Weiter →</button></div></div></div>`;
+    const geh = n => { s = n; zeige(); box.querySelector(".lotse-karte").scrollIntoView({ block: "nearest" }); };
+    box.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => geh(+b.dataset.s)));
+    box.querySelector("[data-zurueck]").addEventListener("click", () => { if (s > 0) geh(s - 1); });
+    box.querySelector("[data-weiter]").addEventListener("click", () => { if (s < ST.length - 1) geh(s + 1); });
+    box.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.t, w = b.dataset.w === "1"; erg[i] = erg[i] === w ? null : w; zeige(); }));
+    box.querySelectorAll("[data-was]").forEach(inp => inp.addEventListener("input", () => { const i = +inp.dataset.was; was[i] = inp.value; box.querySelector(`[data-fp="${i}"]`).textContent = fehlerPrompt(i); }));
+    box.querySelectorAll("[data-idee]").forEach(b => b.addEventListener("click", () => {
+      box.querySelectorAll("[data-idee]").forEach(x => x.classList.toggle("gewaehlt", x === b));
+      box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + GANZ, "Nachricht an Copilot");
+      binde();
+    }));
+    const nt = box.querySelector("[data-neutest]"); if (nt) nt.addEventListener("click", () => { erg.fill(null); was.fill(""); geh(2); });
+    binde();
+  }
+  function binde() {
+    box.querySelectorAll("[data-kopie]:not([data-gebunden])").forEach(b => { b.dataset.gebunden = 1; b.addEventListener("click", async () => {
+      const p = b.closest(".lotse-prompt").querySelector("p"), txt = p.textContent;
+      try { await navigator.clipboard.writeText(txt); b.textContent = "✔ Kopiert"; }
+      catch { const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Markiert: jetzt Strg + C"; }
+      setTimeout(() => { b.textContent = "📋 Kopieren"; }, 2500);
+    }); });
   }
   zeige();
 }
