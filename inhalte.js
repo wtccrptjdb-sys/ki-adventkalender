@@ -22,7 +22,7 @@ window.TUERCHEN = [
 <li>an einem Beispiel <b>begründen</b>, warum ein richtiges Ergebnis noch kein menschliches Verstehen beweist.</li>
 <li>die Antwort einer KI mit deiner eigenen Liste <b>vergleichen</b>.</li>
 </ul>
-<p class="zitat"><b>Zum Einstieg:</b> Wo hast du heute schon ein Programm benutzt, das vielleicht KI enthält? Denk an dein Handy, an Apps, an Spiele oder an die Schule. Schreib dir zwei Beispiele auf. Du brauchst sie im Quiz.</p>
+<p class="zitat"><b>Zum Einstieg:</b> Wo hast du heute schon ein Programm benutzt, das vielleicht KI enthält? Denk an dein Handy, an Apps, an Spiele oder an die Schule. Schreib dir fünf Beispiele auf. Du brauchst sie im Quiz.</p>
 <h3>Was ist künstliche Intelligenz?</h3>
 <p><b>Künstliche Intelligenz (KI)</b> ist ein Fachgebiet der Informatik (der Wissenschaft davon, wie Computer Informationen verarbeiten). Es beschäftigt sich mit Programmen, die zum Beispiel Bilder erkennen, Texte erzeugen oder Vorhersagen treffen. Manche KI-Programme ziehen aus mehreren vorgegebenen Regeln Schlüsse (leiten daraus neue Informationen ab). Andere lernen aus Beispielen. Das nennt man <b>maschinelles Lernen</b> (OECD, 2024).</p>
 <p>Bei einer einfachen Glatteiswarnung legen Menschen die Regel selbst fest. Das Programm soll zum Beispiel warnen, wenn die Straße nass ist und ihre Temperatur unter 0 °C fällt.</p>
