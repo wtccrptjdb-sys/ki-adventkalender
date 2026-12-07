@@ -626,12 +626,14 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, warum wir Fehler in flüssig formulierten Texten leicht überlesen (Moses-Illusion, Verarbeitungsflüssigkeit).</li>
-<li>einen Text in einzelne, überprüfbare Aussagen zerlegen und gut versteckte Fehler finden.</li>
-<li>erklären, wie eine Suchmaschine arbeitet und warum du bei einer KI-Antwort anders prüfen musst als bei einer Trefferliste.</li>
+<li><b>begründen</b>, warum wir Fehler in flüssig formulierten Texten leicht überlesen.</li>
+<li>versteckte Fehler in einem Sachtext durch Zerlegen in einzelne Aussagen <b>identifizieren</b>.</li>
+<li>versteckte Fehler den vier typischen Fehlerarten <b>zuordnen</b>.</li>
+<li>die Arbeitsweise einer Suchmaschine mit der eines Sprachmodells <b>vergleichen</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Beantworte, ohne lange nachzudenken: <i>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</i> Merk dir deine Antwort. Im nächsten Abschnitt erfährst du, was an der Frage nicht stimmt.</p>
 <h3>Die Moses-Illusion</h3>
-<p>Beantworte schnell: <i>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</i> Die meisten Menschen sagen „zwei“. Dabei war es in der biblischen Erzählung nicht Moses, sondern Noah. In einem klassischen Experiment antworteten Versuchspersonen sehr oft mit „zwei“, obwohl sie in einem späteren Test wussten, dass Noah die Arche gebaut hat (Erickson &amp; Mattson, 1981).</p>
+<p>Auf die Einstiegsfrage sagen die meisten Menschen „zwei“. Dabei war es in der biblischen Erzählung nicht Moses, sondern Noah. In einem klassischen Experiment antworteten Versuchspersonen sehr oft mit „zwei“, obwohl sie in einem späteren Test wussten, dass Noah die Arche gebaut hat (Erickson &amp; Mattson, 1981).</p>
 <p>Diese <b>Moses-Illusion</b> (auch <b>semantische Illusion</b>) funktioniert nur, wenn das falsche Wort gut ins Bild passt: Moses und Noah sind beide biblische Figuren aus dem Alten Testament. Mit einem Namen wie „Nixon“ fiel der Fehler fast allen auf (Erickson &amp; Mattson, 1981). Wir lesen also <b>oberflächlich</b>: Solange ein Satz im Großen und Ganzen stimmig wirkt, prüft unser Gehirn nicht jedes Detail. Ähnlich ist es mit der Frage, wo man nach einem Flugzeugabsturz an einer Grenze die <i>Überlebenden</i> begräbt. Viele merken nicht, dass man Überlebende gar nicht begräbt (Barton &amp; Sanford, 1993).</p>
 <h3>Warum Flüssiges wahr wirkt</h3>
 <p>Wie leicht sich ein Satz lesen lässt, heißt <b>Verarbeitungsflüssigkeit</b>. Sie beeinflusst, ob wir ihn für wahr halten: In einem Experiment wurden gut lesbar gedruckte Aussagen häufiger als wahr beurteilt als schlecht lesbare, bei genau gleichem Inhalt (Reber &amp; Schwarz, 1999). Auch <b>Wiederholung</b> macht Behauptungen glaubwürdiger. Dieser <b>Wahrheitseffekt</b> (<i>illusory truth effect</i>) tritt sogar dann auf, wenn man es eigentlich besser weiß (Fazio et al., 2015).</p>
@@ -674,14 +676,15 @@ erzeugt mit ChatGPT 6.2.
 </ul>`,
   aufgabe: `
 <ol>
-<li>Stell drei Personen die Moses-Frage: <code>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</code> Notiere, wie viele den Fehler sofort bemerken.</li>
 <li>Löse unten den <b>Fehler-Radar</b>: Finde im Advent-Text die drei versteckten Fehler und entlarve die Fangfragen.</li>
-<li>Gib Copilot ein: <code>Schreib einen Sachtext (120 Wörter) über Weihnachtsbräuche in Österreich mit genau drei schwer erkennbaren Fehlern: eine Vertauschung, einen Anachronismus und eine Übergeneralisierung. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code> Tauscht die Texte zu zweit. Zerlegt den fremden Text in atomare Fakten und prüft verdächtige Aussagen mit einer Suchmaschine. Notiert zu jedem Fehler die Quelle, die ihn widerlegt.</li>
-<li>Prüft auch die Auflösung der KI: Stimmt sie wirklich?</li>
+<li>Gib Copilot ein: <code>Schreib einen Sachtext (120 Wörter) über Weihnachtsbräuche in Österreich mit genau drei schwer erkennbaren Fehlern: eine Vertauschung, einen Anachronismus und eine Übergeneralisierung. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code> Wenn du magst, tauscht ihr die Texte zu zweit.</li>
+<li>Zerlege den Text in einzelne Aussagen und prüfe die verdächtigen mit einer Suchmaschine. Notiere einen Fehler, den du gefunden hast, seine Fehlerart und die Quelle, die ihn widerlegt. Das brauchst du im Quiz.</li>
+<li>Schreib danach „Auflösung“ und vergleiche: Hat die KI wirklich die Fehler eingebaut, die sie angibt?</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Fehler-Radar 6 · Copilot-Text prüfen 8 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Barton, S. B., &amp; Sanford, A. J. (1993). A case study of anomaly detection: Shallow semantic processing and cohesion establishment. <cite>Memory &amp; Cognition, 21</cite>(4), 477–487. <a href="https://doi.org/10.3758/BF03197179" target="_blank" rel="noopener">https://doi.org/10.3758/BF03197179</a></p>
