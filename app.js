@@ -869,7 +869,7 @@ function fehlerRadar(box) {
 
 // ---------- Floskel-Detektor (Türchen 15): Floskel, Substanz oder Scheinkonkretheit?
 function floskelDetektor(box) {
-  const ART = { floskel: "💬 Floskel", konkret: "🎯 Konkret", schein: "🎭 Wirkt konkret, ist aber unbelegt" };
+  const ART = { floskel: "💬 Vage Floskel", konkret: "🎯 Konkret: belegt oder eigene Erfahrung", schein: "🎭 Konkrete Behauptung, Beleg fehlt" };
   const SAETZE = [
     { t: "In der heutigen schnelllebigen Welt ist der Advent wichtiger denn je.", u: "floskel",
       e: "Ein leerer Einstieg. „Wichtiger denn je“ behauptet etwas, ohne zu sagen, warum oder für wen." },
@@ -895,7 +895,7 @@ function floskelDetektor(box) {
           "Laut einer aktuellen Umfrage treffen sich 78 % der Linzer*innen mindestens einmal pro Advent am Christkindlmarkt."], r: 1,
       e: ["Nur anders formuliert: „von zentraler Bedeutung“ ist dieselbe Floskel wie „entscheidende Rolle“.",
           "Konkret, ehrlich und aus eigener Erfahrung. Es zeigt das „Miteinander“, statt es zu behaupten.",
-          "Sehr konkret, aber woher stammt die Umfrage? Ohne Quelle ist das ein erfundenes Detail, das schlimmste Ergebnis."] },
+          "Die Zahl ist konkret, aber es fehlt eine überprüfbare Quelle. Ohne Beleg darfst du sie nicht verwenden. Das ist das schlimmste Ergebnis, denn die Zahl wirkt glaubwürdig."] },
     { o: "Zusammenfassend lässt sich sagen, dass Lebkuchen ein vielschichtiges Gebäck mit einer reichen Geschichte ist.",
       v: ["Lebkuchen enthält Honig und Gewürze wie Zimt, Nelken und Anis. Deshalb schmeckt er nach Weihnachten.",
           "Insgesamt zeigt sich, dass Lebkuchen ein facettenreiches Gebäck mit einer langen Tradition ist.",
@@ -906,7 +906,7 @@ function floskelDetektor(box) {
     { o: "Es ist wichtig zu beachten, dass das Friedenslicht eine wichtige Bedeutung für viele Menschen hat.",
       v: ["Das Friedenslicht ist für viele Menschen ein bedeutungsvolles Symbol der Hoffnung.",
           "Das Friedenslicht wird jedes Jahr von über zwei Millionen Menschen abgeholt.",
-          "Seit 1986 bringt der ORF das Friedenslicht aus Betlehem nach Österreich. Die Idee entstand in Linz."], r: 2,
+          "Die Idee zum ORF-Friedenslicht entstand 1986 im ORF-Landesstudio Oberösterreich in Linz. Das erste Licht wurde in Betlehem entzündet."], r: 2,
       e: ["Weiterhin allgemein: „bedeutungsvolles Symbol der Hoffnung“ könnte über jede Kerze gesagt werden.",
           "Eine genaue Zahl, aber ohne Quelle. Wer hat das gezählt? Nicht prüfbar, also nicht verwenden.",
           "Jahr, Herkunft und Ort, alles belegt (Türchen 14). Die Floskel ist durch Information ersetzt."] }

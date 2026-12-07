@@ -718,31 +718,31 @@ erzeugt mit ChatGPT 6.2.
 <li>einen vollständigen Vermerk „Verwendete Hilfsmittel“ <b>erstellen</b>.</li>
 </ul>
 <p class="zitat"><b>Zum Einstieg:</b> „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Was erfährst du aus diesem Satz? Schreib in einem Satz auf, was der Advent für dich konkret bedeutet. Vergleiche danach beide Sätze.</p>
-<h3>Klassische KI-Floskeln</h3>
-<p>Eine <b>Floskel</b> ist eine Formulierung, die gut klingt, aber kaum Information enthält. Man könnte sie in fast jeden Text zu fast jedem Thema einsetzen. In KI-Texten fallen vor allem diese Muster auf:</p>
+<h3>Floskeln: Formulierungen, die vage bleiben</h3>
+<p>Eine <b>Floskel</b> ist eine Formulierung, die gut klingt, aber kaum Information enthält. Man könnte sie in fast jeden Text zu fast jedem Thema einsetzen. Floskeln kommen auch in Texten vor, die Menschen selbst geschrieben haben. In KI-Texten fallen vor allem diese Muster auf:</p>
 <ul>
 <li><b>Leere Einstiege:</b> „In der heutigen schnelllebigen Welt …“, „Hast du dich jemals gefragt, …?“, „Seit jeher fasziniert …“</li>
 <li><b>Aufgeblähte Bedeutung:</b> „… spielt eine entscheidende Rolle“, „… ist von zentraler Bedeutung“, „… ist ein wichtiger Meilenstein“</li>
 <li><b>Werbesprache:</b> „Tauche ein in die faszinierende Welt von …“, „ein wahres Highlight“, „wo Tradition und Moderne verschmelzen“</li>
 <li><b>Absicherungsfloskeln:</b> „Es ist wichtig zu beachten, dass …“, „Es lässt sich nicht leugnen, dass …“</li>
-<li><b>Schablonen im Aufbau:</b> „nicht nur …, sondern auch …“, auffällig viele Dreierlisten, Absätze, die alle gleich lang sind, und ein Schluss mit „Zusammenfassend lässt sich sagen …“ oder „Insgesamt zeigt sich, dass …“</li>
+<li><b>Schablonen im Aufbau:</b> „nicht nur …, sondern auch …“, auffällig viele Dreierlisten, Absätze, die alle gleich lang sind, und ein Schluss mit „Zusammenfassend lässt sich sagen …“ oder „Insgesamt zeigt sich, dass …“. Verbindet „nicht nur …, sondern auch …“ zwei konkrete Aussagen, ist es dagegen keine Floskel.</li>
 </ul>
-<p>Ein ehrlicher Hinweis: Solche Listen beruhen bisher vor allem auf Beobachtungen aus der Praxis. Systematisch untersucht wurde der Stil von Sprachmodellen fast nur an <b>englischen</b> Texten.</p>
+<p>Markiere eine Wendung also dann, wenn sie im Satz wenig beiträgt. Ob ein Text von einer KI stammt, kannst du daran allein nicht erkennen. Ein ehrlicher Hinweis: Solche Listen beruhen bisher vor allem auf Beobachtungen aus der Praxis. Systematisch untersucht wurde der Stil von Sprachmodellen fast nur an <b>englischen</b> Texten.</p>
 <h3>Was die Forschung zeigt</h3>
 <p>Studien mit Millionen Texten zeigen: Seit 2023 tauchen bestimmte Lieblingswörter von Sprachmodellen plötzlich viel häufiger auf, und Sprachmodelle schreiben öfter im <b>Nominalstil</b> (viele Hauptwörter wie „die Verbesserung der Umsetzung“ statt „etwas besser machen“) (Kobak et al., 2025; Reinhart et al., 2025).</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was die Studien genau gefunden haben</summary>
 <ul>
 <li><b>Lieblingswörter:</b> Ein Team untersuchte über 15 Millionen Zusammenfassungen medizinischer Fachartikel. Seit 2023 tauchen Wörter wie <i>delves</i> („geht der Sache auf den Grund“) oder <i>showcasing</i> („zeigt auf“) sprunghaft häufiger auf. Die Forschenden schätzen, dass 2024 mindestens 13,5&nbsp;% dieser Texte mit einem Sprachmodell bearbeitet wurden (Kobak et al., 2025). Ähnlich bei Gutachten für KI-Fachkonferenzen: Adjektive wie <i>commendable</i> („lobenswert“), <i>meticulous</i> („akribisch“) und <i>intricate</i> („vielschichtig“) wurden plötzlich viel häufiger (Liang et al., 2024).</li>
 <li><b>Grammatik:</b> Sprachmodelle schreiben deutlich häufiger im Nominalstil und mit bestimmten Satzkonstruktionen als Menschen. Ihr Stil bleibt auch dann ähnlich, wenn sie anders schreiben sollen (Reinhart et al., 2025).</li>
-<li><b>Woher das kommt:</b> Vermutlich spielt das <b>Feedback-Training</b> eine Rolle. Dabei bewerten Menschen KI-Antworten, und das Modell lernt, Antworten zu bevorzugen, die gut ankommen. In Tests sprach vieles dafür, dass dabei bestimmte Wörter bevorzugt werden. Am Aufbau des Modells oder an den Trainingstexten lag es dagegen nicht (Juzek &amp; Ward, 2025).</li>
+<li><b>Woher das kommt:</b> Vermutlich spielt das <b>Feedback-Training</b> eine Rolle. Dabei bewerten Menschen KI-Antworten, und das Modell lernt, Antworten zu bevorzugen, die gut ankommen. In Tests gab es Hinweise darauf, dass dabei bestimmte Wörter bevorzugt werden. Für andere Ursachen, etwa den Aufbau des Modells oder die Trainingstexte, fanden die Forschenden keine Belege. Ausgeschlossen sind sie damit aber nicht (Juzek &amp; Ward, 2025).</li>
 </ul>
 </details>
-<p><b>Wichtig:</b> Alle diese Studien messen <b>statistische Häufungen</b> in Millionen Texten. Sie sagen nichts darüber, ob ein <b>einzelner</b> Text von einer KI stammt. Die Forschenden betonen selbst, dass ihre Methoden nur für große Textmengen gedacht sind.</p>
+<p><b>Wichtig:</b> Diese Studien messen <b>statistische Häufungen</b> in großen Textmengen. Sie sagen nichts darüber, ob ein <b>einzelner</b> Text von einer KI stammt. Die Forschenden betonen selbst, dass ihre Methoden nur für große Textmengen gedacht sind.</p>
 <h3>Warum man KI-Texte trotzdem nicht sicher erkennt</h3>
 <ul>
 <li><b>Lehrkräfte:</b> In zwei Experimenten mit fast 300 angehenden und erfahrenen Lehrkräften konnten diese von ChatGPT geschriebene Aufsätze nicht zuverlässig von Schüler*innen-Texten unterscheiden. Beide Gruppen waren sich ihrer Urteile dabei sicherer, als sie hätten sein dürfen (Fleckenstein et al., 2024).</li>
 <li><b>KI-Detektoren:</b> Ein Test von 14 Erkennungsprogrammen, darunter Turnitin, ergab: Keines war genau und zuverlässig. Schon leicht umformulierte KI-Texte rutschten meist durch (Weber-Wulff et al., 2023).</li>
-<li><b>Falscher Verdacht:</b> Sieben verbreitete Detektoren stuften im Schnitt 61&nbsp;% der Aufsätze von Nicht-Muttersprachler*innen fälschlich als KI-Text ein. Bei Aufsätzen von Muttersprachler*innen passierte das fast nie. Der Grund: Wer mit kleinerem Wortschatz schreibt, schreibt vorhersagbarer, und genau das werten die Programme als Hinweis auf KI (Liang et al., 2023).</li>
+<li><b>Falscher Verdacht:</b> Sieben verbreitete Detektoren stuften im Schnitt 61&nbsp;% von englischen Prüfungsaufsätzen (aus dem Englischtest TOEFL) von Nicht-Muttersprachler*innen fälschlich als KI-Text ein. Ob das für deutsche Texte genauso gilt, ist nicht untersucht. Bei Aufsätzen von Muttersprachler*innen passierte das fast nie. Der Grund: Wer mit kleinerem Wortschatz schreibt, schreibt vorhersagbarer, und genau das werten die Programme als Hinweis auf KI (Liang et al., 2023).</li>
 <li><b>Floskeln sind auch menschlich:</b> Reden, Werbetexte und Bewerbungen waren schon vor ChatGPT voll davon. Umgekehrt lässt sich eine KI leicht anweisen, keine Floskeln zu verwenden. Ein Text ohne Floskeln beweist also nicht, dass ein Mensch ihn geschrieben hat.</li>
 </ul>
 <figure class="tuer-illustration">
@@ -765,7 +765,7 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Offenlegen</b> unter „Verwendete Hilfsmittel“ (siehe unten).</li>
 </ol>
 <h3>KI-Nutzung offenlegen: „Verwendete Hilfsmittel“</h3>
-<p>Für die <b>abschließende Arbeit</b> (früher VWA) an der AHS ist Offenlegen vorgeschrieben: Im Begleitprotokoll muss kenntlich gemacht werden, wenn KI-Anwendungen genutzt wurden (Prüfungsordnung AHS, 2024, § 9). Das Bildungsministerium empfiehlt anzugeben, in welchen Arbeitsphasen und Kapiteln KI eingesetzt wurde. Die Verantwortung für den Inhalt bleibt bei der verfassenden Person (Bundesministerium für Bildung, Wissenschaft und Forschung, 2023). Auch bei Referaten, Hausübungen und Präsentationen gehört die Angabe in den Abschnitt <b>„Verwendete Hilfsmittel“</b>, gleich nach dem Quellenverzeichnis.</p>
+<p>Für die <b>abschließende Arbeit</b> (früher VWA) an der AHS ist Offenlegen vorgeschrieben: Im Begleitprotokoll muss kenntlich gemacht werden, wenn KI-Anwendungen genutzt wurden (Prüfungsordnung AHS, 2024, § 9). Das Bildungsministerium empfiehlt anzugeben, in welchen Arbeitsphasen und Kapiteln KI eingesetzt wurde. Die Verantwortung für den Inhalt bleibt bei der verfassenden Person (Bundesministerium für Bildung, Wissenschaft und Forschung, 2023). Bei Referaten, Hausübungen und Präsentationen legt deine Lehrkraft fest, ob und wie du KI nutzen darfst und wie du sie angibst. Bewährt hat sich ein eigener Abschnitt <b>„Verwendete Hilfsmittel“</b> gleich nach dem Quellenverzeichnis. Die folgende Vorlage verwendest du in diesem Kalender.</p>
 <p>Ein vollständiger Vermerk enthält <b>vier Bausteine</b>:</p>
 <ol>
 <li><b>Welches KI-Werkzeug:</b> Name und Anbieter, die Version (falls angegeben) und das Datum der Nutzung, z. B. „Microsoft Copilot, genutzt am 15.12.2026“. „KI“ oder „ein Chatbot“ allein reicht nicht, denn verschiedene Modelle liefern verschiedene Ergebnisse.</li>
@@ -778,7 +778,7 @@ Microsoft Copilot (genutzt am 15.12.2026): Ideensammlung für die Gliederung; Ü
 Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Platzhalter mit eigenen Beispielen gefüllt und alle Fakten in den angeführten Quellen geprüft. Für den Inhalt dieser Arbeit übernehme ich die Verantwortung.</p>
 <p>Übernimmst du einen KI-Text <b>wörtlich</b>, kennzeichne ihn außerdem wie ein Zitat und gib das Werkzeug im Quellenverzeichnis an. Nach APA 7 gilt dabei der Anbieter als Autor, z. B. <i>Microsoft. (2026). Copilot [Large language model]. https://copilot.microsoft.com/</i> (McAdoo, 2023). Eine KI ist aber nie eine Quelle für Fakten: Diese musst du immer in echten Quellen belegen.</p>
 <h3>Und wenn jemand KI heimlich verwendet?</h3>
-<p>Wer einen KI-Text als eigene Leistung ausgibt, obwohl KI nicht erlaubt war, oder die KI-Nutzung verschweigt, riskiert, dass das als <b>Vortäuschen einer Leistung</b> gewertet wird. Die Leistungsbeurteilungsverordnung ist hier eindeutig: <b>Vorgetäuschte Leistungen sind nicht zu beurteilen.</b> Kann eine Schularbeit deshalb nicht beurteilt werden, wird sie wie eine versäumte Schularbeit behandelt. Unerlaubte Hilfsmittel werden abgenommen (Leistungsbeurteilungsverordnung, § 11 Abs. 4). Eine nicht beurteilte Leistung fehlt dann für die Note, und das Vertrauen der Lehrkraft ist ebenfalls beschädigt. Ehrliches Offenlegen schützt dich also.</p>
+<p>Wer einen KI-Text als eigene Leistung ausgibt, obwohl KI nicht erlaubt war, oder die KI-Nutzung verschweigt, riskiert, dass das als <b>Vortäuschen einer Leistung</b> gewertet wird. Die Leistungsbeurteilungsverordnung ist hier eindeutig: <b>Vorgetäuschte Leistungen sind nicht zu beurteilen.</b> Kann eine Schularbeit deshalb nicht beurteilt werden, wird sie wie eine versäumte Schularbeit behandelt. Unerlaubte Hilfsmittel werden abgenommen (Leistungsbeurteilungsverordnung, § 11 Abs. 4). Lässt sich deshalb die Leistung im ganzen Semester nicht beurteilen, muss die Lehrkraft eine Prüfung über den Stoff ansetzen (Leistungsbeurteilungsverordnung, § 11 Abs. 4). Das Vertrauen der Lehrkraft ist ebenfalls beschädigt. Ehrliches Offenlegen schützt dich also.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>Eine Floskel-Liste ist kein KI-Detektor. Verdächtige niemanden, nur weil ein Text „nach KI klingt“. Dieses Urteil ist oft falsch und trifft besonders Menschen, die in einer Zweitsprache schreiben.</li>
@@ -789,7 +789,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <ol>
 <li>Spiel unten den <b>Floskel-Detektor</b> durch.</li>
 <li>Gib Copilot ein: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
-<li>Markiere in deinem Text drei Floskeln und ordne sie den fünf Mustern oben zu.</li>
+<li>Markiere in deinem Text drei Floskeln und ordne sie den fünf Mustern oben zu. Findest du weniger als drei, schreib Copilot: <code>Schreib den Text noch einmal, diesmal feierlicher.</code></li>
 <li>Lass den Text mit dem Prompt aus „So entfernst du Floskeln“ überarbeiten. Fülle die Platzhalter mit eigenen Beispielen. Prüfe die Änderungstabelle: Hat die KI trotzdem etwas erfunden? Den überarbeiteten Text brauchst du im Quiz.</li>
 <li>Den Abschnitt „Verwendete Hilfsmittel“ mit allen vier Bausteinen schreibst du direkt im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
