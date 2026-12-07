@@ -28,7 +28,7 @@ const istHeute = nr => HEUTE.getFullYear() === C.jahr && HEUTE.getMonth() === 11
 $("#titel").textContent = C.titel;
 $("#untertitel").textContent = C.untertitel;
 document.title = C.titel + " · BORG Linz";
-$("#frist").innerHTML = `Alle Türchen sind bis <b>${fristText}</b> zu bearbeiten.`;
+$("#frist").innerHTML = `Die Erledigung aller Türchen zählt zur <b>Mitarbeit</b> und zur <b>Abgabe der Projektarbeit KI</b>.<br>Erledigung bis <b>${fristText}</b>. So lange bleiben alle Türchen und die Microsoft-Forms-Quizze offen.`;
 (() => {
   const h = $("#hinweis");
   if (VORSCHAU) h.innerHTML = "<b>Vorschau:</b> Alle Türchen sind geöffnet.";
@@ -42,9 +42,9 @@ $("#frist").innerHTML = `Alle Türchen sind bis <b>${fristText}</b> zu bearbeite
     h.innerHTML = '<strong class="gruss">24 Türchen, 24 KI-Impulse – und noch unzählige Möglichkeiten!</strong>' +
       "<span>Unser KI-Adventkalender ist vollständig geöffnet. Nutze die Weihnachtsferien, um verpasste Türchen zu entdecken, neue KI-Tools auszuprobieren und kreativ zu werden.</span>" +
       "<span>Wir wünschen dir erholsame Ferien und einen guten Rutsch ins neue Jahr!</span>";
-  else if (HEUTE < new Date(C.jahr + 1, 0, 16))  // 1.–15. Jänner
+  else if (HEUTE <= FRIST)  // 1. Jänner bis Abgabefrist
     h.innerHTML = '<strong class="gruss">Neues Jahr. Neue Ideen. Neue Möglichkeiten.</strong>' +
-      `<span>Willkommen im Jahr ${C.jahr + 1}! Auch im neuen Jahr gibt es rund um künstliche Intelligenz viel zu entdecken. Unser BORG KI-Adventkalender steht dir noch bis zum 15. Jänner zur Verfügung.</span>` +
+      `<span>Willkommen im Jahr ${C.jahr + 1}! Auch im neuen Jahr gibt es rund um künstliche Intelligenz viel zu entdecken. Unser BORG KI-Adventkalender steht dir noch bis zum ${FRIST.toLocaleDateString("de-AT", { day: "numeric", month: "long" })} zur Verfügung.</span>` +
       `<span>Lass dich inspirieren, experimentiere und starte mit neuen digitalen Ideen ins Jahr ${C.jahr + 1}!</span>`;
   else h.innerHTML = "Alle Türchen sind offen. Klick auf ein Fenster oder einen Eingang.";
 })();
@@ -356,10 +356,7 @@ function oeffne(nr, ausloeser) {
   const vorbei = HEUTE > FRIST;
   let quiz = "";
   if (nr !== 24) {
-    const quizHinweis = nr <= 4
-      ? `zählt zur Abgabe der Projektarbeit KI · bis ${fristText}<br>
-      Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!`
-      : `zählt zur Mitarbeit · bis ${fristText}<br>
+    const quizHinweis = `zählt zur Mitarbeit und zur Abgabe der Projektarbeit KI · Erledigung bis ${fristText}<br>
       Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf, du brauchst es für das Finale am 24.!`;
     quiz = `<div class="quiz"><p><b>Quiz zu Türchen ${nr}</b> · ${quizHinweis}</p>
       ${vorbei ? `<span class="knopf" aria-disabled="true">Abgabe beendet</span>`

@@ -708,10 +708,12 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>typische KI-Floskeln erkennen und erklären, was Studien über den Schreibstil von Sprachmodellen tatsächlich zeigen.</li>
-<li>begründen, warum weder Menschen noch KI-Detektoren zuverlässig erkennen, ob ein Text von einer KI stammt.</li>
-<li>einen Text mit einem gezielten Prompt und eigener Überarbeitung von Floskeln befreien, ohne dabei erfundene Details einzubauen, und deine KI-Nutzung unter „Verwendete Hilfsmittel“ vollständig offenlegen.</li>
+<li>Floskeln den typischen Mustern <b>zuordnen</b>.</li>
+<li><b>begründen</b>, warum weder Menschen noch KI-Detektoren zuverlässig erkennen, ob ein einzelner Text von einer KI stammt.</li>
+<li>mit einem Prompt und eigener Überarbeitung eine floskelfreie Fassung eines Texts ohne erfundene Details <b>erstellen</b>.</li>
+<li>einen vollständigen Vermerk „Verwendete Hilfsmittel“ <b>erstellen</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Was erfährst du aus diesem Satz? Schreib in einem Satz auf, was der Advent für dich konkret bedeutet. Vergleiche danach beide Sätze.</p>
 <h3>Klassische KI-Floskeln</h3>
 <p>Eine <b>Floskel</b> ist eine Formulierung, die gut klingt, aber kaum Information enthält. Man könnte sie in fast jeden Text zu fast jedem Thema einsetzen. In KI-Texten fallen vor allem diese Muster auf:</p>
 <ul>
@@ -723,11 +725,14 @@ erzeugt mit ChatGPT 6.2.
 </ul>
 <p>Ein ehrlicher Hinweis: Solche Listen beruhen bisher vor allem auf Beobachtungen aus der Praxis. Systematisch untersucht wurde der Stil von Sprachmodellen fast nur an <b>englischen</b> Texten.</p>
 <h3>Was die Forschung zeigt</h3>
+<p>Studien mit Millionen Texten zeigen: Seit 2023 tauchen bestimmte Lieblingswörter von Sprachmodellen plötzlich viel häufiger auf, und Sprachmodelle schreiben öfter im <b>Nominalstil</b> (viele Hauptwörter wie „die Verbesserung der Umsetzung“ statt „etwas besser machen“) (Kobak et al., 2025; Reinhart et al., 2025).</p>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was die Studien genau gefunden haben</summary>
 <ul>
 <li><b>Lieblingswörter:</b> Ein Team untersuchte über 15 Millionen Zusammenfassungen medizinischer Fachartikel. Seit 2023 tauchen Wörter wie <i>delves</i> („geht der Sache auf den Grund“) oder <i>showcasing</i> („zeigt auf“) sprunghaft häufiger auf. Die Forschenden schätzen, dass 2024 mindestens 13,5&nbsp;% dieser Texte mit einem Sprachmodell bearbeitet wurden (Kobak et al., 2025). Ähnlich bei Gutachten für KI-Fachkonferenzen: Adjektive wie <i>commendable</i> („lobenswert“), <i>meticulous</i> („akribisch“) und <i>intricate</i> („vielschichtig“) wurden plötzlich viel häufiger (Liang et al., 2024).</li>
 <li><b>Grammatik:</b> Sprachmodelle schreiben deutlich häufiger im <b>Nominalstil</b> (viele Hauptwörter wie „die Verbesserung der Umsetzung“ statt „etwas besser machen“) und mit bestimmten Satzkonstruktionen als Menschen. Ihr Stil bleibt auch dann ähnlich, wenn sie anders schreiben sollen (Reinhart et al., 2025).</li>
 <li><b>Woher das kommt:</b> Vermutlich spielt das <b>Feedback-Training</b> eine Rolle. Dabei bewerten Menschen KI-Antworten, und das Modell lernt, Antworten zu bevorzugen, die gut ankommen. In Tests sprach vieles dafür, dass dabei bestimmte Wörter bevorzugt werden. Am Aufbau des Modells oder an den Trainingstexten lag es dagegen nicht (Juzek &amp; Ward, 2025).</li>
 </ul>
+</details>
 <p><b>Wichtig:</b> Alle diese Studien messen <b>statistische Häufungen</b> in Millionen Texten. Sie sagen nichts darüber, ob ein <b>einzelner</b> Text von einer KI stammt. Die Forschenden betonen selbst, dass ihre Methoden nur für große Textmengen gedacht sind.</p>
 <h3>Warum man KI-Texte trotzdem nicht sicher erkennt</h3>
 <ul>
@@ -743,7 +748,9 @@ erzeugt mit ChatGPT 6.2.
 <h3>Konkret schreiben, aber ehrlich</h3>
 <p>Das Gegenmittel zur Floskel ist <b>Konkretheit</b>: Beispiele, Orte, Zeitpunkte, eigene Erfahrungen. „Der Advent ist eine besondere Zeit“ sagt wenig. „Bei uns zündet am ersten Adventsonntag immer die Jüngste die Kerze an“ sagt viel.</p>
 <p>Aber Vorsicht: Bittest du eine KI um „mehr Konkretes“, erfindet sie oft genau das: Zahlen, Studien, Zitate (Türchen 7 und 14). Ein erfundenes Detail ist schlimmer als eine Floskel, denn es wirkt glaubwürdig und ist trotzdem falsch.</p>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Glauben wir konkreten Sätzen eher?</summary>
 <p>Ob konkrete Formulierungen uns sogar eher glauben lassen, ist übrigens umstritten. Ein Experiment fand, dass dieselbe Aussage konkret formuliert öfter für wahr gehalten wird (Hansen &amp; Wänke, 2010). Eine sorgfältig geplante <b>Replikation</b> (Wiederholungsstudie) fand den Effekt jedoch nur viel schwächer und kam zu einem anderen Gesamtbild (Henderson et al., 2019). Auch das gehört zum Faktencheck: Ein einzelnes Experiment ist noch kein gesichertes Wissen.</p>
+</details>
 <h3>So entfernst du Floskeln: Schritt für Schritt</h3>
 <ol>
 <li><b>Selbst markieren:</b> Unterstreiche jeden Satz, der auch in einem Text über ein ganz anderes Thema stehen könnte.</li>
@@ -776,15 +783,16 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>`,
   aufgabe: `
 <ol>
+<li>Spiel unten den <b>Floskel-Detektor</b> durch.</li>
 <li>Gib Copilot ein: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
-<li>Markiere alle Floskeln und ordne sie den fünf Mustern oben zu.</li>
-<li>Lass den Text mit dem Prompt aus „So entfernst du Floskeln“ überarbeiten. Fülle die Platzhalter mit eigenen Beispielen. Prüfe die Änderungstabelle: Hat die KI trotzdem etwas erfunden?</li>
-<li>Schreib unter deinen Text den Abschnitt „Verwendete Hilfsmittel“ mit allen vier Bausteinen: KI-Werkzeug mit Datum, wofür und was generiert wurde, deine eigene Prüfung und deine Verantwortung.</li>
-<li>Probiere unten den <b>Floskel-Detektor</b> aus.</li>
+<li>Markiere in deinem Text drei Floskeln und ordne sie den fünf Mustern oben zu.</li>
+<li>Lass den Text mit dem Prompt aus „So entfernst du Floskeln“ überarbeiten. Fülle die Platzhalter mit eigenen Beispielen. Prüfe die Änderungstabelle: Hat die KI trotzdem etwas erfunden? Den überarbeiteten Text brauchst du im Quiz.</li>
+<li>Den Abschnitt „Verwendete Hilfsmittel“ mit allen vier Bausteinen schreibst du direkt im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 10 · Floskel-Detektor 5 · Copilot-Text überarbeiten 7 · Quiz mit Hilfsmittel-Vermerk 8). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bundesministerium für Bildung, Wissenschaft und Forschung. (2023). <cite>Verwendung KI-basierter Tools bei abschließenden Arbeiten an AHS und BMHS</cite> [Handreichung]. <a href="https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf" target="_blank" rel="noopener">https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf</a></p>

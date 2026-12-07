@@ -511,3 +511,6 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .probe .bauch{display:inline-block;margin-top:.5rem;padding:.2rem .6rem;background:#fff4c2;border:2px dashed #151515;border-radius:8px;font-weight:700}
 
 .sp-teil+.sp-teil{margin-top:1.5rem}
+details.vertiefung{margin:.8rem 0;border:2px dashed #b9ab8f;border-radius:10px;padding:.5rem .8rem;background:#fdfaf1}
+details.vertiefung summary{cursor:pointer;font-weight:700}
+details.vertiefung[open] summary{margin-bottom:.4rem}

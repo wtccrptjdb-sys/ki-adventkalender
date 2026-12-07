@@ -6,7 +6,7 @@ window.KALENDER_CONFIG = {
   jahr: 2026,
 
   // Bis zu diesem Tag (einschließlich) sind alle Türchen zu bearbeiten
-  abgabeBis: "2027-01-15",
+  abgabeBis: "2027-02-04",
 
   // Farbige Säulen der Schulzweige hinter dem Gebäude anzeigen (true/false)
   saeulen: true,
