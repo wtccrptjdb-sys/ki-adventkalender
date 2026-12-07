@@ -343,6 +343,10 @@ erzeugt mit ChatGPT 6.2.
 <h3>Woran erkennst du eine gute Rückfrage?</h3>
 <p>Eine gute Rückfrage ist <b>entscheidungsrelevant</b> (ihre Antwort kann den Vorschlag verändern). „Was macht die Person in ihrer Freizeit gern?“ hilft bei der Auswahl. Wenn die Person gern zeichnet, passt ein Skizzenbuch vielleicht besser als eine Trinkflasche. „Soll ich eine Schleife ums Geschenk binden?“ betrifft in diesem Fall die Verpackung. Für die Wahl des Geschenks hilft diese Frage wenig.</p>
 <p>Eine genauere Anfrage kann zu einem passenderen Vorschlag führen. Prüfe bei einem konkreten Produkt, ob es angeboten wird und ob der Preis stimmt (siehe Türchen 7).</p>
+<figure class="tuer-illustration">
+<img src="wichtel-rueckfragen-borg.webp" width="2172" height="724" alt="Ein möglicher Durchlauf im Wichtel-Akinator. Von 16 Geschenkideen bleiben nach der Angabe Zeichnen vier übrig. Die Geschenkart Praktisch lässt zwei übrig. Im Preisrahmen von € 5,00 bis € 10,00 bleibt ein Vorschlag, ein Skizzenbuch mit feinen Stiften." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
 <h3>Welche Angaben kannst du verwenden?</h3>
 <p><b>Personenbezogene Daten</b> (Angaben, die sich auf eine erkennbare Person beziehen) können auch aus mehreren Informationen bestehen. Eine Klasse, ein seltenes Hobby und eine Rolle im Schulchor können zusammen verraten, wer gemeint ist. Für diese Übung reichen erfundene Angaben. Lass echte Namen, Fotos und andere Merkmale weg, an denen jemand die Person erkennen könnte (Europäische Kommission, o. D.; Verordnung (EU) 2016/679, Art. 4 Nr. 1).</p>
 <p>Für <b>Microsoft 365 Copilot Chat mit dem Datenschutz für Schulen und Unternehmen</b> sagt Microsoft, dass Eingaben und Antworten beim Training der <b>Basismodelle</b> (der KI-Modelle, auf denen das Werkzeug aufbaut) ungenutzt bleiben. Die Gespräche werden laut Microsoft protokolliert (als Verlauf aufgezeichnet). Je nach Berechtigungen und Einstellungen können zuständige Personen auf gespeicherte Inhalte zugreifen (Microsoft, o. D.-a, o. D.-b).</p>`,
