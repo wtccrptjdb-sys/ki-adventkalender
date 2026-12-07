@@ -256,10 +256,11 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>an einem Beispiel erklären, was eine Halluzination bei einer KI ist.</li>
-<li>erklären, warum eine KI-Antwort überzeugend klingen und trotzdem einen Fehler enthalten kann.</li>
-<li>Titel, Autor*in und Erscheinungsjahr eines Buches in einer verlässlichen Quelle überprüfen.</li>
+<li>Halluzinationen in Beispielen <b>identifizieren</b>.</li>
+<li><b>begründen</b>, warum eine KI-Antwort überzeugend klingen und trotzdem falsch sein kann.</li>
+<li>mit einem Bibliothekskatalog <b>ermitteln</b>, ob Titel, Autor*in und Erscheinungsjahr eines von der KI genannten Buches stimmen.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Du bittest Copilot um drei Bücher über den Linzer Pöstlingberg. Schätze: Wie viele der Angaben zu Titel, Autor*in und Jahr stimmen? Schreib deine Schätzung auf. Am Ende vergleichst du sie mit deinem Ergebnis.</p>
 <h3>Was ist eine Halluzination?</h3>
 <p>Du fragst eine KI nach einem Buch über den Linzer Pöstlingberg. Sie nennt einen Titel, eine Autorin und ein Erscheinungsjahr. Die Angaben klingen glaubwürdig. Bei der Suche stellst du aber fest, dass das Buch in einem anderen Jahr erschienen ist.</p>
 <p>Eine solche falsche Angabe nennt man bei KI eine <b>Halluzination</b> (eine erfundene oder sachlich falsche Aussage, die als Tatsache dargestellt wird). Ein <b>Sprachmodell</b> (ein Programm, das Sprache verarbeitet und Texte erzeugt) kann auch beim Zusammenfassen Angaben hinzufügen, die der Ausgangstext gar nicht enthält (Ji et al., 2023).</p>
@@ -279,15 +280,16 @@ erzeugt mit ChatGPT 6.2.
 <p>Bei einem genannten Buch hilft ein <b>Bibliothekskatalog</b> (ein Suchverzeichnis einer Bibliothek). Suche nach Titel und Autor*in. Achte beim Erscheinungsjahr darauf, welche Ausgabe im Katalog steht. Fehlt der Titel in einem Katalog, suche in einem weiteren Katalog oder beim Verlag. Bleibt die Angabe unbelegt, halte fest, dass du sie nicht bestätigen konntest.</p>
 <p>Ein KI-Werkzeug kann mit einer <b>Websuche</b> (Suche im Internet) passende Quellen finden. Öffne den angegebenen Link und prüfe, ob die Seite die Aussage wirklich belegt. Widersprechen sich Antworten auf dieselbe Frage, ist das ein Warnzeichen. Auch Antworten, die sich wiederholen, können falsch sein (Farquhar et al., 2024).</p>
 <h3>KI in der Praxis</h3>
-<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a></p>`,
+<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a> (freiwillig, wenn du noch Zeit hast)</p>`,
   aufgabe: `
 <ol type="1">
 <li><b>Mit Copilot.</b> Gib diesen Auftrag ein. <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs. Gib jeweils Titel, Autor*in, Erscheinungsjahr und eine Quelle an. Sag dazu, wenn du eine Angabe nicht belegen kannst.</code></li>
-<li><b>Prüfe die Ergebnisse selbst.</b> Suche jedes genannte Buch im <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">Online-Katalog der Stadtbibliothek Linz</a> und bei Bedarf in einem weiteren Katalog oder beim Verlag. Notiere zu jeder Angabe „bestätigt“, „abweichend“ oder „nicht gefunden“. Wenn Copilot kein Buch nennt, suche selbst einen Titel und halte fest, wo du ihn gefunden hast.</li>
+<li><b>Prüfe die Ergebnisse selbst.</b> Suche jedes genannte Buch im <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">Online-Katalog der Stadtbibliothek Linz</a> und bei Bedarf in einem weiteren Katalog oder beim Verlag. Notiere zu jeder Angabe „bestätigt“, „abweichend“ oder „nicht gefunden“. Wenn Copilot kein Buch nennt, suche selbst einen Titel und halte fest, wo du ihn gefunden hast. Die Antwort von Copilot und deine Notizen brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <em>Nature, 630</em>(8017), 625–630. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-024-07421-0">https://doi.org/10.1038/s41586-024-07421-0</a></p>
