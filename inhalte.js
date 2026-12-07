@@ -909,10 +909,12 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>mit Studien erklären, wann Feedback beim Lernen hilft und wann es sogar schadet.</li>
-<li>mit drei Fragen und vier Ebenen beurteilen, ob eine Rückmeldung etwas taugt, auch eine Rückmeldung von KI.</li>
-<li>einen Feedback-Prompt schreiben, bei dem die KI deinen Text nicht umschreibt, und ihre Rückmeldung prüfen, bevor du selbst überarbeitest.</li>
+<li>mit Studien <b>begründen</b>, wann Feedback dem Lernen schadet.</li>
+<li>Rückmeldungen den vier Feedback-Ebenen <b>zuordnen</b>.</li>
+<li>KI-Feedback vor dem Umsetzen <b>bewerten</b>.</li>
+<li>einen Feedback-Prompt <b>erstellen</b>, der Umschreiben und Noten ausschließt.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Denk an die letzte Rückmeldung zu einem deiner Texte, von einer Lehrkraft, einer Mitschülerin, einem Mitschüler oder einer KI. Hat sie dir gesagt, <i>was</i> du beim nächsten Mal anders machen sollst? Behalte die Antwort im Kopf, während du liest.</p>
 <h3>„Verbessere meinen Text“: der falsche Auftrag</h3>
 <p>Du kennst das: Die Erörterung für Deutsch ist fertig, aber du bist unsicher. Also kopierst du sie in den Chatbot und schreibst „Verbessere meinen Text“. Zurück kommt ein glatter, fehlerfreier Text, der klingt wie aus einem Ratgeber. Genauso läuft es oft bei der <i>rédaction</i> in Französisch oder beim Fachtext in Geschichte.</p>
 <p>Das Problem: Die KI hat deinen Text <b>umgeschrieben</b>. Sie hat dir aber nicht <b>rückgemeldet</b>, was gut und was schwach war. Du weißt also nicht, was du besser machen kannst. Bei der nächsten Schularbeit machst du dieselben Fehler. Außerdem ist der abgegebene Text dann nicht mehr deine eigene Leistung (Türchen 15).</p>
@@ -924,13 +926,14 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Auch Feedback von <b>Mitschüler*innen</b> hilft. Wer sich gegenseitig Rückmeldung gibt, schneidet im Schnitt besser ab als ohne (Double et al., 2020).</li>
 </ul>
 <p>Feedback hilft also nicht automatisch. Es kommt darauf an, <b>wie</b> es formuliert ist.</p>
-<h3>Drei Fragen, die gutes Feedback beantwortet</h3>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Drei Fragen, die gutes Feedback beantwortet</summary>
 <ul>
 <li><b>Wo will ich hin?</b> Was ist das Ziel, woran wird mein Text gemessen? Bei einer Erörterung zum Beispiel: eine klare These, Argumente mit Begründung und Beleg, ein Gegenargument und ein begründeter Schluss. Fachbegriff: <b>Feed-up</b>.</li>
 <li><b>Wo stehe ich?</b> Was gelingt schon, was fehlt noch? Am besten mit einem Zitat aus deinem Text. Fachbegriff: <b>Feedback</b>.</li>
 <li><b>Wie geht es weiter?</b> Was ist mein nächster Schritt? Fachbegriff: <b>Feed-forward</b>.</li>
 </ul>
 <p>Diese drei Fragen stammen von den Bildungsforschenden John Hattie und Helen Timperley (2007).</p>
+</details>
 <figure class="tuer-illustration">
 <img src="feedback-schritte.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Wo will ich hin? – Ziel und Kriterien“. Eine Karte „Erörterung: Kriterien“ mit vier Kästchen: These klar, Argument mit Beleg, Gegenargument, Schluss begründet. Unterschrift: „Feed-up: Woran wird mein Text gemessen?“ Mitte: „Wo stehe ich? – Rückmeldung mit Beleg“. Die KI schreibt: „Dein Argument zum Schlafrhythmus ist begründet: ‚… in der Pubertät nach hinten verschiebt‘. Es fehlt ein Beleg.“ Darunter: „Keine Note, kein Umschreiben“. Unterschrift: „Feedback: Was gelingt, was fehlt?“ Rechts: „Wie geht es weiter? – Der nächste Schritt“. Eine Schülerin sagt: „Ich suche selbst eine Quelle und baue den Beleg in meinen Absatz ein.“ Darunter: „Ich überarbeite. Es bleibt mein Text.“ Unterschrift: „Feed-forward: Was mache ich als Nächstes?“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
@@ -943,26 +946,31 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Selbstkontrolle</b> (Fachbegriff: Selbstregulation): „Lies deinen Schluss mit der Kriterienliste. Welcher Punkt fehlt noch?“ So lernst du, deine Texte selbst zu überprüfen.</li>
 <li><b>Person:</b> „Du bist echt begabt!“ Das fühlt sich gut an, sagt aber nichts über den Text. Diese Ebene hilft beim Lernen <b>am wenigsten</b>.</li>
 </ul>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Warum Lob für die Person schaden kann</summary>
 <p>Lob für die Person kann sogar schaden. In Experimenten gaben Kinder nach einem Misserfolg eher auf, wenn sie vorher als Person gelobt worden waren („Du bist ein gutes Mädchen“). Wurde ihr Vorgehen gelobt („Du hast dir eine gute Lösung überlegt“), gingen sie besser mit dem Misserfolg um. Diese Studien waren allerdings klein und mit jüngeren Kindern (Kamins &amp; Dweck, 1999).</p>
-<h3>Persönlich heißt nicht „über die Person“</h3>
+</details>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Weises Feedback und das Feedback-Sandwich</summary>
+<h4>Persönlich heißt nicht „über die Person“</h4>
 <p>Gutes Feedback ist trotzdem <b>persönlich</b>. Das heißt: Es geht um <b>deinen</b> Text, es zitiert <b>deine</b> Sätze, und es traut <b>dir</b> zu, den Text zu verbessern.</p>
 <p>Ein Experiment in den USA zeigt, wie wichtig das ist. Jugendliche der 7. Schulstufe bekamen ihren Aufsatz mit Korrekturen zurück. Die Hälfte bekam zusätzlich eine Notiz der Lehrkraft: „Ich gebe dir diese Kommentare, weil ich hohe Erwartungen habe und weiß, dass du sie erreichen kannst.“ Diese Jugendlichen überarbeiteten ihren Aufsatz viel häufiger. Besonders stark war der Effekt bei Jugendlichen, die wegen Diskriminierung Lehrkräften oft misstrauten (Yeager et al., 2014). Das nennt man <b>weises Feedback</b> (englisch <i>wise feedback</i>): hohe Ansprüche und gleichzeitig das Vertrauen, dass du sie schaffst.</p>
 <p>Eine KI kennt dich nicht. Sie kann dir Feedback zu deinem Text geben. Das <b>Vertrauen</b>, das weises Feedback wirksam macht, entsteht aber zwischen Menschen: mit deiner Lehrkraft oder mit deinen Mitschüler*innen.</p>
-<h3>Das Feedback-Sandwich: beliebt, aber überschätzt</h3>
+<h4>Das Feedback-Sandwich: beliebt, aber überschätzt</h4>
 <p>Beim <b>Feedback-Sandwich</b> wird Kritik zwischen zwei Lob-Scheiben gepackt: Lob – Kritik – Lob. Viele Ratgeber empfehlen das. Eine Studie mit Medizinstudierenden zeigte aber: Die Studierenden mochten das Sandwich und glaubten, dass es ihnen hilft. Bei der nächsten Aufgabe waren sie damit aber <b>nicht besser</b> als mit anderem Feedback (Parkes et al., 2013).</p>
 <p>Warum? Das Lob wird zur Verpackung. Man wartet nur auf das „Aber“, oder die Kritik geht zwischen dem Lob unter. Besser ist:</p>
 <ul>
 <li><b>Stärken konkret benennen</b>, denn auch das ist eine wichtige Information: „Dieser Übergang funktioniert, behalte ihn bei.“</li>
 <li><b>Kritik als nächsten Schritt formulieren:</b> „Ergänze im zweiten Argument einen Beleg.“</li>
 </ul>
+</details>
 <h3>Warum ohne Note?</h3>
 <ul>
 <li>In einem bekannten Experiment bekamen Schüler*innen der 5. und 6. Schulstufe zu ihren Aufgaben entweder nur Kommentare, nur eine Note oder eine Note mit Kommentaren. Nur die Gruppe mit <b>Kommentaren ohne Note</b> wurde besser und blieb interessiert. Kam eine Note dazu, brachten die Kommentare nichts mehr: Diese Gruppe war nicht besser als die Gruppe mit Note allein (Butler, 1988). Wer eine Note sieht, achtet offenbar nur noch auf die Note.</li>
 <li>Dazu kommt: KI-Noten sind unzuverlässig. In einer Studie bewerteten KI-Modelle deutschsprachige Schüleraufsätze. Bei Rechtschreibung und Grammatik urteilten sie ähnlich wie 37 Lehrkräfte. Beim <b>Inhalt</b> lagen sie aber oft daneben und gaben eher zu <b>gute</b> Bewertungen (Seßler et al., 2025).</li>
 </ul>
 <p>Die Note gibt deine Lehrkraft. Von der KI holst du dir nur Hinweise, mit denen du weiterarbeitest.</p>
-<h3>Was KI-Feedback kann</h3>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was KI-Feedback in einer Studie gebracht hat</summary>
 <p>Richtig eingesetzt hilft KI-Feedback wirklich. In einer Studie in Deutschland schrieben 459 Jugendliche der 10. Schulstufe einen Text auf Englisch, in dem sie für eine Meinung argumentieren sollten. Ein Teil bekam danach Feedback von einer KI und überarbeitete den Text <b>selbst</b>. Diese Gruppe verbesserte ihre Texte stärker, war motivierter und hatte mehr Freude am Überarbeiten als die Gruppe ohne Feedback. Die Unterschiede waren nicht riesig, aber messbar (Meyer et al., 2024). Wichtig: Die KI hat die Texte nicht umgeschrieben. Sie gab nur Rückmeldung nach festen Kriterien.</p>
+</details>
 <h3>So baust du einen Feedback-Prompt</h3>
 <ol>
 <li><b>Wer bist du, was ist die Aufgabe?</b> „Ich bin in der 5. Klasse AHS. Das ist meine Erörterung zum Thema …“</li>
@@ -972,12 +980,14 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Verbote:</b> „Schreib keinen Satz um, gib mir keine fertigen Formulierungen und keine Note.“</li>
 </ol>
 <p class="zitat">Ich bin in der 5. Klasse AHS. Unten steht meine Erörterung zum Thema „Soll die Schule erst um 9 Uhr beginnen?“. Gib mir Feedback nach diesen Kriterien: Inhalt (These, Argumente mit Begründung und Beleg, Gegenargument), Textstruktur (Absätze, Übergänge, Schluss), Stil und Ausdruck, Sprachrichtigkeit. Nenne zu jedem Kriterium eine Stärke und eine Schwäche, jeweils mit einem wörtlichen Zitat aus meinem Text. Gib mir zu jeder Schwäche eine Frage oder einen Hinweis für die Überarbeitung. Schreib keinen Satz um, gib mir keine fertigen Formulierungen und keine Note. Lob mich nicht allgemein, sondern nur dort, wo du es mit einem Zitat belegen kannst.</p>
+<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Der Prompt für andere Fächer</summary>
 <p>Für andere Fächer änderst du die Kriterien:</p>
 <ul>
 <li><b>Französisch:</b> „… Zeig mir nur, in welchem Satz welche Art von Fehler steckt, zum Beispiel <i>accord</i>, Zeitform oder Präposition. Korrigiere nichts.“</li>
 <li><b>Geschichte:</b> „… Prüfe, ob ich Anlass und Ursachen unterscheide und ob meine Aussagen belegt sind.“</li>
 <li><b>Geografie:</b> „… Prüfe, ob ich das Klimadiagramm nicht nur beschreibe, sondern auch erkläre.“</li>
 </ul>
+</details>
 <h3>KI-Feedback prüfen, bevor du es umsetzt</h3>
 <p>Feedback ist ein Vorschlag, kein Befehl. Geh jeden Punkt durch und entscheide: <b>übernehmen</b>, <b>anpassen</b> oder <b>ablehnen</b> (mit Begründung). Pass auf diese Fallen auf:</p>
 <ul>
@@ -989,7 +999,6 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>
 <h3>Grenzen</h3>
 <ul>
-<li>Die Studien stammen aus verschiedenen Ländern, Altersgruppen und Fächern. Sie zeigen Durchschnittswerte. Ob Feedback bei <b>dir</b> wirkt, hängt davon ab, ob du damit arbeitest.</li>
 <li>Die KI kann nur nach den Kriterien prüfen, die du ihr nennst. Was deine Lehrkraft genau erwartet, weiß sie nicht.</li>
 <li>KI-Feedback wird erst seit wenigen Jahren erforscht. Ob man dadurch langfristig auch <b>ohne</b> KI besser schreibt, ist noch kaum untersucht.</li>
 <li>Feedback von Menschen, die dich kennen, kann die KI nicht ersetzen. Weises Feedback braucht Vertrauen.</li>
@@ -997,15 +1006,15 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
   aufgabe: `
 <ol>
 <li>Probiere unten den <b>Feedback-Check</b> und die Runde <b>Nächster Schritt</b> aus.</li>
-<li>Schreib <b>ohne KI</b> einen Erörterungsabsatz (8–10 Sätze) zum Thema „Soll die Schule erst um 9 Uhr beginnen?“ mit These, zwei Argumenten und einem Gegenargument.</li>
+<li>Schreib <b>ohne KI</b> einen kurzen Erörterungsabsatz (3–4 Sätze) zum Thema „Soll die Schule erst um 9 Uhr beginnen?“ mit These, einem Argument und einem Gegenargument.</li>
 <li>Hol dir mit dem Feedback-Prompt oben Feedback von Copilot. Lass vorher alle Namen weg.</li>
-<li>Prüfe jeden Feedbackpunkt: übernehmen, anpassen oder ablehnen? Notiere zu mindestens einem abgelehnten Punkt eine Begründung.</li>
-<li>Überarbeite deinen Text <b>selbst</b> und markiere deine Änderungen farbig.</li>
-<li>Tausche deinen Text mit einer Person aus deiner Klasse und gib ihr Feedback nach denselben Kriterien. Vergleicht: Was hat die KI gesehen, was der Mensch, was keiner von beiden?</li>
+<li>Prüfe jeden Feedbackpunkt: übernehmen, anpassen oder ablehnen? Notiere einen Punkt, den du übernimmst, und einen, den du ablehnst, jeweils mit Begründung. Das brauchst du im Quiz.</li>
+<li>Freiwillig: Überarbeite deinen Text danach <b>selbst</b> oder tausche ihn mit einer Person aus deiner Klasse und gebt euch Feedback nach denselben Kriterien.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 8 · Feedback-Check 4 · Absatz schreiben 3 · Copilot-Feedback prüfen 7 · Quiz 8). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Butler, R. (1988). Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance. <cite>British Journal of Educational Psychology, 58</cite>(1), 1–14. <a href="https://doi.org/10.1111/j.2044-8279.1988.tb00874.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.2044-8279.1988.tb00874.x</a></p>
