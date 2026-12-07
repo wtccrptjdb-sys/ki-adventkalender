@@ -1581,7 +1581,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>
 <h3>Das Finale: Der KI-Escape-Room</h3>
 <p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume des Escape-Rooms, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel.</p>
-<p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>.</p>
+<p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>. Den Escape-Room öffnest du ganz unten mit dem Knopf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</p>
 <p>Du hast ein Codewort vergessen? Kein Problem: Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
   aufgabe: `
 <ol>
@@ -1589,7 +1589,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Öffne darunter den <b>Bau-Lotsen</b> und bau dein eigenes <b>Weihnachts-Tic-Tac-Toe</b>. Er führt dich durch sechs Stationen: beschreiben, speichern, testen, Testperson, verbessern und Code-Lupe. Bei jeder Station findest du Prompts zum Kopieren und Hilfe, falls du hängst.</li>
 <li><b>Notiere</b> dabei dein <b>Testprotokoll</b>, was deiner Testperson aufgefallen ist, welche Verbesserung du gewählt hast und in welcher Zeile du selbst etwas geändert hast.</li>
 <li><b>Für Schnelle:</b> Bau in einer neuen Datei <b>4 gewinnt</b> mit 🎁 gegen ⭐. Überleg dir zuerst selbst drei fiese Testfälle.</li>
-<li><b>Escape-Room:</b> Gib ganz unten deine drei Codewörter ein, löse die Rätsel in den Räumen und hol dir dein Abschlusszertifikat.</li>
+<li><b>Escape-Room:</b> Klicke ganz unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster. Gib dort deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat.</li>
 </ol>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>

@@ -380,8 +380,13 @@ function oeffne(nr, ausloeser) {
   }
   if (t.spezial === "escape") {
     const sp = $("#spezial");
-    sp.innerHTML = `<div class="cc-teil"></div><div class="bl-teil"></div><h3 class="finale-titel">🔐 Das Finale: Der KI-Escape-Room</h3><div class="er-teil"></div>`;
-    codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil")); escapeRoom(sp.querySelector(".er-teil"));
+    // Escape-Room öffnet sich in neuem Fenster; vorschau/datum für Tests mitnehmen
+    const q = ["escape"]; if (VORSCHAU) q.push("vorschau"); if (params.has("datum")) q.push("datum=" + encodeURIComponent(params.get("datum")));
+    sp.innerHTML = `<div class="cc-teil"></div><div class="bl-teil"></div>
+      <div class="quiz escape-link"><p><b>🔐 Das Finale: Der KI-Escape-Room</b><br>
+      Gib deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat. Der Escape-Room öffnet sich in einem <b>neuen Fenster</b>.</p>
+      <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>`;
+    codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil"));
   }
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
@@ -2507,6 +2512,20 @@ function escapeRoom(box) {
 }
 
 // ---------- Start
+if (params.has("escape")) {
+  // Eigene Seite nur für den Escape-Room (wird aus Türchen 24 in neuem Fenster geöffnet)
+  document.title = "KI-Escape-Room · BORG Linz";
+  const zurueck = `index.html${VORSCHAU ? "?vorschau" : ""}`;
+  $("main").innerHTML = `<section class="escape-seite">
+    <p class="escape-zurueck"><a href="${zurueck}">← Zum Adventkalender</a></p>
+    <h2>🔐 Das Finale: Der KI-Escape-Room</h2>
+    ${istOffen(24) ? `<p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel. Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>.</p>
+    <p>Du hast ein Codewort vergessen? Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>
+    <div id="escape-box"></div>` : `<p class="hinweis">Der Escape-Room öffnet sich am <b>24. Dezember</b>, zusammen mit Türchen 24.</p>`}
+  </section>`;
+  if (istOffen(24)) escapeRoom($("#escape-box"));
+  return;
+}
 neuZeichnen();
 // Auf schmalen Bildschirmen zum Fenster des Tages scrollen
 requestAnimationFrame(() => {
