@@ -1556,11 +1556,88 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz), ABl. L, 2024/1689, in der Fassung der Verordnung (EU) 2026/1744, Art. 2, 3, 5, 50, 53, 113 und Anhang III. Gelesen im AI Act Explorer des Future of Life Institute. Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/de/ai-act-explorer/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/de/ai-act-explorer/</a></p>
 <p>Verordnung (EU) 2026/1744 des Europäischen Parlaments und des Rates vom 8. Juli 2026 (Digital Omnibus zu KI). Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/</a></p>` },
 // ---------------------------------------------------------- 24
-{ nr: 24, phase: 0, spezial: "escape", titel: "Finale: Der KI-Escape-Room",
+{ nr: 24, phase: 0, spezial: "escape", titel: "Finale: Vibe Coding und der KI-Escape-Room",
   text: `
-<p>Frohe Weihnachten! Du hast 23 Türchen hinter dir. Jetzt kommt das Finale.</p>
+<p>Frohe Weihnachten! Du hast 23 Türchen hinter dir. Heute baust du zum Abschluss mit KI ein eigenes kleines Spiel, und danach wartet der Escape-Room.</p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>erklären, was <b>Vibe Coding</b> ist und wie eine KI aus deinen Worten <b>Code</b> macht.</li>
+<li>mit Copilot ein kleines Spiel bauen und es in mehreren <b>Runden</b> testen und verbessern.</li>
+<li>unterscheiden, ob Code nur <b>läuft</b>, <b>richtig funktioniert</b> oder auch <b>sicher</b> ist, und begründen, warum ein Mensch das prüfen muss.</li>
+</ul>
+<h3>Programmieren mit Worten</h3>
+<p><b>Code</b> sind die Anweisungen, die einem Computer genau sagen, was er tun soll. Beim klassischen Programmieren schreibst du jede Zeile davon selbst, in einer <b>Programmiersprache</b> wie JavaScript oder Python. Beim <b>Vibe Coding</b> beschreibst du dagegen in Alltagssprache, was dein Programm können soll, und eine KI schreibt den Code.</p>
+<p>Das englische Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Es beschreibt den Begriff als Einsatz von künstlicher Intelligenz, die mit natürlicher Sprache gesteuert wird, um beim Schreiben von Computercode zu helfen. Der Begriff stammt laut Collins vom KI-Forscher <b>Andrej Karpathy</b>. Er meinte damit, sich ganz den „Vibes“ hinzugeben und zu vergessen, dass es den Code überhaupt gibt. Das IT-Magazin The Register merkt dazu an: Für jemanden, der programmieren kann, mag das gehen. Für begeisterte Anfänger:innen ist es eher riskant (The Register, 2025).</p>
+<p>Heute machst du es deshalb anders: Du lässt die KI schreiben, aber du <b>schaust hin</b>.</p>
+<h3>Wie aus deinen Worten Code wird</h3>
+<p>Du weißt schon aus Türchen 2 und 3: Ein Sprachmodell lernt aus vielen Beispielen und schreibt dann Token für Token eine <b>wahrscheinliche</b> Fortsetzung. Code ist für ein Sprachmodell auch nur Text. Wurde es mit sehr viel Code trainiert, kann es auch Code fortsetzen.</p>
+<p>Ein frühes Beispiel ist <b>Codex</b>. Das ist ein Sprachmodell, das zusätzlich mit öffentlich zugänglichem Code von der Plattform GitHub trainiert wurde. Eine Version davon steckte damals hinter dem Programmierhelfer <b>GitHub Copilot</b>. In einem Test mit kleinen Programmieraufgaben löste Codex 28,8&nbsp;% richtig. Das allgemeine Sprachmodell GPT-3 löste keine einzige (Chen et al., 2021). Heutige Modelle sind neuer, das Prinzip ist aber gleich: Die KI schreibt <b>wahrscheinlichen</b> Code, nicht garantiert <b>richtigen</b> Code.</p>
+<h3>Bauen in Runden</h3>
+<p>Weil die KI wahrscheinlichen und nicht garantiert richtigen Code schreibt, arbeitest du in Runden: beschreiben, Code erzeugen lassen, testen, verbessern, und dann wieder von vorne. Fachleute nennen das <b>iterative Entwicklung</b>. Man wiederholt Arbeitsschritte absichtlich und überarbeitet dasselbe Produkt mehrmals. Das nennt man auch „geplante Nacharbeit“. Die Idee ist älter als jede KI: Schon 1986 beschrieb der Informatiker Barry Boehm ein solches Vorgehen, das <b>Spiralmodell</b> (Agile Alliance, o.&nbsp;J.).</p>
+<figure class="tuer-illustration">
+<img src="vibe-coding-kreislauf.webp" width="2048" height="930" alt="Erklärgrafik: vier farbige Karten nebeneinander, verbunden durch Pfeile. Darüber ein gelbes Band: „Du entscheidest: Läuft es? Funktioniert es richtig? Ist es sicher?“ Karte 1, rot, „Beschreiben“, mit Sprechblase: Sag der KI in Alltagssprache, was dein Spiel können soll, und was es nicht tun soll, zum Beispiel keine Daten speichern. Karte 2, gelb, „Generieren“, mit Code-Fenster: Die KI schreibt den Code Stück für Stück als wahrscheinlichste Fortsetzung. Sieht fertig aus, ist aber noch nicht geprüft. Karte 3, blau, „Testen“, mit Checkliste und Lupe: Spiel selbst und lass echte Menschen spielen. Fiese Testfälle: besetztes Feld, Sieg im letzten Zug, Neustart. Karte 4, grün, „Verbessern“, mit Werkzeug: Beschreib ein Problem genau: was du gemacht hast, was du erwartet hast und was passiert ist. Dann wieder testen, Runde für Runde. Ein gepunkteter Pfeil führt von Karte 4 zurück zu Karte 1: „Nächste Runde: Arbeitsschritte geplant wiederholen nennt man iterative Entwicklung.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> besteht aus drei Teilen: Was mache ich? Was <i>sollte</i> passieren? Was passiert <i>wirklich</i>? Stimmen die letzten beiden nicht überein, hast du einen <b>Bug</b> (einen Fehler im Programm) gefunden. Besonders wertvoll sind <b>fiese Testfälle</b>: Situationen, an die beim Programmieren leicht niemand denkt, zum Beispiel ein Klick auf ein Feld, das schon besetzt ist.</p>
+<h3>Gefühlt schneller, gemessen langsamer</h3>
+<p>Macht KI das Programmieren schneller? Das Forschungsinstitut METR hat das 2025 überprüft. 16 erfahrene Programmierer:innen bearbeiteten insgesamt 246 echte Aufgaben in Software-Projekten, die sie seit Jahren kannten. Per Zufall wurde festgelegt, bei welchen Aufgaben sie KI verwenden durften und bei welchen nicht. Vorher schätzten sie, dass sie mit KI um 24&nbsp;% schneller sein würden. Gemessen brauchten sie mit KI aber <b>19&nbsp;% länger</b>. Und sogar danach glaubten sie noch, die KI habe sie um 20&nbsp;% schneller gemacht (Becker et al., 2025).</p>
+<p>Die Forschenden betonen selbst, dass das nur eine <b>Momentaufnahme</b> ist: Es waren Profis in ihren eigenen, sehr großen Projekten, mit KI-Werkzeugen vom Frühjahr 2025. Für Anfänger:innen oder kleine Projekte sagt die Studie nichts aus. Die Lehre daraus gilt aber für alle: <b>Wie schnell es sich anfühlt, ist kein Beweis.</b> Man muss messen und prüfen.</p>
+<h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
+<p>Wenn ein KI-Programm startet, heißt das noch lange nicht, dass es stimmt. Man kann drei Stufen unterscheiden:</p>
+<ul>
+<li><b>Läuft es?</b> Das Programm startet ohne Fehlermeldung.</li>
+<li><b>Funktioniert es richtig?</b> Es macht auch in fiesen Fällen das, was es soll. Ein Beispiel: In JavaScript zählen die Monate bei <code>new Date()</code> von 0 bis 11. Wer für Dezember 12 schreibt, landet im Jänner des nächsten Jahres, und zwar ohne Fehlermeldung (Mozilla, o.&nbsp;J.-b).</li>
+<li><b>Ist es sicher?</b> Niemand kann es missbrauchen, um an fremde Daten zu kommen oder Schaden anzurichten. Prüfungen, die nur im Browser stattfinden, lassen sich leicht umgehen (Mozilla, o.&nbsp;J.-a).</li>
+</ul>
+<p>Die Sicherheitsfirma Veracode hat über 100 Sprachmodelle mit 80 Programmieraufgaben getestet, bei denen man leicht eine Sicherheitslücke einbauen kann. Laut Veracode lieferten die Modelle zwar meist funktionierenden Code, wählten aber in <b>45&nbsp;%</b> der Fälle eine unsichere Lösung. Gegen <b>Cross-Site-Scripting</b> (eingeschleusten Code, mehr dazu im Code-Check unten) schützten sie den Code in 86&nbsp;% der Fälle nicht (Veracode, 2025). Bedenke dabei: Veracode ist selbst eine Firma für Software-Sicherheit. Solche Ergebnisse passen also zu ihrem Geschäft.</p>
+<p>Wie das in echt aussehen kann, zeigt ein Fall aus 2026: Ein Sicherheitsforscher fand in einer Web-App, die mit der Vibe-Coding-Plattform Lovable gebaut und dort veröffentlicht worden war, 16 Sicherheitslücken. Die App diente dazu, Prüfungsfragen zu erstellen und Noten einzusehen. Nach seinen Angaben waren die Daten von 18&nbsp;697 Nutzer:innen ungeschützt, darunter 4&nbsp;538 Konten von Schüler:innen und Studierenden. Angreifer:innen hätten ohne Anmeldung Konten löschen und Prüfungsabgaben bewerten können. Lovable erklärte, dass das Projekt auch Code enthielt, der nicht von Lovable erzeugt wurde, und dass die betroffene Datenbank nicht bei Lovable lag (The Register, 2026). Wer genau welchen Fehler gemacht hat, ist also nicht geklärt. Klar ist nur: Es hat niemand gründlich genug geprüft, bevor echte Menschen ihre Daten eingegeben haben.</p>
+<h3>Grenzen</h3>
+<ul>
+<li><b>Du bist verantwortlich, nicht die KI.</b> Wenn du Code verwendest, den du nicht verstehst und nicht getestet hast, weißt du nicht, was er tut.</li>
+<li><b>Tests finden Fehler, aber sie beweisen nicht, dass es keine gibt.</b> Du kannst nur prüfen, woran du gedacht hast. Darum hilft es, wenn auch andere Menschen dein Programm ausprobieren.</li>
+<li><b>Klein ist gut.</b> Ein Spiel wie Tic-Tac-Toe kannst du vollständig testen. Bei einer App mit Anmeldung, Passwörtern und den Daten anderer Menschen reicht Vibe Coding allein nicht. Dafür braucht es Fachwissen über Sicherheit.</li>
+<li><b>Keine persönlichen Daten in den Prompt.</b> Dein Spiel braucht weder deinen Namen noch die Namen deiner Mitschüler:innen.</li>
+<li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren. Die Schule muss es dafür aber einrichten (Microsoft, 2025).</li>
+<li><b>Die Zahlen sind Momentaufnahmen.</b> KI-Werkzeuge ändern sich schnell. Die Studien oben zeigen, wie es zu einem bestimmten Zeitpunkt war, nicht wie es immer ist.</li>
+</ul>
+<h3>Das Finale: Der KI-Escape-Room</h3>
 <p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume des Escape-Rooms, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel.</p>
 <p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>.</p>
 <p>Du hast ein Codewort vergessen? Kein Problem: Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
-  aufgabe: "" }
+  aufgabe: `
+<ol>
+<li>Löse unten den <b>Code-Check</b>: Fünf kleine Programme, die eine KI geschrieben haben könnte. Läuft alles richtig? Und ist es sicher?</li>
+<li><b>Runde 1, beschreiben:</b> Öffne Copilot und melde dich mit deinem Schulkonto an. Gib diesen Prompt ein:<br><code>Erstelle ein Tic-Tac-Toe-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib &lt;meta charset="utf-8"&gt; in den Kopf. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎄, Spieler 2 ist ⛄. Zeig an, wer gerade dran ist. Wenn jemand drei in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.</code></li>
+<li><b>Speichern:</b> Kopiere den Code. Öffne den <b>Editor</b> von Windows, füge den Code ein und wähle <i>Datei → Speichern unter</i>. Stelle bei <i>Dateityp</i> <b>„Alle Dateien“</b> ein und nenne die Datei <code>tictactoe.html</code>. Öffne sie mit einem Doppelklick. Sie öffnet sich im Browser. Siehst du nur Text? Dann heißt die Datei wahrscheinlich <code>tictactoe.html.txt</code>. Speichere sie noch einmal richtig.</li>
+<li><b>Runde 2, testen:</b> Lege ein Testprotokoll mit drei Spalten an: <i>Was mache ich? Was sollte passieren? Was passiert wirklich?</i> Prüfe diese Testfälle:
+<ul>
+<li>Drei 🎄 waagrecht in der oberen Reihe → „🎄 hat gewonnen“</li>
+<li>Drei ⛄ diagonal → „⛄ hat gewonnen“</li>
+<li>Ein Spiel, das unentschieden ausgeht → „Unentschieden!“</li>
+<li>🔥 Fies: Mit dem <b>neunten</b> Zug gewinnen, wenn das Feld dadurch voll wird → Es muss ein Sieg angezeigt werden, nicht „Unentschieden!“</li>
+<li>🔥 Fies: Ein Feld anklicken, das <b>schon besetzt</b> ist → Nichts darf sich ändern.</li>
+<li>🔥 Fies: <b>Nach einem Sieg</b> noch auf ein leeres Feld klicken → Nichts darf passieren.</li>
+<li>„Neues Spiel“ → Alle Felder sind leer, und 🎄 beginnt.</li>
+</ul></li>
+<li><b>Lass eine Person aus deiner Klasse spielen</b>, ohne ihr etwas zu erklären. Schreib auf, wo sie stockt oder was sie anders erwartet hätte.</li>
+<li><b>Runde 3, verbessern:</b> Hat ein Test nicht gepasst? Beschreib Copilot den Fehler genau: <i>Was hast du gemacht? Was hätte passieren sollen? Was ist passiert?</i> Hat alles gepasst? Dann wünsch dir <b>eine</b> Verbesserung, zum Beispiel einen Punktestand über mehrere Runden oder dass die Gewinnreihe aufleuchtet. Speichere den neuen Code und mach danach <b>alle</b> Tests noch einmal.</li>
+<li><b>Selbst Hand anlegen:</b> Öffne deine Datei im Editor. Such mit <i>Strg + F</i> nach <code>background</code> und ändere eine Farbe selbst, zum Beispiel auf <code>darkred</code>. Speichere, lade die Seite im Browser neu und notiere, in welcher Zeile du etwas geändert hast.</li>
+<li><b>Für Schnelle:</b> Bau in einer neuen Datei <b>4 gewinnt</b> mit 🎁 gegen ⭐. Überleg dir zuerst selbst drei fiese Testfälle.</li>
+<li><b>Escape-Room:</b> Gib unten deine drei Codewörter ein, löse die Rätsel in den Räumen und hol dir dein Abschlusszertifikat.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>Agile Alliance. (o.&nbsp;J.). <cite>Iterative development</cite>. Agile Glossary. Abgerufen am 7. Dezember 2026, von <a href="https://agilealliance.org/glossary/iterative-development/" target="_blank" rel="noopener">https://agilealliance.org/glossary/iterative-development/</a></p>
+<p>Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <cite>Measuring the impact of early-2025 AI on experienced open-source developer productivity</cite> (arXiv:2507.09089). arXiv. <a href="https://doi.org/10.48550/arXiv.2507.09089" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2507.09089</a></p>
+<p>Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. de O., Kaplan, J., Edwards, H., Burda, Y., Joseph, N., Brockman, G., Ray, A., Puri, R., Krueger, G., Petrov, M., Khlaaf, H., Sastry, G., Mishkin, P., Chan, B., Gray, S., … Zaremba, W. (2021). <cite>Evaluating large language models trained on code</cite> (arXiv:2107.03374). arXiv. <a href="https://doi.org/10.48550/arXiv.2107.03374" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2107.03374</a></p>
+<p>Microsoft. (2025, 6. August). <cite>Microsoft 365 Copilot Chat for students 13+</cite>. Microsoft Community Hub, Education Blog. <a href="https://techcommunity.microsoft.com/blog/educationblog/microsoft-365-copilot-chat-for-students-13/4440370" target="_blank" rel="noopener">https://techcommunity.microsoft.com/blog/educationblog/microsoft-365-copilot-chat-for-students-13/4440370</a></p>
+<p>Mozilla. (o.&nbsp;J.-a). <cite>Client-side form validation</cite>. MDN Web Docs. Abgerufen am 7. Dezember 2026, von <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation</a></p>
+<p>Mozilla. (o.&nbsp;J.-b). <cite>Date() constructor</cite>. MDN Web Docs. Abgerufen am 7. Dezember 2026, von <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date</a></p>
+<p>Mozilla. (o.&nbsp;J.-c). <cite>Element: innerHTML property</cite>. MDN Web Docs. Abgerufen am 7. Dezember 2026, von <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML</a></p>
+<p>The Register. (2025, 6. November). <cite>'Vibe coding' named Word of the Year. Developers everywhere faceplant</cite>. <a href="https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/" target="_blank" rel="noopener">https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/</a></p>
+<p>The Register. (2026, 27. Februar). <cite>Lovable-hosted app littered with basic flaws exposed 18K users, researcher claims</cite>. <a href="https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities" target="_blank" rel="noopener">https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities</a></p>
+<p>Veracode. (2025, 30. Juli). <cite>AI-generated code poses major security risks in nearly half of all development tasks, Veracode research reveals</cite> [Pressemitteilung]. <a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" target="_blank" rel="noopener">https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/</a></p>
+<p>W3Schools. (o.&nbsp;J.). <cite>HTML security</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://www.w3schools.com/html/html_advanced_security.asp" target="_blank" rel="noopener">https://www.w3schools.com/html/html_advanced_security.asp</a></p>`
+}
 ];

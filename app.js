@@ -378,7 +378,11 @@ function oeffne(nr, ausloeser) {
     nikolausSpiel($("#spezial"));
     const z = document.createElement("div"); $("#spezial").appendChild(z); zuckerstangenFalle(z);
   }
-  if (t.spezial === "escape") escapeRoom($("#spezial"));
+  if (t.spezial === "escape") {
+    const sp = $("#spezial");
+    sp.innerHTML = `<div class="cc-teil"></div><h3 class="finale-titel">🔐 Das Finale: Der KI-Escape-Room</h3><div class="er-teil"></div>`;
+    codeCheck(sp.querySelector(".cc-teil")); escapeRoom(sp.querySelector(".er-teil"));
+  }
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
@@ -1710,6 +1714,73 @@ function rechtCheck(box) {
   zeige();
 }
 
+// ---------- Code-Check (Türchen 24): fehlerhafte Zeile finden und richtige Reparatur wählen
+function codeCheck(box) {
+  const ART = { bug: "🐞 Bug: rechnet oder prüft falsch", luecke: "🔓 Sicherheitslücke: andere können es ausnutzen" };
+  const FAELLE = [
+    { werkzeug: "Notenrechner", art: "bug",
+      code: ["const noten = [1, 2, 2, 3];", "let summe = 0;", "for (const n of noten) summe += n;", "const schnitt = summe / (noten.length + 1);", "zeige(\"Dein Schnitt: \" + schnitt);"],
+      z: 3, e: "Hier wird durch 5 statt durch 4 geteilt: 8 : 5 = 1,6 statt 8 : 4 = 2. Der Code läuft ohne Fehlermeldung, nur das Ergebnis ist falsch. Das findest du nur mit einem Testfall, den du im Kopf nachrechnen kannst.",
+      fix: ["const schnitt = Math.round(summe / noten.length + 1);", "const schnitt = summe / noten.length;", "const schnitt = (summe + 1) / noten.length;"], r: 1 },
+    { werkzeug: "Weihnachts-Countdown", art: "bug",
+      code: ["const heute = new Date();", "const weihnachten = new Date(2026, 12, 24);", "const ms = weihnachten - heute;", "const tage = Math.ceil(ms / 86400000);", "zeige(\"Noch \" + tage + \" Tage bis Weihnachten\");"],
+      z: 1, e: "In JavaScript zählen die Monate bei 0: 0 ist Jänner, 11 ist Dezember. Die 12 springt ins nächste Jahr, auf den 24. Jänner 2027 (Mozilla, o. J.-b). Der Countdown zeigt also rund einen Monat zu viel.",
+      fix: ["const weihnachten = new Date(2026, 12, 23);", "const weihnachten = new Date(2027, 12, 24);", "const weihnachten = new Date(2026, 11, 24);"], r: 2 },
+    { werkzeug: "Vokabeltrainer", art: "bug",
+      code: ["const vokabel = { frage: \"das Haus\", antwort: \"la maison\" };", "const eingabe = prompt(\"Französisch für \" + vokabel.frage + \"?\");", "if (eingabe === vokabel.antwort) {", "  zeige(\"Richtig! 🎉\");", "} else { zeige(\"Leider falsch.\"); }"],
+      z: 2, e: "„La maison“ mit großem L oder ein Leerzeichen am Ende gilt hier als falsch, weil === jedes Zeichen genau vergleicht. Ein typischer Fall für einen fiesen Testfall.",
+      fix: ["if (eingabe.trim().toLowerCase() === vokabel.antwort) {", "if (eingabe.includes(\"maison\")) {", "if (eingabe == vokabel.antwort) {"], r: 0,
+      fe: "„includes“ würde auch „pas maison“ oder „le maison“ als richtig zählen, und == ändert an Groß- und Kleinschreibung nichts. trim() entfernt Leerzeichen am Rand, toLowerCase() macht alles klein." },
+    { werkzeug: "Lehrerbereich mit Passwort", art: "luecke",
+      code: ["const pw = prompt(\"Passwort für den Lehrerbereich:\");", "if (pw === \"Linz2026!\") {", "  zeigeAlleNoten();", "} else {", "  zeige(\"Falsches Passwort\");", "}"],
+      z: 1, e: "Das Passwort steht im Quelltext. Probier es bei einer beliebigen Webseite aus: Mit Strg + U zeigt dir der Browser den Quelltext an. Dazu kommt: Prüfungen, die nur im Browser laufen, lassen sich leicht umgehen. Sicherheitsprüfungen gehören deshalb auf einen Server (Mozilla, o. J.-a).",
+      fix: ["Ein längeres Passwort verwenden, zum Beispiel \"Linz2026!Sicher#42\".", "Ein Eingabefeld mit type=\"password\" verwenden, damit niemand beim Tippen mitlesen kann.", "Passwort und Noten auf einen Server legen, der die Anmeldung prüft."], r: 2,
+      fe: "Ein längeres Passwort steht genauso im Quelltext. Und type=\"password\" verbirgt nur die Eingabe beim Tippen (W3Schools, o. J.), das Passwort im Code bleibt trotzdem lesbar." },
+    { werkzeug: "Klassen-Pinnwand", art: "luecke",
+      code: ["const name = document.querySelector(\"#name\").value;", "const text = document.querySelector(\"#text\").value;", "const eintrag = document.createElement(\"li\");", "eintrag.innerHTML = \"<b>\" + name + \"</b>: \" + text;", "liste.append(eintrag);"],
+      z: 3, e: "innerHTML behandelt die Eingabe als HTML-Code. Wer statt eines Textes Code eintippt, kann ihn so auf der Seite ausführen lassen. MDN warnt ausdrücklich davor und empfiehlt für reinen Text textContent (Mozilla, o. J.-c). Ähnlich wie bei Prompt-Injection wird Text zum Befehl (Türchen 11).",
+      fix: ["eintrag.innerHTML = \"<b>\" + name.trim() + \"</b>: \" + text.trim();", "eintrag.textContent = name + \": \" + text;", "eintrag.innerHTML = name + \": \" + text;"], r: 1,
+      fe: "trim() entfernt nur Leerzeichen, der Code in der Eingabe bleibt. textContent zeigt die Eingabe dagegen immer nur als Text an." },
+  ];
+  let nr = 0, punkte = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt codecheck"><h3>🔍 ${t}</h3>${h}</div>`; };
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function zeige() {
+    if (nr >= FAELLE.length) {
+      rahmen("Code-Check · Auswertung", `<p class="ergebnis">Du hast <b>${punkte} von ${FAELLE.length * 2}</b> Punkten.</p>
+        <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
+        <p>Jeder dieser Codes <b>läuft</b>. Trotzdem rechnen drei davon falsch und zwei sind unsicher. Bugs findest du mit <b>Testfällen</b>, Sicherheitslücken mit der Frage: <b>Was könnte jemand anderer damit anstellen?</b></p>
+        <p class="fazit">Alles, was im Browser läuft, kann jede:r lesen. Passwörter und fremde Daten haben dort nichts verloren.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; punkte = 0; zeige(); });
+      return;
+    }
+    const f = FAELLE[nr];
+    rahmen(`Code-Check · ${nr + 1} von ${FAELLE.length}: ${f.werkzeug}`, `<p class="anleitung">Diesen Code hat eine KI geschrieben. Er läuft ohne Fehlermeldung. <b>Klicke auf die Zeile, in der das Problem steckt.</b></p>
+      <ol class="code" start="1">${f.code.map((c, i) => `<li><button type="button" data-z="${i}"><code>${esc(c)}</code></button></li>`).join("")}</ol>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
+      const ok = +b.dataset.z === f.z; if (ok) punkte++;
+      box.querySelectorAll("[data-z]").forEach(x => { x.disabled = true; if (+x.dataset.z === f.z) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      const aus = box.querySelector(".auswertung");
+      aus.innerHTML = `<p class="spiel-status">${ok ? "✔ Gefunden!" : `✘ Nicht ganz. Das Problem steckt in Zeile ${f.z + 1}.`} <b>${ART[f.art]}.</b> ${f.e}</p>
+        <p class="anleitung"><b>Welche Reparatur behebt das Problem wirklich?</b></p>
+        <div class="fragen spalte">${f.fix.map((x, i) => `<button class="knopf zweit" data-f="${i}">${f.art === "bug" || x.includes("=") ? `<code>${esc(x)}</code>` : esc(x)}</button>`).join("")}</div>
+        <div class="fix-auswertung" aria-live="polite"></div>`;
+      aus.querySelectorAll("[data-f]").forEach(k => k.addEventListener("click", () => {
+        const ok2 = +k.dataset.f === f.r; if (ok2) punkte++;
+        aus.querySelectorAll("[data-f]").forEach(x => { x.disabled = true; if (+x.dataset.f === f.r) x.classList.add("loesung"); });
+        if (!ok2) k.classList.add("falsch");
+        aus.querySelector(".fix-auswertung").innerHTML = `<p class="spiel-status">${ok2 ? "✔ Richtig repariert!" : "✘ Diese Reparatur hilft nicht."} ${f.fe || ""}</p>
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächster Code" : "Auswertung"}</button></div>`;
+        aus.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+      }));
+    }));
+  }
+  zeige();
+}
+
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
 function lebkuchenRaetsel(box) {
   const KINDER = ["Kind 1", "Kind 2", "Kind 3"];
@@ -2188,7 +2259,7 @@ function escapeRoom(box) {
     { name: "Raum 1 · Das KI-Labor", phase: 1, tuer: [1, 2, 3, 4, 5, 6, 7, 8],
       raetsel: "Ich klinge überzeugend, bin aber erfunden. Welcher Fachbegriff (Türchen 7) bin ich?" },
     { name: "Raum 2 · Die Prompt-Werkstatt", phase: 2, tuer: [9, 10, 11, 12, 13, 14, 15],
-      raetsel: "Computer speichern Buchstaben als Zahlen. Entschlüssle: <code>01001011 01001001</code><br><small>Tipp: Das sind zwei Binärzahlen. Rechne sie in Dezimalzahlen um (wie bei Türchen 16). 65 = A, 66 = B, 67 = C …</small>" },
+      raetsel: "Computer speichern Buchstaben als Zahlen. Entschlüssle: <code>01001011 01001001</code><br><small>Tipp: Das sind zwei Binärzahlen mit je 8 Stellen. Die Stellen haben von links nach rechts die Werte 128, 64, 32, 16, 8, 4, 2, 1. Zähle die Werte zusammen, wo eine 1 steht. Dann gilt: 65 = A, 66 = B, 67 = C …</small>" },
     { name: "Raum 3 · Die Lernzentrale", phase: 3, tuer: [16, 17, 18, 19, 20, 21, 22, 23],
       raetsel: "Geheimschrift: <code>PHQVFK</code><br><small>Tipp: Jeder Buchstabe wurde um 3 Stellen im Alphabet nach hinten verschoben (A wurde zu D). Schieb ihn zurück!</small>" }
   ];
