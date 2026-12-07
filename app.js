@@ -1988,7 +1988,7 @@ function wichtelAkinator(box) {
   const FRAGEN = [
     { id: "hobby", art: "stark", text: "Was macht die Person in ihrer Freizeit am liebsten?", antwort: z => HOBBY[z.hobby], passt: (g, z) => g.hobby === z.hobby },
     { id: "art", art: "mittel", text: "Soll das Geschenk eher lustig oder eher praktisch sein?", antwort: z => z.art === "lustig" ? "Lustig." : "Praktisch.", passt: (g, z) => g.art === z.art },
-    { id: "preis", art: "mittel", text: "Soll es eher unter 5 € kosten oder darf es bis 10 € sein?", antwort: z => z.preis === "billig" ? "Unter 5 €." : "Bis 10 €.", passt: (g, z) => g.preis === z.preis },
+    { id: "preis", art: "mittel", text: "Welche Preisspanne passt besser, unter € 5,00 oder € 5,00 bis € 10,00?", antwort: z => z.preis === "billig" ? "Unter € 5,00." : "€ 5,00 bis € 10,00.", passt: (g, z) => g.preis === z.preis },
     { id: "w1", art: "schwach", text: "Freut sich die Person über Geschenke?", antwort: () => "Ja, sicher.", passt: () => true },
     { id: "w2", art: "schwach", text: "Mag die Person die Weihnachtszeit?", antwort: () => "Ja.", passt: () => true },
     { id: "w3", art: "schwach", text: "Soll das Geschenk eingepackt sein?", antwort: () => "Ja, bitte.", passt: () => true },
@@ -2009,7 +2009,7 @@ function wichtelAkinator(box) {
     const fertig = uebrig.length === 1;
     box.innerHTML = `<div class="spiel werkstatt akinator">
       <h3>🎁 Der Wichtel-Akinator</h3>
-      <p>Du sollst für eine erfundene Wichtelperson ein Geschenk um höchstens 10 € finden. Wähle in jeder Runde die Rückfrage, die dir am meisten verrät.</p>
+      <p>Du sollst für eine erfundene Wichtelperson ein Geschenk um höchstens € 10,00 finden. Wähle in jeder Runde die Rückfrage, die dir am meisten verrät.</p>
       <div class="geschenke">${G.map(g => `<span class="geschenk${uebrig.includes(g) ? "" : " weg"}${fertig && uebrig[0] === g ? " treffer" : ""}">${HOBBY[g.hobby].split(" ")[0]} ${g.name}</span>`).join("")}</div>
       <p class="spiel-status" aria-live="polite"><b>Noch ${uebrig.length} von ${G.length} Geschenken möglich</b> · ${anzahl} ${anzahl === 1 ? "Frage" : "Fragen"} gestellt${meldung ? "<br>" + meldung : ""}</p>
       ${verlauf.length ? `<ol class="verlauf">${verlauf.map(v => `<li>${v}</li>`).join("")}</ol>` : ""}
