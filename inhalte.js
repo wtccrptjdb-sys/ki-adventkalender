@@ -713,7 +713,7 @@ erzeugt mit ChatGPT 6.2.
 <ul>
 <li>Floskeln den typischen Mustern <b>zuordnen</b>.</li>
 <li><b>begründen</b>, warum weder Menschen noch KI-Detektoren zuverlässig erkennen, ob ein einzelner Text von einer KI stammt.</li>
-<li>mit einem Prompt und eigener Überarbeitung eine floskelfreie Fassung eines Texts ohne erfundene Details <b>erstellen</b>.</li>
+<li>mithilfe eines Prompts eine floskelfreie Fassung eines Texts ohne erfundene Details <b>erstellen</b>.</li>
 <li>einen vollständigen Vermerk „Verwendete Hilfsmittel“ <b>erstellen</b>.</li>
 </ul>
 <p class="zitat"><b>Zum Einstieg:</b> „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Was erfährst du aus diesem Satz? Schreib in einem Satz auf, was der Advent für dich konkret bedeutet. Vergleiche danach beide Sätze.</p>
@@ -732,7 +732,7 @@ erzeugt mit ChatGPT 6.2.
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was die Studien genau gefunden haben</summary>
 <ul>
 <li><b>Lieblingswörter:</b> Ein Team untersuchte über 15 Millionen Zusammenfassungen medizinischer Fachartikel. Seit 2023 tauchen Wörter wie <i>delves</i> („geht der Sache auf den Grund“) oder <i>showcasing</i> („zeigt auf“) sprunghaft häufiger auf. Die Forschenden schätzen, dass 2024 mindestens 13,5&nbsp;% dieser Texte mit einem Sprachmodell bearbeitet wurden (Kobak et al., 2025). Ähnlich bei Gutachten für KI-Fachkonferenzen: Adjektive wie <i>commendable</i> („lobenswert“), <i>meticulous</i> („akribisch“) und <i>intricate</i> („vielschichtig“) wurden plötzlich viel häufiger (Liang et al., 2024).</li>
-<li><b>Grammatik:</b> Sprachmodelle schreiben deutlich häufiger im <b>Nominalstil</b> (viele Hauptwörter wie „die Verbesserung der Umsetzung“ statt „etwas besser machen“) und mit bestimmten Satzkonstruktionen als Menschen. Ihr Stil bleibt auch dann ähnlich, wenn sie anders schreiben sollen (Reinhart et al., 2025).</li>
+<li><b>Grammatik:</b> Sprachmodelle schreiben deutlich häufiger im Nominalstil und mit bestimmten Satzkonstruktionen als Menschen. Ihr Stil bleibt auch dann ähnlich, wenn sie anders schreiben sollen (Reinhart et al., 2025).</li>
 <li><b>Woher das kommt:</b> Vermutlich spielt das <b>Feedback-Training</b> eine Rolle. Dabei bewerten Menschen KI-Antworten, und das Modell lernt, Antworten zu bevorzugen, die gut ankommen. In Tests sprach vieles dafür, dass dabei bestimmte Wörter bevorzugt werden. Am Aufbau des Modells oder an den Trainingstexten lag es dagegen nicht (Juzek &amp; Ward, 2025).</li>
 </ul>
 </details>
