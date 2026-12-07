@@ -396,6 +396,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "musik") musikCheck($("#spezial"));
   if (t.spezial === "prompt") promptLabor($("#spezial"));
   if (t.spezial === "podcast") podcastCheck($("#spezial"));
+  if (t.spezial === "recht") rechtCheck($("#spezial"));
   videoZweiKlick($("#tuer-inhalt"));
   history.replaceState(null, "", "#tuer-" + nr);
   if (!dlg.open) dlg.showModal();
@@ -1600,6 +1601,104 @@ function podcastCheck(box) {
         <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < SAETZE.length - 1 ? "Nächster Satz" : "Auswertung"}</button></div>`;
       box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
     }));
+  }
+  zeige();
+}
+
+// ---------- Darf ich das? (Türchen 23): Fälle zu AI Act, Bildrechten und Urheberrecht, dazu Kennzeichnungs-Werkstatt
+function rechtCheck(box) {
+  const ART = { ok: "✅ Passt", label: "🏷️ Nur mit Kennzeichnung", stopp: "⛔ Lass es" };
+  const FAELLE = [
+    { t: "Du lädst ein Foto deiner Sitznachbarin in eine KI-App, damit sie darauf 40 Jahre älter aussieht. Gefragt hast du sie nicht.", u: "stopp",
+      e: "Ohne Zustimmung lädst du kein Foto eines anderen Menschen hoch: Du schickst ihr Gesicht an eine fremde Firma, und sie wurde nicht gefragt. Zeigst du das Ergebnis dann herum und stellt es sie bloß, verletzt das ihr Recht am eigenen Bild (§ 78 UrhG)." },
+    { t: "Für dein Referat erzeugst du ein fotorealistisches Bild einer erfundenen Forscherin im Labor.", u: "label",
+      e: "Eine erfundene Person ohne echtes Foto als Vorlage: gut so. Aber Achtung, auch ein fotorealistisches Bild einer erfundenen Person gilt als Deepfake (RTR, o. J.-a). Schreib also dazu, dass es von einer KI stammt, damit dein Publikum Bescheid weiß." },
+    { t: "Ein Bild zeigt einen Drachen, der Feuer speiend über den Linzer Hauptplatz fliegt.", u: "ok",
+      e: "Das ist kein Deepfake im Sinn des AI Act: Was erkennbar unrealistisch ist und etwa den Naturgesetzen widerspricht, ist kein Deepfake (RTR, o. J.-b). Ein Hinweis auf KI ist trotzdem fair." },
+    { t: "Die Stadt veröffentlicht auf ihrer Website ein KI-Foto vom tief verschneiten Hauptplatz, das wie ein echtes Foto wirkt.", u: "label",
+      e: "Ein echter Ort, der fälschlich als echt erscheinen kann: ein Deepfake. Die Stadt setzt KI für ihre Arbeit ein, ist also Betreiberin, und muss seit 2. August 2026 offenlegen, dass das Bild künstlich erzeugt ist (Art. 50 Abs. 4 AI Act)." },
+    { t: "Eine App bietet an, Personen auf hochgeladenen Fotos „auszuziehen“.", u: "stopp",
+      e: "Seit 2. Dezember 2026 sind KI-Systeme in der EU verboten, die ohne ausdrückliche Zustimmung realistische Nacktbilder echter, erkennbarer Personen erzeugen (Art. 5 Abs. 1 lit. ba AI Act). Bei Minderjährigen kann schon das Herstellen solcher Bilder strafbar sein (§ 207a StGB; Saferinternet.at, 2026)." },
+    { t: "Eine Influencerin mit bezahlten Kooperationen postet ein fotorealistisches KI-Video, in dem sie scheinbar mit einem bekannten Fußballprofi plaudert.", u: "label",
+      e: "Das ist ein Deepfake. Für rein private Nutzung gilt der AI Act nicht, aber diese Ausnahme ist eng: Wer mit Social Media regelmäßig Geld verdient, kann beruflich handeln und muss dann kennzeichnen (RTR, o. J.-b). Ob der Fußballprofi so gezeigt werden will, ist eine weitere Frage." },
+    { t: "Du nimmst ein Foto aus einem Online-Artikel, lässt eine KI die Farben verbessern und stellst es auf die Website der Schülerzeitung.", u: "stopp",
+      e: "Wer ein Foto aufnimmt, entscheidet allein, wer es vervielfältigen, verbreiten und online stellen darf (§ 74 UrhG). Die KI-Bearbeitung ändert daran nichts. Besser: selbst fotografieren, um Erlaubnis fragen oder ein Bild mit freier Lizenz verwenden." },
+    { t: "Du verkaufst ein KI-Bild und schreibst dazu: „© by me, weil ich den Prompt geschrieben habe.“", u: "stopp",
+      e: "Urheber:in ist, wer ein Werk geschaffen hat (§ 10 UrhG), und das kann nur ein Mensch sein. Eine KI kann keine Urheberin sein. Ob an einem KI-Bild Rechte bestehen, lässt sich nicht pauschal sagen, und was du damit darfst, steht meist in den Nutzungsbedingungen des Anbieters (RTR, o. J.-b). Ein „© by me“ ist also eine Behauptung, die du nicht belegen kannst." }
+  ];
+  let nr = 0, richtig = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt recht"><h3>⚖️ ${t}</h3>${h}</div>`; };
+  function zeige() {
+    if (nr >= FAELLE.length) {
+      rahmen("Darf ich das? · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${FAELLE.length}</b> Fällen richtig eingeschätzt.</p>
+        <div class="erklaerbox"><h4>Die drei Regeln für KI-Bilder von Menschen</h4>
+        <p>1. <b>Keine Fotos von echten Menschen hochladen</b>, auch nicht von Freund:innen, ohne dass sie ausdrücklich zustimmen.<br>2. <b>Was echt wirken kann, wird gekennzeichnet.</b><br>3. <b>Fremde Bilder sind nicht deine Bilder.</b></p>
+        <p class="fazit">Ob echt oder KI: Für die Person auf dem Bild sind die Folgen dieselben.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Kennzeichnungs-Werkstatt</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-weiter]").addEventListener("click", werkstatt);
+      return;
+    }
+    const f = FAELLE[nr];
+    rahmen(`Darf ich das? · Fall ${nr + 1} von ${FAELLE.length}`, `<p class="anleitung">Wie schätzt du diesen Fall ein?</p>
+      <div class="ki-antwort">${f.t}</div>
+      <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>
+      <div class="spiel-knoepfe"><button class="knopf zweit" data-sprung>Gleich zur Kennzeichnungs-Werkstatt</button></div>`);
+    box.querySelector("[data-sprung]").addEventListener("click", werkstatt);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächster Fall" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
+  }
+  function werkstatt() {
+    let bild = null, art = "GENERATED";
+    rahmen("Kennzeichnungs-Werkstatt", `<p class="anleitung">Wähle dein KI-Bild aus. Die Werkstatt setzt rechts oben ein gut sichtbares Label „AI&nbsp;GENERATED“ oder „AI&nbsp;MODIFIED“ darauf. <b>Dein Bild bleibt auf deinem Gerät</b>, es wird nirgends hochgeladen.</p>
+      <div class="achtung">⛔ Nur KI-Bilder von <b>erfundenen</b> Personen. Keine Fotos von echten Menschen, auch nicht von dir selbst.</div>
+      <label class="datei knopf zweit">🖼️ Bild auswählen<input type="file" accept="image/*" data-datei hidden></label>
+      <fieldset class="regler"><legend>Was trifft zu?</legend>
+        <button type="button" class="knopf zweit" data-art="GENERATED" aria-pressed="true">komplett von KI erzeugt</button>
+        <button type="button" class="knopf zweit" data-art="MODIFIED" aria-pressed="false">mit KI verändert</button></fieldset>
+      <canvas data-leinwand hidden></canvas>
+      <div class="ausgabe" aria-live="polite"></div>
+      <div class="spiel-knoepfe"><button class="knopf zweit" data-zurueck>Zurück zu den Fällen</button></div>`);
+    const lw = box.querySelector("[data-leinwand]"), aus = box.querySelector(".ausgabe");
+    function zeichne() {
+      if (!bild) return;
+      const max = 1600, s = Math.min(1, max / Math.max(bild.width, bild.height));
+      lw.width = Math.round(bild.width * s); lw.height = Math.round(bild.height * s);
+      const c = lw.getContext("2d"); c.drawImage(bild, 0, 0, lw.width, lw.height);
+      const h = Math.max(28, Math.round(Math.min(lw.width, lw.height) * 0.075)), pad = Math.round(h * 0.35), rand = Math.round(h * 0.4);
+      c.font = `800 ${Math.round(h * 0.62)}px Inter, Arial, sans-serif`; const wAI = c.measureText("AI").width;
+      c.font = `700 ${Math.round(h * 0.42)}px Inter, Arial, sans-serif`; const wT = c.measureText(art).width;
+      const w = pad * 3 + wAI + wT, x = lw.width - w - rand, y = rand;
+      c.fillStyle = "rgba(255,255,255,.94)"; c.strokeStyle = "#111"; c.lineWidth = Math.max(2, h * 0.06);
+      c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, h * 0.22); else c.rect(x, y, w, h); c.fill(); c.stroke();
+      c.fillStyle = "#111"; c.textBaseline = "middle";
+      c.font = `800 ${Math.round(h * 0.62)}px Inter, Arial, sans-serif`; c.fillText("AI", x + pad, y + h / 2 + 1);
+      c.font = `700 ${Math.round(h * 0.42)}px Inter, Arial, sans-serif`; c.fillText(art, x + pad * 2 + wAI, y + h / 2 + 1);
+      lw.hidden = false;
+      aus.innerHTML = `<p class="spiel-status">✔ Gekennzeichnet. Prüfe: Ist das Label sofort zu sehen, ohne dass man suchen oder zoomen muss? Tipp: Wenn du das Bild online stellst, schreib „KI-generiert“ auch in den Alternativtext.</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-speichern>💾 Bild speichern</button></div>`;
+      aus.querySelector("[data-speichern]").addEventListener("click", () => {
+        const a = document.createElement("a"); a.download = "ki-bild-gekennzeichnet.png"; a.href = lw.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
+      });
+    }
+    box.querySelector("[data-datei]").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => { bild = img; zeichne(); URL.revokeObjectURL(url); };
+      img.onerror = () => { aus.innerHTML = `<p class="spiel-status">✘ Diese Datei kann ich nicht als Bild öffnen. Versuch es mit PNG oder JPG.</p>`; };
+      img.src = url;
+    });
+    box.querySelectorAll("[data-art]").forEach(b => b.addEventListener("click", () => {
+      art = b.dataset.art; box.querySelectorAll("[data-art]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); zeichne();
+    }));
+    box.querySelector("[data-zurueck]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
   }
   zeige();
 }

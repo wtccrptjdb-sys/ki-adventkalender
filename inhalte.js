@@ -1439,23 +1439,96 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>TechCrunch. (2026, 16. Juli). <cite>Google continues its renaming streak by turning NotebookLM to Gemini Notebook</cite>. <a href="https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/</a></p>
 <p>Wang, B. (2024, 11. September). <cite>NotebookLM now lets you listen to a conversation about your sources</cite>. Google. <a href="https://blog.google/technology/ai/notebooklm-audio-overviews/" target="_blank" rel="noopener">https://blog.google/technology/ai/notebooklm-audio-overviews/</a></p>` },
 // ---------------------------------------------------------- 23
-{ nr: 23, phase: 3, titel: "Erklären ohne KI",
+{ nr: 23, phase: 3, spezial: "recht", titel: "Echte Menschen, echte Rechte: KI-Bilder, AI Act und Urheberrecht",
   text: `
-<p>Der letzte Schritt vor dem Finale, und vielleicht der wichtigste: Kannst du das alles <b>ohne KI</b>?</p>
-<p>Woran merkst du, dass du etwas verstanden hast? Nicht daran, dass du es schon einmal gelesen hast. Sondern daran, dass du es <b>in eigenen Worten mit einem Beispiel erklären</b> kannst.</p>
-<p>Bei der Überprüfung im Jänner wird es auch einen kurzen <b>mündlichen Teil ohne KI</b> geben. Heute übst du das.</p>
-<p><b>Die Ein-Minuten-Erklärung:</b></p>
+<h3>Lernziele</h3>
+<p>Nach diesem Türchen kannst du …</p>
+<ul>
+<li>die vier <b>Risikostufen</b> des <b>AI Act</b> erklären und erkennen, ob ein KI-Bild ein <b>Deepfake</b> ist.</li>
+<li>begründen, warum du <b>keine Fotos von echten Menschen</b> in KI-Werkzeuge hochlädst.</li>
+<li>ein KI-Bild richtig <b>kennzeichnen</b> und einschätzen, wem es gehört.</li>
+</ul>
+<h3>Ein Foto genügt</h3>
+<p>Mit KI-Apps kann man Menschen auf Fotos digital „ausziehen“. Solche gefälschten Nacktbilder heißen <b>Deepnudes</b>. Dafür können schon öffentliche Porträtfotos reichen, zum Beispiel von einem Instagram-Profil. Für die Betroffenen ist es egal, ob ein Bild echt ist oder von einer KI stammt: Die Folgen sind dieselben (Saferinternet.at, 2026). Schätzungen zufolge sind 98&nbsp;% aller Deepfake-Videos im Internet pornografisch, und 99&nbsp;% davon betreffen Frauen (Saferinternet.at, 2024).</p>
+<p>Wie du gefälschte Bilder erkennst, hast du in Türchen 8 gelernt. Heute geht es um die Frage: <b>Was ist erlaubt, und was nicht?</b></p>
+<h3>Der AI Act: Je gefährlicher, desto strenger</h3>
+<p>Der <b>AI Act</b> (auf Deutsch: KI-Verordnung) ist ein Gesetz der Europäischen Union. Er gilt direkt in allen EU-Staaten, also auch in Österreich (RTR, o.&nbsp;J.-b). Seine Grundidee: KI-Systeme werden nach ihrem Risiko in vier Stufen eingeteilt. Je größer die Gefahr für Menschen, desto strenger die Regeln (RTR, o.&nbsp;J.-c).</p>
+<figure class="tuer-illustration">
+<img src="ki-ai-act.webp" width="2048" height="980" alt="Erklärgrafik zu den vier Risikostufen des AI Act, als vier farbige Streifen untereinander. Rot: „Inakzeptables Risiko (verboten)“, seit 2. 2. 2025. Verboten, weil die Gefahr für Menschen zu groß ist, zum Beispiel Social Scoring oder Emotionserkennung in der Schule. Neu seit 2. 12. 2026: KI-Nacktbilder ohne Zustimmung. Gelb: „Hohes Risiko (strenge Anforderungen)“, für Schule und Job ab 2. 12. 2027. Erlaubt, aber mit strengen Auflagen, zum Beispiel Kontrolle durch Menschen; zum Beispiel KI, die Lernergebnisse bewertet, Bewerbungen sichtet oder Schummeln bei Prüfungen erkennen soll. Blau: „Begrenztes Risiko (Transparenzpflichten)“, seit 2. 8. 2026. Erlaubt, aber man muss offenlegen, dass KI im Spiel ist; Chatbots müssen sagen, dass sie eine KI sind; KI-Bilder werden markiert, Deepfakes gekennzeichnet. Grün: „Minimales oder kein Risiko (keine besonderen Pflichten)“. Alle anderen KI-Systeme, zum Beispiel Videospiele oder Spam-Filter; freiwillige Verhaltensregeln sind erwünscht. Unten die Quellen: Verordnung (EU) 2024/1689 in der Fassung der Verordnung (EU) 2026/1744 und RTR KI-Servicestelle." loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<p>Die Regeln gelten nicht alle auf einmal, sondern Schritt für Schritt (Art. 113 AI Act; RTR, o.&nbsp;J.-d):</p>
+<ul>
+<li><b>seit 2. Februar 2025:</b> die ersten <b>Verbote</b>. Verboten ist zum Beispiel KI, die Menschen nach ihrem Sozialverhalten bewertet und sie dadurch benachteiligt (<b>Social Scoring</b>), oder KI, die in Schulen und am Arbeitsplatz die Gefühle von Menschen erkennen soll. Ausnahmen gibt es nur aus medizinischen oder Sicherheitsgründen (Art. 5 AI Act).</li>
+<li><b>seit 2. August 2026:</b> die <b>Transparenzpflichten</b>, also die Regeln zur Kennzeichnung (Art. 50 AI Act).</li>
+<li><b>seit 2. Dezember 2026:</b> ein neues Verbot von KI-Systemen, die ohne Zustimmung realistische Nacktbilder oder sexuelle Darstellungen von erkennbaren Menschen erzeugen (Art. 5 Abs. 1 lit. ba AI Act). Es kam im Juli 2026 mit einer Änderung des AI Act dazu, dem <b>Digital Omnibus</b> (Verordnung (EU) 2026/1744; RTR, o.&nbsp;J.-b).</li>
+<li><b>ab 2. Dezember 2027:</b> die Regeln für <b>Hochrisiko-KI</b> in Bereichen wie Schule und Arbeit. Dazu zählt KI, die Lernergebnisse bewertet, bei Prüfungen Schummeln erkennen soll oder Bewerbungen sichtet (Anhang III AI Act).</li>
+</ul>
+<h3>Was ist ein Deepfake?</h3>
+<p>Der AI Act sagt: Ein <b>Deepfake</b> ist „ein durch KI erzeugter oder manipulierter Bild-, Ton- oder Videoinhalt, der wirklichen Personen, Gegenständen, Orten, Einrichtungen oder Ereignissen ähnelt und einer Person fälschlicherweise als echt oder wahrheitsgemäß erscheinen würde“ (Art. 3 Z 60 AI Act). Die EU-Kommission prüft das mit vier Fragen (RTR, o.&nbsp;J.-b):</p>
 <ol>
-<li>Was ist es? (ein Satz)</li>
-<li>Ein Beispiel</li>
-<li>Warum ist es wichtig oder worauf muss man achten?</li>
-</ol>`,
+<li><b>Ähnelt</b> der Inhalt merklich einem echten Motiv? Gleich aussehen muss er nicht.</li>
+<li><b>Könnte es so existieren?</b> Was den Naturgesetzen widerspricht, ist kein Deepfake. Ein Drache über dem Hauptplatz ist also keiner.</li>
+<li>Zeigt es eine Person, einen Gegenstand, einen Ort, eine Einrichtung oder ein Ereignis? Auch Tiere zählen dazu.</li>
+<li><b>Könnte man es für echt halten?</b> Ob jemand täuschen <i>wollte</i>, ist egal. Es kommt darauf an, wer das Bild sieht, zum Beispiel Kinder.</li>
+</ol>
+<p><b>Wichtig:</b> Auch ein fotorealistisches Bild einer <b>erfundenen</b> Person gilt als Deepfake (RTR, o.&nbsp;J.-a). Keine Deepfakes sind dagegen Cartoons, sprechende Tiere in einer Werbung oder eine reine Farbkorrektur (RTR, o.&nbsp;J.-b).</p>
+<h3>Wer muss kennzeichnen?</h3>
+<ul>
+<li><b>Anbieter</b>, also die Firmen hinter den Bildgeneratoren, müssen alles, was ihre KI erzeugt, <b>maschinenlesbar</b> markieren. Ein Computer soll erkennen können, dass der Inhalt künstlich ist (Art. 50 Abs. 2 AI Act). Das gilt auch, wenn du die KI nur privat nutzt (RTR, o.&nbsp;J.-b).</li>
+<li><b>Betreiber</b>, also zum Beispiel Firmen, Vereine, Behörden oder Schulen, die KI für ihre Arbeit einsetzen, müssen Deepfakes <b>sichtbar</b> kennzeichnen (Art. 50 Abs. 4 AI Act). Der Hinweis muss klar sein, spätestens wenn man den Inhalt zum ersten Mal sieht (Art. 50 Abs. 5 AI Act). Bei Kunst, Satire oder erkennbar erfundenen Geschichten reicht ein Hinweis, der das Werk nicht stört.</li>
+<li><b>Privatpersonen</b> müssen meistens nicht kennzeichnen. Der AI Act gilt nicht, wenn du KI nur für private Zwecke nutzt (Art. 2 Abs. 10 AI Act). Ein Beispiel: ein KI-Bild auf einer Weihnachtskarte für deine Familie. Diese Ausnahme ist aber eng. Wer mit Social Media regelmäßig Geld verdient, kann beruflich handeln (RTR, o.&nbsp;J.-b).</li>
+</ul>
+<p><b>So sieht eine Kennzeichnung aus:</b> Die EU stellt ein Symbol zur Verfügung, das alle frei verwenden dürfen. Es besteht aus dem Kürzel <b>„AI“</b> und dem Zusatz <b>„GENERATED“</b> für Inhalte, die komplett von KI erzeugt sind, oder <b>„MODIFIED“</b> für Inhalte, die mit KI verändert wurden. Es soll gut sichtbar direkt im Bild stehen, zum Beispiel <b>rechts oben</b>. Eine Mindestgröße gibt es nicht, man muss es aber gut lesen können (RTR, o.&nbsp;J.-b). Zusätzlich hilft ein Hinweis im Alternativtext des Bildes, damit auch Screenreader die Kennzeichnung vorlesen (RTR, o.&nbsp;J.-a).</p>
+<p>Unser Rat: Kennzeichne KI-Bilder von Menschen <b>immer</b>, auch wenn du es rechtlich nicht müsstest. Auch die RTR hält eine freiwillige Kennzeichnung für sinnvoll, damit niemand getäuscht wird (RTR, o.&nbsp;J.-b).</p>
+<figure class="tuer-illustration">
+<img src="ki-recht.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Hochladen? – Fotos echter Menschen: Stopp“. Ein Porträtfoto mit einer schematischen Person, darüber ein rotes Verbotsschild. Darunter: „Kein Upload ohne Zustimmung“. Unterschrift: „Ihr Gesicht gehört ihnen, nicht der KI-Firma.“ Mitte: „2 · Deepfake? – Vier Fragen aus dem AI Act“. Eine Checkliste mit vier Häkchen: „Ähnelt es etwas Echtem?“, „Könnte es so existieren?“, „Person, Ort, Ding, Ereignis?“, „Könnte man es für echt halten?“. Darunter: „4 × ja = Deepfake“. Unterschrift: „Ob man täuschen wollte, ist egal.“ Rechts: „3 · Kennzeichnen – Sichtbar, sofort, zum Beispiel rechts oben“. Ein Landschaftsbild mit Bergen und Sonne, rechts oben ein Label „AI GENERATED“. Darunter: „Firmen und Behörden: Pflicht“. Unterschrift: „Für dich nicht immer Pflicht, aber immer fair.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Keine Fotos von echten Menschen hochladen</h3>
+<p>Das ist die wichtigste Regel dieses Türchens. Lade keine Fotos von Mitschüler:innen, Freund:innen, Lehrer:innen, Familienmitgliedern oder Fremden in KI-Werkzeuge hoch, auch nicht „nur zum Spaß“. Dafür gibt es vier Gründe:</p>
+<ul>
+<li><b>Das Foto gehört nicht nur dir.</b> Beim Hochladen schickst du das Gesicht eines anderen Menschen an eine fremde Firma. Was die Firma damit machen darf, legt sie in ihren Nutzungs- und Datenschutzbedingungen fest. Die Person auf dem Foto wurde nicht gefragt.</li>
+<li><b>Recht am eigenen Bild:</b> Bilder von Menschen dürfen nicht öffentlich gezeigt oder verbreitet werden, wenn das ihre berechtigten Interessen verletzt (§ 78 UrhG). Das ist vor allem dann so, wenn jemand bloßgestellt wird. Betroffene können klagen. Sie können verlangen, dass das Bild nicht mehr gezeigt wird, und Schadenersatz fordern (Saferinternet.at, 2026).</li>
+<li><b>KI-Nacktbilder sind verboten und können strafbar sein.</b> Apps, die das machen, sind seit 2. Dezember 2026 in der EU verboten (Art. 5 Abs. 1 lit. ba AI Act). Solche Bilder ohne Einwilligung zu veröffentlichen, ist in Österreich grundsätzlich unzulässig, egal ob echt oder KI-erzeugt. Zeigen sie Minderjährige, kann schon das Herstellen oder Besitzen strafbar sein (§ 207a StGB). Wird so ein Bild in einer Klassengruppe geteilt, kann das außerdem <b>Cybermobbing</b> sein (§ 107c StGB; Saferinternet.at, 2026).</li>
+<li><b>Drohen ist eine Straftat.</b> Wer droht, solche Bilder zu verbreiten, kann sich wegen gefährlicher Drohung, Nötigung oder Erpressung strafbar machen (§§ 105, 107, 144 StGB; Saferinternet.at, 2026).</li>
+</ul>
+<p><b>Wenn es dich oder jemanden, den du kennst, trifft:</b> Du bist nicht schuld. Hol dir Hilfe bei einer erwachsenen Person, der du vertraust. Melde den Inhalt direkt bei der Plattform. <b>Achtung:</b> Mach von Nacktbildern Minderjähriger <b>keine Screenshots</b> und leite sie nicht weiter, auch nicht als Beweis. Schon ein Screenshot kann strafrechtlich problematisch sein. Notiere stattdessen Plattform, Benutzername, Link, Datum und Uhrzeit. Wenn die Plattform nicht reagiert, hilft die <b>Internet Ombudsstelle</b> (ombudsstelle.at). Straftaten kann man bei jeder Polizeidienststelle anzeigen (Saferinternet.at, 2026).</p>
+<h3>Wem gehört ein KI-Bild?</h3>
+<ul>
+<li><b>Urheber:in ist immer ein Mensch.</b> Das Urheberrecht schützt „eigentümliche geistige Schöpfungen“ (§ 1 UrhG). Urheber:in ist, wer ein Werk geschaffen hat (§ 10 UrhG), und das kann nur ein Mensch sein. Eine KI kann nach derzeitiger Rechtslage keine Urheberin sein. Ob an einem KI-Bild trotzdem Rechte bestehen, lässt sich nicht pauschal sagen. Was du mit dem Bild machen darfst, steht meist in den Nutzungsbedingungen des Anbieters (RTR, o.&nbsp;J.-b).</li>
+<li><b>Fremde Fotos gehören anderen.</b> Wer ein Foto aufnimmt, entscheidet allein, wer es vervielfältigen, verbreiten oder online stellen darf (§ 74 UrhG). Willst du ein fremdes Foto verbreiten oder online stellen, zum Beispiel in der Schülerzeitung, brauchst du deshalb in der Regel eine Erlaubnis. Das gilt auch, wenn du es vorher mit KI verbesserst.</li>
+<li><b>Training mit fremden Werken:</b> Werke dürfen automatisiert ausgewertet werden, um Muster zu finden. Das nennt man <b>Text und Data Mining</b>. Der Rechteinhaber kann das aber verbieten. Bei Werken im Internet muss das Verbot maschinenlesbar sein (§ 42h Abs. 6 UrhG). Anbieter großer KI-Modelle müssen seit 2. August 2025 eine Strategie haben, wie sie das Urheberrecht und solche Verbote einhalten (Art. 53 Abs. 1 lit. c AI Act; RTR, o.&nbsp;J.-b).</li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Dieses Türchen ist keine Rechtsberatung. Gesetze ändern sich, und manche Fragen, etwa ob an KI-Bildern Rechte bestehen, lassen sich nicht pauschal beantworten.</li>
+<li>Eine maschinenlesbare Markierung kann beim Teilen verloren gehen (Türchen 8). Deshalb ist der sichtbare Hinweis so wichtig.</li>
+<li>Der AI Act regelt vor allem Firmen und Einrichtungen. Für dich gelten trotzdem das Recht am eigenen Bild, das Urheberrecht, der Datenschutz und das Strafrecht.</li>
+</ul>`,
   aufgabe: `
 <ol>
-<li>Zieht in Zweiergruppen abwechselnd einen Begriff: Trainingsdaten, Token, Halluzination, Bias, Reinforcement Learning, Prompt-Injection, Interview-Satz, sokratischer Tutor.</li>
-<li>Erkläre den Begriff in einer Minute nach den drei Schritten oben, <b>ohne Unterlagen und ohne KI</b>.</li>
-<li>Deine Partnerin/dein Partner hakt ab: Definition ✔ Beispiel ✔ Warum wichtig ✔. Danach tauscht ihr.</li>
-</ol>` },
+<li>Löse unten <b>Darf ich das?</b>: Passt das, braucht es eine Kennzeichnung, oder lässt du es besser bleiben?</li>
+<li><b>Erzeuge ein KI-Bild einer erfundenen Person</b> mit Copilot oder ChatGPT, zum Beispiel für ein Plakat zum Tag der offenen Tür. Beschreibe sie im Prompt so, dass das Bild wie ein echtes Foto wirkt. <b>Lade dabei kein Foto eines echten Menschen hoch</b>, auch keines von dir selbst.</li>
+<li>Speichere das Bild (wie in Türchen 21).</li>
+<li>Öffne unten die <b>Kennzeichnungs-Werkstatt</b>, wähle dein Bild aus und setze das passende Label. Speichere das gekennzeichnete Bild.</li>
+<li><b>Prüfe dein Bild</b> mit den vier Fragen aus dem Abschnitt „Was ist ein Deepfake?“: Ist es ein Deepfake? Begründe in zwei Sätzen.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du dein gekennzeichnetes Bild hoch und beantwortest die Fragen.</li>
+<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
+</ol>`,
+  quellen: `
+<h3>Quellen nach APA 7</h3>
+<p>RTR. (o.&nbsp;J.-a). <cite>AI Act: Transparenzpflichten</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html</a></p>
+<p>RTR. (o.&nbsp;J.-b). <cite>FAQ</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html</a></p>
+<p>RTR. (o.&nbsp;J.-c). <cite>Risikostufen von KI-Systemen</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html</a></p>
+<p>RTR. (o.&nbsp;J.-d). <cite>Zeitplan des AI Act</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Zeitplan.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Zeitplan.de.html</a></p>
+<p>Safer-Internet-Fachstelle digitaler Kinderschutz (ÖIAT). (2024). <cite>Fact Sheet: Deepfakes und sexualisierte Gewalt. Was bedeutet das für den Kinderschutz im Internet?</cite> [PDF]. Saferinternet.at. <a href="https://www.saferinternet.at/fileadmin/categorized/Materialien/Factsheet_Deepfakes_und_sexualisierte_Gewalt.pdf" target="_blank" rel="noopener">https://www.saferinternet.at/fileadmin/categorized/Materialien/Factsheet_Deepfakes_und_sexualisierte_Gewalt.pdf</a></p>
+<p>Safer-Internet-Fachstelle digitaler Kinderschutz (ÖIAT). (2026). <cite>FAQ-Sammlung: Rechtliche Fragen und Antworten zu Cybergewalt an Minderjährigen</cite> [PDF]. Saferinternet.at. <a href="https://www.saferinternet.at/fileadmin/categorized/Materialien/Rechtliche_FAQs_Cybergewalt.pdf" target="_blank" rel="noopener">https://www.saferinternet.at/fileadmin/categorized/Materialien/Rechtliche_FAQs_Cybergewalt.pdf</a></p>
+<p>Strafgesetzbuch (StGB), BGBl. Nr. 60/1974 idgF, §§ 105, 107, 107c, 144, 207a. <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002296" target="_blank" rel="noopener">https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002296</a></p>
+<p>Urheberrechtsgesetz (UrhG), BGBl. Nr. 111/1936 idgF, §§ 1, 10, 42h, 74, 78. <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848" target="_blank" rel="noopener">https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848</a></p>
+<p>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz), ABl. L, 2024/1689, in der Fassung der Verordnung (EU) 2026/1744, Art. 2, 3, 5, 50, 53, 113 und Anhang III. Gelesen im AI Act Explorer des Future of Life Institute. Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/de/ai-act-explorer/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/de/ai-act-explorer/</a></p>
+<p>Verordnung (EU) 2026/1744 des Europäischen Parlaments und des Rates vom 8. Juli 2026 (Digital Omnibus zu KI). Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/</a></p>` },
 // ---------------------------------------------------------- 24
 { nr: 24, phase: 0, spezial: "escape", titel: "Finale: Der KI-Escape-Room",
   text: `
