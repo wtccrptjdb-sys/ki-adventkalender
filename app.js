@@ -363,6 +363,7 @@ function oeffne(nr, ausloeser) {
         : link ? `<a class="knopf" href="${link}" target="_blank" rel="noopener">Zum Quiz (Microsoft Forms)</a>`
         : `<span class="knopf" aria-disabled="true">Quiz-Link folgt</span>`}</div>`;
   }
+  $("#tuer").classList.toggle("fest", nr === 24);
   $("#tuer-inhalt").innerHTML = `
     <span class="badge" style="background:${t.phase ? ph.farbe : farbe(nr)}">${t.phase ? "Phase " + t.phase + ": " + ph.name : "Spezial-Türchen"}</span>
     <p class="tuer-nr">Türchen ${nr}</p>
@@ -382,7 +383,12 @@ function oeffne(nr, ausloeser) {
     const q = ["escape"]; if (VORSCHAU) q.push("vorschau"); if (params.has("datum")) q.push("datum=" + encodeURIComponent(params.get("datum")));
     sp.innerHTML = `<div class="quiz escape-link"><p><b>🔐 Das Finale: Der KI-Escape-Room</b><br>
       Gib deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat. Der Escape-Room öffnet sich in einem <b>neuen Fenster</b>.</p>
-      <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>`;
+      <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>${t.gruss || ""}`;
+    // Weihnachtsdeko: Lichterkette oben, Schneefall über dem ganzen Türchen (nur Deko, für Screenreader ausgeblendet)
+    const farben = ["#e63946", "#f4c430", "#2a9d8f", "#5b8def", "#f26b0f"];
+    const kette = Array.from({ length: 18 }, (_, i) => `<span style="--c:${farben[i % 5]};--v:${(i * 0.37) % 1.6}s"></span>`).join("");
+    const flocken = Array.from({ length: 28 }, (_, i) => `<span style="left:${(i * 37) % 100}%;--d:${7 + (i * 13) % 8}s;--v:-${(i * 1.7) % 9}s;--g:${0.6 + (i % 4) * 0.25}rem">❄</span>`).join("");
+    $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="schneefall" aria-hidden="true">${flocken}</div>`);
   }
   if (t.spezial === "vibe") {
     const sp = $("#spezial"); sp.innerHTML = '<div class="cc-teil"></div><div class="bl-teil"></div>';
@@ -2762,7 +2768,7 @@ function escapeRoom(box) {
         { tuer: 19, f: "In Türchen 19 hat der Roboterhund Spot in der Nacht einen Rohbau gescannt. Wie heißt das Spiel, in dem du seine Meldungen prüfst?", a: ["Nachtschicht", "Mittagspause", "Frühschicht"] },
         { tuer: 16, f: "Welcher griechische Philosoph hat seinen Gesprächspartnern Fragen gestellt, statt ihnen fertige Antworten zu geben?", a: ["Sokrates", "Platon", "Pythagoras"] },
         { tuer: 20, f: "In welchem Modus von Suno gibst du Liedtext, Styles (wie es klingen soll) und Titel getrennt ein?", a: ["Custom-Modus", "Zufallsmodus", "Radiomodus"] },
-        { tuer: 23, f: "Der AI Act hat eigene Regeln für KI, die zum Beispiel Lernergebnisse bewertet oder Bewerbungen sichtet. Wie heißt diese Art von KI?", a: ["Hochrisiko-KI", "Spiel-KI", "Mini-KI"] }
+        { tuer: 23, f: "Ein Spiel im Browser besteht meistens aus drei Teilen. Welcher Teil legt fest, was auf der Seite ist?", a: ["HTML", "CSS", "JavaScript"] }
       ],
       tipps: ["Lies die freigeschalteten Buchstaben der Reihe nach von oben nach unten. Sie ergeben das Lösungswort.",
         "Das Wort steht auch auf deinem Zertifikat: Wer denkt, prüft und entscheidet? Der <b>M _ _ _ _ H</b>."] }

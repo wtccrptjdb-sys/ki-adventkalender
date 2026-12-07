@@ -514,3 +514,37 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 details.vertiefung{margin:.8rem 0;border:2px dashed #b9ab8f;border-radius:10px;padding:.5rem .8rem;background:#fdfaf1}
 details.vertiefung summary{cursor:pointer;font-weight:700}
 details.vertiefung[open] summary{margin-bottom:.4rem}
+
+/* Türchen 24: Weihnachtsdeko */
+#tuer.fest article{background:linear-gradient(180deg,#fff8ec 0%,#fff 18rem);overflow:hidden}
+#tuer.fest #tuer-inhalt>*:not(.schneefall){position:relative;z-index:1}
+.lichterkette{display:flex;justify-content:space-around;margin:-1.6rem -1.6rem .8rem;padding:.55rem .6rem .2rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22'%3E%3Cpath d='M0 4 Q14 20 28 4 T56 4' fill='none' stroke='%232f3b2f' stroke-width='2'/%3E%3C/svg%3E") 0 .2rem/56px 22px repeat-x}
+.lichterkette span{position:relative;margin-top:.55rem}
+.lichterkette span::before{content:"";position:absolute;left:50%;top:-.3rem;width:.42rem;height:.35rem;transform:translateX(-50%);background:#3b3b3b;border-radius:2px}
+.lichterkette span{flex:none;width:.7rem;height:1.05rem;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);
+  box-shadow:0 0 .5rem .15rem var(--c);animation:funkeln 1.6s ease-in-out infinite;animation-delay:var(--v)}
+@keyframes funkeln{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+.schneefall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.schneefall span{position:absolute;top:-2rem;color:#b9d4e6;font-size:var(--g);animation:schneien var(--d) linear infinite;animation-delay:var(--v)}
+@keyframes schneien{to{top:100%;transform:rotate(180deg)}}
+.fest-karte{text-align:center;background:radial-gradient(circle at 50% 30%,#1f6b4a 0%,#0f3d2b 75%);color:#fff;border-radius:16px;
+  padding:1rem 1rem 1.3rem;margin:.4rem 0 1.2rem;border:3px solid #d4a72c;box-shadow:inset 0 0 0 4px #0f3d2b,inset 0 0 0 6px #d4a72c}
+.fest-christkind{width:min(100%,360px);height:auto;filter:drop-shadow(0 0 14px rgba(255,230,150,.55));animation:schweben 4s ease-in-out infinite}
+@keyframes schweben{50%{transform:translateY(-8px)}}
+.fest-titel{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,6vw,2.8rem);font-weight:700;color:#f4d26b;margin:.3rem 0 .1rem;
+  text-shadow:0 2px 0 #8a5a00,0 0 18px rgba(244,210,107,.5)}
+.fest-unter{margin:0;color:#e8f3ec}
+.fest-kugeln{list-style:none;padding:0;display:grid;gap:.6rem}
+.fest-kugeln li{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:.6rem .8rem}
+.kugel{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;position:relative;margin-top:.4rem;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--k) 40%,color-mix(in srgb,var(--k) 60%,#000) 100%)}
+.kugel::before{content:"";position:absolute;left:50%;top:-.45rem;width:.7rem;height:.45rem;transform:translateX(-50%);background:#d4a72c;border-radius:2px}
+#tuer.fest .escape-link{border:3px solid #c0392b;background:repeating-linear-gradient(45deg,#fff7f0 0 14px,#fdeaea 14px 28px);text-align:center}
+#tuer.fest .escape-link .knopf{background:#c0392b;font-size:1.1rem}
+.fest-wunsch{text-align:center;margin-top:1.6rem;padding:1.2rem 1.2rem 1.4rem;border-radius:16px;background:radial-gradient(circle at 50% 0,#a83232 0%,#7a1e1e 80%);color:#fff;border:3px solid #d4a72c}
+.fest-wunsch .fest-titel{font-size:clamp(1.6rem,5vw,2.2rem)}
+.fest-kranz{width:110px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.fest-gez{font-family:Georgia,serif;font-style:italic;color:#f4d26b}
+@media (prefers-reduced-motion:reduce){.lichterkette span,.fest-christkind{animation:none}.schneefall{display:none}}
+@media (max-width:560px){.lichterkette span:nth-child(n+11){display:none}}

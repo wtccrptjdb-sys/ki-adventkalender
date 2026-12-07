@@ -1569,18 +1569,37 @@ Wähle <b>eine</b> Idee aus.</li>
 <p>Veracode. (2025, 30. Juli). <cite>AI-generated code poses major security risks in nearly half of all development tasks, Veracode research reveals</cite> [Pressemitteilung]. <a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" target="_blank" rel="noopener">https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/</a></p>
 <p>W3Schools. (o.&nbsp;J.). <cite>HTML security</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://www.w3schools.com/html/html_advanced_security.asp" target="_blank" rel="noopener">https://www.w3schools.com/html/html_advanced_security.asp</a></p>` },
 // ---------------------------------------------------------- 24
-{ nr: 24, phase: 0, spezial: "escape", titel: "Finale: Der KI-Escape-Room",
-  text: `
-<p>Frohe Weihnachten! Du hast 23 Türchen geschafft: Du weißt, wie KI lernt und schreibt, wie du sie gut fragst, wie du ihre Antworten prüfst und wie du mit ihr eigene Projekte baust. Heute zeigst du, was du kannst.</p>
+{ nr: 24, phase: 0, spezial: "escape", titel: "Frohe Weihnachten! Das Finale im KI-Escape-Room",
+text: `
+<div class="fest-karte">
+<img class="fest-christkind" src="christkind.webp" width="660" height="335" alt="Gemaltes Christkind mit Sternenkranz und Laterne, das durch die Luft fliegt">
+<p class="fest-titel">Frohe Weihnachten!</p>
+<p class="fest-unter">Heute ist der 24. Dezember. Das letzte Türchen ist offen.</p>
+</div>
+<p>23 Türchen lang hast du KI erforscht, ausprobiert und geprüft. Heute zeigst du im <b>KI-Escape-Room</b>, was du alles gelernt hast.</p>
+<h3>Dein Weg durch den Advent</h3>
+<ul class="fest-kugeln">
+<li style="--k:#5b8def"><span class="kugel" aria-hidden="true"></span><span><b>KI verstehen</b><br>Türchen 1 bis 8: wie KI lernt und schreibt und warum sie sich irren kann</span></li>
+<li style="--k:#e0a43a"><span class="kugel" aria-hidden="true"></span><span><b>Prompten &amp; prüfen</b><br>Türchen 9 bis 15: wie du KI gut fragst und ihre Antworten prüfst</span></li>
+<li style="--k:#4fb58a"><span class="kugel" aria-hidden="true"></span><span><b>KI zum Lernen nutzen</b><br>Türchen 16 bis 23: wie du mit KI lernst und eigene Projekte baust</span></li>
+</ul>
 <h3>Der KI-Escape-Room</h3>
-<p>Am Ende jedes Forms-Quiz hast du ein <b>Codewort</b> bekommen. Damit öffnest du die drei Räume des Escape-Rooms, einen pro Phase. In jedem Raum wartet außerdem ein Rätsel.</p>
-<p>Wer alle drei Räume schafft, bekommt ein <b>Abschlusszertifikat</b>. Den Escape-Room öffnest du ganz unten mit dem Knopf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</p>
-<p>Du hast ein Codewort vergessen? Kein Problem: Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Dein Fortschritt wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
-  aufgabe: `
+<p>Die Server-KI der Schule hat den Weihnachts-Server hinter <b>drei Türen</b> abgesperrt, eine für jede Phase. Jede Tür öffnet sich mit deinen <b>Codewörtern</b> aus den Forms-Quizzen und einem kleinen Rätsel. Wer alle drei Türen öffnet, bekommt ein <b>Abschlusszertifikat</b>.</p>
+<p><b>Codewort vergessen?</b> Öffne das Quiz des Türchens noch einmal und schick es erneut ab. Am Ende siehst du das Codewort wieder. Dein Fortschritt im Escape-Room wird nur in diesem Browser gespeichert, nicht im Internet.</p>`,
+aufgabe: `
 <ol>
-<li>Klicke ganz unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</li>
+<li>Klicke unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</li>
 <li>Gib dort deine Codewörter aus den Türchen 1 bis 23 ein.</li>
 <li>Löse die drei Rätsel und hol dir dein Abschlusszertifikat.</li>
 </ol>`,
-  quellen: `` }
+gruss: `
+<div class="fest-wunsch">
+<img class="fest-kranz" src="kranz.webp" width="200" height="197" alt="">
+<p class="fest-titel">Wunderschöne Weihnachten!</p>
+<p>Danke, dass du 24 Tage lang mitgemacht hast! Ich wünsche dir und deiner Familie ein friedliches und fröhliches Weihnachtsfest, erholsame Ferien mit viel Zeit für die Menschen, die dir wichtig sind, ein paar Kekse zu viel und einen guten Rutsch ins Jahr 2027.</p>
+<p>Und denk daran: Die beste Intelligenz unter dem Christbaum ist immer noch deine eigene. 🎄</p>
+<p class="fest-gez">Alles Liebe aus dem Informatikunterricht<br>BORG Linz</p>
+</div>`,
+quellen: ``
+}
 ];
