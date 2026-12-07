@@ -166,15 +166,17 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <p>Silver, D., Huang, A., Maddison, C. J., Guez, A., Sifre, L., van den Driessche, G., Schrittwieser, J., Antonoglou, I., Panneershelvam, V., Lanctot, M., Dieleman, S., Grewe, D., Nham, J., Kalchbrenner, N., Sutskever, I., Lillicrap, T., Leach, M., Kavukcuoglu, K., Graepel, T., &amp; Hassabis, D. (2016). Mastering the game of Go with deep neural networks and tree search. <cite>Nature, 529</cite>(7587), 484–489. <a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener">https://doi.org/10.1038/nature16961</a></p>
 <p>Sutton, R. S., &amp; Barto, A. G. (2018). <cite>Reinforcement learning: An introduction</cite> (2. Aufl.). MIT Press. <a href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/" target="_blank" rel="noopener">Verlagsseite</a></p>` },
 // ---------------------------------------------------------- 5
-{ nr: 5, phase: 1, titel: "Schnell antworten und gründlich prüfen",
+{ nr: 5, phase: 1, spezial: "probe", titel: "Schnell antworten und gründlich prüfen",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>eine naheliegende Antwort an den Bedingungen einer Aufgabe prüfen.</li>
-<li>erklären, was ein Denkmodus bei einem Sprachmodell verändern kann.</li>
-<li>einen KI-Lösungsweg selbst nachrechnen und beurteilen.</li>
+<li>mit einer Probe <b>ermitteln</b>, ob eine naheliegende Antwort alle Bedingungen einer Aufgabe erfüllt.</li>
+<li><b>nennen</b>, was ein Denkmodus bei einem Sprachmodell verändern kann.</li>
+<li>einen entscheidenden Schritt eines KI-Lösungswegs selbst <b>berechnen</b>.</li>
+<li>eine KI-Lösung anhand der Bedingungen der Aufgabe <b>bewerten</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> In Türchen 3 hast du gesehen: Ein Sprachmodell wählt Baustein für Baustein eine wahrscheinliche Fortsetzung. Auch dein Kopf liefert oft blitzschnell eine Antwort, die sich richtig anfühlt. Lies die Ballaufgabe unten und schreib deine <b>erste</b> Antwort auf, bevor du weiterliest.</p>
 <h3>Was kostet der Ball?</h3>
 <p><b>Probier es zuerst selbst.</b> Ein Schläger und ein Ball kosten zusammen <b>€&nbsp;1,10</b>. Der Schläger kostet <b>€&nbsp;1,00</b> mehr als der Ball. Was kostet der Ball? (Aufgabe nach Frederick, 2005.)</p>
 <p><b>€&nbsp;0,10</b> klingt zunächst passend. Wenn der Ball so viel kostet, kostet der Schläger <b>€&nbsp;1,10</b>. Zusammen wären das <b>€&nbsp;1,20</b>. Ziehst du den Preisunterschied von <b>€&nbsp;1,00</b> von der Gesamtsumme ab, bleiben <b>€&nbsp;0,10</b> für zwei gleich große Preisanteile. Ein Anteil ist der Ballpreis, also <b>€&nbsp;0,05</b>. Der Schläger kostet <b>€&nbsp;1,05</b>. Die beiden Preise ergeben zusammen <b>€&nbsp;1,10</b>, ihr Unterschied beträgt <b>€&nbsp;1,00</b>.</p>
@@ -188,11 +190,13 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
   aufgabe: `
 <ol>
 <li><b>Löse zuerst selbst.</b> Fünf baugleiche Maschinen starten gleichzeitig und arbeiten unabhängig voneinander mit derselben konstanten Geschwindigkeit. Zusammen stellen sie in fünf Minuten fünf Teile her. Wie lange brauchen 100 solcher Maschinen, die gleichzeitig starten, zusammen für 100 Teile?</li>
+<li>Spiel unten <b>„Probe oder Bauchgefühl?“</b> durch.</li>
 <li><b>Mit Copilot.</b> Gib die Aufgabe mit allen Angaben ein. Bitte Copilot um einen kurzen Rechenweg, die verwendeten Annahmen und eine Probe (eine Kontrolle des Ergebnisses mit den Angaben). Rechne einen entscheidenden Schritt selbst nach und vergleiche ihn mit der Antwort.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Maschinenrätsel 3 · Quiz mit Copilot 17).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Frederick, S. (2005). Cognitive reflection and decision making. <cite>Journal of Economic Perspectives, 19</cite>(4), 25–42. <a href="https://doi.org/10.1257/089533005775196732" target="_blank" rel="noopener">https://doi.org/10.1257/089533005775196732</a></p>

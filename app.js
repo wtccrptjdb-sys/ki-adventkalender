@@ -391,6 +391,7 @@ function oeffne(nr, ausloeser) {
   }
   if (t.spezial === "regelgelernt") regelOderGelernt($("#spezial"));
   if (t.spezial === "wasweiss") wasWeissDasModell($("#spezial"));
+  if (t.spezial === "probe") probeOderBauchgefuehl($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
@@ -2050,6 +2051,31 @@ function wasWeissDasModell(box) {
     fazit: `<h4>Das nimmst du mit</h4>
       <p>📚 Ein Sprachmodell schreibt, was in seinen <b>Trainingsdaten</b> häufig vorkommt. Andere Daten, andere Wortwahl.<br>📅 Was nach dem <b>Stichtag</b> passiert ist, steht nicht in den Trainingsdaten. Dafür braucht es eine Websuche oder einen mitgegebenen Text.</p>
       <p class="fazit">Ob eine Antwort stimmt, siehst du ihr nicht an. Prüfe sie mit verlässlichen Quellen.</p>` });
+}
+
+// Türchen 5: Probe oder Bauchgefühl?
+function probeOderBauchgefuehl(box) {
+  const auf = (a, b) => `${a}<br><span class="bauch">💭 Bauchgefühl: ${b}</span>`;
+  kartenSpiel(box, { titel: "Probe oder Bauchgefühl?", icon: "🔍", cls: "probe",
+    runden: [{ anleitung: "Mach die Probe: Setz die schnelle Antwort in <b>alle</b> Bedingungen der Aufgabe ein. Hält sie stand?",
+      art: { ok: "✅ Hält der Probe stand", nein: "❌ Verletzt eine Bedingung" },
+      karten: [
+        { t: auf("Ein Becher Punsch und ein Lebkuchen kosten zusammen €&nbsp;5,50. Der Punsch kostet €&nbsp;5,00 mehr als der Lebkuchen. Was kostet der Lebkuchen?", "€&nbsp;0,50"), u: "nein",
+          e: "Probe: Dann kostet der Punsch €&nbsp;5,50, zusammen wären das €&nbsp;6,00. Richtig: Lebkuchen €&nbsp;0,25, Punsch €&nbsp;5,25. Zusammen €&nbsp;5,50, Unterschied €&nbsp;5,00." },
+        { t: auf("Eine Kerze brennt in 4 Stunden ab. Am Adventkranz werden 4 gleiche Kerzen gleichzeitig angezündet. Nach wie vielen Stunden sind alle abgebrannt?", "nach 16 Stunden"), u: "nein",
+          e: "Die Kerzen brennen gleichzeitig, nicht nacheinander. Nach 4 Stunden sind alle abgebrannt." },
+        { t: auf("Ein Geschenk kostet €&nbsp;12,00. Es gibt 25 % Rabatt. Wie viel kostet es jetzt?", "€&nbsp;9,00"), u: "ok",
+          e: "Probe: 25 % von €&nbsp;12,00 sind €&nbsp;3,00. €&nbsp;12,00 − €&nbsp;3,00 = €&nbsp;9,00. Nicht jede schnelle Antwort ist falsch. Die Probe zeigt es dir." },
+        { t: auf("Ein Seerosenteppich verdoppelt jeden Tag seine Fläche. Nach 48 Tagen bedeckt er den ganzen Teich. Nach wie vielen Tagen war der halbe Teich bedeckt?", "nach 24 Tagen"), u: "nein",
+          e: "Probe rückwärts: Verdoppelt sich die Fläche von Tag 47 auf Tag 48, war am Tag 47 genau die Hälfte bedeckt (Aufgabe nach Frederick, 2005)." },
+        { t: auf("Entlang eines Weges stehen 5 Christbäume in einer Reihe, jeweils 10 m voneinander entfernt. Wie weit ist es vom ersten bis zum letzten Baum?", "50 m"), u: "nein",
+          e: "Zwischen 5 Bäumen liegen nur 4 Abstände. 4 · 10&nbsp;m = 40&nbsp;m. Eine Skizze hilft bei der Probe." },
+        { t: auf("In 45 Minuten backt Johanna 3 Bleche Kekse, eines nach dem anderen im selben Ofen. Wie lange braucht ein Blech?", "15 Minuten"), u: "ok",
+          e: "Die Bleche kommen nacheinander in den Ofen, also 45 : 3 = 15 Minuten. Hier passt das Teilen. Bei den Kerzen nicht, weil sie gleichzeitig brennen." }
+      ] }],
+    fazit: `<h4>Das nimmst du mit</h4>
+      <p>💭 Die erste Antwort fühlt sich oft richtig an, auch wenn sie falsch ist.<br>🔍 Mit einer <b>Probe</b> setzt du das Ergebnis in <b>alle</b> Bedingungen der Aufgabe ein. Achte darauf, ob etwas gleichzeitig oder nacheinander passiert.</p>
+      <p class="fazit">Mach dieselbe Probe auch mit dem Lösungsweg einer KI, Schritt für Schritt.</p>` });
 }
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
