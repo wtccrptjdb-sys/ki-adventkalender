@@ -742,16 +742,16 @@ function keplerFaktencheck(box) {
       e: "Ein Sachfehler: Kepler selbst zeigte 1609, dass die Planeten auf Ellipsen laufen. Das ist sein erstes Gesetz." },
     { t: "1619 ist hier in Linz mein Buch „Harmonices mundi“ erschienen.", u: "belegt",
       e: "Das zeigt sogar die Primärquelle: Auf dem Titelblatt des Originals steht „Lincii Austriae“, also Linz, und das Jahr 1619." },
-    { t: "Mit meinem Fernrohr habe ich gestern den Planeten Uranus beobachtet.", u: "falsch",
-      e: "Ein Anachronismus: Uranus wurde erst 1781 von William Herschel entdeckt, 151 Jahre nach Keplers Tod." },
+    { t: "Der äußerste Planet, den ich kenne, ist Uranus.", u: "falsch",
+      e: "Ein Anachronismus: Uranus wurde erst 1781 von William Herschel als Planet erkannt, 151 Jahre nach Keplers Tod." },
     { t: "Meine Mutter wurde der Hexerei angeklagt, und ich habe sie vor Gericht verteidigt.", u: "belegt",
       e: "Der Prozess gegen Katharina Kepler dauerte von 1615 bis 1621. Kepler übernahm ihre Verteidigung, sie kam frei. Die Historikerin Ulinka Rublack hat darüber ein Buch geschrieben." },
     { t: "Am liebsten esse ich Linzer Torte.", u: "offen",
       e: "Dafür gibt es keinen Beleg. Das älteste bekannte Rezept stammt von 1653, also nach Keplers Tod. Ganz ausschließen lässt es sich trotzdem nicht: Ältere Rezepte könnten verloren sein." },
     { t: "Wenn ich nachts nicht schlafen kann, denke ich an meine Kindheit in Weil der Stadt.", u: "offen",
-      e: "Kepler wurde zwar in Weil der Stadt geboren. Ob er nachts daran dachte, ist nirgends überliefert. Solche Gefühle und Gedanken erfindet die KI, damit die Figur lebendig wirkt." },
+      e: "Kepler wurde zwar in Weil der Stadt geboren. Ob er nachts daran dachte, ist nirgends überliefert. Solche Gefühle und Gedanken ergänzt eine KI gern, damit die Figur lebendig wirkt. Mit Quellen belegen oder widerlegen lässt sich das nicht." },
     { t: "1626 belagerten aufständische Bauern unsere Stadt Linz.", u: "belegt",
-      e: "Das war im Oberösterreichischen Bauernkrieg. Im selben Jahr verließ Kepler Linz und ging nach Ulm." }
+      e: "Das war im Oberösterreichischen Bauernkrieg. Im selben Jahr verließ Kepler Linz und ging nach Ulm. Achtung: Spielt dein Interview im Jahr 1620, kann Kepler das noch nicht wissen. Dann wäre der Satz ein Anachronismus." }
   ];
   let nr = 0, richtig = 0;
   function zeige() {

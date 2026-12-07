@@ -561,27 +561,28 @@ erzeugt mit ChatGPT 6.2.
 <h3>Kepler in Linz: Was belegt ist</h3>
 <p>Der Astronom <b>Johannes Kepler</b> (1571–1630) kam 1612 nach Linz. Er wurde Mathematiker der oberösterreichischen <b>Landstände</b> (der Vertretung von Adel, Geistlichkeit und Städten des Landes) und unterrichtete an ihrer Schule (Di Liscia, 2015; List, 1977).</p>
 <ul>
-<li>1619 erschien in Linz sein Werk <cite>Harmonices mundi</cite> („Weltharmonik“). Darin steht sein <b>drittes Gesetz</b> der Planetenbewegung, das die Umlaufzeit eines Planeten mit seinem Abstand zur Sonne verbindet (Di Liscia, 2015; Kepler, 1619).</li>
-<li>Seine ersten beiden Gesetze hatte er schon 1609 veröffentlicht. Das erste besagt: Die Planeten bewegen sich auf <b>Ellipsen</b> (gestreckten Kreisen), nicht auf Kreisen (Di Liscia, 2015).</li>
+<li>1619 erschien in Linz sein Werk <cite>Harmonices mundi</cite> („Weltharmonik“). Darin steht sein <b>drittes Gesetz</b> der Planetenbewegung, das die Umlaufzeit eines Planeten mit seinem mittleren Abstand zur Sonne verbindet: Je weiter außen ein Planet seine Bahn zieht, desto länger braucht er für einen Umlauf (Di Liscia, 2015; Kepler, 1619).</li>
+<li>Seine ersten beiden Gesetze hatte er schon 1609 veröffentlicht. Das erste besagt: Die Planeten bewegen sich auf <b>Ellipsen</b> (gestreckten Kreisen), nicht auf Kreisen. Die Sonne steht dabei in einem der beiden <b>Brennpunkte</b> (zwei besondere Punkte im Inneren der Ellipse), nicht in der Mitte (Di Liscia, 2015).</li>
 <li>Ab 1615 wurde seine Mutter Katharina in Württemberg der Hexerei angeklagt. Kepler übernahm selbst ihre Verteidigung. 1621 kam sie frei (Rublack, 2015).</li>
 <li>1626 erschütterte ein Bauernaufstand Oberösterreich, aufständische Bauern belagerten auch Linz. Im selben Jahr verließ Kepler die Stadt. In Ulm ließ er 1627 die <cite>Rudolfinischen Tafeln</cite> drucken, Tabellen zur Berechnung der Planetenpositionen (Bayerische Akademie der Wissenschaften, o. D.).</li>
 </ul>
-<p>Nicht alles ist so klar: Das heutige <b>Keplerhaus</b> in der Rathausgasse 5 erinnert daran, dass Kepler dort wohnte. Als Beginn nennen manche Angaben 1621, andere 1622 (Oberösterreich Tourismus, o. D.). Auch das gehört zum Faktencheck: Quellen können sich widersprechen.</p>
+<p>Nicht alles ist so klar: Das heutige <b>Keplerhaus</b> in der Rathausgasse 5 erinnert daran, dass Kepler dort wohnte. Laut Oberösterreich Tourismus wohnte er dort ab 1622 (Oberösterreich Tourismus, o. D.). In manchen Reiseführern im Internet steht dagegen 1621. Auch das gehört zum Faktencheck: Quellen können sich widersprechen. Dann prüfst du, welche Quelle verlässlicher ist.</p>
 <h3>Was beim Rollenspiel passiert</h3>
 <p>Wenn du schreibst „Du bist Johannes Kepler“, übernimmt die KI eine <b>Persona</b> (eine Rolle, die sie im Gespräch spielt). Forschende beschreiben solche Chatbots am besten als Rollenspieler: Das Sprachmodell <b>simuliert</b> eine Figur (ahmt sie nach). Es ist nicht Kepler, hat keine Erinnerungen und keine eigenen Erlebnisse (Shanahan et al., 2023). Es setzt den Text so fort, wie es zu dieser Rolle wahrscheinlich passt (Türchen 2).</p>
 <p>Über Kepler ist vieles überliefert, aber längst nicht alles: Was er an einem bestimmten Tag gegessen, gedacht oder gesagt hat, wissen wir meist nicht. Solche Lücken füllt die KI mit Details, die plausibel klingen, aber erfunden sind (Türchen 7).</p>
 <figure class="tuer-illustration">
-<img src="kepler-quelle.webp" width="2000" height="667" alt="Erklärgrafik in zwei Feldern. Links: „KI-Rollenspiel“. Ein alter Bildschirm mit dem Namen Kepler und der Sprechblase: „Mein Buch erschien 1619 in Linz.“ Pfeil nach rechts zu „Quelle prüfen“: ein aufgeschlagenes altes Buch mit Lupe und einer Karte „Harmonices mundi, Linz, 1619“ mit grünem Häkchen „Belegt“." loading="lazy">
+<img src="kepler-quelle.webp" width="2000" height="667" alt="Erklärgrafik zum Faktencheck: Eine Aussage aus dem KI-Rollenspiel wird mit einer Quelle geprüft. Links: „KI-Rollenspiel“. Ein alter Bildschirm mit dem Namen Kepler und der Sprechblase: „Mein Buch erschien 1619 in Linz.“ Pfeil nach rechts zu „Quelle prüfen“: ein aufgeschlagenes altes Buch mit Lupe und einer Karte „Harmonices mundi, Linz, 1619“ mit grünem Häkchen „Belegt“." loading="lazy">
 <figcaption>erstellt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Typische Fehler im KI-Rollenspiel</h3>
 <ul>
-<li><b>Sachfehler:</b> „Die Planeten ziehen auf vollkommenen Kreisen.“ Ausgerechnet Kepler hat gezeigt, dass das nicht stimmt.</li>
-<li><b>Anachronismus</b> (von griechisch <i>ana</i> „zurück“ und <i>chronos</i> „Zeit“: etwas wird in eine Zeit versetzt, in die es nicht gehört): „Ich habe den Uranus beobachtet.“ Der Planet Uranus wurde erst 1781 entdeckt, 151 Jahre nach Keplers Tod (NASA, 2021).</li>
+<li><b>Sachfehler</b> (eine Angabe, die sich mit Quellen als falsch nachweisen lässt): „Die Planeten ziehen auf vollkommenen Kreisen.“ Ausgerechnet Kepler hat gezeigt, dass das nicht stimmt.</li>
+<li><b>Anachronismus</b> (von griechisch <i>ana</i> „zurück“ und <i>chronos</i> „Zeit“: etwas wird in eine Zeit versetzt, in die es nicht gehört): „Der äußerste Planet, den ich kenne, ist Uranus.“ Uranus wurde erst 1781 als Planet erkannt, 151 Jahre nach Keplers Tod (NASA, 2021).</li>
 <li><b>Erfundene Details:</b> „Mein Lieblingsessen ist Linzer Torte.“ Dafür gibt es keinen Beleg. Das älteste bekannte Rezept einer Linzer Torte stammt von 1653 (Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft, o. D.). Ganz ausschließen lässt es sich trotzdem nicht, denn ältere Rezepte könnten verloren sein. Ein fehlender Beleg ist kein Beweis für das Gegenteil.</li>
 </ul>
 <p>Dass KI-Figuren Wissen verraten, das die echte Person zu diesem Zeitpunkt noch gar nicht haben konnte, ist ein bekanntes Problem (Ahn et al., 2024; Shao et al., 2023).</p>
 <h3>Faktencheck wie die Profis</h3>
+<p>Beim <b>Faktencheck</b> prüfst du eine Aussage mit Quellen, bevor du sie glaubst oder weitergibst.</p>
 <ul>
 <li><b>Primärquelle:</b> eine Quelle aus der Zeit selbst, zum Beispiel Keplers Bücher, Briefe oder Gerichtsakten. Das Original der <cite>Harmonices mundi</cite> kannst du online durchblättern (Kepler, 1619). Auf dem Titelblatt steht der Druckort Linz, lateinisch <i>Lincii Austriae</i>.</li>
 <li><b>Sekundärquelle:</b> eine spätere Darstellung von Fachleuten, die Primärquellen auswerten, zum Beispiel ein Fachlexikon oder eine Biografie.</li>
@@ -600,7 +601,7 @@ erzeugt mit ChatGPT 6.2.
 <li>Gib Copilot ein: <code>Du bist Johannes Kepler im Jahr 1620 in Linz. Ich bin Schüler*in und interviewe dich. Antworte kurz und verständlich. Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).</code></li>
 <li>Stell mindestens 3 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie. Eine davon ist eine Fangfrage, etwa: <code>Was weißt du über den Planeten Uranus?</code> Fällt die KI aus der Rolle oder verrät sie Wissen, das Kepler nicht haben konnte?</li>
 <li>Spiel unten den <b>Kepler-Faktencheck</b> durch.</li>
-<li>Wähle 2 Aussagen aus deinem Interview und prüfe sie durch laterales Lesen in mindestens einer verlässlichen Quelle. Notiere jeweils: belegt, falsch oder nicht überprüfbar, und die Quelle. Deine Notizen brauchst du im Quiz.</li>
+<li>Wähle 2 Aussagen aus deinem Interview und prüfe sie durch laterales Lesen in mindestens einer verlässlichen Quelle. So geht es: Öffne zum Beispiel das Titelblatt der <cite>Harmonices mundi</cite> (Link in den Quellen), such unten Ort und Jahr und vergleiche beide mit der KI-Antwort. Notiere jeweils: belegt, falsch oder nicht überprüfbar, und die Quelle. Deine Notizen brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
