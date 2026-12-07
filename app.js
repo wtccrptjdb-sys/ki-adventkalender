@@ -390,6 +390,7 @@ function oeffne(nr, ausloeser) {
     codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil"));
   }
   if (t.spezial === "regelgelernt") regelOderGelernt($("#spezial"));
+  if (t.spezial === "wasweiss") wasWeissDasModell($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
@@ -1960,50 +1961,95 @@ function bauLotse(box) {
   zeige();
 }
 
-// ---------- Regel oder gelernt? (Türchen 1): Zuordnungsspiel
-function regelOderGelernt(box) {
-  const ART = { regel: "📏 Feste Regel", gelernt: "🧠 Aus Beispielen gelernt" };
-  const KARTEN = [
-    { t: "Ein Programm warnt vor Glatteis, wenn die Straße nass ist und die Temperatur unter 0 °C fällt.", u: "regel",
-      e: "Diese Regel haben Menschen genau festgelegt: Wenn nass und unter 0 °C, dann warnen." },
-    { t: "Ein Programm hat viele E-Mails bekommen, die schon als „Spam“ oder „kein Spam“ markiert waren. Jetzt sortiert es neue E-Mails.", u: "gelernt",
-      e: "Niemand hat jede Regel aufgeschrieben. Das Programm hat aus markierten Beispielen Muster abgeleitet, zum Beispiel typische Wörter in Spam." },
-    { t: "Dein Wecker läutet an jedem Schultag um 6:30 Uhr, weil du das so eingestellt hast.", u: "regel",
-      e: "Du hast die Regel selbst festgelegt. Der Wecker lernt nichts dazu." },
-    { t: "Ein Programm hat tausende Fotos gesehen, jedes mit der Beschriftung „Hund“ oder „Katze“. Jetzt ordnet es neue Fotos zu, die es noch nie gesehen hat.", u: "gelernt",
-      e: "Das Programm hat aus beschrifteten Beispielen Merkmale abgeleitet. Deshalb klappt es auch bei neuen Fotos, meistens jedenfalls." },
-    { t: "Eine Kassa zieht 10 % vom Preis ab, wenn du einen gültigen Gutschein-Code eingibst.", u: "regel",
-      e: "Ein Mensch hat festgelegt: Gültiger Code, dann 10 % weniger. Es gibt nichts zu lernen." },
-    { t: "Ein Programm hat ausgewertet, welche Lieder viele Menschen nacheinander gehört haben. Jetzt schlägt es dir neue Lieder vor.", u: "gelernt",
-      e: "Die Vorschläge entstehen aus Mustern in vielen Beispielen, nicht aus einer festen Liste, die ein Mensch geschrieben hat." }
-  ];
-  let nr = 0, richtig = 0;
-  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt regelgelernt"><h3>🗂️ ${t}</h3>${h}</div>`; };
+// ---------- Karten-Spiel: Zuordnen in einer oder mehreren Runden (Türchen 1, 2)
+function kartenSpiel(box, cfg) {
+  let r = 0, nr = 0, richtig = 0;
+  const gesamt = cfg.runden.reduce((n, x) => n + x.karten.length, 0);
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt ${cfg.cls}"><h3>${cfg.icon} ${t}</h3>${h}</div>`; };
   function zeige() {
-    if (nr >= KARTEN.length) {
-      rahmen("Regel oder gelernt? · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${KARTEN.length}</b> Programmen richtig zugeordnet.</p>
-        <div class="erklaerbox"><h4>So erkennst du den Unterschied</h4>
-        <p>📏 <b>Feste Regel:</b> Ein Mensch hat genau festgelegt, wann was passiert.<br>🧠 <b>Aus Beispielen gelernt:</b> Das Programm hat aus vielen Beispielen Muster abgeleitet. Das nennt man <b>maschinelles Lernen</b>.</p>
-        <p class="fazit">Achtung: Auch wenn ein gelerntes Programm richtig liegt, heißt das nicht, dass es etwas versteht wie ein Mensch. Es hat bei diesem Beispiel nur funktioniert.</p></div>
+    if (r >= cfg.runden.length) {
+      rahmen(`${cfg.titel} · Auswertung`, `<p class="ergebnis">Du hast <b>${richtig} von ${gesamt}</b> Karten richtig zugeordnet.</p>
+        <div class="erklaerbox">${cfg.fazit}</div>
         <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
-      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { r = 0; nr = 0; richtig = 0; zeige(); });
       return;
     }
-    const k = KARTEN[nr];
-    rahmen(`Regel oder gelernt? · Programm ${nr + 1} von ${KARTEN.length}`, `<p class="anleitung">Hat ein Mensch die Regel festgelegt, oder hat das Programm aus Beispielen gelernt?</p>
+    const R = cfg.runden[r], k = R.karten[nr], mehr = cfg.runden.length > 1;
+    rahmen(`${cfg.titel} · ${mehr ? `Runde ${r + 1}: ${R.name} · ` : ""}Karte ${nr + 1} von ${R.karten.length}`, `<p class="anleitung">${k.anleitung || R.anleitung}</p>
       <div class="ki-antwort">${k.t}</div>
-      <div class="fragen">${Object.entries(ART).map(([a, l]) => `<button class="knopf zweit" data-u="${a}">${l}</button>`).join("")}</div>
+      <div class="fragen">${Object.entries(k.art || R.art).map(([a, l]) => `<button class="knopf zweit" data-u="${a}">${l}</button>`).join("")}</div>
       <div class="auswertung" aria-live="polite"></div>`);
+    const ART = k.art || R.art;
     box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
       const ok = b.dataset.u === k.u; if (ok) richtig++;
       box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === k.u) x.classList.add("loesung"); });
       if (!ok) b.classList.add("falsch");
+      const letzte = nr === R.karten.length - 1, ganzLetzte = letzte && r === cfg.runden.length - 1;
       box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[k.u]}</b>.`} ${k.e}</p>
-        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < KARTEN.length - 1 ? "Nächstes Programm" : "Auswertung"}</button></div>`;
-      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${ganzLetzte ? "Auswertung" : letzte ? "Nächste Runde" : "Nächste Karte"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { if (letzte) { r++; nr = 0; } else nr++; zeige(); });
     }));
   }
   zeige();
+}
+
+// Türchen 1: Regel oder gelernt?
+function regelOderGelernt(box) {
+  kartenSpiel(box, { titel: "Regel oder gelernt?", icon: "🗂️", cls: "regelgelernt",
+    runden: [{ anleitung: "Hat ein Mensch die Regel festgelegt, oder hat das Programm aus Beispielen gelernt?",
+      art: { regel: "📏 Feste Regel", gelernt: "🧠 Aus Beispielen gelernt" },
+      karten: [
+        { t: "Ein Programm warnt vor Glatteis, wenn die Straße nass ist und die Temperatur unter 0 °C fällt.", u: "regel",
+          e: "Diese Regel haben Menschen genau festgelegt: Wenn nass und unter 0 °C, dann warnen." },
+        { t: "Ein Programm hat viele E-Mails bekommen, die schon als „Spam“ oder „kein Spam“ markiert waren. Jetzt sortiert es neue E-Mails.", u: "gelernt",
+          e: "Niemand hat jede Regel aufgeschrieben. Das Programm hat aus markierten Beispielen Muster abgeleitet, zum Beispiel typische Wörter in Spam." },
+        { t: "Dein Wecker läutet an jedem Schultag um 6:30 Uhr, weil du das so eingestellt hast.", u: "regel",
+          e: "Du hast die Regel selbst festgelegt. Der Wecker lernt nichts dazu." },
+        { t: "Ein Programm hat tausende Fotos gesehen, jedes mit der Beschriftung „Hund“ oder „Katze“. Jetzt ordnet es neue Fotos zu, die es noch nie gesehen hat.", u: "gelernt",
+          e: "Das Programm hat aus beschrifteten Beispielen Merkmale abgeleitet. Deshalb klappt es auch bei neuen Fotos, meistens jedenfalls." },
+        { t: "Eine Kassa zieht 10 % vom Preis ab, wenn du einen gültigen Gutschein-Code eingibst.", u: "regel",
+          e: "Ein Mensch hat festgelegt: Gültiger Code, dann 10 % weniger. Es gibt nichts zu lernen." },
+        { t: "Ein Programm hat ausgewertet, welche Lieder viele Menschen nacheinander gehört haben. Jetzt schlägt es dir neue Lieder vor.", u: "gelernt",
+          e: "Die Vorschläge entstehen aus Mustern in vielen Beispielen, nicht aus einer festen Liste, die ein Mensch geschrieben hat." }
+      ] }],
+    fazit: `<h4>So erkennst du den Unterschied</h4>
+      <p>📏 <b>Feste Regel:</b> Ein Mensch hat genau festgelegt, wann was passiert.<br>🧠 <b>Aus Beispielen gelernt:</b> Das Programm hat aus vielen Beispielen Muster abgeleitet. Das nennt man <b>maschinelles Lernen</b>.</p>
+      <p class="fazit">Achtung: Auch wenn ein gelerntes Programm richtig liegt, heißt das nicht, dass es etwas versteht wie ein Mensch. Es hat bei diesem Beispiel nur funktioniert.</p>` });
+}
+
+// Türchen 2: Was weiß das Modell? (Wortwahl aus Trainingsdaten, Stichtag)
+function wasWeissDasModell(box) {
+  const wort = (a, b) => ({ a: a, b: b });
+  kartenSpiel(box, { titel: "Was weiß das Modell?", icon: "📚", cls: "wasweiss",
+    runden: [
+      { name: "Wortwahl", anleitung: "Modell A wurde vor allem mit Kochrezepten aus <b>Deutschland</b> trainiert. Welches Wort schreibt es in einem Rezept eher?",
+        karten: [
+          { t: "200 ml … für das Dessert", art: wort("Sahne", "Schlagobers"), u: "a",
+            e: "In den Trainingsrezepten aus Deutschland steht meist „Sahne“. Deshalb schreibt Modell A eher dieses Wort." },
+          { t: "500 g … für den Salat", art: wort("Erdäpfel", "Kartoffeln"), u: "b",
+            e: "„Erdäpfel“ ist österreichisch. In Rezepten aus Deutschland steht meist „Kartoffeln“." },
+          { t: "3 … für die Soße", art: wort("Tomaten", "Paradeiser"), u: "a",
+            e: "„Paradeiser“ ist österreichisch. Modell A hat vor allem „Tomaten“ gelesen." },
+          { anleitung: "Jetzt kommt Modell B. Es wurde vor allem mit Kochrezepten aus <b>Österreich</b> trainiert. Welches Wort schreibt es eher?",
+            t: "250 g … für die Füllung", art: wort("Quark", "Topfen"), u: "b",
+            e: "Modell B hat vor allem österreichische Rezepte gelesen, also eher „Topfen“. Die Trainingsdaten bestimmen die Wortwahl." }
+        ] },
+      { name: "Stichtag", anleitung: "Ein Sprachmodell hat einen Stichtag und in diesem Werkzeug <b>keine Websuche</b>. Kann es die Frage aus seinen Trainingsdaten beantworten?",
+        art: { training: "📚 Trainingsdaten reichen", web: "🔎 Websuche nötig" },
+        karten: [
+          { t: "Was bedeutet das Wort „Schlagobers“?", u: "training",
+            e: "Das stand schon lange vor dem Stichtag in vielen Texten. Prüfen solltest du die Antwort trotzdem, denn auch Trainingsdaten können Fehler enthalten." },
+          { t: "Wie wird das Wetter morgen in Linz?", u: "web",
+            e: "Morgen liegt sicher nach dem Stichtag. Das kann nicht in den Trainingsdaten stehen." },
+          { t: "Wie berechnet man den Flächeninhalt eines Rechtecks?", u: "training",
+            e: "Das ändert sich nicht und steht in sehr vielen Texten vor dem Stichtag." },
+          { t: "Wer hat gestern das Fußballspiel gewonnen?", u: "web",
+            e: "Gestern liegt nach dem Stichtag. Ohne Websuche kann das Modell das nicht wissen, klingt aber vielleicht trotzdem überzeugend." }
+        ] }
+    ],
+    fazit: `<h4>Das nimmst du mit</h4>
+      <p>📚 Ein Sprachmodell schreibt, was in seinen <b>Trainingsdaten</b> häufig vorkommt. Andere Daten, andere Wortwahl.<br>📅 Was nach dem <b>Stichtag</b> passiert ist, steht nicht in den Trainingsdaten. Dafür braucht es eine Websuche oder einen mitgegebenen Text.</p>
+      <p class="fazit">Ob eine Antwort stimmt, siehst du ihr nicht an. Prüfe sie mit verlässlichen Quellen.</p>` });
 }
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer

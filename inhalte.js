@@ -52,15 +52,17 @@ window.TUERCHEN = [
 <p>Google. (2025, 25. August). <cite>Supervised learning</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised" target="_blank" rel="noopener">https://developers.google.com/machine-learning/intro-to-ml/supervised</a></p>
 <p>OECD. (2024). <cite>Explanatory memorandum on the updated OECD definition of an AI system</cite> (OECD Artificial Intelligence Papers No. 8). OECD Publishing. <a href="https://doi.org/10.1787/623da898-en" target="_blank" rel="noopener">https://doi.org/10.1787/623da898-en</a></p>` },
 // ---------------------------------------------------------- 2
-{ nr: 2, phase: 1, titel: "Trainingsdaten – Wie ein Sprachmodell aus Beispielen lernt",
+{ nr: 2, phase: 1, spezial: "wasweiss", titel: "Trainingsdaten – Wie ein Sprachmodell aus Beispielen lernt",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, was Trainingsdaten sind und wie ein Sprachmodell daraus lernt.</li>
-<li>an einem Beispiel zeigen, wie die Auswahl und die Qualität der Daten eine Antwort beeinflussen können.</li>
-<li>erklären, wie ein KI-Werkzeug beim Antworten aktuelle Informationen nutzen kann.</li>
+<li>die Fachbegriffe <i>Trainingsdaten</i>, <i>Stichtag</i> und <i>Bias</i> den passenden Beschreibungen <b>zuordnen</b>.</li>
+<li>aus einer Beschreibung der Trainingsdaten <b>ableiten</b>, welche Wortwahl ein Sprachmodell wahrscheinlich trifft.</li>
+<li>für einen Fehler in einer KI-Antwort die wahrscheinlichste Ursache <b>bestimmen</b>.</li>
+<li><b>entscheiden</b>, ob eine Frage aus den Trainingsdaten beantwortet werden kann oder eine Websuche braucht.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> In Türchen 1 hat ein Spamfilter aus markierten E-Mails gelernt. Woraus lernt wohl ein Chatbot wie Copilot? Schreib dir eine Vermutung auf und prüfe sie beim Lesen.</p>
 <h3>Was lernt ein Sprachmodell?</h3>
 <p><b>Trainingsdaten</b> (Beispiele, aus denen ein Computerprogramm lernt) sind bei einem Sprachmodell vor allem Texte, etwa aus Büchern, Artikeln und Webseiten. Ein <b>Sprachmodell</b> (ein Programm, das Sprache verarbeitet und Texte erzeugt) erfasst beim Training, welche Wörter und Formulierungen in ähnlichen Zusammenhängen vorkommen. Ein <b>Large Language Model (LLM)</b> (großes Sprachmodell) ist ein Sprachmodell, das mit sehr großen Textmengen trainiert wurde. Chatbots wie Copilot oder ChatGPT nutzen solche LLMs. Mit den gelernten <b>Sprachmustern</b> (wiederkehrenden Verbindungen von Wörtern) formuliert ein Sprachmodell Antworten auf neue Fragen (Google, 2026).</p>
 <p>Ein Beispiel: In einer Sammlung von Rezepten steht oft „Sahne“ und selten „Schlagobers“. Lernt ein Sprachmodell mit diesen Rezepten, schreibt es in einer Antwort eher „200 ml Sahne“. Für das Dessert passen beide Bezeichnungen. Welche das Modell verwendet, hängt auch davon ab, wie die Frage formuliert ist.</p>
@@ -68,16 +70,18 @@ window.TUERCHEN = [
 <img src="trainingsdaten.webp" width="2048" height="683" alt="Links liegen viele Rezeptkarten mit der Aufschrift Sahne und wenige mit Schlagobers. In der Mitte lernt das Modell aus den Rezepten Sprachmuster. Rechts steht in einer möglichen Antwort auf die Frage nach einem Lebkuchendessert „200 ml Sahne“.">
 <figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
-<p><b>Denkfrage:</b> Welche Rezepte würdest du ergänzen, damit das Modell mehr österreichische Ausdrücke kennenlernt?</p>
+<p>Probier es im Spiel unten aus: Was schreibt ein Modell, das vor allem Rezepte aus Deutschland gelesen hat, und was eines mit Rezepten aus Österreich?</p>
 <h3>Wo entstehen Lücken und Fehler?</h3>
 <p>Menschen sammeln die Trainingsdaten und wählen sie aus. Diese Auswahl bestimmt, welche Sprachen, Gruppen und Sichtweisen in den Daten vorkommen. Sind manche davon selten vertreten, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben in den Daten können in Antworten auftauchen (Autio et al., 2024; Google, 2025).</p>
 <p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>`,
   aufgabe: `
 <ol>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li>Spiel unten <b>„Was weiß das Modell?“</b> durch.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Darin arbeitest du auch mit Copilot.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Amazon Web Services. (o. D.). <cite>What is retrieval-augmented generation (RAG)?</cite> <a href="https://aws.amazon.com/what-is-retrieval-augmented-generation/" target="_blank" rel="noopener">https://aws.amazon.com/what-is-retrieval-augmented-generation/</a></p>
