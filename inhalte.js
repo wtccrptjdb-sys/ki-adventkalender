@@ -359,10 +359,12 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>zwischen einer mehrdeutigen Anfrage und einer Anfrage mit fehlenden Angaben unterscheiden.</li>
-<li>eine KI gezielt nachfragen lassen und erklären, welche Rückfrage die Antwort verbessert.</li>
-<li>erkennen, wann Angaben eine Person erkennbar machen, und für eine Übung passende erfundene Angaben verwenden.</li>
+<li>Anfragen in mehrdeutige und unterbestimmte Anfragen <b>einteilen</b>.</li>
+<li>entscheidungsrelevante Rückfragen <b>identifizieren</b>.</li>
+<li>einen Prompt mit Interview-Satz <b>erstellen</b>.</li>
+<li><b>entscheiden</b>, welche Angaben über eine Person du in ein KI-Werkzeug eingeben kannst.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Du sagst in einem Geschäft: „Ich suche ein Geschenk.“ Was fragt dich die Verkäuferin wohl zurück? Schreib zwei Rückfragen auf. Beim Lesen erfährst du, warum eine KI so etwas oft nicht von selbst fragt.</p>
 <h3>Welche Angaben fehlen?</h3>
 <p>Beim Wichteln (kleine Geschenke für zugeloste Personen) schreibst du <code>Hilf mir mit einem Wichtelgeschenk.</code> Suchst du eine Idee oder möchtest du wissen, wie du das Geschenk verpackst? Die Anfrage ist <b>mehrdeutig</b> (sie lässt mehrere sinnvolle Deutungen zu).</p>
 <p>Schreibst du <code>Schlag mir ein Wichtelgeschenk vor</code>, ist das Ziel klar. Das Hobby und der Preisrahmen fehlen noch. Die Anfrage ist <b>unterbestimmt</b> (wichtige Angaben für eine passende Antwort fehlen). Beide Schwierigkeiten können auch gleichzeitig auftreten.</p>
@@ -389,7 +391,8 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Europäische Kommission. (o. D.). <em>What is personal data?</em> <a target="_blank" rel="noopener" href="https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en">https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en</a></p>
