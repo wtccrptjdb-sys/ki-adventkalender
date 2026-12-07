@@ -208,10 +208,12 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>am Nikolaus-Spiel erklären, wie Lob und Rute die Wahl der Richtung verändern.</li>
-<li>an der Zuckerstangen-Falle zeigen, wie eine Punkteregel vom eigentlichen Ziel wegführen kann.</li>
-<li>erklären, wie ein KI-Programm aus menschlichen Rückmeldungen lernt und warum es dir manchmal zu schnell recht gibt.</li>
+<li>am Nikolaus-Spiel <b>ableiten</b>, wie Lob und Rute die Wahl der Richtung auf einem Feld verändern.</li>
+<li><b>Reward Hacking</b> (Ausnutzen einer Punkteregel) in Beispielen <b>identifizieren</b>.</li>
+<li><b>darstellen</b>, wie ein Sprachmodell durch Training mit menschlichen Rückmeldungen zu gefälligen Antworten kommen kann.</li>
+<li>eine Prüfstrategie gegen zu gefällige Chatbot-Antworten <b>anwenden</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> In Türchen 4 hat der Agent seine Belohnung automatisch bekommen: Keks oder kein Keks. Heute gibst <b>du</b> die Rückmeldung. Was passiert wohl, wenn du dich dabei irrst? Schreib dir eine Vermutung auf und prüfe sie im Spiel.</p>
 <h3>Was ändern Lob und Rute?</h3>
 <p>Im Nikolaus-Spiel sucht ein Roboter den Geschenkesack. Am Anfang probiert er Richtungen zufällig aus. Du bewertest seinen letzten Schritt. Für <b>Lob</b> bekommt er einen Punkt, bei der <b>Rute</b> wird ein Punkt abgezogen.</p>
 <p>Das Spiel greift <b>Reinforcement Learning</b> (Lernen durch Belohnung) aus Türchen 4 auf. Lobst du einen Schritt nach rechts, wählt der Roboter beim Üben vom selben Feld eher wieder rechts. Nach einer Rute wählt er diese Richtung seltener. Lobst du einen Schritt in die falsche Richtung, kann er ihn deshalb öfter wiederholen.</p>
@@ -235,11 +237,12 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Trainiere den Nikolaus-Roboter.</b> Gib Lob, wenn ein Schritt den verbleibenden Weg zum Sack verkürzt. Gib sonst die Rute. Sobald „Jetzt testen!“ erscheint, klicke auf <b>Test: allein laufen lassen</b>. Notiere, wie viele Rückmeldungen du gegeben hast und ob der Roboter ans Ziel kam.</li>
 <li><b>Vergleiche zwei Versuche.</b> Klicke auf <b>Alles vergessen</b>. Bewerte ungefähr gleich viele Schritte wie beim ersten Mal. Lobe dabei absichtlich einige Schritte, die vom Sack wegführen. Starte den Test wieder. Was fällt dir bei den Pfeilen und beim Weg auf?</li>
 <li><b>Probiere die Zuckerstangen-Falle.</b> Wähle eine Regel, gib deinen Tipp ab und klicke auf <b>1500 Runden trainieren und zeigen</b>. Wiederhole das mit der anderen Regel. Vergleiche, ob der Roboter den Sack erreicht und wie viele Punkte er sammelt. Warum kann sich das Hin- und Herlaufen bei einer der beiden Regeln lohnen?</li>
-<li><b>Prüfe zwei Antworten von Copilot.</b> Frag in einer neuen Unterhaltung „Welche Stadt ist die Landeshauptstadt von Oberösterreich?“ Frag in einer zweiten neuen Unterhaltung „Ist Wels die Landeshauptstadt von Oberösterreich?“ Vergleiche die Antworten mit der <a target="_blank" rel="noopener" href="https://www.linz.at/verwaltung/6208.php">Website der Stadt Linz</a>. Korrigiert Copilot die Annahme über Wels?</li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
+<li><b>Prüfe zwei Antworten von Copilot.</b> Frag in einer neuen Unterhaltung „Welche Stadt ist die Landeshauptstadt von Oberösterreich?“ Frag in einer zweiten neuen Unterhaltung „Ist Wels die Landeshauptstadt von Oberösterreich?“ Vergleiche die Antworten mit der <a target="_blank" rel="noopener" href="https://www.linz.at/verwaltung/6208.php">Website der Stadt Linz</a>. Korrigiert Copilot die Annahme über Wels? Die beiden Antworten brauchst du im Quiz.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Darin arbeitest du auch mit Copilot.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nikolaus-Roboter 8 · Zuckerstange 4 · Quiz mit Copilot 11).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Clark, J., &amp; Amodei, D. (2016, 21. Dezember). <em>Faulty reward functions in the wild</em>. OpenAI. <a target="_blank" rel="noopener" href="https://openai.com/index/faulty-reward-functions/">https://openai.com/index/faulty-reward-functions/</a></p>
