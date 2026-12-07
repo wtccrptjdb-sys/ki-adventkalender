@@ -792,14 +792,14 @@ function fehlerRadar(box) {
     { t: "Am 4. Dezember, dem Barbaratag, schneidet man Zweige vom Kirschbaum und stellt sie ins Wasser, damit sie zu Weihnachten blühen.", f: false,
       e: "Stimmt. Das sind die Barbarazweige." },
     { t: "Weil der 8. Dezember ein gesetzlicher Feiertag ist, haben an diesem Tag in ganz Österreich alle Geschäfte geschlossen.", f: true, art: "Übergeneralisierung",
-      e: "Der 8. Dezember ist zwar ein Feiertag, aber Geschäfte dürfen von 10 bis 18 Uhr öffnen. Die Begründung klingt logisch, das Wort „alle“ macht den Satz falsch." },
+      e: "Der 8. Dezember ist zwar ein Feiertag, aber viele Geschäfte dürfen an diesem Tag von 10 bis 18 Uhr öffnen. Die Begründung klingt logisch, das Wort „alle“ macht den Satz falsch." },
     { t: "In Wien soll Kaiserin Maria Theresia im Jahr 1814, während des Wiener Kongresses, einen der ersten Christbäume der Stadt aufgestellt haben.", f: true, art: "Anachronismus",
       e: "Maria Theresia starb schon 1780. Der Christbaum von 1814 wird Fanny von Arnstein zugeschrieben, in deren Salon er stand. Jahr und Anlass stimmen, nur die Person passt nicht in diese Zeit." },
     { t: "„Stille Nacht! Heilige Nacht!“ wurde am 24. Dezember 1818 in der Nikolauskirche in Oberndorf bei Salzburg zum ersten Mal gesungen.", f: false,
       e: "Stimmt. An der Stelle der Kirche steht heute die Stille-Nacht-Kapelle." },
     { t: "Den Text hatte der Lehrer und Organist Franz Xaver Gruber geschrieben, die Melodie komponierte der Hilfspriester Joseph Mohr.", f: true, art: "Vertauschung",
       e: "Umgekehrt: Joseph Mohr, der Hilfspriester, schrieb den Text (1816). Franz Xaver Gruber, Lehrer und Organist, komponierte 1818 die Melodie. Die Berufe sind mitvertauscht, deshalb wirkt der Satz stimmig." },
-    { t: "Seit 1986 wird das ORF-Friedenslicht in der Geburtsgrotte in Betlehem entzündet und nach Österreich gebracht. Die Idee stammt aus dem ORF-Landesstudio Oberösterreich in Linz.", f: false,
+    { t: "Die Idee zum ORF-Friedenslicht entstand 1986 im ORF-Landesstudio Oberösterreich in Linz. Das erste Friedenslicht wurde in der Geburtsgrotte in Betlehem entzündet.", f: false,
       e: "Stimmt: Das Friedenslicht ist eine Linzer Idee." }
   ];
   const FRAGEN = [
