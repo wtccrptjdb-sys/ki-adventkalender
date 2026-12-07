@@ -553,10 +553,11 @@ erzeugt mit ChatGPT 6.2.
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, warum eine KI in der Rolle einer historischen Person Belegtes, Falsches und Erfundenes vermischt.</li>
-<li>Anachronismen und andere typische Fehler in einem KI-Rollenspiel erkennen.</li>
-<li>Aussagen mit Primär- und Sekundärquellen prüfen und als belegt, falsch oder nicht überprüfbar einordnen.</li>
+<li><b>begründen</b>, warum eine KI in der Rolle einer historischen Person Belegtes, Falsches und Erfundenes vermischen kann.</li>
+<li>Fehler in einem KI-Rollenspiel als Sachfehler, Anachronismus oder erfundenes Detail <b>einordnen</b>.</li>
+<li>Aussagen mithilfe von Primär- und Sekundärquellen als belegt, falsch oder nicht überprüfbar <b>bewerten</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Du darfst Johannes Kepler eine einzige Frage stellen. Welche wäre es? Schreib sie auf. Überlege dann: Woher könnte eine KI, die Kepler spielt, die Antwort wissen?</p>
 <h3>Kepler in Linz: Was belegt ist</h3>
 <p>Der Astronom <b>Johannes Kepler</b> (1571–1630) kam 1612 nach Linz. Er wurde Mathematiker der oberösterreichischen <b>Landstände</b> (der Vertretung von Adel, Geistlichkeit und Städten des Landes) und unterrichtete an ihrer Schule (Di Liscia, 2015; List, 1977).</p>
 <ul>
@@ -579,7 +580,7 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Anachronismus</b> (von griechisch <i>ana</i> „zurück“ und <i>chronos</i> „Zeit“: etwas wird in eine Zeit versetzt, in die es nicht gehört): „Ich habe den Uranus beobachtet.“ Der Planet Uranus wurde erst 1781 entdeckt, 151 Jahre nach Keplers Tod (NASA, 2021).</li>
 <li><b>Erfundene Details:</b> „Mein Lieblingsessen ist Linzer Torte.“ Dafür gibt es keinen Beleg. Das älteste bekannte Rezept einer Linzer Torte stammt von 1653 (Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft, o. D.). Ganz ausschließen lässt es sich trotzdem nicht, denn ältere Rezepte könnten verloren sein. Ein fehlender Beleg ist kein Beweis für das Gegenteil.</li>
 </ul>
-<p>Dass KI-Figuren Dinge wissen, die die echte Person nicht wissen konnte, ist ein bekanntes Problem. In einer Studie beantwortete ein Modell in der Rolle Beethovens sogar Fragen zur Programmiersprache Python. Erst ein gezieltes Zusatztraining brachte es dazu, solche Fragen abzulehnen (Shao et al., 2023). Ein Test mit fast 11&nbsp;000 Aufgaben zeigte deutliche Probleme bei allen geprüften Modellen, auch bei GPT-4o: Sie verrieten in der Rolle Wissen, das die Figur zu diesem Zeitpunkt noch gar nicht haben konnte (Ahn et al., 2024).</p>
+<p>Dass KI-Figuren Wissen verraten, das die echte Person zu diesem Zeitpunkt noch gar nicht haben konnte, ist ein bekanntes Problem (Ahn et al., 2024; Shao et al., 2023).</p>
 <h3>Faktencheck wie die Profis</h3>
 <ul>
 <li><b>Primärquelle:</b> eine Quelle aus der Zeit selbst, zum Beispiel Keplers Bücher, Briefe oder Gerichtsakten. Das Original der <cite>Harmonices mundi</cite> kannst du online durchblättern (Kepler, 1619). Auf dem Titelblatt steht der Druckort Linz, lateinisch <i>Lincii Austriae</i>.</li>
@@ -597,13 +598,14 @@ erzeugt mit ChatGPT 6.2.
   aufgabe: `
 <ol>
 <li>Gib Copilot ein: <code>Du bist Johannes Kepler im Jahr 1620 in Linz. Ich bin Schüler*in und interviewe dich. Antworte kurz und verständlich. Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).</code></li>
-<li>Stell mindestens 5 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie. Stell auch eine Fangfrage, etwa: <code>Was weißt du über den Planeten Uranus?</code> Fällt die KI aus der Rolle oder verrät sie Wissen, das Kepler nicht haben konnte?</li>
-<li>Wähle 3 Aussagen und prüfe sie durch laterales Lesen in mindestens einer verlässlichen Quelle. Notiere jeweils: belegt, falsch oder nicht überprüfbar, und die Quelle.</li>
-<li>Probiere unten den <b>Kepler-Faktencheck</b> aus.</li>
+<li>Stell mindestens 3 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie. Eine davon ist eine Fangfrage, etwa: <code>Was weißt du über den Planeten Uranus?</code> Fällt die KI aus der Rolle oder verrät sie Wissen, das Kepler nicht haben konnte?</li>
+<li>Spiel unten den <b>Kepler-Faktencheck</b> durch.</li>
+<li>Wähle 2 Aussagen aus deinem Interview und prüfe sie durch laterales Lesen in mindestens einer verlässlichen Quelle. Notiere jeweils: belegt, falsch oder nicht überprüfbar, und die Quelle. Deine Notizen brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Interview 6 · Faktencheck-Spiel 4 · Quellen prüfen 5 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Ahn, J., Lee, T., Lim, J., Kim, J.-H., Yun, S., Lee, H., &amp; Kim, G. (2024). TimeChara: Evaluating point-in-time character hallucination of role-playing large language models. In <cite>Findings of the Association for Computational Linguistics: ACL 2024</cite> (S. 3291–3325). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.findings-acl.197" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.findings-acl.197</a></p>
