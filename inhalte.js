@@ -512,8 +512,8 @@ erzeugt mit ChatGPT 6.2.
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
 <li>mit einer Rechnung <b>begründen</b>, warum eine Aufgabe keine Lösung hat.</li>
-<li>eine KI-Antwort <b>prüfen</b>, indem du jede Bedingung einzeln überprüfst.</li>
-<li><b>unterscheiden</b>, ob sich Bedingungen widersprechen oder eine Angabe für eine eindeutige Antwort fehlt.</li>
+<li>Scheinlösungen in einer KI-Antwort <b>identifizieren</b>, indem du jede Bedingung einzeln prüfst.</li>
+<li>Aufgaben danach <b>einordnen</b>, ob sich Bedingungen widersprechen oder eine Angabe für eine eindeutige Antwort fehlt.</li>
 </ul>
 <p class="zitat"><b>Zum Einstieg</b><br />
 Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie weit kommst du?</p>
@@ -537,12 +537,12 @@ erzeugt mit ChatGPT 6.2.
 <ol type="1">
 <li><b>Spiel unten den Lebkuchen-Verteiler.</b> Verteile zwei ganze Lebkuchen pro Kind. Schau dir den Rest an. Prüfe danach, welche Bedingung verletzt wird, wenn du den übrigen Lebkuchen drittelst. Lies anschließend den Beweis.</li>
 <li><b>Spiele den Lösungsprüfer.</b> Prüfe in jedem der drei Fälle alle Bedingungen der vorgeschlagenen Antwort. Vergleiche dein Urteil mit der Begründung.</li>
-<li><b>Vergleiche zwei Antworten von Copilot.</b> Gib in einer neuen Unterhaltung nur das Rätsel vom Einstieg ein. Verwende in einer weiteren neuen Unterhaltung dasselbe Rätsel und ergänze die Prüfanweisung aus dem Text. Welche Bedingungen prüft Copilot jeweils? Falls es „Geht nicht“ sagt, prüfe, ob die Begründung alle möglichen Verteilungen ausschließt. Beide Antworten können zum selben Ergebnis kommen.</li>
+<li><b>Vergleiche zwei Antworten von Copilot.</b> Gib in einer neuen Unterhaltung nur das Rätsel vom Einstieg ein. Verwende in einer weiteren neuen Unterhaltung dasselbe Rätsel und ergänze die Prüfanweisung aus dem Text. Welche Bedingungen prüft Copilot jeweils? Falls es „Geht nicht“ sagt, prüfe, ob die Begründung alle möglichen Verteilungen ausschließt. Beide Antworten können zum selben Ergebnis kommen. Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 25 Minuten (Lesen 5 · Spiel und Vergleich mit Copilot 10 · Quiz 10).</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Spiele 7 · Copilot 6 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <em>Why language models hallucinate</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2509.04664">https://doi.org/10.48550/arXiv.2509.04664</a></p>
