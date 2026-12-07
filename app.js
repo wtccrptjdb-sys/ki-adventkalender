@@ -1316,9 +1316,8 @@ function baustellenCheck(box) {
         <div class="erklaerbox"><h4>Was die Bauleitung am Morgen wissen muss</h4>
         <p>Von 8 Meldungen der Software waren nur <b>2 echte Baufehler</b>. Drei waren Fehlalarme durch den Scan, einmal fehlten die Daten, und zweimal war alles in Ordnung. Die Software prüft jeden gemessenen Punkt, meldet in diesem Beispiel aber viel zu viel.</p>
         <p class="fazit">Darum gilt: Die KI findet Auffälligkeiten, ein Mensch mit Fachwissen entscheidet, was davon ein Problem ist.</p></div>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Laser-Rechner</button></div>`);
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
-      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; rn = 0; rok = 0; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
       return;
     }
     if (runde === 1) {

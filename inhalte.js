@@ -1116,18 +1116,16 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>aus der Laufzeit eines Laserimpulses die Entfernung zu einer Wand <b>berechnen</b>.</li>
-<li>typische Fehlalarme beim Vergleich von Laserscan und Bauplan <b>erklären</b>.</li>
-<li>mit Copilot einen Einsatzplan für einen Scan-Roboter im Schulhaus <b>entwerfen</b>.</li>
+<li>Aufgaben für einen Scan-Roboter danach <b>auswählen</b>, ob ein Laserscanner sie erfüllen kann.</li>
+<li>für eine Route im Schulhaus mögliche Fehlalarme <b>begründen</b>.</li>
+<li>einen Einsatzplan von Copilot auf erfundene Fähigkeiten <b>prüfen</b>.</li>
 </ul>
 <h3>Zum Einstieg: Nachtschicht im BORG</h3>
 <p>Stell dir vor, nach Schulschluss läuft ein Roboter allein durch das BORG und vermisst mit einem Laser jeden Gang. Was könnte er dort sinnvoll prüfen? Notiere eine Idee, bevor du weiterliest. Am Ende dieses Türchens planst du genau so einen Einsatz.</p>
 <h3>Ein Roboterhund auf der Baustelle</h3>
 <p>Der Roboterhund <b>Spot</b> der US-Firma Boston Dynamics läuft auf vier Beinen über Baustellen und scannt die Räume. Getestet wurde das zum Beispiel vom Stuttgarter Beratungsunternehmen Drees &amp; Sommer (Drees &amp; Sommer, 2022). Der Grund: Laut McKinsey Global Institute stieg die Arbeitsproduktivität (die Leistung pro Arbeitsstunde) im Bau weltweit 20 Jahre lang nur um etwa 1&nbsp;% pro Jahr, in der Gesamtwirtschaft um 2,8&nbsp;% (McKinsey Global Institute, 2017). Der Roboter soll dem Baumanagement helfen, den Baufortschritt zu prüfen und zu dokumentieren (Drees &amp; Sommer, 2022).</p>
 <h3>Wie der Roboter sieht: Laserscan</h3>
-<p>Auf dem Rücken trägt Spot einen <b>Laserscanner</b>. Fachbegriff: <b>Lidar</b> (<i>Light Detection and Ranging</i>, Entfernungsmessung mit Licht). Der Scanner misst, wie lange ein Laserimpuls braucht, bis er von einer Wand zurückkommt (National Oceanic and Atmospheric Administration [NOAA], o.&nbsp;J.). Weil das Licht hin <b>und</b> zurück läuft, gilt:</p>
-<p class="zitat" style="text-align:center"><b>Entfernung = Lichtgeschwindigkeit · Laufzeit : 2</b></p>
-<p>Licht legt etwa 300&nbsp;000&nbsp;km pro Sekunde zurück, also 0,3&nbsp;m pro Nanosekunde (milliardstel Sekunde). Kommt der Impuls nach 20&nbsp;Nanosekunden zurück, ist die Wand 0,3&nbsp;·&nbsp;20&nbsp;:&nbsp;2&nbsp;=&nbsp;3&nbsp;m entfernt.</p>
+<p>Auf dem Rücken trägt Spot einen <b>Laserscanner</b>. Fachbegriff: <b>Lidar</b> (<i>Light Detection and Ranging</i>, Entfernungsmessung mit Licht). Der Scanner misst, wie lange ein Laserimpuls braucht, bis er von einer Wand zurückkommt (National Oceanic and Atmospheric Administration [NOAA], o.&nbsp;J.). Aus dieser Laufzeit berechnet er die Entfernung. Wichtig für dein Projekt: Ein Laserscanner misst <b>nur Entfernungen</b>. Farben, Schrift oder Gesichter erkennt er nicht.</p>
 <p>Aus sehr vielen solchen Messungen entsteht eine <b>Punktwolke</b> (ein 3D-Abbild des Raumes aus einzelnen Messpunkten). Damit der Roboter weiß, wo er gerade steht, baut er die Karte schrittweise auf und berechnet dabei laufend seine eigene Position. Fachbegriff: <b>SLAM</b> (<i>Simultaneous Localization and Mapping</i>, gleichzeitiges Orten und Kartieren; Durrant-Whyte &amp; Bailey, 2006).</p>
 <h3>Wo steckt die KI? Der Soll-Ist-Vergleich</h3>
 <p>Für das geplante Gebäude gibt es ein digitales 3D-Modell. Fachbegriff: <b>BIM</b> (<i>Building Information Modeling</i>, ein digitales Gebäudemodell mit allen Bauteilen). Software vergleicht die Punktwolke mit diesem Plan: Steht jede Wand dort, wo sie stehen soll? Schon 2010 wurde ein Verfahren vorgestellt, das Bauteile aus dem Modell in Laserscans automatisch wiederfindet (Bosché, 2010). Forschende der TU München kombinierten später Punktwolken, Gebäudemodell und <b>maschinelles Lernen</b> (ein Modell lernt aus Beispielen, Türchen 2): Ein trainiertes Modell erkennt Bauteile auf Fotos und prüft, ob die geplante Art von Bauteil gebaut wurde (Braun et al., 2020).</p>
@@ -1173,20 +1171,19 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ul>`,
   aufgabe: `
 <ol>
-<li>Löse unten die <b>Nachtschicht</b> und den <b>Laser-Rechner</b>.</li>
-<li>Rechne selbst: Ein Laserimpuls kommt nach 50 Nanosekunden zurück. Wie weit ist die Wand entfernt? Und umgekehrt: Eine Wand ist 12 m entfernt. Nach wie vielen Nanosekunden kommt der Impuls zurück? Beide Ergebnisse brauchst du im Quiz.</li>
-<li><b>Mini-Projekt „Nachtschicht im BORG“</b>, Schritt 1 <b>Ideen erzeugen</b> (3 Minuten): Gib Copilot diesen Prompt (deine Eingabe an die KI):
+<li>Löse unten die <b>Nachtschicht</b>: Du bist die Bauleitung und prüfst die Meldungen der Software.</li>
+<li><b>Mini-Projekt „Nachtschicht im BORG“</b>, Schritt 1 <b>Ideen erzeugen</b> (4 Minuten): Gib Copilot diesen Prompt (deine Eingabe an die KI):
 <p class="zitat">Ich plane für meine Schule einen Roboter, der nach Schulschluss allein durch das Gebäude geht. Er misst nur Entfernungen mit einem Laserscanner (Lidar) und vergleicht sie mit dem Bauplan. Er hat keine Kamera. Nenne mir 5 verschiedene sinnvolle Aufgaben für ihn, jeweils in einem Satz.</p>
-Wähle eine Aufgabe aus oder nimm deine Idee vom Einstieg.</li>
-<li>Schritt 2 <b>Planen</b> (4 Minuten): Schreib selbst einen Steckbrief mit fünf Punkten: <b>Aufgabe</b> · <b>Route</b> (drei Orte im Schulhaus) · <b>Was wird mit dem Plan verglichen?</b> · <b>Welcher Fehlalarm droht dort und warum?</b> (Glas, Glanz, Bewegung oder Scanschatten) · <b>Wer prüft die Meldungen?</b></li>
-<li>Schritt 3 <b>Herstellen und prüfen</b> (4 Minuten): Gib Copilot deinen Steckbrief mit diesem Prompt:
+Streiche Vorschläge, die ein Laserscanner nicht erfüllen kann. Wähle dann eine Aufgabe aus oder nimm deine Idee vom Einstieg.</li>
+<li>Schritt 2 <b>Planen</b> (5 Minuten): Schreib selbst einen Steckbrief mit fünf Punkten: <b>Aufgabe</b> · <b>Route</b> (drei Orte im Schulhaus) · <b>Was wird mit dem Plan verglichen?</b> · <b>Welcher Fehlalarm droht dort und warum?</b> (Glas, Glanz, Bewegung oder Scanschatten) · <b>Wer prüft die Meldungen?</b></li>
+<li>Schritt 3 <b>Herstellen und prüfen</b> (6 Minuten): Gib Copilot deinen Steckbrief mit diesem Prompt:
 <p class="zitat">Erstelle aus meinem Steckbrief einen Einsatzplan als Tabelle mit den Spalten „Ort“, „Was wird geprüft“, „Möglicher Fehlalarm“ und „Wer entscheidet“. Erfinde keine Fähigkeiten dazu: Der Roboter hat nur einen Laserscanner. [Steckbrief einfügen]</p>
 Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, zum Beispiel Farben oder Gesichter erkennen? Korrigiere mindestens einen Punkt. Einsatzplan und Korrektur brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nachtschicht und Laser-Rechner 5 · Mini-Projekt 11 · Quiz 7). Der Abschnitt „Zum Weiterlesen“ mit dem Video ist freiwillig.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4). Der Abschnitt „Zum Weiterlesen“ mit dem Video ist freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Adrian, N., &amp; Pham, Q.-C. (2019). <cite>Locating transparent objects to millimetre accuracy</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1903.02908" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1903.02908</a></p>
