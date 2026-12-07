@@ -12,15 +12,17 @@ window.PHASEN = {
 
 window.TUERCHEN = [
 // ---------------------------------------------------------- 1
-{ nr: 1, phase: 1, titel: "Was ist KI eigentlich?",
+{ nr: 1, phase: 1, spezial: "regelgelernt", titel: "Was ist KI eigentlich?",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, womit sich künstliche Intelligenz als Fachgebiet beschäftigt.</li>
-<li>zwischen fest vorgegebenen Regeln und aus Beispielen gelernten Mustern unterscheiden.</li>
-<li>erklären, warum ein richtiges Ergebnis allein kein Zeichen für menschliches Verstehen ist.</li>
+<li>fünf Beispiele aus deinem Alltag <b>nennen</b>, in denen vermutlich KI eingesetzt wird.</li>
+<li>Programme <b>zuordnen</b>: Hat ein Mensch die Regel festgelegt, oder hat das Programm aus Beispielen gelernt?</li>
+<li>an einem Beispiel <b>begründen</b>, warum ein richtiges Ergebnis noch kein menschliches Verstehen beweist.</li>
+<li>die Antwort einer KI mit deiner eigenen Liste <b>vergleichen</b>.</li>
 </ul>
+<p class="zitat"><b>Zum Einstieg:</b> Wo hast du heute schon ein Programm benutzt, das vielleicht KI enthält? Denk an dein Handy, an Apps, an Spiele oder an die Schule. Schreib dir zwei Beispiele auf. Du brauchst sie im Quiz.</p>
 <h3>Was ist künstliche Intelligenz?</h3>
 <p><b>Künstliche Intelligenz (KI)</b> ist ein Fachgebiet der Informatik (der Wissenschaft davon, wie Computer Informationen verarbeiten). Es beschäftigt sich mit Programmen, die zum Beispiel Bilder erkennen, Texte erzeugen oder Vorhersagen treffen. Manche KI-Programme ziehen aus mehreren vorgegebenen Regeln Schlüsse (leiten daraus neue Informationen ab). Andere lernen aus Beispielen. Das nennt man <b>maschinelles Lernen</b> (OECD, 2024).</p>
 <p>Bei einer einfachen Glatteiswarnung legen Menschen die Regel selbst fest. Das Programm soll zum Beispiel warnen, wenn die Straße nass ist und ihre Temperatur unter 0 °C fällt.</p>
@@ -30,7 +32,8 @@ window.TUERCHEN = [
 <figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
 <p>Bei einer neuen Nachricht nutzt der Filter die gelernten Muster. Dabei kann er sich irren und etwa eine erwartete Nachricht aussortieren. Eine richtige Einordnung zeigt, dass das Modell bei dieser Nachricht funktioniert hat. Ob jemand den Inhalt einer Nachricht im menschlichen Sinn versteht, lässt sich an der Einordnung allein nicht erkennen.</p>
-<h3>KI in der Praxis</h3>
+<h3>KI in der Praxis (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir <b>eines</b> dieser Videos an. Achte dabei auf zwei Fragen: Welche Aufgabe übernimmt die KI? Woraus könnte sie gelernt haben?</p>
 <ol>
 <li><a href="https://www.youtube.com/watch?v=x7HQFL2UnFE" target="_blank" rel="noopener">KI in selbstfahrenden Autos</a></li>
 <li><a href="https://www.youtube.com/watch?v=aLJK6XCmg3U" target="_blank" rel="noopener">Smart Homes (Wohnungen mit vernetzten Geräten)</a></li>
@@ -38,10 +41,12 @@ window.TUERCHEN = [
 </ol>`,
   aufgabe: `
 <ol>
+<li>Spiel unten <b>„Regel oder gelernt?“</b> durch.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
-</ol>`,
+</ol>
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2025, 25. August). <cite>Supervised learning</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised" target="_blank" rel="noopener">https://developers.google.com/machine-learning/intro-to-ml/supervised</a></p>

@@ -389,6 +389,7 @@ function oeffne(nr, ausloeser) {
       <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>`;
     codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil"));
   }
+  if (t.spezial === "regelgelernt") regelOderGelernt($("#spezial"));
   if (t.spezial === "werkstatt") sprachWerkstatt($("#spezial"));
   if (t.spezial === "keksdosen") keksdosen($("#spezial"));
   if (t.spezial === "detektiv") bildDetektiv($("#spezial"));
@@ -1955,6 +1956,52 @@ function bauLotse(box) {
       catch { const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Markiert: jetzt Strg + C"; }
       setTimeout(() => { b.textContent = "📋 Kopieren"; }, 2500);
     }); });
+  }
+  zeige();
+}
+
+// ---------- Regel oder gelernt? (Türchen 1): Zuordnungsspiel
+function regelOderGelernt(box) {
+  const ART = { regel: "📏 Feste Regel", gelernt: "🧠 Aus Beispielen gelernt" };
+  const KARTEN = [
+    { t: "Ein Programm warnt vor Glatteis, wenn die Straße nass ist und die Temperatur unter 0 °C fällt.", u: "regel",
+      e: "Diese Regel haben Menschen genau festgelegt: Wenn nass und unter 0 °C, dann warnen." },
+    { t: "Ein Programm hat viele E-Mails bekommen, die schon als „Spam“ oder „kein Spam“ markiert waren. Jetzt sortiert es neue E-Mails.", u: "gelernt",
+      e: "Niemand hat jede Regel aufgeschrieben. Das Programm hat aus markierten Beispielen Muster abgeleitet, zum Beispiel typische Wörter in Spam." },
+    { t: "Dein Wecker läutet an jedem Schultag um 6:30 Uhr, weil du das so eingestellt hast.", u: "regel",
+      e: "Du hast die Regel selbst festgelegt. Der Wecker lernt nichts dazu." },
+    { t: "Ein Programm hat tausende Fotos gesehen, jedes mit der Beschriftung „Hund“ oder „Katze“. Jetzt ordnet es neue Fotos zu, die es noch nie gesehen hat.", u: "gelernt",
+      e: "Das Programm hat aus beschrifteten Beispielen Merkmale abgeleitet. Deshalb klappt es auch bei neuen Fotos, meistens jedenfalls." },
+    { t: "Eine Kassa zieht 10 % vom Preis ab, wenn du einen gültigen Gutschein-Code eingibst.", u: "regel",
+      e: "Ein Mensch hat festgelegt: Gültiger Code, dann 10 % weniger. Es gibt nichts zu lernen." },
+    { t: "Ein Programm hat ausgewertet, welche Lieder viele Menschen nacheinander gehört haben. Jetzt schlägt es dir neue Lieder vor.", u: "gelernt",
+      e: "Die Vorschläge entstehen aus Mustern in vielen Beispielen, nicht aus einer festen Liste, die ein Mensch geschrieben hat." }
+  ];
+  let nr = 0, richtig = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt regelgelernt"><h3>🗂️ ${t}</h3>${h}</div>`; };
+  function zeige() {
+    if (nr >= KARTEN.length) {
+      rahmen("Regel oder gelernt? · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${KARTEN.length}</b> Programmen richtig zugeordnet.</p>
+        <div class="erklaerbox"><h4>So erkennst du den Unterschied</h4>
+        <p>📏 <b>Feste Regel:</b> Ein Mensch hat genau festgelegt, wann was passiert.<br>🧠 <b>Aus Beispielen gelernt:</b> Das Programm hat aus vielen Beispielen Muster abgeleitet. Das nennt man <b>maschinelles Lernen</b>.</p>
+        <p class="fazit">Achtung: Auch wenn ein gelerntes Programm richtig liegt, heißt das nicht, dass es etwas versteht wie ein Mensch. Es hat bei diesem Beispiel nur funktioniert.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
+      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      return;
+    }
+    const k = KARTEN[nr];
+    rahmen(`Regel oder gelernt? · Programm ${nr + 1} von ${KARTEN.length}`, `<p class="anleitung">Hat ein Mensch die Regel festgelegt, oder hat das Programm aus Beispielen gelernt?</p>
+      <div class="ki-antwort">${k.t}</div>
+      <div class="fragen">${Object.entries(ART).map(([a, l]) => `<button class="knopf zweit" data-u="${a}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === k.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === k.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[k.u]}</b>.`} ${k.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < KARTEN.length - 1 ? "Nächstes Programm" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
   }
   zeige();
 }
