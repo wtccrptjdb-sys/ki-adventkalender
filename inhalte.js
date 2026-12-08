@@ -142,7 +142,12 @@ window.TUERCHEN = [
 <h3>Wie hilft Vorausrechnen?</h3>
 <p>Ein <b>Spielbaum</b> (eine Darstellung möglicher Zugfolgen als Verzweigungen) zeigt, welche Antworten auf einen Zug folgen könnten. Beim Schach wächst die Zahl der Zugfolgen schnell. Viele Schachprogramme rechnen deshalb nur bis zu einer bestimmten Tiefe voraus. Eine <b>Bewertungsfunktion</b> (eine Rechenregel, die eine Stellung mit einer Zahl einschätzt) hilft ihnen, die erreichten Stellungen zu vergleichen. Suche und Lernen lassen sich verbinden. Das Go-Programm AlphaGo lernte aus menschlichen Partien und aus Partien gegen sich selbst. Mit dem Gelernten konnte es seine Suche auf vielversprechende Züge lenken (Russell &amp; Norvig, 2021; Silver et al., 2016).</p>
 <h3>Welche Keksdose wählst du als Nächstes?</h3>
-<p>Im Versuch bringt ein Griff einen Keks (+1 Punkt) oder bleibt leer (0 Punkte). Beim <b>Ausnutzen</b> (Bewährtes nutzen) greift der Agent in eine Dose mit der höchsten bisherigen Schätzung. Beim <b>Erkunden</b> (zufällig auswählen) kann er auch eine andere Dose ausprobieren. Vielleicht liefert sie auf Dauer öfter Kekse. Die <b>Lernrate</b> (wie stark das neueste Ergebnis die bisherige Schätzung verändert) steuert, wie sehr ein einzelner Griff nachwirkt (Sutton &amp; Barto, 2018).</p>
+<p>Stell dir mehrere Keksdosen vor. Bei jedem Griff gibt es einen Keks (+1 Punkt) oder nichts (0 Punkte). Der Agent weiß am Anfang nicht, aus welcher Dose er am öftesten einen Keks bekommt. Deshalb merkt er sich für jede Dose eine <b>Schätzung</b>: Wie wahrscheinlich gibt es dort einen Keks? Vor jedem Griff entscheidet er sich zwischen zwei Möglichkeiten (Sutton &amp; Barto, 2018):</p>
+<ul>
+<li><b>Ausnutzen</b> (Bewährtes nutzen): Er greift in die Dose mit der höchsten Schätzung.</li>
+<li><b>Erkunden</b> (zufällig auswählen): Er probiert auch eine andere Dose aus. Vielleicht liefert sie auf Dauer öfter Kekse, und er hat es nur noch nicht bemerkt.</li>
+</ul>
+<p>Nach jedem Griff passt der Agent die Schätzung dieser Dose an. Wie stark, legt die <b>Lernrate</b> fest, eine Zahl zwischen 0 und 1. Bei einer großen Lernrate verändert schon ein einzelner Griff die Schätzung stark, bei einer kleinen nur wenig (Sutton &amp; Barto, 2018).</p>
 <p>So rechnet der Agent nach jedem Griff (Sutton &amp; Barto, 2018):</p>
 <p class="zitat"><b>Neue Schätzung = alte Schätzung + Lernrate × (Ergebnis − alte Schätzung)</b><br>
 Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel: Die Schätzung für Dose A steht auf 0&nbsp;%, der Agent bekommt einen Keks, die Lernrate ist 0,2. Neue Schätzung = 0 + 0,2 × (100 − 0) = <b>20&nbsp;%</b>.</p>
