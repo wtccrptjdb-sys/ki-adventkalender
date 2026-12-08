@@ -1662,7 +1662,7 @@ gruss: `
 <p class="fest-titel">Wunderschöne Weihnachten!</p>
 <p>Danke, dass du 24 Tage lang mitgemacht hast! Ich wünsche dir und deiner Familie ein friedliches und fröhliches Weihnachtsfest, erholsame Ferien mit viel Zeit für die Menschen, die dir wichtig sind, ein paar Kekse zu viel und einen guten Rutsch ins Jahr 2027.</p>
 <p>Und denk daran: Die beste Intelligenz unter dem Christbaum ist immer noch deine eigene. 🎄</p>
-<p class="fest-gez">Alles Liebe aus dem Informatikunterricht<br>BORG Linz</p>
+<p class="fest-gez">Alles Liebe<br>Kathrin Schmid</p>
 </div>`,
 quellen: ``
 }
