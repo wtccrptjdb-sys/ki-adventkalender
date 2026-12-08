@@ -1582,7 +1582,19 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Ist es sicher?</b> Niemand kann es ausnutzen, um an fremde Daten zu kommen oder Schaden anzurichten. Eine solche Schwachstelle heißt <b>Sicherheitslücke</b>. Prüfungen, die nur im Browser stattfinden, kann man leicht umgehen (Mozilla, o.&nbsp;J.-a).</li>
 </ul>
 <h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
-<p>Heute baust du dein eigenes Spiel, wie in Türchen 19 in drei Schritten (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (mehrere Möglichkeiten sammeln, eine auswählen), <b>Planen</b> (festlegen, was dein Spiel tun soll und wie du es testest) und <b>Herstellen und prüfen</b> (bauen lassen, testen, verbessern). Du hast drei Spiele zur Wahl: <b>Tic-Tac-Toe</b>, <b>4 gewinnt</b> oder ein <b>virtuelles Haustier</b>, das du fütterst, streichelst, badest, schlafen legst und dessen Haufen du wegmachst. Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
+<p>Heute baust du dein eigenes Spiel, wie in Türchen 19 in drei Schritten (Anderson &amp; Krathwohl, 2001):</p>
+<ol>
+<li><b>Ideen erzeugen:</b> mehrere Möglichkeiten sammeln, eine auswählen.</li>
+<li><b>Planen:</b> festlegen, was dein Spiel tun soll und wie du es testest.</li>
+<li><b>Herstellen und prüfen:</b> bauen lassen, testen, verbessern.</li>
+</ol>
+<p>Du hast drei Spiele zur Wahl:</p>
+<ul>
+<li><b>Tic-Tac-Toe</b></li>
+<li><b>4 gewinnt</b></li>
+<li>ein <b>virtuelles Haustier</b> (vergleichbar mit einem Tamagotchi), das du fütterst, streichelst, badest, schlafen legst und dessen Haufen du wegmachst</li>
+</ul>
+<p>Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ist KI-Code schneller und sicher?</summary>
 <h4>Gefühlt schneller, gemessen langsamer</h4>
 <p>Macht KI das Programmieren schneller? Das Forschungsinstitut METR hat das 2025 überprüft. 16 erfahrene Programmierer:innen bearbeiteten 246 echte Aufgaben in großen Projekten, die sie seit Jahren kannten. Per Zufall wurde festgelegt, bei welchen Aufgaben sie KI benutzen durften und bei welchen nicht.</p>
@@ -1606,12 +1618,31 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>`,
   aufgabe: `
 <ol>
-<li>Löse unten den <b>Code-Check</b>: Fünf kleine Programme, die eine KI geschrieben haben könnte. Läuft alles richtig? Und ist es sicher?</li>
-<li><b>Mini-Projekt „Mein Weihnachtsspiel“</b>, Schritt 1 <b>Ideen erzeugen</b> (3 Minuten): Wähle im <b>Bau-Lotsen</b> eines der drei Spiele. Gib Copilot dann diesen Prompt (deine Eingabe an die KI) und ersetze [Spiel] durch dein Spiel:
-<p class="zitat">Ich baue mit dir ein [Spiel] als Browserspiel. Schlag mir 5 verschiedene Ideen vor, wie ich es weihnachtlich und persönlich gestalten kann, zum Beispiel mit anderen Figuren, Farben oder einer kleinen Zusatzregel. Jede Idee in einem Satz. Das Spiel soll keine Daten speichern oder verschicken.</p>
-Wähle <b>eine</b> Idee aus.</li>
-<li>Schritt 2 <b>Planen</b> (3 Minuten): Schreib selbst auf: <b>Was soll dein Spiel tun?</b> (zwei Sätze, mit deiner Idee) und <b>einen eigenen fiesen Testfall</b> mit allen drei Teilen: Was mache ich? Was sollte passieren? Was passiert wirklich? (Den dritten Teil füllst du nach dem Test aus.)</li>
-<li>Schritt 3 <b>Herstellen und prüfen</b> (11 Minuten): Geh im Bau-Lotsen durch die Stationen <b>Beschreiben</b>, <b>Speichern</b>, <b>Testen</b> und <b>Verbessern</b>. Ergänze den Prompt in Station 1 um deine Idee. Mach die vorgegebenen Testfälle und deinen eigenen. Klappt etwas nicht, nimm die fertige Nachricht an Copilot aus Station 5.</li>
+<li><b>Löse unten den Code-Check:</b> Fünf kleine Programme, die eine KI geschrieben haben könnte. Läuft alles richtig? Und ist es sicher?</li>
+<li><b>Mini-Projekt „Mein Weihnachtsspiel“, Schritt 1: Ideen erzeugen</b> (3 Minuten)
+<ul>
+<li>Wähle im <b>Bau-Lotsen</b> eines der drei Spiele.</li>
+<li>Gib Copilot diesen Prompt (deine Eingabe an die KI) und ersetze <code>[Spiel]</code> durch dein Spiel:<br>
+<code>Ich baue mit dir ein [Spiel] als Browserspiel. Schlag mir 5 verschiedene Ideen vor, wie ich es weihnachtlich und persönlich gestalten kann, zum Beispiel mit anderen Figuren, Farben oder einer kleinen Zusatzregel. Jede Idee in einem Satz. Das Spiel soll keine Daten speichern oder verschicken.</code></li>
+<li>Wähle <b>eine</b> Idee aus.</li>
+</ul></li>
+<li><b>Schritt 2: Planen</b> (3 Minuten). Schreib selbst auf:
+<ul>
+<li><b>Was soll dein Spiel tun?</b> Zwei Sätze, mit deiner Idee.</li>
+<li><b>Deinen eigenen fiesen Testfall</b> mit allen drei Teilen:
+<ol>
+<li>Was mache ich?</li>
+<li>Was sollte passieren?</li>
+<li>Was passiert wirklich? (Das füllst du erst nach dem Test aus.)</li>
+</ol></li>
+</ul></li>
+<li><b>Schritt 3: Herstellen und prüfen</b> (11 Minuten)
+<ul>
+<li>Geh im Bau-Lotsen durch die Stationen <b>1 Beschreiben</b>, <b>2 Speichern</b>, <b>3 Testen</b> und <b>5 Verbessern</b>.</li>
+<li>Ergänze den Prompt in Station 1 um deine Idee.</li>
+<li>Mach die vorgegebenen Testfälle und deinen eigenen.</li>
+<li>Klappt etwas nicht, nimm die fertige Nachricht an Copilot aus Station 5.</li>
+</ul></li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort fügst du deinen Plan und dein Testergebnis ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
