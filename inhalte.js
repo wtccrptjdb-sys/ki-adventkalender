@@ -577,7 +577,13 @@ erzeugt mit ChatGPT 6.2.
 <ul>
 <li><b>Ohne Prüfanweisung:</b> Gib in einer <b>neuen Unterhaltung</b> nur das Rätsel vom Einstieg ein: <code>Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie verteilst du die Lebkuchen?</code></li>
 <li><b>Mit Prüfanweisung:</b> Gib in einer <b>weiteren neuen Unterhaltung</b> dasselbe Rätsel mit der Prüfanweisung aus dem Text ein: <code>Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie verteilst du die Lebkuchen? Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.</code></li>
-<li><b>Vergleiche:</b> Welche Bedingungen prüft Copilot jeweils? Lies beide Antworten und hake für jede ab, ob Copilot diese drei Bedingungen ausdrücklich prüft: <b>1.</b> Bekommen alle Kinder gleich viele? <b>2.</b> Sind alle sieben Lebkuchen verteilt? <b>3.</b> Bleibt jeder Lebkuchen ganz? Notiere für jede Antwort, welche Bedingung Copilot übergeht oder verletzt, zum Beispiel wenn es einen Lebkuchen teilt. Beide Antworten können zum selben Ergebnis kommen.</li>
+<li><b>Vergleiche:</b> Welche Bedingungen prüft Copilot jeweils? Lies beide Antworten und hake für jede ab, ob Copilot diese drei Bedingungen ausdrücklich prüft:
+<ol>
+<li>Bekommen alle Kinder gleich viele?</li>
+<li>Sind alle sieben Lebkuchen verteilt?</li>
+<li>Bleibt jeder Lebkuchen ganz?</li>
+</ol>
+Notiere für jede Antwort, welche Bedingung Copilot übergeht oder verletzt, zum Beispiel wenn es einen Lebkuchen teilt. Beide Antworten können zum selben Ergebnis kommen.</li>
 <li><b>Prüfe ein „Geht nicht“:</b> Eine Begründung schließt alle Verteilungen aus, wenn sie zeigt, dass 7 kein Vielfaches von 3 ist, zum Beispiel mit 7 = 3 · 2 + 1. Zeigt Copilot nur einen Versuch, etwa „2⅓ für jedes Kind“, reicht das nicht. Frag dann im selben Chat nach: <code>Hast du wirklich alle Möglichkeiten ausgeschlossen? Zeig mir für 1, 2 und 3 Lebkuchen pro Kind, wie viele Lebkuchen dann verteilt sind. Begründe danach, warum keine Verteilung alle Bedingungen erfüllt.</code></li>
 </ul>
 Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
