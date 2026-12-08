@@ -548,3 +548,5 @@ details.vertiefung[open] summary{margin-bottom:.4rem}
 .fest-gez{font-family:Georgia,serif;font-style:italic;color:#f4d26b}
 @media (prefers-reduced-motion:reduce){.lichterkette span,.fest-christkind{animation:none}.schneefall{display:none}}
 @media (max-width:560px){.lichterkette span:nth-child(n+11){display:none}}
+.lebraetsel .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
+.lebraetsel .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}

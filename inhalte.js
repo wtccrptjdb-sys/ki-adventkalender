@@ -571,7 +571,7 @@ erzeugt mit ChatGPT 6.2.
 <p>Du kannst in deinem <b>Prompt</b> (deiner Eingabe an die KI) ausdrücklich um eine Prüfung bitten. Schreib zum Beispiel: „Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.“ Prüfe anschließend die Antwort selbst. Auch die Behauptung „Geht nicht“ braucht einen Beweis.</p>`,
   aufgabe: `
 <ol type="1">
-<li><b>Spiel unten den Lebkuchen-Verteiler.</b> Verteile zwei ganze Lebkuchen pro Kind. Schau dir den Rest an. Prüfe danach, welche Bedingung verletzt wird, wenn du den übrigen Lebkuchen drittelst. Lies anschließend den Beweis.</li>
+<li><b>Spiele „Geht, geht nicht oder fehlt etwas?“</b> (siehe unten). Ordne sechs neue Aufgaben aus dem Alltag ein: eindeutig lösbar, Bedingungen widersprechen sich, oder eine Angabe fehlt. Lies nach jeder Aufgabe die Begründung.</li>
 <li><b>Spiele den Lösungsprüfer.</b> Prüfe in jedem der drei Fälle alle Bedingungen der vorgeschlagenen Antwort. Vergleiche dein Urteil mit der Begründung.</li>
 <li><b>Vergleiche zwei Antworten von Copilot.</b> Gib in einer neuen Unterhaltung nur das Rätsel vom Einstieg ein. Verwende in einer weiteren neuen Unterhaltung dasselbe Rätsel und ergänze die Prüfanweisung aus dem Text. Welche Bedingungen prüft Copilot jeweils? Falls es „Geht nicht“ sagt, prüfe, ob die Begründung alle möglichen Verteilungen ausschließt. Beide Antworten können zum selben Ergebnis kommen. Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>

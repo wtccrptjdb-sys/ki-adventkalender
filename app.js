@@ -2162,7 +2162,6 @@ function injectionKarten(box) {
 
 // ---------- Lebkuchen-Rätsel (Türchen 12): Verteiler und Lösungs-Prüfer
 function lebkuchenRaetsel(box) {
-  const KINDER = ["Kind 1", "Kind 2", "Kind 3"];
   const FAELLE = [
     {
       titel: "Sitzordnung im Bus",
@@ -2199,13 +2198,26 @@ function lebkuchenRaetsel(box) {
       beweis: "Jedes Zweierpaar belegt zwei Plätze. Wenn jede Person genau einmal vorkommt, muss die Zahl der Personen gerade sein. Fünf ist ungerade."
     }
   ];
-  let teller = [0, 0, 0];
-  let geteilt = false;
-  let beweis = false;
+  const SORTIER = [
+    { titel: "Kekse für die Weihnachtsfeier", a: "Verteile 20 Kekse gleichmäßig auf Teller. Auf jedem Teller liegen gleich viele, kein Keks bleibt übrig. Wie viele Kekse kommen auf einen Teller?", u: "fehlt",
+      e: "Es passen mehrere Lösungen, zum Beispiel 4 Teller mit je 5 Keksen oder 5 Teller mit je 4. Für eine eindeutige Antwort fehlt die Zahl der Teller." },
+    { titel: "Der Adventkranz", a: "Am 1. Adventsonntag brennt eine Kerze, am 2. brennen zwei, am 3. drei und am 4. alle vier, jeweils genau eine Stunde. Am Ende sollen alle vier Kerzen gleich lang gebrannt haben.", u: "widerspruch",
+      e: "Zusammen brennen die Kerzen 1 + 2 + 3 + 4 = 10 Stunden. Gleich lang hieße 10 : 4, also 2 Stunden mit Rest 2. Jede Kerze brennt aber immer eine ganze Stunde. Deshalb kann keine Reihenfolge funktionieren." },
+    { titel: "Kleinbusse zum Wandertag", a: "24 Personen fahren mit Kleinbussen. In jeden Bus passen genau 8 Personen, jeder Bus soll voll sein, und alle fahren mit. Wie viele Busse braucht ihr?", u: "loesbar",
+      e: "24 = 3 · 8. Mit 3 vollen Bussen fahren alle mit. Es gibt genau eine Antwort." },
+    { titel: "Ein neues Passwort", a: "Das Passwort für die Lernplattform soll genau 4 Zeichen lang sein und mindestens 5 verschiedene Ziffern enthalten.", u: "widerspruch",
+      e: "Fünf verschiedene Ziffern brauchen mindestens fünf Zeichen. Das Passwort hat aber nur vier. Beide Bedingungen zusammen kann kein Passwort erfüllen." },
+    { titel: "Kosten für den Ausflug", a: "Der Klassenausflug kostet insgesamt 300 €. Alle zahlen gleich viel. Wie viel zahlt eine Person?", u: "fehlt",
+      e: "Bei 20 Personen wären es 15 €, bei 25 Personen 12 €. Für eine eindeutige Antwort fehlt die Zahl der Personen." },
+    { titel: "Kartenspiel in der Pause", a: "32 Spielkarten werden an 4 Personen verteilt. Alle bekommen gleich viele, und alle Karten werden verteilt. Wie viele Karten bekommt jede Person?", u: "loesbar",
+      e: "32 = 4 · 8. Jede Person bekommt 8 Karten. Es gibt genau eine Antwort." }
+  ];
+  const ARTEN = { loesbar: "✅ Eindeutig lösbar", widerspruch: "⛔ Geht nicht: Bedingungen widersprechen sich", fehlt: "❓ Eine Angabe fehlt: mehrere Lösungen möglich" };
+  let nr = 0, richtig = 0;
   let fall = 0;
   box.innerHTML = `<div class="spiel werkstatt lebraetsel">
-    <h3>🍪 Der Lebkuchen-Verteiler</h3>
-    <p>Gib jedem Kind zuerst zwei ganze Lebkuchen. Vergleiche die Bedingungen, bevor und nachdem du den Rest drittelst.</p>
+    <h3>🧩 Geht, geht nicht oder fehlt etwas?</h3>
+    <p>Sechs neue Aufgaben aus dem Alltag. Ordne jede ein, bevor du die Begründung liest. Rechne kurz nach, wenn du unsicher bist.</p>
     <div class="verteiler"></div>
     <hr>
     <div class="pruefer"></div>
@@ -2213,37 +2225,31 @@ function lebkuchenRaetsel(box) {
   const verteiler = box.querySelector(".verteiler");
   const pruefer = box.querySelector(".pruefer");
 
-  function zeigeVerteilung() {
-    const imKorb = 7 - teller.reduce((summe, anzahl) => summe + anzahl, 0) - Number(geteilt);
-    const gleich = teller.every(anzahl => anzahl === teller[0]);
-    const bedingungen = [
-      [gleich, "Jedes Kind hat gleich viele"],
-      [imKorb === 0, "Alle Lebkuchen sind verteilt"],
-      [!geteilt, "Jeder Lebkuchen bleibt ganz"]
-    ];
-    let hinweis = "";
-    if (gleich && imKorb === 1 && !geteilt) {
-      hinweis = "Jedes Kind hat zwei ganze Lebkuchen. Der siebte liegt noch im Korb.";
-    } else if (gleich && imKorb === 0 && geteilt) {
-      hinweis = "Jedes Kind hat 2⅓ und der Korb ist leer. Ein Lebkuchen wurde geteilt. Das verletzt die Bedingung „Jeder Lebkuchen bleibt ganz“.";
+  function zeigeSortier() {
+    if (nr >= SORTIER.length) {
+      verteiler.innerHTML = `<h4 tabindex="-1">Auswertung</h4><p class="ergebnis">Du hast <b>${richtig} von ${SORTIER.length}</b> Aufgaben richtig eingeordnet.</p>
+        <div class="beweis"><b>Was du daraus mitnimmst</b><br>Widersprechen sich Bedingungen, brauchst du für „Geht nicht“ eine Begründung, die jede mögliche Lösung ausschließt. Fehlt eine Angabe, nenne sie, statt eine Zahl zu raten.</div>
+        <div class="spiel-knoepfe"><button type="button" class="knopf zweit" data-nochmal>Noch einmal</button></div>`;
+      verteiler.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeigeSortier(); verteiler.querySelector("h4").focus(); });
+      return;
     }
-    verteiler.innerHTML = `
-      <p class="korb"><b>Korb:</b> ${imKorb} Lebkuchen <span aria-hidden="true">${"🍪".repeat(imKorb)}</span></p>
-      <div class="teller-reihe">${KINDER.map((kind, i) => `<div class="teller-box"><b>${kind}</b>
-        <div class="teller-inhalt" aria-label="${teller[i]} ganze Lebkuchen${geteilt ? " und ein Drittel" : ""}"><span aria-hidden="true">${"🍪".repeat(teller[i]) || "–"}${geteilt ? " <span class='drittel'>⅓</span>" : ""}</span></div>
-        <div class="spiel-knoepfe">
-          <button type="button" class="knopf zweit" data-minus="${i}" ${teller[i] ? "" : "disabled"} aria-label="${kind} einen Lebkuchen wegnehmen">−</button>
-          <button type="button" class="knopf zweit" data-plus="${i}" ${imKorb ? "" : "disabled"} aria-label="${kind} einen Lebkuchen geben">+</button>
-        </div></div>`).join("")}</div>
-      <ul class="bedingungen">${bedingungen.map(([erfuellt, text]) => `<li class="${erfuellt ? "erfuellt" : "verletzt"}">${erfuellt ? "✅ Erfüllt" : "❌ Verletzt"} – ${text}</li>`).join("")}</ul>
-      <p class="spiel-status" aria-live="polite">${hinweis}</p>
-      <div class="spiel-knoepfe">
-        ${geteilt ? '<button type="button" class="knopf zweit" data-heil>Teilen rückgängig machen</button>' : `<button type="button" class="knopf zweit" data-teilen ${imKorb ? "" : "disabled"}>Einen Lebkuchen dritteln</button>`}
-        <button type="button" class="knopf zweit" data-reset>Neu verteilen</button>
-        <button type="button" class="knopf" data-beweis aria-expanded="${beweis}" aria-controls="lebkuchen-beweis">${beweis ? "Beweis ausblenden" : "Beweis zeigen"}</button>
-      </div>
-      <div id="lebkuchen-beweis" ${beweis ? 'class="beweis"' : "hidden"}><b>Warum die Verteilung mit ganzen Lebkuchen unmöglich ist</b><br>
-      Bei zwei ganzen Lebkuchen pro Kind sind sechs verteilt. Bei drei pro Kind wären es neun. Die Rechnung 7 = 3 · 2 + 1 zeigt den Rest von eins. Sieben ist kein Vielfaches von drei, also können bei gleicher Verteilung ganzer Lebkuchen nie alle sieben verteilt sein.</div>`;
+    const f = SORTIER[nr];
+    verteiler.innerHTML = `<h4 tabindex="-1">Aufgabe ${nr + 1} von ${SORTIER.length}: ${f.titel}</h4>
+      <div class="ki-antwort">${f.a}</div>
+      <p>Wie ist diese Aufgabe einzuordnen?</p>
+      <div class="fragen">${Object.entries(ARTEN).map(([k, l]) => `<button type="button" class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`;
+    verteiler.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      verteiler.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      const aus = verteiler.querySelector(".auswertung");
+      aus.innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ARTEN[f.u]}</b>.`}</p>
+        <div class="beweis"><b>Begründung</b><br>${f.e}</div>
+        <div class="spiel-knoepfe"><button type="button" class="knopf" data-weiter>${nr < SORTIER.length - 1 ? "Nächste Aufgabe" : "Auswertung"}</button></div>`;
+      const w = aus.querySelector("[data-weiter]"); w.focus();
+      w.addEventListener("click", () => { nr++; zeigeSortier(); verteiler.querySelector("h4").focus(); });
+    }));
   }
 
   function zeigeFall() {
@@ -2285,30 +2291,7 @@ function lebkuchenRaetsel(box) {
     });
   }
 
-  verteiler.addEventListener("click", ereignis => {
-    const knopf = ereignis.target.closest("button");
-    if (!knopf || knopf.disabled) return;
-    const aktion = Object.keys(knopf.dataset)[0];
-    const wert = knopf.dataset[aktion];
-    const fokusZurueck = document.activeElement === knopf;
-    switch (aktion) {
-      case "plus": teller[Number(wert)]++; break;
-      case "minus": teller[Number(wert)]--; break;
-      case "teilen": geteilt = true; break;
-      case "heil": geteilt = false; break;
-      case "reset": teller = [0, 0, 0]; geteilt = false; beweis = false; break;
-      case "beweis": beweis = !beweis; break;
-      default: return;
-    }
-    zeigeVerteilung();
-    if (fokusZurueck) {
-      const ziel = verteiler.querySelector(`[data-${aktion}="${wert}"]:not(:disabled)`)
-        || verteiler.querySelector(`[data-plus="${wert}"]:not(:disabled), [data-minus="${wert}"]:not(:disabled)`)
-        || verteiler.querySelector("[data-teilen]:not(:disabled), [data-heil], [data-beweis]");
-      ziel.focus();
-    }
-  });
-  zeigeVerteilung();
+  zeigeSortier();
   zeigeFall();
 }
 
