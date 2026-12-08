@@ -385,8 +385,8 @@ function oeffne(nr, ausloeser) {
       Gib deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat. Der Escape-Room öffnet sich in einem <b>neuen Fenster</b>.</p>
       <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>${t.gruss || ""}`;
     // Weihnachtsdeko: Lichterkette oben, Schneefall über dem ganzen Türchen (nur Deko, für Screenreader ausgeblendet)
-    const farben = ["#e63946", "#f4c430", "#2a9d8f", "#5b8def", "#f26b0f"];
-    const kette = Array.from({ length: 18 }, (_, i) => `<span style="--c:${farben[i % 5]};--v:${(i * 0.37) % 1.6}s"></span>`).join("");
+    // Lämpchen wie an den Tannen: warmweiße Kugeln, goldener Schein, Nachbarn pulsieren abwechselnd
+    const kette = Array.from({ length: 18 }, (_, i) => `<span class="${i % 2 ? "b" : "a"}"></span>`).join("");
     const flocken = Array.from({ length: 28 }, (_, i) => `<span style="left:${(i * 37) % 100}%;--d:${7 + (i * 13) % 8}s;--v:-${(i * 1.7) % 9}s;--g:${0.6 + (i % 4) * 0.25}rem">❄</span>`).join("");
     $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="schneefall" aria-hidden="true">${flocken}</div>`);
   }

@@ -1643,9 +1643,9 @@ text: `
 <p>23 Türchen lang hast du KI erforscht, ausprobiert und geprüft. Heute zeigst du im <b>KI-Escape-Room</b>, was du alles gelernt hast.</p>
 <h3>Dein Weg durch den Advent</h3>
 <ul class="fest-kugeln">
-<li style="--k:#5b8def"><span class="kugel" aria-hidden="true"></span><span><b>KI verstehen</b><br>Türchen 1 bis 8: wie KI lernt und schreibt und warum sie sich irren kann</span></li>
-<li style="--k:#e0a43a"><span class="kugel" aria-hidden="true"></span><span><b>Prompten &amp; prüfen</b><br>Türchen 9 bis 15: wie du KI gut fragst und ihre Antworten prüfst</span></li>
-<li style="--k:#4fb58a"><span class="kugel" aria-hidden="true"></span><span><b>KI zum Lernen nutzen</b><br>Türchen 16 bis 23: wie du mit KI lernst und eigene Projekte baust</span></li>
+<li style="--k:#8d4747"><span class="kugel" aria-hidden="true"></span><span><b>KI verstehen</b><br>Türchen 1 bis 8: wie KI lernt und schreibt und warum sie sich irren kann</span></li>
+<li style="--k:#aa9c5f"><span class="kugel" aria-hidden="true"></span><span><b>Prompten &amp; prüfen</b><br>Türchen 9 bis 15: wie du KI gut fragst und ihre Antworten prüfst</span></li>
+<li style="--k:#3e472d"><span class="kugel" aria-hidden="true"></span><span><b>KI zum Lernen nutzen</b><br>Türchen 16 bis 23: wie du mit KI lernst und eigene Projekte baust</span></li>
 </ul>
 <h3>Der KI-Escape-Room</h3>
 <p>Die Server-KI der Schule hat den Weihnachts-Server hinter <b>drei Türen</b> abgesperrt, eine für jede Phase. Jede Tür öffnet sich mit deinen <b>Codewörtern</b> aus den Forms-Quizzen und einem kleinen Rätsel. Wer alle drei Türen öffnet, bekommt ein <b>Abschlusszertifikat</b>.</p>
