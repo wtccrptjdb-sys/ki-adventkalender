@@ -449,9 +449,9 @@ erzeugt mit ChatGPT 6.2.
 <li><b>begründen</b>, warum mehrere Eingaben zum selben Ergebnis passen können.</li>
 <li><b>nennen</b>, was außer deinem Prompt eine KI-Antwort beeinflussen kann.</li>
 </ul>
-<p class="zitat"><b>Zum Einstieg:</b> Eine Freundin zeigt dir ein KI-Gedicht über Kekse. Was hat sie wohl eingegeben? Schreib deine erste Vermutung auf, bevor du weiterliest. Am Ende prüfst du, welche Hinweise im Text für oder gegen deine Vermutung sprechen.</p>
+<p class="zitat"><b>Zum Einstieg:</b> Deine Freundin Alina zeigt dir ein Gedicht über Kekse, das sie mit KI erzeugt hat. Was hat sie wohl eingegeben? Schreib deine erste Vermutung auf, bevor du weiterliest. Am Ende prüfst du, welche Hinweise im Text für oder gegen deine Vermutung sprechen.</p>
 <h3>Was verrät das Gedicht?</h3>
-<p>Lies dieses Beispielgedicht über die Linzer Torte.</p>
+<p>Lies dieses Beispielgedicht:</p>
 <p class="zitat">Im Ofen duftet’s, Zimt und Nuss,<br />
 die Linzer Torte ist ein Muss.<br />
 Mit Gitter oben, rot und fein –<br />
@@ -470,15 +470,15 @@ erzeugt mit ChatGPT 6.2.
 </figcaption>
 </figure>
 <h3>Warum passen mehrere Eingaben?</h3>
-<p><code>Schreib einen Vierzeiler über Linzer Torte.</code> und <code>Schreib ein kurzes Adventgedicht über ein Gebäck mit Teiggitter.</code> können zu ähnlichen Texten führen. Umgekehrt kann auch dieselbe Eingabe unterschiedliche Ergebnisse liefern. Ein Sprachmodell erzeugt eine Antwort aus <b>Tokens</b> (Textbausteinen). Bei der Auswahl eines passenden Tokens kann je nach Einstellung der Zufall mitspielen (siehe Türchen 3). Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) kann beeinflussen, wie stark wahrscheinliche Möglichkeiten bevorzugt werden (Google, 2026).</p>
+<p><code>Schreib einen Vierzeiler über Linzer Torte.</code> und <code>Schreib ein kurzes Adventgedicht über ein Gebäck mit Teiggitter.</code> können zu ähnlichen Texten führen. Umgekehrt kann auch dieselbe Eingabe unterschiedliche Ergebnisse liefern. Ein <b>Sprachmodell</b> (englisch <i>Large Language Model</i>, kurz <b>LLM</b>) erzeugt eine Antwort aus <b>Tokens</b> (Textbausteinen). Bei der Auswahl eines passenden Tokens kann je nach Einstellung der Zufall mitspielen (siehe Türchen 3). Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) kann beeinflussen, wie stark wahrscheinliche Möglichkeiten bevorzugt werden (Google, 2026).</p>
 <p>Ein erratener Prompt ist eine <b>Hypothese</b> (eine begründete Vermutung, die du überprüfen kannst). Probiere ihn aus. Vergleiche, ob dein Text dieselben Merkmale aufweist. Damit prüfst du, wie gut deine Vermutung als mögliche Eingabe passt. Eine ähnliche Antwort belegt für sich allein keine bestimmte ursprüngliche Eingabe (Morris et al., 2024; Zhang et al., 2024).</p>
 <h3>Was beeinflusst die Antwort noch?</h3>
 <p>Ein KI-Werkzeug kann dem Sprachmodell zusätzliche Anweisungen weitergeben. Ein <b>System-Prompt</b> (eine übergeordnete Anweisung des KI-Werkzeugs) kann zum Beispiel einfache Sprache vorgeben. In der Unterhaltung sind solche Anweisungen oft nicht sichtbar. Eine besonders einfache Antwort kann daher zur Eingabe, zu einer zusätzlichen Anweisung oder zur üblichen Arbeitsweise des Sprachmodells passen. Aus dem Text allein lässt sich eine solche Vorgabe oft nur vermuten (Zhang et al., 2024).</p>`,
   aufgabe: `
 <ol type="1">
-<li><b>Schreib einen möglichen Prompt.</b> Notiere je einen Hinweis zum Inhalt, zur Form und zur Sprache des Linzer-Torte-Gedichts.</li>
-<li><b>Teste in Copilot.</b> Verwende deinen Prompt zweimal, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
-<li><b>Spiele den Prompt-Detektiv.</b> Löse die drei Fälle unten. Achte darauf, welche Merkmale für eine Eingabe sprechen. Im Gedichtfall können mehrere Eingaben gut passen.</li>
+<li><b>Überlege dir einen Prompt.</b> Notiere je einen Hinweis zum Inhalt, zur Form und zur Sprache des Linzer-Torte-Gedichts.</li>
+<li><b>Teste in <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> und einem zweiten LLM deiner Wahl</b>, zum Beispiel <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> oder <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>. Verwende deinen Prompt in beiden, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
+<li><b>Spiele den Prompt-Detektiv</b> (siehe unten). Löse die drei Fälle. Achte darauf, welche Merkmale für eine Eingabe sprechen. Im Gedichtfall können mehrere Eingaben gut passen.</li>
 <li><b>Freiwillig, wenn ihr zu zweit seid: Tauscht.</b> Eine Person lässt Copilot mit einer eigenen Eingabe einen kurzen Text schreiben und zeigt nur die Antwort. Die andere schlägt einen Prompt vor und begründet ihn anhand des Textes. Vergleicht anschließend beide Eingaben.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
