@@ -384,11 +384,14 @@ function oeffne(nr, ausloeser) {
     sp.innerHTML = `<div class="quiz escape-link"><p><b>🔐 Das Finale: Der KI-Escape-Room</b><br>
       Gib deine Codewörter aus den Türchen 1 bis 23 ein, löse die drei Rätsel und hol dir dein Abschlusszertifikat. Der Escape-Room öffnet sich in einem <b>neuen Fenster</b>.</p>
       <a class="knopf" href="index.html?${q.join("&")}" target="_blank" rel="noopener">Zum Escape-Room 🔐</a></div>${t.gruss || ""}`;
-    // Weihnachtsdeko: Lichterkette oben, Schneefall über dem ganzen Türchen (nur Deko, für Screenreader ausgeblendet)
+    // Weihnachtsdeko: Lichterkette oben, Glitzerstaub über dem ganzen Türchen (nur Deko, für Screenreader ausgeblendet)
     // Lämpchen wie an den Tannen: warmweiße Kugeln, goldener Schein, Nachbarn pulsieren abwechselnd
     const kette = Array.from({ length: 18 }, (_, i) => `<span class="${i % 2 ? "b" : "a"}"></span>`).join("");
-    const flocken = Array.from({ length: 28 }, (_, i) => `<span style="left:${(i * 37) % 100}%;--d:${7 + (i * 13) % 8}s;--v:-${(i * 1.7) % 9}s;--g:${0.6 + (i % 4) * 0.25}rem">❄</span>`).join("");
-    $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="schneefall" aria-hidden="true">${flocken}</div>`);
+    // Goldener Glitzerstaub wie beim Christkind über dem Schulgebäude: gleiche Goldtöne, kleine Punkte und Sternchen
+    const gold = ["#f2c230", "#e0a521", "#ffd95a", "#d4a017", "#ffe98a", "#c99312"];
+    const flocken = Array.from({ length: 90 }, (_, i) => { const z = k => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+      return `<span class="${z(1) < .3 ? "stern" : ""}" style="left:${(z(2) * 100).toFixed(1)}%;--g:${(2.5 + z(3) * 4).toFixed(1)}px;--f:${gold[i % 6]};--d:${(14 + z(4) * 10).toFixed(1)}s;--v:-${(z(5) * 24).toFixed(1)}s;--w:${(z(6) * 2 + 1.2).toFixed(1)}s"></span>`; }).join("");
+    $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="glitzerstaub" aria-hidden="true">${flocken}</div>`);
   }
   if (t.spezial === "vibe") {
     const sp = $("#spezial"); sp.innerHTML = '<div class="cc-teil"></div><div class="bl-teil"></div>';

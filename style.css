@@ -517,7 +517,7 @@ details.vertiefung[open] summary{margin-bottom:.4rem}
 
 /* Türchen 24: Weihnachtsdeko */
 #tuer.fest article{background:linear-gradient(180deg,#fff8ec 0%,#fff 18rem);overflow:hidden}
-#tuer.fest #tuer-inhalt>*:not(.schneefall){position:relative;z-index:1}
+#tuer.fest #tuer-inhalt>*:not(.glitzerstaub){position:relative;z-index:1}
 .lichterkette{display:flex;justify-content:space-around;align-items:center;margin:-1.6rem -1.6rem .8rem;padding:.9rem .6rem .7rem;
   background:linear-gradient(#cdbd8c,#cdbd8c) 0 50%/100% 1.5px no-repeat}
 .lichterkette span{position:relative;flex:none;width:.6rem;height:.6rem;border-radius:50%;
@@ -525,9 +525,13 @@ details.vertiefung[open] summary{margin-bottom:.4rem}
 .lichterkette span::after{content:"";position:absolute;left:50%;top:50%;width:1.3rem;height:1.3rem;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,#fff8d2 0 22%,rgba(255,216,74,.85) 40%,rgba(255,216,74,0) 72%);animation:kettePuls 4s ease-in-out infinite;pointer-events:none}
 .lichterkette span.b::after{animation-delay:-2s}
-.schneefall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.schneefall span{position:absolute;top:-2rem;color:#b9d4e6;font-size:var(--g);animation:schneien var(--d) linear infinite;animation-delay:var(--v)}
-@keyframes schneien{to{top:100%;transform:rotate(180deg)}}
+.glitzerstaub{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.glitzerstaub span{position:absolute;top:-1rem;width:var(--g);height:var(--g);border-radius:50%;background:var(--f);
+  box-shadow:0 0 4px 1px rgba(242,194,48,.8);animation:staubFall var(--d) linear infinite,staubGlanz var(--w) ease-in-out infinite;animation-delay:var(--v),var(--v)}
+.glitzerstaub span.stern{border-radius:0;width:calc(var(--g) * 2.4);height:calc(var(--g) * 2.4);box-shadow:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes staubFall{0%{top:-1rem;transform:translateX(0) rotate(0)}25%{transform:translateX(10px) rotate(90deg)}50%{transform:translateX(-6px) rotate(180deg)}75%{transform:translateX(8px) rotate(270deg)}100%{top:100%;transform:translateX(0) rotate(360deg)}}
+@keyframes staubGlanz{0%,100%{opacity:.95}50%{opacity:.25}}
 .fest-karte{text-align:center;background:radial-gradient(circle at 50% 30%,#1f6b4a 0%,#0f3d2b 75%);color:#fff;border-radius:16px;
   padding:1rem 1rem 1.3rem;margin:.4rem 0 1.2rem;border:3px solid #d4a72c;box-shadow:inset 0 0 0 4px #0f3d2b,inset 0 0 0 6px #d4a72c}
 .fest-christkind{width:min(100%,360px);height:auto;filter:drop-shadow(0 0 14px rgba(255,230,150,.55));animation:schweben 4s ease-in-out infinite}
@@ -546,7 +550,7 @@ details.vertiefung[open] summary{margin-bottom:.4rem}
 .fest-wunsch .fest-titel{font-size:clamp(1.6rem,5vw,2.2rem)}
 .fest-kranz{width:110px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 .fest-gez{font-family:Georgia,serif;font-style:italic;color:#f4d26b}
-@media (prefers-reduced-motion:reduce){.lichterkette span::after,.fest-christkind{animation:none}.lichterkette span::after{opacity:.75}.schneefall{display:none}}
+@media (prefers-reduced-motion:reduce){.lichterkette span::after,.fest-christkind{animation:none}.lichterkette span::after{opacity:.75}.glitzerstaub{display:none}}
 @media (max-width:560px){.lichterkette span:nth-child(n+11){display:none}}
 .lebraetsel .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
 .lebraetsel .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}
