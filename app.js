@@ -1590,25 +1590,26 @@ function promptLabor(box) {
 function podcastCheck(box) {
   const ART = { stimmt: "✔ Steht so in der Quelle", verdreht: "↯ Verdreht", erfunden: "✘ Erfunden" };
   const SAETZE = [
-    { t: "Bevor du den ersten Prompt schreibst, überlegst du dir dein Ziel, deinen Rahmen und zwei eigene Ideen.", u: "stimmt",
-      e: "Genau so beginnt Schritt 1 in der PDF: erst selbst denken, dann prompten." },
+    { t: "Beobachten und Synthese gehören zum Problemraum, Ideen und Prototyping zum Lösungsraum.", u: "stimmt",
+      e: "Genau so teilt die PDF Design Thinking auf: Erst verstehst du im Problemraum, für wen du etwas gestaltest, dann entwickelst du im Lösungsraum die Lösung." },
+    { t: "Design Thinking läuft einmal von vorn nach hinten durch. Wer zurückgeht, hat etwas falsch gemacht.", u: "verdreht",
+      e: "Die Quelle sagt das Gegenteil: Design Thinking ist iterativ. Was du beim Testen lernst, führt dich zurück zu den Ideen." },
+    { t: "Design Thinking wurde an der Universität Wien mit 500 Jugendlichen getestet.", u: "erfunden",
+      e: "Davon steht nichts in der PDF. Klingt seriös, ist aber erfunden. Gerade Zahlen und Namen von Institutionen musst du an der Quelle prüfen." },
+    { t: "Ein Point of View kann so beginnen: „… braucht eine Möglichkeit, …, weil …“", u: "stimmt",
+      e: "Das ist die Satzvorlage aus der PDF. Der Point of View dreht sich um einen Menschen und sein Bedürfnis, nicht um die Lösung." },
     { t: "Am besten bittest du die KI immer um mindestens 20 Ideen, damit du genug Auswahl hast.", u: "verdreht",
       e: "In der Quelle steht das Gegenteil: Frag nicht reflexartig nach „noch 20 Ideen“. Mehr Auswahl bringt dich nicht weiter, wenn du keine davon ausprobierst." },
-    { t: "Die Methode wurde an der Universität Wien mit 500 Jugendlichen getestet.", u: "erfunden",
-      e: "Davon steht nichts in der PDF. Klingt seriös, ist aber erfunden. Gerade Zahlen und Namen von Institutionen musst du an der Quelle prüfen." },
-    { t: "Bleib im selben Chat und sag genau, was dir an der Idee gefällt und was noch offen ist.", u: "stimmt",
-      e: "Das ist Schritt 4. Eine genaue Rückmeldung hilft mehr als „Mach es kreativer“." },
-    { t: "Die KI kennt die aktuellen Preise, deshalb kannst du ihrer Kostenrechnung vertrauen.", u: "verdreht",
-      e: "Die Quelle warnt genau davor: Die Antwort ist ein Entwurf. Preise, Mengen und Verfügbarkeit prüfst du selbst." },
-    { t: "Im Geburtstagsbeispiel darf das Geschenk bis zu 50 Euro kosten.", u: "verdreht",
-      e: "Im Beispiel sind es höchstens 15 Euro. Ein kleines Detail, aber genau solche Details geraten in KI-Zusammenfassungen leicht durcheinander." },
-    { t: "Namen, Adressen und private Details musst du der KI nicht verraten.", u: "stimmt",
-      e: "Beschreib Vorlieben nur so genau, wie es für die Aufgabe nötig ist." },
-    { t: "Wer diese Methode anwendet, bekommt nachweislich bessere Noten.", u: "erfunden",
+    { t: "Ein Prototyp sollte möglichst perfekt sein, bevor ihn jemand testet.", u: "verdreht",
+      e: "Die PDF sagt: Lieber schnell bauen als perfekt. Ein Prototyp ist eine erste, einfache Version zum Ausprobieren." },
+    { t: "Beim Testen holst du dir Feedback mit „Ich mag …“, „Ich wünsche mir …“ und „Was wäre, wenn …?“.", u: "stimmt",
+      e: "Das sind die drei Satzanfänge aus der PDF. Mit dem Feedback gehst du zurück und verbesserst deinen Prototyp." },
+    { t: "Wer Design Thinking anwendet, bekommt nachweislich bessere Noten.", u: "erfunden",
       e: "Über Noten sagt die Quelle nichts. Ein Podcast, der das behauptet, schmückt aus." },
     { t: "Am Ende entscheidet die KI, welche Idee am besten zu dir passt.", u: "verdreht",
-      e: "Laut Quelle ist es umgekehrt: Du gibst die Richtung vor, prüfst und entscheidest. Die KI ist ein Werkzeug für deinen Entwurf." }
+      e: "Laut Quelle ist es umgekehrt: Du beobachtest, wählst aus, testest mit echten Menschen und entscheidest. Die KI ist ein Werkzeug für deinen Entwurf." }
   ];
+
   let nr = 0, richtig = 0;
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt podcast"><h3>🎧 ${t}</h3>${h}</div>`; };
   function zeige() {

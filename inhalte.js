@@ -1470,9 +1470,9 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>erklären, wie Gemini Notebook aus einer <b>Quelle</b> eine <b>Audio-Zusammenfassung</b> erzeugt und was <b>quellenbasiert</b> bedeutet.</li>
-<li>eine eigene Idee mit der Fünf-Schritte-Methode „Vom Einfall zum Plan“ weiterentwickeln und den Podcast mit einem Prompt auf deine Idee ausrichten.</li>
-<li>einen KI-Podcast mit seiner Quelle vergleichen und Aussagen als stimmig, verdreht oder erfunden einordnen.</li>
+<li>die Phasen des Design Thinking dem Problemraum oder dem Lösungsraum zuordnen.</li>
+<li>den Schritten der Methode „Vom Einfall zum Plan“ die passende Phase des Design Thinking zuweisen.</li>
+<li>Aussagen eines KI-Podcasts mit seiner Quelle vergleichen.</li>
 </ul>
 <h3>Die Podcast-Fabrik</h3>
 <p>Die Firma <b>Inception Point AI</b> veröffentlichte 2025 jede Woche rund <b>3&nbsp;000 Podcast-Folgen</b>. Moderiert werden sie von KI-Stimmen, erzeugt wird eine Folge in etwa einer Stunde für ungefähr einen Dollar. Die Firma hatte dabei nur rund acht Mitarbeitende (Semafor, 2025). Kritiker:innen aus der Podcast-Branche nennen solche Massenware „Slop“, also KI-Brei.</p>
@@ -1489,17 +1489,21 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <img src="ki-podcast.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Quelle hochladen – Das Notebook kennt nur, was du hineingibst“. Eine PDF-Seite mit dem Titel „Vom Einfall zum Plan“, darunter „Notebook = deine Quellen“. Unterschrift: „Quellenbasiert: Antworten mit Herkunftsangabe.“ Mitte: „2 · Steuern – Im Studio: Format, Sprache, Prompt“. Drei Felder: „Format: Detaillierte Analyse“, „Sprache: Deutsch“ und „Prompt: Erklärt die fünf Schritte für 14- bis 15-Jährige und wendet sie auf meine Idee an: Klassenstand beim Tag der offenen Tür …“. Unterschrift: „Dein Prompt richtet das Gespräch auf deine Idee aus.“ Rechts: „3 · Anhören &amp; prüfen – Klingt sicher. Stimmt es auch?“. Zwei Sprechblasen: „Zuerst überlegst du dir dein Ziel …“ und, rot hinterlegt, „… und fragst nach 20 Ideen!“. Darunter eine Tonspur und drei Schilder: „stimmt“, „verdreht“, „erfunden“. Darunter: „Vergleiche mit der Quelle“. Unterschrift: „Wer die Quelle kennt, hört die Fehler.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
-<h3>Vom Einfall zum Plan</h3>
-<p>Deine Quelle für heute ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie zeigt, wie du eine kreative Idee mit KI weiterentwickelst, statt dir nur Listen ausspucken zu lassen (nach Hartenbauer, 2026):</p>
-<ol>
-<li><b>Selbst denken:</b> Ziel, Rahmen und zwei eigene Ideen notieren.</li>
-<li><b>Richtungen anfordern:</b> deutlich unterschiedliche Ideen in Kategorien verlangen.</li>
-<li><b>Auswählen:</b> eine Idee prüfen: Passt sie? Ist sie machbar? Habe ich Lust darauf?</li>
-<li><b>Weiterentwickeln:</b> im selben Chat genau sagen, was gefällt und was offen ist.</li>
-<li><b>Baustein ausarbeiten:</b> einen kleinen, brauchbaren Teil erstellen lassen und selbst prüfen.</li>
-</ol>
+<h3>Deine Quelle: Vom Einfall zum Plan</h3>
+<p>Deine Quelle für heute ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie verbindet zwei Dinge:</p>
+<ul>
+<li><b>Design Thinking</b> (eine Methode, mit der man Schritt für Schritt neue Lösungen für echte Menschen entwickelt). Die Arbeit teilt sich in einen <b>Problemraum</b>, in dem du verstehst, für wen du etwas gestaltest, und einen <b>Lösungsraum</b>, in dem du Ideen sammelst, einen <b>Prototyp</b> (eine erste, einfache Version) baust und testest. Was du beim Testen lernst, führt dich zurück zu den Ideen (Kiener, 2026; Hasso-Plattner-Institut, o.&nbsp;J.).</li>
+<li>Die Methode <b>„Vom Einfall zum Plan“</b> mit fünf Schritten. Sie zeigt, wie du eine kreative Idee mit KI weiterentwickelst, statt dir nur Listen ausspucken zu lassen (nach Hartenbauer, 2026).</li>
+</ul>
+<p>Was genau in den Phasen passiert, wie die fünf Schritte dazu passen und was Design Thinking mit <b>Vibe Coding</b> zu tun hat, erfährst du im Podcast. Du brauchst das in den nächsten Türchen.</p>
 <h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
-<p>Heute entwickelst du eine eigene Idee aus Schule oder Freizeit und lässt dir dazu einen Podcast als Coach erzeugen. Du gehst wieder in drei Schritten vor (Anderson &amp; Krathwohl, 2001): <b>Ideen erzeugen</b> (selbst denken, mit Copilot verschiedene Ansätze sammeln, einen auswählen), <b>Planen</b> (den Prompt für deinen Podcast schreiben und festlegen, worauf du beim Anhören achtest) und <b>Herstellen und prüfen</b> (den Podcast erzeugen, anhören und mit der Quelle vergleichen). Die genaue Anleitung steht unten bei der Aufgabe.</p>
+<p>Heute lässt du dir aus der PDF einen Podcast erzeugen, der die Methode auf <b>deine eigene Idee</b> anwendet. Du gehst wieder in drei Schritten vor (Anderson &amp; Krathwohl, 2001):</p>
+<ol>
+<li><b>Ideen erzeugen:</b> Du suchst dir eine Situation aus deinem Alltag, die du verbessern willst.</li>
+<li><b>Planen:</b> Du ergänzt den Podcast-Prompt mit deiner Idee.</li>
+<li><b>Herstellen und prüfen:</b> Du erzeugst den Podcast, hörst ihn ganz an und vergleichst ihn mit der Quelle.</li>
+</ol>
+<p>Die genaue Anleitung steht unten bei der Aufgabe.</p>
 <h3>Grenzen</h3>
 <ul>
 <li>KI-Stimmen klingen sicher und locker, auch wenn ein Detail falsch ist. Ob der Podcast stimmt, weißt du nur, wenn du die Quelle kennst.</li>
@@ -1509,33 +1513,28 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>`,
   aufgabe: `
 <ol>
-<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter und lies sie. Sie ist deine Quelle.</li>
+<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter und blättere sie kurz durch. Sie ist deine Quelle.</li>
 <li><b>Vorbereitung:</b> <b>Melde dich mit deiner Schul-E-Mailadresse bei Google an.</b> Wenn du damit noch kein Google-Konto hast, erstellst du eines: Geh auf <a href="https://accounts.google.com" target="_blank" rel="noopener">accounts.google.com</a>, klicke auf <b>Konto erstellen</b>, wähle <b>Für meine private Nutzung</b> und dann <b>Vorhandene E-Mail-Adresse verwenden</b>. Gib dort deine Schul-E-Mailadresse ein (Google, o.&nbsp;J.-h). Öffne dann <a href="https://notebook.google" target="_blank" rel="noopener">Gemini Notebook</a>, wähle <b>Neues Notebook erstellen</b> und lade die PDF als Quelle hoch.</li>
-<li><b>Mini-Projekt „Vom Einfall zum Plan“</b>, Schritt 1 <b>Ideen erzeugen</b> (4 Minuten):
+<li><b>Mini-Projekt</b>, Schritt 1 <b>Ideen erzeugen</b> (2 Minuten): Such dir eine Situation aus deinem Alltag aus, die du verbessern willst. Das kann einer der <b>Ideen-Funken</b> aus der PDF sein, zum Beispiel der Klassenchat oder das Geschenk für Oma, oder etwas ganz Eigenes. Notiere sie in einem Satz, ohne Namen und private Details.</li>
+<li>Schritt 2 <b>Planen</b> (2 Minuten): Kopiere den Podcast-Prompt und setze bei [meine Idee] deinen Satz ein:
+<p><code>Ihr moderiert einen Podcast für Jugendliche zwischen 14 und 15 Jahren. Sprecht locker und mit Energie, wie zwei ältere Geschwister, die richtig Lust auf das Thema haben, aber ohne peinliche Jugendsprache. Startet mit dem Geburtstag der besten Freundin aus der Quelle. Erklärt dann Problemraum und Lösungsraum, alle Phasen des Design Thinking und wie die fünf Schritte „Vom Einfall zum Plan“ dazu passen. Nehmt die Ideen-Funken aus der Quelle als Beispiele und stellt den Zuhörenden zwischendurch Fragen, über die sie selbst nachdenken sollen. Sprecht auch über Design Thinking und Vibe Coding. Wendet zum Schluss alles auf meine Idee an: [meine Idee]. Formuliert dazu einen Point of View und einen ersten Prototyp, den ich diese Woche testen kann. Macht klar, welche Entscheidungen mir keine KI abnehmen kann. Haltet euch bei allen Fakten genau an die Quelle und erfindet nichts dazu.</code></p></li>
+<li>Schritt 3 <b>Herstellen und prüfen</b>:
 <ul>
-<li>Wähle eine kleine Aufgabe aus deinem Alltag, zum Beispiel ein Geschenk, ein Programm für einen Regensonntag oder eine Idee für die Klasse. Notiere wie in Schritt 1 der PDF: <b>Ziel</b>, <b>Rahmen</b> (Geld, Zeit, Ort), <b>zwei eigene Einfälle</b> und was <b>nicht infrage</b> kommt. Ohne Namen und private Details.</li>
-<li>Gib Copilot den Mitmach-Prompt aus der PDF und setze deine Notizen ein:
-<p class="zitat">Ich möchte [Ziel] erreichen. Wichtig sind mir [Rahmen: Geld, Zeit, Ort]. Meine ersten Gedanken sind [Gedanke 1] und [Gedanke 2]. Gib mir fünf deutlich unterschiedliche Ansätze und beschreibe kurz, was ich für jeden brauche. Nicht infrage kommt [Ausschlüsse]. Ich wähle danach eine Richtung aus und sage dir, was ich daran weiterentwickeln möchte.</p></li>
-<li>Wähle <b>einen</b> Ansatz und prüf ihn mit den drei Fragen aus der PDF: Passt er? Ist er mit meinem Geld und meiner Zeit machbar? Habe ich Lust darauf?</li>
-</ul></li>
-<li>Schritt 2 <b>Planen</b> (3 Minuten):
-<ul>
-<li><b>Podcast-Prompt:</b> Schreib den Prompt für deinen Podcast, zum Beispiel:
-<p class="zitat">Erklärt die fünf Schritte aus der Quelle für 14- bis 15-Jährige. Wendet die Schritte 4 und 5 auf meine Idee an: [Ziel, Rahmen, gewählter Ansatz]. Haltet euch bei der Methode genau an die Quelle.</p></li>
-<li><b>Prüfplan:</b> Such dir in der PDF zwei Aussagen aus, auf die du beim Anhören achtest, zum Beispiel die drei Fragen aus Schritt 3 oder den Rat zu „noch 20 Ideen“.</li>
-</ul></li>
-<li>Schritt 3 <b>Herstellen und prüfen</b> (7 Minuten):
-<ul>
-<li><b>Erzeugen:</b> Wähle in Gemini Notebook im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b>. Stell ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>, und füge deinen Podcast-Prompt ein. Die Erstellung kann einige Minuten dauern (Google, o.&nbsp;J.-b). Löse in der Wartezeit unten den <b>Podcast-Check</b>.</li>
-<li><b>Anhören und prüfen:</b> Hör dir die ersten fünf Minuten genau an. Notiere mit Zeitangabe (zum Beispiel 03:15): Was sagt der Podcast zu deinen zwei Aussagen aus dem Prüfplan? Stimmt es mit der PDF überein? Notiere außerdem eine Stelle, die verdreht, ungenau oder erfunden ist, oder, falls du keine findest, wie du danach gesucht hast.</li>
-<li><b>Weiterdenken:</b> Notiere, welchen nächsten Schritt du nach dem Podcast für deine Idee machst.</li>
+<li><b>Erzeugen</b> (2 Minuten): Wähle in Gemini Notebook im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b>. Stell ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>, und füge deinen Podcast-Prompt ein. Die Erstellung kann einige Minuten dauern (Google, o.&nbsp;J.-b). Löse in der Wartezeit unten den <b>Podcast-Check</b>.</li>
+<li><b>Ganz anhören:</b> Hör dir den <b>ganzen Podcast</b> an. Du brauchst den Inhalt in den nächsten Türchen. Notiere beim Hören:
+<ol>
+<li>die Phasen des Design Thinking in der Reihenfolge, in der sie im Podcast vorkommen,</li>
+<li>den Point of View und den ersten Prototyp, die der Podcast für deine Idee vorschlägt,</li>
+<li>eine Frage aus dem Podcast, die dich zum Nachdenken gebracht hat, und deine Antwort darauf,</li>
+<li>eine Stelle mit Zeitangabe (zum Beispiel 03:15), die verdreht, ungenau oder erfunden ist, oder, falls du keine findest, wie du danach gesucht hast.</li>
+</ol></li>
 <li><b>Herunterladen:</b> Wähle bei der Audio-Zusammenfassung <b>Herunterladen</b> (Google, o.&nbsp;J.-b).</li>
 </ul></li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du deine Audiodatei hoch und fügst deine Notizen ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · PDF 5 · Mini-Projekt 14 · Podcast-Check 3 in der Wartezeit · Quiz 3), dazu einmalig ein paar Minuten für das Google-Konto.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 4 · PDF und Notebook 3 · Mini-Projekt 6 mit Podcast-Check in der Wartezeit · Podcast anhören etwa 13 · Quiz 4), dazu einmalig ein paar Minuten für das Google-Konto. Wie lang der Podcast wird, legt Gemini Notebook selbst fest.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
@@ -1547,7 +1546,9 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>Google. (o.&nbsp;J.-f). <cite>Häufig gestellte Fragen</cite>. NotebookLM-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/notebooklm/answer/16269187?hl=de" target="_blank" rel="noopener">https://support.google.com/notebooklm/answer/16269187?hl=de</a></p>
 <p>Google. (o.&nbsp;J.-g). <cite>Mindestalter für Google-Konten</cite>. Google-Konto-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/accounts/answer/1350409?hl=de" target="_blank" rel="noopener">https://support.google.com/accounts/answer/1350409?hl=de</a></p>
 <p>Google. (o.&nbsp;J.-h). <cite>Google-Konto erstellen</cite>. Google-Konto-Hilfe. Abgerufen am 6. Dezember 2026, von <a href="https://support.google.com/accounts/answer/27441?hl=de" target="_blank" rel="noopener">https://support.google.com/accounts/answer/27441?hl=de</a></p>
+<p>Hasso-Plattner-Institut. (o.&nbsp;J.). <cite>Design Thinking process</cite>. HPI School of Design Thinking. Abgerufen am 8. Dezember 2026, von <a href="https://hpi.de/en/school-of-design-thinking/design-thinking/background/design-thinking-process.html" target="_blank" rel="noopener">https://hpi.de/en/school-of-design-thinking/design-thinking/background/design-thinking-process.html</a></p>
 <p>Hartenbauer, J. (2026, 24. September). <cite>Kreative Ideen mit KI entwickeln: vom Einfall zum konkreten Plan</cite>. Digitale Profis. <a href="https://digitaleprofis.de/kreative-ideen-mit-ki-entwickeln/" target="_blank" rel="noopener">https://digitaleprofis.de/kreative-ideen-mit-ki-entwickeln/</a></p>
+<p>Kiener, A. (2026). <cite>Design-Based Learning: Erfinden statt Entdecken. Gestalten von Informatiksystemen im Unterricht</cite> [Unveröffentlichte Präsentationsfolien].</p>
 <p>Semafor. (2025, 12. September). <cite>AI podcast company releases 3,000 episodes a week</cite>. <a href="https://www.semafor.com/article/09/12/2025/ai-podcast-company-releases-3000-episodes-a-week" target="_blank" rel="noopener">https://www.semafor.com/article/09/12/2025/ai-podcast-company-releases-3000-episodes-a-week</a></p>
 <p>TechCrunch. (2026, 16. Juli). <cite>Google continues its renaming streak by turning NotebookLM to Gemini Notebook</cite>. <a href="https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/16/google-continues-its-renaming-streak-by-turning-notebooklm-to-gemini-notebook/</a></p>
 <p>Wang, B. (2024, 11. September). <cite>NotebookLM now lets you listen to a conversation about your sources</cite>. Google. <a href="https://blog.google/technology/ai/notebooklm-audio-overviews/" target="_blank" rel="noopener">https://blog.google/technology/ai/notebooklm-audio-overviews/</a></p>` },
