@@ -48,7 +48,7 @@ const styles = {
     { id: 'Vermerk', name: 'Beförderungsvermerk', basedOn: 'Normal', run: { size: 19 } },
     { id: 'Anschrift', name: 'Anschrift', basedOn: 'Normal', run: { size: 22 } },
     { id: 'Bezugszeichen', name: 'Bezugszeichen', basedOn: 'Normal', run: { size: 19 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(6.5) }] } },
-    { id: 'Betreff', name: 'Betreff', basedOn: 'Normal', next: 'Normal', run: { size: 22, bold: true, color: INK }, paragraph: { indent: { left: 170 }, border: { left: { style: BorderStyle.SINGLE, size: 48, color: YEL, space: 6 } } } },
+    { id: 'Betreff', name: 'Betreff', basedOn: 'Normal', next: 'Normal', run: { size: 22, bold: true, color: INK }, paragraph: { border: { left: { style: BorderStyle.SINGLE, size: 48, color: YEL, space: 6 } } } },
     { id: 'Brieftext', name: 'Brieftext', basedOn: 'Normal', run: { size: 22 } },
     { id: 'BeilagenTitel', name: 'Beilagen', basedOn: 'Normal', run: { size: 17, bold: true } },
     { id: 'BeilagenListe', name: 'Beilagen Liste', basedOn: 'Normal', run: { size: 17 } },
