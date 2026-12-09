@@ -1437,7 +1437,7 @@ function musikCheck(box) {
     }));
   }
   function mischpult() {
-    rahmen("Dein Style-Mischpult", `<p class="anleitung">Stell ein, wie dein Klassen-Song klingen und wirken soll. Wähle in jeder Reihe eine Option und 1 bis 3 Instrumente.</p>
+    rahmen("Dein Style-Mischpult", `<p class="anleitung">Stell ein, wie dein Klassen-Soundtrack klingen und wirken soll. Wähle in jeder Reihe eine Option und 1 bis 3 Instrumente.</p>
       ${REGLER.map(r => `<fieldset class="regler"><legend>${r.l}</legend>${r.o.map(([d, en]) => `<button type="button" class="knopf zweit" data-r="${r.id}" data-v="${en}" aria-pressed="false">${d}</button>`).join("")}</fieldset>`).join("")}
       <fieldset class="regler"><legend>Instrumente (1–3)</legend>${INSTR.map(([d, en]) => `<button type="button" class="knopf zweit" data-i="${en}" aria-pressed="false">${d}</button>`).join("")}</fieldset>
       <div class="ausgabe" aria-live="polite"></div>
