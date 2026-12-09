@@ -1,0 +1,246 @@
+// Bewerbungsmappe Ordensklinikum Linz – Barmherzige Schwestern – Ferialpraktikum (A4, 3 Seiten)
+// Gestaltungsidee: Die Dekoelemente des Logos werden aufgegriffen: die Farbverlaufslinie (Gelb → Grün → Cyan → Violett → Magenta)
+// und das bunte Netzwerk aus Ringen, Punkten und Speichen. Auf dem Deckblatt steht das Bewerbungsfoto im Zentrum dieses Netzwerks,
+// der Titel ist wie das Logo als „Wortmarke | Linie | Zusatz“ gesetzt.
+const fs = require('fs');
+const {
+  Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle,
+  ShadingType, AlignmentType, VerticalAlign, HeightRule, Header, Footer, TabStopType, HeadingLevel,
+  SectionType, PageNumber,
+} = require('docx');
+
+const cm = (v) => Math.round(v * 566.929);
+const px = (v) => Math.round(v / 2.54 * 96);              // cm → Pixel (96 dpi) für Bildgrößen
+const INK = '4A4A49';    // Leitfarbe: Anthrazit der Logoschrift (gemessen)
+const CYAN = '00AFD3';   // Zweitfarbe: Cyan aus dem Zentrum des Netzwerks und der Verlaufslinie (gemessen)
+const DEKO = { yellow: 'FBBA00', green: '8AAA33', cyan: CYAN, purple: 'A86DAB', magenta: 'D9328A', red: 'E84250', teal: '006C63' };
+const TXT2 = '7A7A79';
+const HEAD = 'Cambria';
+const BODY = 'Calibri';
+const LIGHT = 'Calibri Light';
+const PAGE_W = 11906, PAGE_H = 16838;
+
+const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const noB = { top: NONE, bottom: NONE, left: NONE, right: NONE, insideHorizontal: NONE, insideVertical: NONE };
+const cNoB = { top: NONE, bottom: NONE, left: NONE, right: NONE };
+const zero = { top: 0, bottom: 0, left: 0, right: 0 };
+const line = (sz, color) => ({ style: BorderStyle.SINGLE, size: sz, color });
+const fill = (c) => ({ type: ShadingType.CLEAR, color: 'auto', fill: c });
+const P = (text, opts = {}) => new Paragraph({ ...opts, children: Array.isArray(text) ? text : [new TextRun(text)] });
+const empty = (style) => new Paragraph({ style, children: [] });
+const gap = (c) => new Paragraph({ spacing: { before: cm(c) }, children: [] });
+const cell = (w, children, extra = {}) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: cNoB, margins: zero, children, ...extra });
+const img = (file, wcm, hcm, name) => new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: px(wcm), height: px(hcm) }, altText: { name, title: name, description: name } });
+
+// ---------- Formatvorlagen ----------
+const styles = {
+  default: {
+    document: { run: { font: BODY, size: 22, color: '000000' }, paragraph: { spacing: { before: 0, after: 0, line: 240, lineRule: 'auto' } } },
+    title: { run: { font: HEAD, size: 84, bold: true, color: INK }, paragraph: { alignment: AlignmentType.RIGHT, spacing: { before: 0, after: 0, line: 228, lineRule: 'auto' }, keepNext: true } },
+    heading1: { run: { font: HEAD, size: 60, bold: true, color: INK }, paragraph: { spacing: { before: 0, after: 60 }, keepNext: true } },
+    heading2: { run: { font: HEAD, size: 28, bold: true, color: INK }, paragraph: { spacing: { before: 220, after: 80 }, keepNext: true, border: { bottom: line(4, 'D6D6D5') } } },
+  },
+  paragraphStyles: [
+    { id: 'Vortitel', name: 'Deckblatt Vortitel', basedOn: 'Normal', run: { font: HEAD, size: 46, color: TXT2 }, paragraph: { alignment: AlignmentType.RIGHT, spacing: { line: 228, lineRule: 'auto' } } },
+    { id: 'Zusatz', name: 'Deckblatt Zusatz (wie Logo)', basedOn: 'Normal', run: { font: LIGHT, size: 28, color: INK }, paragraph: { spacing: { line: 228, lineRule: 'auto' } } },
+    { id: 'Eckdaten', name: 'Deckblatt Eckdaten', basedOn: 'Normal', run: { font: LIGHT, size: 21, color: INK }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'Foto', name: 'Fotoplatzhalter', basedOn: 'Normal', run: { size: 18, color: TXT2 }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'NameDeckblatt', name: 'Name Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 56, bold: true, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 60 } } },
+    { id: 'Kontakt', name: 'Kontakt Deckblatt', basedOn: 'Normal', run: { font: LIGHT, size: 22, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 40 } } },
+    { id: 'Anlagen', name: 'Anlagen Deckblatt', basedOn: 'Normal', run: { size: 19, color: TXT2 }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'Kurzabsender', name: 'Kurzabsender', basedOn: 'Normal', run: { size: 15, color: TXT2 } },
+    { id: 'Vermerk', name: 'Beförderungsvermerk', basedOn: 'Normal', run: { size: 20 } },
+    { id: 'Anschrift', name: 'Anschrift', basedOn: 'Normal', run: { size: 22 } },
+    { id: 'Bezugszeichen', name: 'Bezugszeichen', basedOn: 'Normal', run: { size: 20 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(6.5) }] } },
+    { id: 'Betreff', name: 'Betreff', basedOn: 'Normal', next: 'Normal', run: { size: 22, bold: true, color: INK } },
+    { id: 'BeilagenTitel', name: 'Beilagen', basedOn: 'Normal', run: { size: 18, bold: true } },
+    { id: 'BeilagenListe', name: 'Beilagen Liste', basedOn: 'Normal', run: { size: 18 } },
+    { id: 'Fuss', name: 'Fußzeile Bewerbung', basedOn: 'Normal', run: { font: LIGHT, size: 16, color: TXT2 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(16.5) }] } },
+    { id: 'LLLinks', name: 'Lebenslauf Zeitraum', basedOn: 'Normal', run: { size: 20, color: TXT2 }, paragraph: { spacing: { after: 50 } } },
+    { id: 'LLRechts', name: 'Lebenslauf Inhalt', basedOn: 'Normal', run: { size: 21 }, paragraph: { spacing: { after: 50 } } },
+    { id: 'Unterschrift', name: 'Unterschriftslinie', basedOn: 'Normal', run: { size: 16, color: TXT2 }, paragraph: { border: { top: line(6, INK) } } },
+  ],
+};
+
+// ---------- Seite 1: Deckblatt ----------
+const CM_ = cm(2.0), TW1 = PAGE_W - 2 * CM_;                       // Textbreite 17 cm
+// Logo: 2494 × 1333 px (nur weißer Rand beschnitten), Breite 9 cm
+const logoP = new Paragraph({ alignment: AlignmentType.CENTER, children: [img('logo.png', 9, 9 * 1333 / 2494, 'Logo Ordensklinikum Linz Barmherzige Schwestern Elisabethinen')] });
+
+// Titel im Aufbau des Logos: Wortmarke rechtsbündig | Verlaufslinie | Zusatz in leichter Schrift
+const tL = cm(9.4), tG = cm(0.9), tR = TW1 - tL - tG;
+const lockup = new Table({
+  width: { size: TW1, type: WidthType.DXA }, columnWidths: [tL, tG, tR], borders: noB,
+  rows: [new TableRow({ cantSplit: true, children: [
+    cell(tL, [P('Meine', { style: 'Vortitel' }), new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Bewerbung')] })], { verticalAlign: VerticalAlign.BOTTOM }),
+    cell(tG, [new Paragraph({ alignment: AlignmentType.CENTER, children: [img('grad_v.png', 0.13, 3.0, 'Farbverlaufslinie')] })], { verticalAlign: VerticalAlign.CENTER }),
+    cell(tR, [P('um ein Ferialpraktikum', { style: 'Zusatz' }), P('im Ordensklinikum Linz', { style: 'Zusatz' }), P('Barmherzige Schwestern', { style: 'Zusatz' })], { verticalAlign: VerticalAlign.BOTTOM }),
+  ] })],
+});
+
+const dotSep = (c) => new TextRun({ text: '   ●   ', color: c });
+const eckdaten = P([new TextRun({ text: 'Zeitraum: ', bold: true, font: BODY }), new TextRun('[Juli – August 2027]'), dotSep(DEKO.magenta), new TextRun({ text: 'Ref.-Nr.: ', bold: true, font: BODY }), new TextRun('[falls vorhanden]')], { style: 'Eckdaten' });
+
+// Foto im Zentrum des Netzwerks
+const sideW = (TW1 - cm(4.5)) / 2;
+const netz = new Table({
+  width: { size: TW1, type: WidthType.DXA }, columnWidths: [sideW, cm(4.5), sideW], borders: noB,
+  rows: [new TableRow({ height: { value: cm(6), rule: HeightRule.EXACT }, cantSplit: true, children: [
+    cell(sideW, [new Paragraph({ alignment: AlignmentType.RIGHT, children: [img('net_left.png', 5, 6, 'Dekoration Netzwerk links')] })], { verticalAlign: VerticalAlign.CENTER }),
+    new TableCell({ width: { size: cm(4.5), type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, shading: fill('F4F4F3'),
+      borders: { top: line(18, CYAN), left: line(18, CYAN), right: line(18, CYAN), bottom: line(18, CYAN) },
+      children: [P('[Bewerbungsfoto]', { style: 'Foto' }), P('ca. 4,5 × 6 cm', { style: 'Foto' })] }),
+    cell(sideW, [new Paragraph({ alignment: AlignmentType.LEFT, children: [img('net_right.png', 5, 6, 'Dekoration Netzwerk rechts')] })], { verticalAlign: VerticalAlign.CENTER }),
+  ] })],
+});
+
+const cover = [
+  logoP,
+  gap(1.0),
+  lockup,
+  gap(0.5),
+  eckdaten,
+  gap(1.3),
+  netz,
+  gap(1.3),
+  P('[Vorname Nachname]', { style: 'NameDeckblatt' }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 140 }, children: [img('dots.png', 6.0, 6.0 * 80 / 900, 'Farbpunkte')] }),
+  P('[Straße Hausnummer]  ·  [PLZ Ort]', { style: 'Kontakt' }),
+  P('[Telefonnummer]  ·  [E-Mail-Adresse]', { style: 'Kontakt' }),
+  P('Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis', { style: 'Anlagen', spacing: { before: cm(0.5) } }),
+];
+
+// randlose Verlaufsbalken oben und unten auf dem Deckblatt
+const bleedBar = () => new Paragraph({ indent: { left: -CM_, right: -CM_ }, spacing: { line: 240, lineRule: 'auto' }, children: [img('grad_bar.png', 21.0, 0.25, 'Farbverlaufsbalken')] });
+
+// ---------- Seite 2: Bewerbungsschreiben (ÖNORM A 1080) ----------
+const LM = cm(2.5), RM = cm(2.0), TW = PAGE_W - LM - RM;     // 16,5 cm
+const cL = cm(8.5), cR = cm(6.5), cG = TW - cL - cR;          // rechte Spalte ab 12,5 cm
+
+const briefkopf = new Table({
+  width: { size: TW, type: WidthType.DXA }, columnWidths: [cL, cG, cR], borders: noB,
+  rows: [new TableRow({ height: { value: cm(6.5), rule: HeightRule.EXACT }, cantSplit: true, children: [
+    cell(cL, [
+      P('[Vorname Nachname] | [Straße Hausnummer] | [PLZ Ort]', { style: 'Kurzabsender' }),            // 4,5 cm
+      new Paragraph({ style: 'Vermerk', spacing: { before: cm(0.68) }, children: [new TextRun('Per E-Mail')] }), // 5,5 cm
+      empty('Anschrift'),
+      P('Ordensklinikum Linz GmbH', { style: 'Anschrift' }),
+      P('Barmherzige Schwestern', { style: 'Anschrift' }),
+      P('z. H. [Personalchef*in / Ansprechperson]', { style: 'Anschrift' }),
+      P('Seilerstätte 4', { style: 'Anschrift' }),
+      P('4010 Linz', { style: 'Anschrift' }),
+    ]),
+    cell(cG, [empty()]),
+    cell(cR, [
+      new Paragraph({ style: 'Bezugszeichen', spacing: { before: cm(0.5) }, children: [new TextRun('Ihre Anzeige vom:\t[TT.MM.JJJJ]')] }), // 5,0 cm
+      empty('Bezugszeichen'),
+      P('Name:\t[Vorname Nachname]', { style: 'Bezugszeichen' }),
+      P('Telefon:\t[Telefonnummer]', { style: 'Bezugszeichen' }),
+      P('E-Mail:\t[E-Mail-Adresse]', { style: 'Bezugszeichen' }),
+      empty('Bezugszeichen'),
+      P('Datum:\t[TT.MM.JJJJ]', { style: 'Bezugszeichen' }),
+    ]),
+  ] })],
+});
+
+const letter = [
+  briefkopf,                                                   // endet bei 11,0 cm
+  P('Bewerbung um ein Ferialpraktikum [im Bereich …]', { style: 'Betreff' }),
+  empty(), empty(),
+  P('Sehr geehrte/r [Anrede Titel Nachname]!'),
+  empty(),
+  P('[Einleitung: Wie bin ich auf die Stelle aufmerksam geworden?]'),
+  empty(),
+  P('[Motivation: Warum dieses Unternehmen, warum diese Stelle?]'),
+  empty(),
+  P('[Stärken und Kenntnisse mit Bezug zur Stelle]'),
+  empty(),
+  P('[Schluss: Verfügbarkeit, Bitte um ein persönliches Gespräch]'),
+  empty(),
+  P('Mit freundlichen Grüßen'),
+  empty(),
+  empty(), empty(), empty(),
+  P('[Vorname Nachname]'),
+  empty(), empty(),
+  P('Beilagen', { style: 'BeilagenTitel' }),
+  P('Lebenslauf', { style: 'BeilagenListe' }),
+  P('Zeugnis [Schuljahr]', { style: 'BeilagenListe' }),
+];
+
+// ---------- Seite 3: Lebenslauf ----------
+const L = cm(4.3), R = TW - L;
+const b = (t) => new TextRun({ text: t, bold: true });
+const row = (left, rights) => new TableRow({ cantSplit: true, children: [
+  cell(L, [P(left, { style: 'LLLinks' })]),
+  cell(R, rights.map((r) => P(r, { style: 'LLRechts' }))),
+] });
+const dotOrder = ['yellow', 'green', 'cyan', 'purple', 'magenta'];
+let rn = 0;
+const rubrik = (t) => { const k = dotOrder[rn % dotOrder.length]; rn += 1; return new TableRow({ cantSplit: true, children: [
+  cell(TW, [new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: rn === 1 ? 0 : 220, after: 80 }, children: [img(`dot_${k}.png`, 0.42, 0.42, 'Farbpunkt'), new TextRun('  ' + t)] })], { columnSpan: 2 }),
+] }); };
+
+const cv = new Table({
+  width: { size: TW, type: WidthType.DXA }, columnWidths: [L, R], borders: noB,
+  rows: [
+    rubrik('Persönliche Daten'),
+    row('Name', ['[Vorname Nachname]']),
+    row('Geburtsdatum', ['[TT.MM.JJJJ], [Geburtsort]']),
+    row('Adresse', ['[Straße Hausnummer], [PLZ Ort]']),
+    row('Telefon', ['[Telefonnummer]']),
+    row('E-Mail', ['[E-Mail-Adresse]']),
+    row('Staatsbürgerschaft', ['[Staatsbürgerschaft]']),
+    rubrik('Schulbildung'),
+    row('[seit MM/JJJJ]', [[b('[Schule, Ort]')], '[Schwerpunkt/Zweig]', 'Erwarteter Abschluss: [z. B. Reifeprüfung, JJJJ]']),
+    row('[MM/JJJJ – MM/JJJJ]', [[b('[Mittelschule / AHS-Unterstufe, Ort]')]]),
+    row('[MM/JJJJ – MM/JJJJ]', [[b('[Volksschule, Ort]')]]),
+    rubrik('Praktische Erfahrungen'),
+    row('[MM/JJJJ – MM/JJJJ]', [[b('[Ferialjob, Unternehmen, Ort]')], '[Aufgaben]']),
+    row('[MM/JJJJ]', [[b('[Schnuppertage, z. B. Krankenhaus / Pflegeheim, Ort]')], '[Einblick in …]']),
+    row('[seit JJJJ]', [[b('[z. B. Erste-Hilfe-Kurs, Jugendrotkreuz]')], '[Inhalt, Stunden]']),
+    rubrik('Kenntnisse'),
+    row('Sprachen', ['Deutsch: [Muttersprache / Niveau]', 'Englisch: [Niveau, z. B. B2 nach GER]', '[Weitere Sprache]: [Niveau A1–C2 nach GER]']),
+    row('EDV', ['[z. B. ICDL Standard; Word, Excel, PowerPoint]', '[Weitere Software]']),
+    row('Führerschein', ['[Klasse, falls vorhanden]']),
+    rubrik('Engagement und Interessen'),
+    row('Ehrenamt', ['[z. B. Pfarre, Rotes Kreuz, Jugendgruppe – Funktion]']),
+    row('Interessen', ['[Hobbys mit Bezug zur Stelle]']),
+  ],
+});
+
+const sigW = cm(7);
+const sig = new Table({
+  width: { size: TW, type: WidthType.DXA }, columnWidths: [TW - sigW, sigW], borders: noB,
+  rows: [new TableRow({ height: { value: cm(1.3), rule: HeightRule.ATLEAST }, children: [
+    cell(TW - sigW, [P('[Ort], [Datum]')], { verticalAlign: VerticalAlign.BOTTOM }),
+    cell(sigW, [P('Unterschrift', { style: 'Unterschrift' })], { verticalAlign: VerticalAlign.BOTTOM }),
+  ] })],
+});
+
+const cvPage = [
+  new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: 'Lebenslauf', color: INK })] }),
+  new Paragraph({ spacing: { after: 200 }, children: [img('grad_h.png', 4.0, 0.08, 'Farbverlaufslinie')] }),
+  cv, gap(0.4), sig,
+];
+
+// ---------- Kopf-/Fußzeilen Seite 2 und 3: Farbpunkte rechts oben, feine Verlaufslinie unten ----------
+const hdr = () => new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [img('dots_head.png', 4.2, 4.2 * 160 / 600, 'Farbpunkte')] })] });
+const ftr = () => new Footer({ children: [
+  new Paragraph({ spacing: { after: 60 }, children: [img('grad_h.png', 16.5, 0.08, 'Farbverlaufslinie')] }),
+  new Paragraph({ style: 'Fuss', children: [new TextRun('[Vorname Nachname]  ·  Bewerbung Ordensklinikum Linz\tSeite '), new TextRun({ children: [PageNumber.CURRENT] })] }),
+] });
+
+const pg = (m) => ({ page: { size: { width: PAGE_W, height: PAGE_H }, margin: m } });
+const doc = new Document({
+  creator: '[Vorname Nachname]', title: 'Bewerbung Ferialpraktikum – Ordensklinikum Linz Barmherzige Schwestern', language: 'de-AT', styles,
+  sections: [
+    { properties: pg({ top: cm(1.4), bottom: cm(1.0), left: CM_, right: CM_, header: 0, footer: 0 }),
+      headers: { default: new Header({ children: [bleedBar()] }) }, footers: { default: new Footer({ children: [bleedBar()] }) }, children: cover },
+    { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(4.5), bottom: cm(2.4), left: LM, right: RM, header: cm(1.2), footer: cm(1.0) }) },
+      headers: { default: hdr() }, footers: { default: ftr() }, children: letter },
+    { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(2.8), bottom: cm(2.4), left: LM, right: RM, header: cm(1.2), footer: cm(1.0) }) },
+      headers: { default: hdr() }, footers: { default: ftr() }, children: cvPage },
+  ],
+});
+
+Packer.toBuffer(doc).then((buf) => fs.writeFileSync('Bewerbungsmappe_Ordensklinikum_Linz.docx', buf));
