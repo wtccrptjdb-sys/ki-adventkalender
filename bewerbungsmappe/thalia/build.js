@@ -5,7 +5,7 @@ const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle,
   ShadingType, AlignmentType, VerticalAlign, HeightRule, Header, Footer, TabStopType, HeadingLevel,
-  SectionType, PageNumber, TextDirection,
+  SectionType, PageNumber, TextDirection, TableAnchorType,
 } = require('docx');
 
 const cm = (v) => Math.round(v * 566.929);
@@ -127,14 +127,17 @@ const front = [
   P('Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis', { style: 'Anlagen', spacing: { before: cm(0.5) } }),
 ];
 
-const umschlag = new Table({
-  width: { size: PAGE_W, type: WidthType.DXA }, columnWidths: [SP, FOLD, FRONT], borders: noB,
+// Buchrücken als frei positionierte Tabelle am linken Blattrand (schwebt über dem Seitenrand).
+// Der übrige Deckblatt-Inhalt läuft normal auf der Seite – dadurch entsteht in Word keine leere Folgeseite.
+const ruecken = new Table({
+  width: { size: SP + FOLD, type: WidthType.DXA }, columnWidths: [SP, FOLD], borders: noB,
+  float: { horizontalAnchor: TableAnchorType.PAGE, verticalAnchor: TableAnchorType.PAGE, absoluteHorizontalPosition: 0, absoluteVerticalPosition: 0,
+    leftFromText: 0, rightFromText: 0, topFromText: 0, bottomFromText: 0 },
   rows: [new TableRow({ height: { value: PAGE_H - 140, rule: HeightRule.EXACT }, cantSplit: true, children: [
     new TableCell({ width: { size: SP, type: WidthType.DXA }, borders: cNoB, shading: fill(SPINE), verticalAlign: VerticalAlign.CENTER, textDirection: TextDirection.BOTTOM_TO_TOP_LEFT_TO_RIGHT,
-      margins: { top: cm(1.5), bottom: cm(1.5) - 80, left: cm(0.5), right: cm(0.5) },
+      margins: { top: cm(1.7), bottom: cm(1.3), left: cm(0.5), right: cm(0.5) },
       children: [P([new TextRun('[Vorname Nachname]'), new TextRun({ text: '   ·   ', color: '7FE0A8' }), new TextRun('Bewerbung'), new TextRun({ text: '   ·   ', color: '7FE0A8' }), new TextRun('Thalia')], { style: 'Ruecken', alignment: AlignmentType.CENTER })] }),
     cell(FOLD, [tiny()], { shading: fill('D9D9E6') }),
-    new TableCell({ width: { size: FRONT, type: WidthType.DXA }, borders: cNoB, margins: { left: PADL, right: PADR, top: cm(1.6), bottom: 0 }, children: front }),
   ] })],
 });
 
@@ -253,8 +256,8 @@ const pg = (m) => ({ page: { size: { width: PAGE_W, height: PAGE_H }, margin: m 
 const doc = new Document({
   creator: '[Vorname Nachname]', title: 'Bewerbung Ferialpraktikum – Thalia', language: 'de-AT', styles,
   sections: [
-    { properties: pg({ top: 0, bottom: 0, left: 0, right: 0, header: 0, footer: 0 }),
-      headers: { default: new Header({ children: [tiny()] }) }, children: [umschlag] },
+    { properties: pg({ top: cm(1.207), bottom: cm(1.0), left: SP + FOLD + PADL, right: PADR }),
+      children: [ruecken, ...front] },
     { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(4.5), bottom: cm(2.2), left: LM, right: RM, header: cm(1.25), footer: cm(1.0) }) },
       headers: { default: hdr() }, footers: { default: ftr() }, children: letter },
     { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(2.6), bottom: cm(2.2), left: LM, right: RM, header: cm(1.25), footer: cm(1.0) }) },
@@ -262,4 +265,4 @@ const doc = new Document({
   ],
 });
 
-Packer.toBuffer(doc).then((buf) => fs.writeFileSync('raw.docx', buf));
+Packer.toBuffer(doc).then((buf) => fs.writeFileSync('Bewerbungsmappe_Thalia.docx', buf));
