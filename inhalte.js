@@ -415,7 +415,9 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 </figure>
 <h3>Was bringt der Denkmodus?</h3>
 <p>Wie in Türchen 3 gelernt, erzeugt ein Sprachmodell seine Antwort schrittweise aus <b>Tokens</b> (Textbausteinen). Manche <b>Reasoning-Modelle</b> (Sprachmodelle, die vor der Antwort zusätzliche Rechenschritte ausführen können) können bei kniffligen Aufgaben mehrere Ansätze berücksichtigen. Ein <b>Denkmodus</b> (eine Einstellung für aufwendigere Aufgaben) kann je nach Werkzeug mehr Rechenaufwand erlauben. Die Antwort kann dadurch länger auf sich warten lassen (OpenAI, o. D.).</p>
-<p>Sichtbare Zwischenschritte helfen dir, einen Lösungsweg zu prüfen. Sie können unvollständig sein oder Fehler enthalten und geben nur begrenzt Aufschluss darüber, wie das Modell tatsächlich zu seiner Antwort kam (Turpin et al., 2023). Prüfe deshalb, welche Annahmen der Lösungsweg verwendet. Rechne die entscheidenden Schritte nach und vergleiche die Lösung mit allen Bedingungen der Aufgabe.</p>`,
+<p>Sichtbare Zwischenschritte helfen dir, einen Lösungsweg zu prüfen. Sie können unvollständig sein oder Fehler enthalten und geben nur begrenzt Aufschluss darüber, wie das Modell tatsächlich zu seiner Antwort kam (Turpin et al., 2023). Prüfe deshalb, welche Annahmen der Lösungsweg verwendet. Rechne die entscheidenden Schritte nach und vergleiche die Lösung mit allen Bedingungen der Aufgabe.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/ThaP9x6L1Jo" target="_blank" rel="noopener">„Denkt nach …“: Lohnt sich der Nachdenkmodus der KI wirklich?</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -427,6 +429,71 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Maschinenrätsel 3 · Quiz mit Copilot 17).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ermittelst</b> mit einer Probe: Passt eine Antwort zu allen Angaben der Aufgabe?</li>
+<li>Du <b>nennst</b>: Was ändert ein Denkmodus bei einer KI?</li>
+<li>Du <b>berechnest</b> einen wichtigen Schritt in einem Lösungsweg von einer KI.</li>
+<li>Du <b>bewertest</b>: Stimmt die Lösung von einer KI?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Dein Kopf hat oft ganz schnell eine Antwort. Sie fühlt sich richtig an. Aber stimmt sie auch? Lies die Aufgabe unten. Schreib deine <b>erste</b> Antwort auf. Lies erst dann weiter.</p>
+<h3>Was kostet der Ball?</h3>
+<p><b>Probier es zuerst selbst:</b></p>
+<ul>
+<li>Ein Schläger und ein Ball kosten zusammen <b>€&nbsp;1,10</b>.</li>
+<li>Der Schläger kostet <b>€&nbsp;1,00 mehr</b> als der Ball.</li>
+<li>Was kostet der Ball?</li>
+</ul>
+<p>Viele denken sofort: <b>€&nbsp;0,10</b>. Mach die <b>Probe</b>. Eine Probe heißt: Du prüfst das Ergebnis mit allen Angaben.</p>
+<ol>
+<li>Der Ball kostet €&nbsp;0,10. Dann kostet der Schläger €&nbsp;1,00 mehr, also €&nbsp;1,10.</li>
+<li>Zusammen: €&nbsp;0,10 + €&nbsp;1,10 = <b>€&nbsp;1,20</b>. Das ist zu viel! Die Antwort stimmt nicht.</li>
+</ol>
+<p><b>So geht es richtig:</b></p>
+<ol>
+<li>Zieh den Unterschied ab: €&nbsp;1,10 − €&nbsp;1,00 = €&nbsp;0,10.</li>
+<li>Die €&nbsp;0,10 sind zwei gleich große Teile: ein Teil für den Ball, ein Teil für den Schläger. Also: €&nbsp;0,10 : 2 = <b>€&nbsp;0,05</b>. Das kostet der Ball.</li>
+<li>Der Schläger kostet €&nbsp;0,05 + €&nbsp;1,00 = <b>€&nbsp;1,05</b>.</li>
+<li>Probe: €&nbsp;0,05 + €&nbsp;1,05 = €&nbsp;1,10. Der Unterschied ist €&nbsp;1,00. Beides stimmt!</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="loesungsweg-pruefen.webp" width="2172" height="724" alt="Links ergibt eine erste Schätzung für Ball und Schläger zusammen € 1,20 und verfehlt damit die Vorgabe. In der Mitte erfüllen € 0,05 für den Ball und € 1,05 für den Schläger beide Bedingungen: zusammen € 1,10 und € 1,00 Preisunterschied. Rechts stehen eine Sanduhr und ein Notizblock für mehr Zeit für Zwischenschritte und die eigene Prüfung.">
+<figcaption>erzeugt mit ChatGPT 6.2. · <a href="loesungsweg-pruefen.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
+</figure>
+<h3>Der Denkmodus</h3>
+<p>In Türchen 3 hast du gelernt: Ein Sprachmodell schreibt Stück für Stück, mit <b>Tokens</b>.</p>
+<p>Manche KI-Programme haben einen <b>Denkmodus</b>. Das ist eine Einstellung für schwierige Aufgaben. Mit dem Denkmodus macht das Modell vor der Antwort <b>mehr Rechenschritte</b>. Deshalb dauert die Antwort oft länger. Solche Modelle heißen <b>Reasoning-Modelle</b>. „Reasoning“ ist Englisch und heißt „Nachdenken“.</p>
+<p>Bei kniffligen Aufgaben kann ein Reasoning-Modell mehrere Lösungswege beachten.</p>
+<h3>Zwischenschritte prüfen</h3>
+<p>Manchmal zeigt die KI ihre <b>Zwischenschritte</b>. Das hilft dir beim Prüfen. Aber Achtung:</p>
+<ul>
+<li>Die Zwischenschritte können Fehler haben.</li>
+<li>Sie zeigen nicht genau, wie das Modell wirklich zur Antwort kam.</li>
+</ul>
+<p class="zitat"><b>Merke: So prüfst du eine KI-Lösung</b><br>1. Welche Annahmen benutzt die KI?<br>2. Rechne die wichtigen Schritte selbst nach.<br>3. Mach die Probe mit allen Angaben der Aufgabe.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/ThaP9x6L1Jo" target="_blank" rel="noopener">„Denkt nach …“: Lohnt sich der Nachdenkmodus der KI wirklich?</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Löse zuerst selbst:</b>
+<ul>
+<li>5 gleiche Maschinen starten zur selben Zeit.</li>
+<li>Jede Maschine arbeitet allein und gleich schnell.</li>
+<li>Zusammen machen sie in 5 Minuten 5 Teile.</li>
+<li>Frage: 100 solche Maschinen starten zur selben Zeit. Wie lange brauchen sie zusammen für 100 Teile?</li>
+</ul>
+Tipp: Wie lange braucht <b>eine</b> Maschine für <b>ein</b> Teil?</li>
+<li>Spiel unten das Spiel <b>„Probe oder Bauchgefühl?“</b>.</li>
+<li><b>Mit Copilot:</b> Kopiere die Maschinen-Aufgabe in Copilot. Schreib dazu: <code>Zeig mir einen kurzen Rechenweg. Schreib auf, welche Annahmen du verwendest. Mach am Ende eine Probe.</code></li>
+<li>Rechne einen wichtigen Schritt selbst nach. Stimmt er?</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 5 · Spiel 5 · Maschinen-Aufgabe 3 · Quiz mit Copilot 17).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Frederick, S. (2005). Cognitive reflection and decision making. <cite>Journal of Economic Perspectives, 19</cite>(4), 25–42. <a href="https://doi.org/10.1257/089533005775196732" target="_blank" rel="noopener">https://doi.org/10.1257/089533005775196732</a></p>
