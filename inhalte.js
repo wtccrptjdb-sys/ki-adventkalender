@@ -202,7 +202,9 @@ window.TUERCHEN = [
 </figure>
 <h3>Was macht den Unterschied?</h3>
 <p>Mit dem <b>Aufmerksamkeitsmechanismus</b> (einer Rechenmethode, die Teile eines Textes unterschiedlich stark berücksichtigt) kann das Modell Zusammenhänge nutzen. In „Die Mütze passt nicht in die Schachtel, weil sie zu klein ist“ deutet „zu klein“ auf die Schachtel. Bei „zu groß“ liegt die Mütze näher. Wie viele Tokens ein Modell auf einmal berücksichtigen kann, begrenzt das <b>Kontextfenster</b> (der verfügbare Platz für den Text, den es verarbeitet) (Google, 2026a).</p>
-<p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>`,
+<p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -213,6 +215,67 @@ window.TUERCHEN = [
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Werkstatt 5 · Tokenizer 3 · Quiz mit Copilot 17).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ermittelst</b> mit einem Tokenizer: Aus wie vielen Tokens besteht ein Wort?</li>
+<li>Du <b>begründest</b>: Warum ist ein Wort als Fortsetzung wahrscheinlicher als ein anderes?</li>
+<li>Du <b>nennst</b> den Hinweis im Satz: Worauf bezieht sich „er“ oder „sie“?</li>
+<li>Du <b>leitest ab</b>: Was passiert bei niedriger oder hoher Temperatur?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Ergänze den Satz im Kopf: „Am Christkindlmarkt trinke ich heißen …“ Welches Wort fällt dir zuerst ein? So eine Vorhersage macht auch ein Sprachmodell.</p>
+<h3>Tokens: Textbausteine</h3>
+<p>Ein Sprachmodell zerlegt jeden Text in kleine Bausteine. Ein Baustein heißt <b>Token</b>.</p>
+<p>Ein Token kann sein:</p>
+<ul>
+<li>ein ganzes Wort,</li>
+<li>ein Teil von einem Wort,</li>
+<li>ein Satzzeichen, zum Beispiel ein Punkt.</li>
+</ul>
+<p>Das Programm, das den Text zerlegt, heißt <b>Tokenizer</b>. Jeder Tokenizer zerlegt ein bisschen anders.</p>
+<h3>So schreibt ein Sprachmodell</h3>
+<ol>
+<li>Das Modell liest deine Frage und den Text bis jetzt.</li>
+<li>Es rechnet: Welche Tokens kommen wahrscheinlich als Nächstes?</li>
+<li>Es wählt ein Token aus und hängt es an.</li>
+<li>Dann beginnt alles wieder bei Schritt 1. So entsteht die Antwort Stück für Stück.</li>
+</ol>
+<p>Nach „Am Christkindlmarkt trinke ich heißen …“ passt zum Beispiel „Tee“. Warum? In ähnlichen Texten folgt nach „heißen“ oft ein Getränk.</p>
+<figure class="tuer-illustration">
+<img src="naechstes-textstueck.webp" width="2172" height="724" alt="Links steht der Satzanfang ‚Am Christkindlmarkt trinke ich heißen …‘. Rechts wurde das Wort ‚Tee‘ angehängt und gelb hervorgehoben.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Worauf bezieht sich „sie“?</h3>
+<p>Das Modell achtet auf Zusammenhänge im Satz. Das heißt <b>Aufmerksamkeit</b>. Ein Beispiel:</p>
+<ul>
+<li>„Die Mütze passt nicht in die Schachtel, weil sie zu <b>klein</b> ist.“ Hier ist mit „sie“ die <b>Schachtel</b> gemeint.</li>
+<li>„Die Mütze passt nicht in die Schachtel, weil sie zu <b>groß</b> ist.“ Hier ist mit „sie“ eher die <b>Mütze</b> gemeint.</li>
+</ul>
+<p>Der Hinweis ist also das Wort am Ende: „klein“ oder „groß“.</p>
+<p>Ein Modell kann nicht unendlich viel Text auf einmal beachten. Der Platz dafür heißt <b>Kontextfenster</b>.</p>
+<h3>Die Temperatur</h3>
+<p>Bei der Auswahl von einem Token spielt oft auch der Zufall mit. Die <b>Temperatur</b> ist eine Einstellung dafür.</p>
+<ul>
+<li><b>Niedrige Temperatur:</b> Das Modell wählt fast immer die wahrscheinlichsten Tokens. Die Antworten sind ähnlich.</li>
+<li><b>Hohe Temperatur:</b> Das Modell wählt öfter auch seltene Tokens. Die Antworten sind verschiedener.</li>
+</ul>
+<p>Deshalb bekommst du bei derselben Frage manchmal verschiedene Antworten.</p>
+<p class="zitat"><b>Merke:</b><br>Eine Antwort klingt gut? Das heißt nicht: Sie stimmt.<br>Prüfe den Inhalt mit einer Rechnung, dem Text oder einer guten Quelle.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Werkstatt unten, Teil 1:</b> Ziehe 10-mal mit niedriger Temperatur. Zähle: Wie oft kommt „Punsch“?</li>
+<li>Ziehe dann 10-mal mit hoher Temperatur. Zähle wieder: Wie oft kommt „Punsch“?</li>
+<li><b>Werkstatt unten, Teil 2:</b> Probiere bei der Girlande beide Satzenden aus. Welches Wort zeigt dir, worauf sich „sie“ bezieht?</li>
+<li><b>Tokens zählen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a>. Gib zuerst <code>Weihnachtsmarktstandl</code> ein. Gib dann <code>Christmas market</code> ein. <b>Schreib beide Zahlen auf.</b> Du brauchst sie im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Im Quiz arbeitest du auch mit Copilot.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 5 · Werkstatt 5 · Tokenizer 3 · Quiz mit Copilot 17).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2026a, 2. Jänner). <cite>LLMs: What's a large language model?</cite> Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p>
