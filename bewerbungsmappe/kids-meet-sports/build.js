@@ -1,6 +1,7 @@
 // Bewerbungsmappe Kids Meet Sports – Fußballcamp, verspielt, in den Logofarben (A4, 3 Seiten)
-// Idee: Deckblatt als Taktiktafel – das Bewerbungsfoto steht im Mittelkreis eines Spielfelds,
-// rundherum Passwege, Hütchen, Kreuze und Kreise. Titel in bunten Buchstaben, Eckdaten als Farbchips.
+// Version 2 (weniger verspielt): klar und sportlich. Vierfarbiger Streifen aus dem Logo als einziges
+// buntes Element, Eckdaten wie eine Anzeigetafel mit farbigen Kopflinien, Foto auf einem dezenten
+// Band mit feinem Wabenmuster (Ballnetz). Keine Illustrationen.
 const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle,
@@ -17,7 +18,8 @@ const BLUE = '6694CC';    // Zweitfarbe (Globus)
 const ORANGE = 'E5813F';  // Akzent (Sport-Icons) – nur Deko/Chips
 const GREEN = '77B759';   // Akzent (Sport-Icons) – nur Deko/Chips
 const INK = '2B2B2B';
-const HEAD = 'Arial Rounded MT Bold';
+const HEAD = 'Segoe UI Semibold';
+const GREY = '6E6E6E';
 const BODY = 'Calibri';
 const PAGE_W = 11906, PAGE_H = 16838;
 const ADR = ['Kids Meet Sports', 'z. H. [Camp-Leitung / Ansprechperson]', '[Straße Hausnummer]', '[PLZ Ort]'];
@@ -45,18 +47,20 @@ const strip = () => new Paragraph({ style: 'Bild', children: [img('strip4.png', 
 const styles = {
   default: {
     document: { run: { font: BODY, size: 22, color: '000000' }, paragraph: { spacing: { before: 0, after: 0, line: 240, lineRule: 'auto' } } },
-    title: { run: { font: HEAD, size: 108, characterSpacing: 20 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: 0, after: 40 }, keepNext: true } },
-    heading1: { run: { font: HEAD, size: 52, color: RED }, paragraph: { spacing: { before: 0, after: 80 }, keepNext: true } },
-    heading2: { run: { font: HEAD, size: 26, color: RED }, paragraph: { spacing: { before: 0, after: 0 }, keepNext: true } },
+    title: { run: { font: HEAD, size: 84, color: INK }, paragraph: { alignment: AlignmentType.LEFT, spacing: { before: 0, after: 20 }, keepNext: true } },
+    heading1: { run: { font: HEAD, size: 48, color: INK }, paragraph: { spacing: { before: 0, after: 80 }, keepNext: true } },
+    heading2: { run: { font: HEAD, size: 24, color: RED, allCaps: true, characterSpacing: 20 }, paragraph: { spacing: { before: 0, after: 0 }, keepNext: true } },
   },
   paragraphStyles: [
     { id: 'Bild', name: 'Bild', basedOn: 'Normal', run: { size: 2 }, paragraph: { spacing: { line: 20, lineRule: 'exact' } } },
-    { id: 'Untertitel', name: 'Deckblatt Untertitel', basedOn: 'Normal', run: { font: BODY, size: 30, color: INK }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'Untertitel', name: 'Deckblatt Untertitel', basedOn: 'Normal', run: { font: BODY, size: 28, color: GREY } },
+    { id: 'DatenLabel', name: 'Eckdaten Bezeichnung', basedOn: 'Normal', run: { font: HEAD, size: 16, color: GREY, allCaps: true, characterSpacing: 30 }, paragraph: { spacing: { before: 90, after: 20 } } },
+    { id: 'DatenWert', name: 'Eckdaten Wert', basedOn: 'Normal', run: { font: BODY, size: 22, color: INK } },
     { id: 'Chips', name: 'Deckblatt Eckdaten', basedOn: 'Normal', run: { font: BODY, size: 22, bold: true, color: 'FFFFFF' }, paragraph: { alignment: AlignmentType.CENTER, spacing: { line: 320, lineRule: 'auto' } } },
-    { id: 'Foto', name: 'Fotoplatzhalter', basedOn: 'Normal', run: { size: 18, color: BLUE }, paragraph: { alignment: AlignmentType.CENTER } },
-    { id: 'NameDeckblatt', name: 'Name Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 44, color: RED }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 100 } } },
-    { id: 'Kontakt', name: 'Kontakt Deckblatt', basedOn: 'Normal', run: { size: 22, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 30 } } },
-    { id: 'Anlagen', name: 'Anlagen Deckblatt', basedOn: 'Normal', run: { size: 19, color: BLUE, bold: true }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.3) } } },
+    { id: 'Foto', name: 'Fotoplatzhalter', basedOn: 'Normal', run: { size: 18, color: GREY }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'NameDeckblatt', name: 'Name Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 40, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 60 } } },
+    { id: 'Kontakt', name: 'Kontakt Deckblatt', basedOn: 'Normal', run: { size: 22, color: GREY }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 30 } } },
+    { id: 'Anlagen', name: 'Anlagen Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 17, color: BLUE, allCaps: true, characterSpacing: 20 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.3) } } },
     { id: 'Kurzabsender', name: 'Kurzabsender', basedOn: 'Normal', run: { size: 15, color: '595959' }, paragraph: { spacing: { line: cm(0.32), lineRule: 'exact' } } },
     { id: 'Vermerk', name: 'Beförderungsvermerk', basedOn: 'Normal', run: { size: 20 }, paragraph: { spacing: { line: cm(0.45), lineRule: 'exact' } } },
     { id: 'Anschrift', name: 'Anschrift', basedOn: 'Normal', run: { size: 22 }, paragraph: { spacing: { line: 276, lineRule: 'exact' } } },
@@ -64,34 +68,52 @@ const styles = {
     { id: 'Betreff', name: 'Betreff', basedOn: 'Normal', next: 'Normal', run: { size: 22, bold: true, color: RED } },
     { id: 'BeilagenTitel', name: 'Beilagen', basedOn: 'Normal', run: { size: 18, bold: true } },
     { id: 'BeilagenListe', name: 'Beilagen Liste', basedOn: 'Normal', run: { size: 18 } },
-    { id: 'Kopf', name: 'Kopfzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 18, color: BLUE }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(16.5) }] } },
-    { id: 'Fuss', name: 'Fußzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 17, color: BLUE }, paragraph: { alignment: AlignmentType.CENTER } },
-    { id: 'LLLinks', name: 'Lebenslauf Zeitraum', basedOn: 'Normal', run: { size: 19, color: BLUE, bold: true }, paragraph: { spacing: { after: 50 } } },
+    { id: 'Kopf', name: 'Kopfzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 16, color: GREY, allCaps: true, characterSpacing: 20 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(16.5) }] } },
+    { id: 'Fuss', name: 'Fußzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 16, color: GREY }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'LLLinks', name: 'Lebenslauf Zeitraum', basedOn: 'Normal', run: { size: 19, color: GREY }, paragraph: { spacing: { after: 50 } } },
     { id: 'LLRechts', name: 'Lebenslauf Inhalt', basedOn: 'Normal', run: { size: 21 }, paragraph: { spacing: { after: 50 } } },
     { id: 'Unterschrift', name: 'Unterschriftslinie', basedOn: 'Normal', run: { size: 16, color: '595959' }, paragraph: { border: { top: line(6, '000000') } } },
   ],
 };
 
 // ---------- Seite 1: Deckblatt ----------
-const MAR = cm(2.0), TW1 = PAGE_W - 2 * MAR;          // 17 cm
-const LOGO_W = 4.3, LOGO_H = LOGO_W * 247 / 250;      // Original 298 × 280 px, nur Weißrand beschnitten
+const MAR = cm(2.2), TW1 = PAGE_W - 2 * MAR;          // 16,6 cm
+const LOGO_W = 3.6, LOGO_H = LOGO_W * 247 / 250;      // Original 298 × 280 px, nur Weißrand beschnitten
 
-// Titel in bunten Buchstaben (Logofarben im Wechsel)
-const TCOL = [RED, BLUE, ORANGE, GREEN];
-const titel = new Paragraph({ heading: HeadingLevel.TITLE, children: 'BEWERBUNG'.split('').map((ch, i) => new TextRun({ text: ch, color: TCOL[i % 4] })) });
-const chip = (text, col) => new TextRun({ text: `  ${text}  `, shading: fill(col) });
-const chips = new Paragraph({ style: 'Chips', children: [
-  chip('Zeitraum: [Juli – August 2027]', BLUE), new TextRun('   '),
-  chip('Bereich: [Camp-Betreuung Fußball]', GREEN), new TextRun('   '),
-  chip('Ref.-Nr.: [falls vorhanden]', ORANGE),
-] });
+// Kopf: Logo links, Titel rechts daneben
+const LW = cm(4.6);
+const kopf = new Table({
+  width: { size: TW1, type: WidthType.DXA }, columnWidths: [LW, TW1 - LW], borders: noB,
+  rows: [new TableRow({ children: [
+    cell(LW, [new Paragraph({ children: [img('logo.png', LOGO_W, LOGO_H, 'Logo Kids Meet Sports')] })], { verticalAlign: VerticalAlign.CENTER }),
+    cell(TW1 - LW, [
+      new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun('Bewerbung')] }),
+      new Paragraph({ spacing: { after: 100, line: 20, lineRule: 'exact' }, border: { top: line(24, RED) }, indent: { right: TW1 - LW - cm(2.0) }, children: [] }),
+      P('um ein Ferialpraktikum im Fußballcamp', { style: 'Untertitel' }),
+      P('bei Kids Meet Sports', { style: 'Untertitel' }),
+    ], { verticalAlign: VerticalAlign.CENTER }),
+  ] })],
+});
 
-// Spielfeld 21 × 8,4 cm randabfallend hinter dem Foto; das Foto steht genau im Mittelkreis
-const PITCH_H = 8.4, PHOTO_H = 6.0, ANCHOR_GAP = 1.75;
-const pitchAnchor = new Paragraph({ style: 'Bild', spacing: { before: cm(ANCHOR_GAP), line: 20, lineRule: 'exact' }, children: [
-  img('pitch.png', 21.0, PITCH_H, 'Spielfeld als Taktiktafel', { floating: {
+// Eckdaten wie eine Anzeigetafel: drei Spalten, jede mit farbiger Kopflinie aus dem Logo
+const DC = Math.floor((TW1 - 2 * cm(0.5)) / 3);
+const dcell = (label, wert, col) => cell(DC, [P(label, { style: 'DatenLabel' }), P(wert, { style: 'DatenWert' })], { borders: { ...cNoB, top: line(24, col) } });
+const spacer = () => cell(cm(0.5), [empty()]);
+const daten = new Table({
+  width: { size: 3 * DC + 2 * cm(0.5), type: WidthType.DXA }, columnWidths: [DC, cm(0.5), DC, cm(0.5), DC], borders: noB,
+  rows: [new TableRow({ children: [
+    dcell('Zeitraum', '[Juli – August 2027]', RED), spacer(),
+    dcell('Bereich', '[Camp-Betreuung Fußball]', BLUE), spacer(),
+    dcell('Ref.-Nr.', '[falls vorhanden]', ORANGE),
+  ] })],
+});
+
+// Foto auf ruhigem Band (Wabenmuster wie ein Tornetz), randabfallend, schwebend hinter dem Foto
+const BAND_H = 7.6, PHOTO_H = 6.0, ANCHOR_GAP = 2.4;
+const bandAnchor = new Paragraph({ style: 'Bild', spacing: { before: cm(ANCHOR_GAP), line: 20, lineRule: 'exact' }, children: [
+  img('netz.png', 21.0, BAND_H, 'Hintergrundband', { floating: {
     horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
-    verticalPosition: { relative: VerticalPositionRelativeFrom.PARAGRAPH, offset: emu(ANCHOR_GAP - (PITCH_H - PHOTO_H) / 2 + 0.035) },
+    verticalPosition: { relative: VerticalPositionRelativeFrom.PARAGRAPH, offset: emu(ANCHOR_GAP - (BAND_H - PHOTO_H) / 2 + 0.035) },
     wrap: { type: TextWrappingType.NONE }, behindDocument: true, allowOverlap: true } }),
 ] });
 const FW = cm(4.5);
@@ -99,29 +121,27 @@ const foto = new Table({
   width: { size: FW, type: WidthType.DXA }, columnWidths: [FW], alignment: AlignmentType.CENTER,
   rows: [new TableRow({ height: { value: cm(PHOTO_H), rule: HeightRule.EXACT }, cantSplit: true, children: [
     new TableCell({ width: { size: FW, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, shading: fill('FFFFFF'),
-      borders: { top: line(24, 'FFFFFF'), left: line(24, 'FFFFFF'), right: line(24, 'FFFFFF'), bottom: line(24, 'FFFFFF') },
+      borders: { top: line(12, BLUE), left: line(12, BLUE), right: line(12, BLUE), bottom: line(12, BLUE) },
       children: [P('[Bewerbungsfoto]', { style: 'Foto' }), P('ca. 4,5 × 6 cm', { style: 'Foto' })] }),
   ] })],
 });
 
 const cover = [
   strip(),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: cm(0.4) }, children: [img('logo.png', LOGO_W, LOGO_H, 'Logo Kids Meet Sports')] }),
-  gap(0.55),
-  titel,
-  P('um ein Ferialpraktikum im Fußballcamp bei Kids Meet Sports', { style: 'Untertitel' }),
-  gap(0.45),
-  chips,
-  pitchAnchor,
+  kopf,
+  gap(1.8),
+  daten,
+  bandAnchor,
   foto,
-  gap((PITCH_H - PHOTO_H) / 2 + 1.3),
-  new Paragraph({ style: 'NameDeckblatt', children: [img('ball_red.png', 0.75, 0.75, 'Ball'), new TextRun('  [Vorname Nachname]  '), img('ball_red.png', 0.75, 0.75, 'Ball')] }),
+  gap((BAND_H - PHOTO_H) / 2 + 2.2),
+  P('[Vorname Nachname]', { style: 'NameDeckblatt' }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 140, line: 20, lineRule: 'exact' }, border: { top: line(18, RED) }, indent: { left: (TW1 - cm(1.6)) / 2, right: (TW1 - cm(1.6)) / 2 }, children: [] }),
   P('[Straße Hausnummer] · [PLZ Ort]', { style: 'Kontakt' }),
   P('[Telefonnummer] · [E-Mail-Adresse]', { style: 'Kontakt' }),
   P('Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis', { style: 'Anlagen' }),
 ];
-// Rasenkante am unteren Blattrand
-const grassFooter = new Footer({ children: [new Paragraph({ style: 'Bild', children: [img('grass.png', 21.0, 1.2, 'Rasen', floatPage(0, 29.7 - 1.2))] })] });
+// unten derselbe vierfarbige Streifen wie oben
+const coverFooter = new Footer({ children: [new Paragraph({ style: 'Bild', children: [img('strip4.png', 21.0, 0.35, 'Farbstreifen', floatPage(0, 29.7 - 0.35))] })] });
 
 // ---------- Seite 2: Bewerbungsschreiben (ÖNORM A 1080) ----------
 const LM = cm(2.5), RM = cm(2.0), TW = PAGE_W - LM - RM;     // 16,5 cm
@@ -180,12 +200,12 @@ const row = (left, rights) => new TableRow({ cantSplit: true, children: [
   cell(L, [P(left, { style: 'LLLinks' })]),
   cell(R, rights.map((r) => P(r, { style: 'LLRechts' }))),
 ] });
-// Rubrik: Ball in wechselnder Logofarbe + Überschrift, gestrichelte „Seitenlinie“ darunter
-const BALLS = [['red', RED], ['blue', BLUE], ['orange', ORANGE], ['green', GREEN], ['red', RED]];
+// Rubrik: rote Großbuchstaben mit feiner Linie; kurzer Farbbalken in wechselnder Logofarbe davor
+const BAR = [RED, BLUE, ORANGE, GREEN, RED];
 let rn = 0;
-const rubrik = (t) => { const [bn, col] = BALLS[rn]; rn += 1; return new TableRow({ cantSplit: true, children: [
-  cell(TW, [new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: rn === 1 ? 0 : 230, after: 100 }, border: { bottom: line(8, col, BorderStyle.DASHED) },
-    children: [img(`ball_${bn}.png`, 0.55, 0.55, 'Ball'), new TextRun({ text: `  ${t}`, color: col === ORANGE || col === GREEN ? RED : col })] })], { columnSpan: 2 }),
+const rubrik = (t) => { const col = BAR[rn]; rn += 1; return new TableRow({ cantSplit: true, children: [
+  cell(TW, [new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: rn === 1 ? 0 : 240, after: 100 }, border: { bottom: line(4, 'D0D0D0') },
+    children: [new TextRun({ text: '\u00A0\u00A0', shading: fill(col) }), new TextRun(`  ${t}`)] })], { columnSpan: 2 }),
 ] }); };
 
 const cv = new Table({
@@ -226,21 +246,22 @@ const sig = new Table({
 });
 
 const cvPage = [
-  new Paragraph({ heading: HeadingLevel.HEADING_1, children: 'Lebenslauf'.split('').map((ch, i) => new TextRun({ text: ch, color: i === 0 ? RED : RED })) }),
+  new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Lebenslauf')] }),
+  new Paragraph({ spacing: { after: 240, line: 20, lineRule: 'exact' }, border: { top: line(24, RED) }, indent: { right: TW - cm(2.0) }, children: [] }),
   cv, gap(0.3), sig,
 ];
 
 // ---------- Kopf-/Fußzeilen Seite 2 und 3 ----------
 const hdr = () => new Header({ children: [strip(), new Paragraph({ style: 'Kopf', children: [new TextRun('Bewerbung · Fußballcamp Kids Meet Sports\t[Vorname Nachname]')] })] });
 const ftr = () => new Footer({ children: [
-  new Paragraph({ style: 'Fuss', children: [img('ball_blue.png', 0.4, 0.4, 'Ball'), new TextRun('  Seite '), new TextRun({ children: [PageNumber.CURRENT] }), new TextRun(' von 3')] }),
+  new Paragraph({ style: 'Fuss', children: [new TextRun('Seite '), new TextRun({ children: [PageNumber.CURRENT] }), new TextRun(' von 3')] }),
 ] });
 
 const pg = (m) => ({ page: { size: { width: PAGE_W, height: PAGE_H }, margin: m } });
 const doc = new Document({
   creator: '[Vorname Nachname]', title: 'Bewerbung Ferialpraktikum Fußballcamp – Kids Meet Sports', language: 'de-AT', styles,
   sections: [
-    { properties: pg({ top: cm(0.9), bottom: cm(1.6), left: MAR, right: MAR, header: cm(0.5), footer: 0 }), footers: { default: grassFooter }, children: cover },
+    { properties: pg({ top: cm(2.0), bottom: cm(1.6), left: MAR, right: MAR, header: cm(0.5), footer: 0 }), footers: { default: coverFooter }, children: cover },
     { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(4.5), bottom: cm(2.4), left: LM, right: RM, header: cm(1.2), footer: cm(1.0) }) },
       headers: { default: hdr() }, footers: { default: ftr() }, children: letter },
     { properties: { type: SectionType.NEXT_PAGE, ...pg({ top: cm(2.6), bottom: cm(2.4), left: LM, right: RM, header: cm(1.2), footer: cm(1.0) }) },
