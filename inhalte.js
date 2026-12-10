@@ -121,7 +121,7 @@ window.TUERCHEN = [
 <p>Menschen sammeln die Trainingsdaten und wählen sie aus. Diese Auswahl bestimmt, welche Sprachen, Gruppen und Sichtweisen in den Daten vorkommen. Sind manche davon selten vertreten, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben in den Daten können in Antworten auftauchen (Autio et al., 2024; Google, 2025).</p>
 <p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Wenn du noch Zeit hast, schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">Video auf YouTube</a></p>`,
+<p>Wenn du noch Zeit hast, schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">IT kurz erklärt: Wie lernt eine generative KI?</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -164,7 +164,7 @@ window.TUERCHEN = [
 <p>Deshalb suchen manche Chatbots beim Antworten <b>zusätzlich im Internet</b>, zum Beispiel Copilot. Das brauchst du bei neuen Dingen, zum Beispiel: Welche Filme laufen diese Woche im Kino?</p>
 <p class="zitat"><b>Merke:</b><br>Eine Antwort klingt sicher? Das heißt nicht: Sie stimmt.<br>Prüfe wichtige Antworten mit guten Quellen.</p>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Hast du noch Zeit? Dann schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">Video auf YouTube</a></p>`,
+<p>Hast du noch Zeit? Dann schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">IT kurz erklärt: Wie lernt eine generative KI?</a></p>`,
   einfachAufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
 <ol>
@@ -204,7 +204,7 @@ window.TUERCHEN = [
 <p>Mit dem <b>Aufmerksamkeitsmechanismus</b> (einer Rechenmethode, die Teile eines Textes unterschiedlich stark berücksichtigt) kann das Modell Zusammenhänge nutzen. In „Die Mütze passt nicht in die Schachtel, weil sie zu klein ist“ deutet „zu klein“ auf die Schachtel. Bei „zu groß“ liegt die Mütze näher. Wie viele Tokens ein Modell auf einmal berücksichtigen kann, begrenzt das <b>Kontextfenster</b> (der verfügbare Platz für den Text, den es verarbeitet) (Google, 2026a).</p>
 <p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Wie funktionieren LLMs? KI-Sprachmodell einfach erklärt</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -262,7 +262,7 @@ window.TUERCHEN = [
 <p>Deshalb bekommst du bei derselben Frage manchmal verschiedene Antworten.</p>
 <p class="zitat"><b>Merke:</b><br>Eine Antwort klingt gut? Das heißt nicht: Sie stimmt.<br>Prüfe den Inhalt mit einer Rechnung, dem Text oder einer guten Quelle.</p>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/6_g6kEvuol4" target="_blank" rel="noopener">Wie funktionieren LLMs? KI-Sprachmodell einfach erklärt</a></p>`,
   einfachAufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
 <ol>
@@ -313,7 +313,7 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
 </figure>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Reinforcement Learning einfach erklärt</a></p>`,
   aufgabe: `
 <ol>
 <li><b>Keksdosen-Versuch:</b> Starte unten zuerst den Durchlauf ohne Erkunden und dann den Durchlauf mit 20 % Erkunden. Beide laufen über je 50 Runden mit denselben Dosen.</li>
@@ -376,7 +376,7 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
 </figure>
 <h3>Mehr dazu (freiwillig)</h3>
-<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Reinforcement Learning einfach erklärt</a></p>`,
   einfachAufgabe: `
 <ol>
 <li><b>Keksdosen, Teil 1:</b> Starte unten den Durchlauf <b>ohne Erkunden</b>.</li>
