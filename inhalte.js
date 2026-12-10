@@ -311,7 +311,9 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <figure class="tuer-illustration">
 <img src="spielbaum-lerngrafik-borg.webp" width="2172" height="724" alt="Links verzweigen drei Schachzüge zu je zwei bewerteten Stellungen. In der Mitte geht eine Aktion vom Agenten zum Go-Spiel, der neue Zustand und die Belohnung gehen zurück. Rechts stehen drei Keksdosen, eine nie probiert, eine bisher am besten geschätzt und eine selten probiert.">
 <figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
-</figure>`,
+</figure>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
   aufgabe: `
 <ol>
 <li><b>Keksdosen-Versuch:</b> Starte unten zuerst den Durchlauf ohne Erkunden und dann den Durchlauf mit 20 % Erkunden. Beide laufen über je 50 Runden mit denselben Dosen.</li>
@@ -322,6 +324,71 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 6 · Keksdosen 6 · Lernrate 3 · Quiz 15).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ordnest</b> vier Wörter <b>zu</b>: Agent, Aktion, Belohnung und Zustand.</li>
+<li>Du <b>ordnest</b> Programme <b>ein</b>: Rechnen sie voraus? Lernen sie aus Belohnung? Oder beides?</li>
+<li>Du <b>leitest ab</b>: Warum findet ein Agent ohne Ausprobieren die beste Keksdose oft nicht?</li>
+<li>Du <b>berechnest</b> mit der Lernrate eine neue Schätzung.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Wie hast du dein letztes Videospiel gelernt? Hat dir jemand alle Regeln erklärt? Oder hast du ausprobiert und auf die Punkte geschaut? So ein Lernen mit Punkten lernst du heute kennen.</p>
+<h3>Lernen durch Belohnung</h3>
+<p>Diese Art von maschinellem Lernen heißt <b>Reinforcement Learning</b>. Auf Deutsch: <b>bestärkendes Lernen</b>. Dabei gibt es vier wichtige Wörter:</p>
+<ul>
+<li><b>Agent:</b> das Programm, das handelt und lernt.</li>
+<li><b>Aktion:</b> eine Handlung, zum Beispiel ein Zug im Spiel.</li>
+<li><b>Belohnung:</b> eine Zahl als Rückmeldung, zum Beispiel +1 Punkt.</li>
+<li><b>Zustand:</b> die Situation gerade jetzt, zum Beispiel: Wo stehen die Steine im Spiel? Wer ist dran?</li>
+</ul>
+<p>Der Agent probiert sehr oft. Er lernt: Welche Aktionen bringen mit der Zeit mehr Belohnung?</p>
+<p><b>Der Unterschied zu Türchen 1:</b> Beim Spamfilter haben Menschen die E-Mails vorher markiert. Hier gibt es keine Markierung. Die Rückmeldung kommt aus dem Ergebnis der Handlung.</p>
+<p><b>Beispiel Go:</b> Go ist ein Brettspiel mit Steinen. Manchmal gibt es erst am Ende eine Belohnung: +1 für einen Sieg, −1 für eine Niederlage. Das ist schwer. Das Programm weiß nicht: Welcher von den vielen Zügen hat geholfen?</p>
+<h3>Vorausrechnen</h3>
+<p>Manche Programme lernen nicht, sie rechnen voraus. Ein Schachprogramm überlegt: Ich mache diesen Zug. Was kann der Gegner dann machen? Das zeichnet man als <b>Spielbaum</b>, wie ein Baum mit vielen Ästen.</p>
+<p>Es gibt sehr viele mögliche Züge. Deshalb rechnet das Programm nur ein paar Züge voraus. Dann schätzt eine <b>Bewertungsfunktion</b> mit einer Zahl: Wie gut ist diese Spielsituation?</p>
+<p><b>Beides zusammen:</b> Das Go-Programm <b>AlphaGo</b> hat aus vielen Partien gelernt. Mit dem Gelernten hat es beim Vorausrechnen gute Züge schneller gefunden.</p>
+<h3>Der Keksdosen-Versuch</h3>
+<p>Es gibt mehrere Keksdosen. Bei jedem Griff gibt es einen Keks (+1 Punkt) oder nichts (0 Punkte). Der Agent weiß am Anfang nicht: Welche Dose ist die beste?</p>
+<p>Darum merkt er sich für jede Dose eine <b>Schätzung</b>: Wie wahrscheinlich gibt es dort einen Keks? Vor jedem Griff wählt er:</p>
+<ul>
+<li><b>Ausnutzen:</b> Er nimmt die Dose mit der höchsten Schätzung.</li>
+<li><b>Erkunden:</b> Er probiert zufällig eine andere Dose. Vielleicht ist sie besser.</li>
+</ul>
+<p>Ohne Erkunden probiert der Agent die anderen Dosen nie. Dann findet er die beste Dose vielleicht nie.</p>
+<h3>Die Lernrate</h3>
+<p>Nach jedem Griff ändert der Agent die Schätzung. Wie stark? Das sagt die <b>Lernrate</b>. Die Lernrate ist eine Zahl zwischen 0 und 1.</p>
+<ul>
+<li><b>Große Lernrate:</b> Ein Griff ändert die Schätzung stark.</li>
+<li><b>Kleine Lernrate:</b> Ein Griff ändert die Schätzung nur wenig.</li>
+</ul>
+<p>Ein Keks zählt als 100&nbsp;%. Kein Keks zählt als 0&nbsp;%. So rechnest du:</p>
+<p class="zitat"><b>Neue Schätzung = alte Schätzung + Lernrate × (Ergebnis − alte Schätzung)</b></p>
+<p><b>Beispiel Schritt für Schritt:</b></p>
+<ol>
+<li>Die alte Schätzung ist 0&nbsp;%. Es gibt einen Keks, also ist das Ergebnis 100&nbsp;%. Die Lernrate ist 0,2.</li>
+<li>Rechne die Klammer: 100 − 0 = 100.</li>
+<li>Mal Lernrate: 0,2 × 100 = 20.</li>
+<li>Plus alte Schätzung: 0 + 20 = <b>20&nbsp;%</b>.</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="spielbaum-lerngrafik-borg.webp" width="2172" height="724" alt="Links verzweigen drei Schachzüge zu je zwei bewerteten Stellungen. In der Mitte geht eine Aktion vom Agenten zum Go-Spiel, der neue Zustand und die Belohnung gehen zurück. Rechts stehen drei Keksdosen, eine nie probiert, eine bisher am besten geschätzt und eine selten probiert.">
+<figcaption>erzeugt mit ChatGPT 6.2. · <a href="spielbaum-lerngrafik-borg.webp" target="_blank" rel="noopener">Grafik vergrößern</a></figcaption>
+</figure>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/DtPcXWZncVM" target="_blank" rel="noopener">Kurzvideo auf YouTube</a></p>`,
+  einfachAufgabe: `
+<ol>
+<li><b>Keksdosen, Teil 1:</b> Starte unten den Durchlauf <b>ohne Erkunden</b>.</li>
+<li><b>Keksdosen, Teil 2:</b> Starte dann den Durchlauf <b>mit 20 % Erkunden</b>. Beide Durchläufe haben 50 Runden und dieselben Dosen.</li>
+<li><b>Schau in die Tabelle:</b> Wie oft hat der Agent die beste Dose gewählt? Einmal ohne Erkunden, einmal mit Erkunden. <b>Schreib beide Zahlen auf.</b> Du brauchst sie im Quiz.</li>
+<li><b>Lernrate rechnen:</b> Öffne unten „Eigene Einstellungen ausprobieren“. Klick auf „Gleiche Dosen, neu starten“. Klick dann auf „1 Runde“. Rechne mit der Formel oben: Stimmt die neue Schätzung?</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 6 · Keksdosen 6 · Lernrate 3 · Quiz 15).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Russell, S., &amp; Norvig, P. (2021). <cite>Artificial intelligence: A modern approach</cite> (4. Aufl., Global Edition). Pearson. <a href="https://aima.cs.berkeley.edu/~russell/aima/global-index.html" target="_blank" rel="noopener">Inhaltsverzeichnis der Ausgabe</a></p>
