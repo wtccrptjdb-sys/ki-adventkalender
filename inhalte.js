@@ -1245,7 +1245,9 @@ erzeugt mit ChatGPT 6.2.
 <p>Prüfe jede Vorgabe einzeln. Bekommen alle gleich viele? Sind alle Lebkuchen verteilt? Bleibt jeder ganz? Schon eine verletzte Bedingung genügt, um diesen Vorschlag auszuschließen. Für die Aussage „Es gibt keine Lösung“ brauchst du eine Begründung für alle möglichen Verteilungen.</p>
 <h3>Warum lohnt sich die Prüfung bei einer KI-Antwort?</h3>
 <p>Forschende haben Sprachmodelle mit 5.200 Mathematik-Textaufgaben getestet. Bei der Hälfte ließen die Angaben keine eindeutige Lösung zu, etwa weil Informationen fehlten. Die Modelle lieferten bei solchen Aufgaben manchmal trotzdem ein Ergebnis (Sun et al., 2024). Bei Tests, in denen eine falsche Antwort und „Ich weiß es nicht“ beide null Punkte bekommen, kann sich Raten für das Testergebnis lohnen (Kalai et al., 2025).</p>
-<p>Du kannst in deinem <b>Prompt</b> (deiner Eingabe an die KI) ausdrücklich um eine Prüfung bitten. Schreib zum Beispiel: „Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.“ Prüfe anschließend die Antwort selbst. Auch die Behauptung „Geht nicht“ braucht einen Beweis.</p>`,
+<p>Du kannst in deinem <b>Prompt</b> (deiner Eingabe an die KI) ausdrücklich um eine Prüfung bitten. Schreib zum Beispiel: „Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.“ Prüfe anschließend die Antwort selbst. Auch die Behauptung „Geht nicht“ braucht einen Beweis.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/2sybZVU9Xc0" target="_blank" rel="noopener">Warum rechnet eine KI so schlecht? Eine KI gibt’s zu</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
@@ -1270,6 +1272,76 @@ Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Spiele 7 · Copilot 6 · Quiz 10).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b> mit einer Rechnung: Diese Aufgabe hat keine Lösung.</li>
+<li>Du <b>findest</b> Scheinlösungen in einer KI-Antwort. Dafür prüfst du jede Bedingung einzeln.</li>
+<li>Du <b>ordnest</b> Aufgaben <b>ein</b>: Widersprechen sich die Bedingungen? Oder fehlt eine Angabe?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Du hast 7 ganze Lebkuchen und 3 Kinder.<br>Alle Kinder sollen gleich viele bekommen.<br>Alle Lebkuchen sollen verteilt werden.<br>Jeder Lebkuchen soll ganz bleiben.<br>Probier es aus. Wie weit kommst du?</p>
+<h3>Warum geht es mit 7 Lebkuchen nicht?</h3>
+<p>Eine <b>Bedingung</b> ist eine Regel. Eine Lösung muss jede Regel erfüllen. Hier gibt es drei Bedingungen:</p>
+<ol>
+<li>Alle bekommen <b>gleich viele</b>.</li>
+<li><b>Alle</b> Lebkuchen werden verteilt.</li>
+<li>Jeder Lebkuchen bleibt <b>ganz</b>.</li>
+</ol>
+<p>Drei Kinder bekommen gleich viele ganze Lebkuchen. Dann muss die Zahl in der <b>Dreierreihe</b> sein. Man sagt: ein <b>Vielfaches von 3</b>.</p>
+<ul>
+<li>1 pro Kind: 3 Lebkuchen</li>
+<li>2 pro Kind: 6 Lebkuchen</li>
+<li>3 pro Kind: 9 Lebkuchen</li>
+</ul>
+<p>7 liegt zwischen 6 und 9. 7 ist also <b>nicht</b> in der Dreierreihe.</p>
+<p>Rechne: 7 : 3 = 2, Rest 1. Also: 7 = 3 · 2 + 1. Jedes Kind bekommt 2 ganze Lebkuchen. 1 Lebkuchen bleibt übrig.</p>
+<p>Alle drei Bedingungen zugleich gehen also nicht. Diese Begründung schließt <b>jede</b> mögliche Verteilung aus. Das heißt <b>Unmöglichkeitsbeweis</b>.</p>
+<h3>Widerspruch oder fehlende Angabe?</h3>
+<p>Es gibt zwei Arten von Problemen:</p>
+<ol>
+<li><b>Die Bedingungen widersprechen sich.</b> Dann gibt es <b>keine</b> Lösung. Beispiel: die 7 Lebkuchen.</li>
+<li><b>Eine Angabe fehlt.</b> Dann gibt es oft <b>mehrere</b> Lösungen. Beispiel: „Verteile 12 ganze Lebkuchen gleichmäßig und ohne Rest.“ Bei 3 Kindern bekommt jedes 4. Bei 4 Kindern bekommt jedes 3. Es fehlt die Zahl der Kinder.</li>
+</ol>
+<h3>Was ist eine Scheinlösung?</h3>
+<p>Eine Antwort lautet: „Jedes Kind bekommt 2⅓ Lebkuchen.“ Das klingt gut. Alle bekommen gleich viel. Zusammen sind es 7. Aber: Ein Lebkuchen wird geteilt. Bedingung 3 ist verletzt.</p>
+<p>So eine Antwort heißt <b>Scheinlösung</b>. Sie klingt richtig. Aber sie verletzt mindestens eine Bedingung.</p>
+<figure class="tuer-illustration">
+<img src="lebkuchen-verteilen.webp" width="2172" height="724" alt="Links stehen drei Teller mit je zwei ganzen Lebkuchen, ein ganzer Lebkuchen bleibt im Korb. Rechts liegen auf jedem Teller zwei ganze Lebkuchen und ein Drittel des siebten Lebkuchens. Der Korb ist leer." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p><b>So prüfst du:</b> Geh jede Bedingung einzeln durch. Eine verletzte Bedingung reicht. Dann ist der Vorschlag falsch.</p>
+<p><b>Aber Achtung:</b> Ein falscher Versuch zeigt noch nicht, dass es <b>keine</b> Lösung gibt. Für „Geht nicht“ brauchst du eine Begründung für <b>alle</b> Möglichkeiten, wie die Rechnung oben.</p>
+<h3>Warum musst du KI-Antworten prüfen?</h3>
+<p>Forschende haben KI-Modelle mit 5.200 Textaufgaben aus Mathematik getestet. Die Hälfte der Aufgaben hatte keine eindeutige Lösung. Zum Beispiel fehlten Angaben. Trotzdem gaben die Modelle manchmal ein Ergebnis.</p>
+<p>Eine andere Studie zeigt: Bei manchen Tests gibt es für „Ich weiß es nicht“ null Punkte. Für eine falsche Antwort gibt es auch null Punkte. Dann kann sich Raten für das Ergebnis lohnen.</p>
+<p>Du kannst die KI in deinem <b>Prompt</b> um eine Prüfung bitten. Schreib zum Beispiel:</p>
+<p><code>Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.</code></p>
+<p>Prüf danach die Antwort selbst. Auch „Geht nicht“ braucht einen Beweis.</p>
+<p class="zitat"><b>Merke:</b><br>Prüfe jede Bedingung einzeln.<br>Widerspruch: keine Lösung. Fehlende Angabe: mehrere Lösungen.<br>„Geht nicht“ braucht einen Beweis.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/2sybZVU9Xc0" target="_blank" rel="noopener">Warum rechnet eine KI so schlecht? Eine KI gibt’s zu</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiel „Geht, geht nicht oder fehlt etwas?“:</b> Ordne die sechs Aufgaben ein. Lies nach jeder Aufgabe die Begründung.</li>
+<li><b>Spiel „Lösungsprüfer“:</b> Prüfe in jedem Fall alle Bedingungen.</li>
+<li><b>Copilot ohne Prüfung:</b> Öffne eine <b>neue Unterhaltung</b>. Kopiere: <code>Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie verteilst du die Lebkuchen?</code></li>
+<li><b>Copilot mit Prüfung:</b> Öffne <b>noch eine neue Unterhaltung</b>. Kopiere: <code>Sieben ganze Lebkuchen, drei Kinder. Alle sollen gleich viele bekommen. Alle Lebkuchen sollen verteilt werden. Jeder Lebkuchen soll ganz bleiben. Wie verteilst du die Lebkuchen? Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.</code></li>
+<li><b>Vergleiche beide Antworten.</b> Hake für jede Antwort ab: Prüft Copilot diese Bedingungen?
+<ul>
+<li>Bekommen alle Kinder gleich viele?</li>
+<li>Sind alle 7 Lebkuchen verteilt?</li>
+<li>Bleibt jeder Lebkuchen ganz?</li>
+</ul>
+Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf.</li>
+<li><b>„Geht nicht“ prüfen:</b> Sagt Copilot „Geht nicht“? Dann schau: Zeigt Copilot, dass 7 nicht in der Dreierreihe ist (7 = 3 · 2 + 1)? Dann ist die Begründung gut. Zeigt Copilot nur einen Versuch wie „2⅓ für jedes Kind“? Dann frag im selben Chat: <code>Hast du wirklich alle Möglichkeiten ausgeschlossen? Zeig mir für 1, 2 und 3 Lebkuchen pro Kind, wie viele Lebkuchen dann verteilt sind. Begründe danach, warum keine Verteilung alle Bedingungen erfüllt.</code></li>
+<li><b>Speichere beide Antworten und deinen Vergleich.</b> Du brauchst sie im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Spiele 7 · Copilot 6 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <em>Why language models hallucinate</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2509.04664">https://doi.org/10.48550/arXiv.2509.04664</a></p>
