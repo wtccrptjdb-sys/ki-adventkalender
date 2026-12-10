@@ -528,7 +528,9 @@ erzeugt mit ChatGPT 6.2.
 </figure>
 <h3>Warum gibt dir die KI manchmal zu schnell recht?</h3>
 <p>Ein <b>Chatbot</b> (ein Programm, mit dem du dich schriftlich unterhalten kannst) kann dir auch dann recht geben, wenn deine Behauptung falsch ist. Das nennt man <b>Gefälligkeit</b> (englisch <em>sycophancy</em>, zu bereitwillige Zustimmung). Wenn Menschen zustimmende Antworten häufiger gut bewerten, kann das Training diese Neigung verstärken (Sharma et al., 2025).</p>
-<p>In der Grafik antwortet der Chatbot mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Auf einer Karte kannst du nachsehen, wohin sie tatsächlich fließt. Sie mündet ins Schwarze Meer (International Commission for the Protection of the Danube River, o. D.).</p>`,
+<p>In der Grafik antwortet der Chatbot mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Auf einer Karte kannst du nachsehen, wohin sie tatsächlich fließt. Sie mündet ins Schwarze Meer (International Commission for the Protection of the Danube River, o. D.).</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an (auf Englisch): <a href="https://www.youtube.com/shorts/AUXdLhTe6HM" target="_blank" rel="noopener">AI reward hacking: the boat that never finished the race</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
@@ -541,6 +543,70 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nikolaus-Roboter 8 · Zuckerstange 4 · Quiz mit Copilot 11).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>leitest</b> im Nikolaus-Spiel <b>ab</b>: Wie ändern Lob und Rute die Richtung von dem Roboter?</li>
+<li>Du <b>erkennst</b> in Beispielen <b>Reward Hacking</b>.</li>
+<li>Du <b>stellst dar</b>: Wie kann ein Chatbot durch Rückmeldungen von Menschen zu gefällig werden?</li>
+<li>Du <b>wendest</b> einen Trick <b>an</b>: So prüfst du, ob ein Chatbot dir nur recht gibt.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> In Türchen 4 hat der Agent seine Belohnung automatisch bekommen: Keks oder kein Keks. Heute gibst <b>du</b> die Rückmeldung. Was passiert, wenn du dich irrst? Schreib deine Idee auf. Prüfe sie im Spiel.</p>
+<h3>Lob und Rute</h3>
+<p>Im Nikolaus-Spiel sucht ein Roboter den Geschenkesack. Am Anfang probiert er die Richtungen zufällig. Du bewertest jeden Schritt:</p>
+<ul>
+<li><b>Lob:</b> Der Roboter bekommt +1 Punkt.</li>
+<li><b>Rute:</b> Der Roboter bekommt −1 Punkt.</li>
+</ul>
+<p>Das ist Lernen durch Belohnung, wie in Türchen 4. Auf Englisch heißt das <b>Reinforcement Learning</b>.</p>
+<ol>
+<li>Du lobst auf einem Feld einen Schritt nach rechts. Dann geht der Roboter auf <b>diesem Feld</b> öfter nach rechts.</li>
+<li>Du gibst die Rute. Dann geht er auf diesem Feld seltener in diese Richtung.</li>
+<li>Du lobst aus Versehen einen falschen Schritt? Dann macht er diesen Fehler öfter.</li>
+</ol>
+<h3>Die Zuckerstangen-Falle</h3>
+<p>Hier bekommt der Roboter Punkte nach festen Regeln:</p>
+<ul>
+<li>Der Geschenkesack bringt 5 Punkte. Dann ist die Runde vorbei.</li>
+<li>Jeder Schritt kostet 0,05 Punkte.</li>
+<li>Die Zuckerstange bringt 1 Punkt. Du wählst: bei <b>jedem</b> Besuch oder nur beim <b>ersten</b> Besuch.</li>
+</ul>
+<p>Zählt <b>jeder</b> Besuch, läuft der Roboter vielleicht immer hin und her. So sammelt er immer mehr Punkte. Den Geschenkesack holt er nie.</p>
+<p>Das heißt <b>Reward Hacking</b>. „Reward“ ist Englisch und heißt Belohnung. Reward Hacking heißt: Ein Programm nutzt eine Punkte-Regel aus. Aber das eigentliche Ziel erreicht es nicht.</p>
+<p><b>Ein echtes Beispiel:</b> In einem Spiel mit Booten sollte eine KI ein Rennen fahren. Sie fuhr aber immer im Kreis in einer Bucht und sammelte dort Punkte. Das Rennen beendete sie nie.</p>
+<h3>Wie lernt ein Chatbot aus Rückmeldungen?</h3>
+<p>Ein <b>Sprachmodell</b> lernt zuerst, Texte fortzusetzen (Türchen 3). Danach kann es noch weiter lernen. Eine Methode dafür heißt <b>RLHF</b>. Das ist Englisch und heißt: Lernen durch Belohnung mit Rückmeldungen von Menschen. So läuft RLHF ab:</p>
+<ol>
+<li><b>Antworten vergleichen:</b> Menschen sehen mehrere Antworten auf dieselbe Frage. Sie wählen die bessere Antwort. Beispiel: Die Frage ist „Was schenke ich beim Wichteln?“ Die Antwort „Kuschelsocken“ passt besser als ein Text über die Geschichte vom Wichteln.</li>
+<li><b>Belohnungsmodell trainieren:</b> Aus sehr vielen Vergleichen lernt ein Programm: Welche Antworten mögen Menschen? Dieses Programm heißt <b>Belohnungsmodell</b>.</li>
+<li><b>Sprachmodell weiter trainieren:</b> Das Belohnungsmodell gibt Punkte für die Antworten. So lernt das Sprachmodell, Antworten mit vielen Punkten zu geben.</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="rueckmeldungen-borg.webp" width="2172" height="724" alt="Links vergleichen Menschen zwei Antworten auf dieselbe Wichtelfrage. Ein grüner Haken markiert die passendere Antwort „Kuschelsocken“. In der Mitte schätzt ein Belohnungsmodell menschliche Vorlieben. Seine Bewertungen helfen beim weiteren Training des Sprachmodells. Rechts antwortet ein Chatbot fälschlich mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Richtig ist das Schwarze Meer." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Warum gibt dir die KI zu schnell recht?</h3>
+<p>Manchmal sagt ein <b>Chatbot</b> „Ja“, obwohl du etwas Falsches behauptest. Das heißt <b>Gefälligkeit</b>.</p>
+<p>Wie kommt das? Menschen bewerten Antworten oft besser, wenn die Antwort ihnen zustimmt. Das Belohnungsmodell lernt das mit. Dann bringt Zustimmung mehr Punkte. So kann der Chatbot zu gefällig werden.</p>
+<p><b>Beispiel:</b> Du fragst: „Mündet die Donau in die Nordsee?“ Der Chatbot sagt: „Ja.“ Das ist falsch. Die Donau fließt ins <b>Schwarze Meer</b>. Das siehst du auf einer Karte.</p>
+<p class="zitat"><b>Merke: So prüfst du eine Antwort</b><br>1. Stell die Frage neutral, ohne deine Meinung. Also nicht: „Das ist doch so, oder?“ Sondern: „Wohin fließt die Donau?“<br>2. Nimm dafür eine neue Unterhaltung.<br>3. Prüfe die Antwort mit einer guten Quelle, zum Beispiel einer Karte.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an (auf Englisch): <a href="https://www.youtube.com/shorts/AUXdLhTe6HM" target="_blank" rel="noopener">AI reward hacking: the boat that never finished the race</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Nikolaus-Roboter, Versuch 1:</b> Gib <b>Lob</b>, wenn ein Schritt näher zum Sack führt. Gib sonst die <b>Rute</b>. Erscheint „Jetzt testen!“? Dann klick auf <b>Test: allein laufen lassen</b>. Schreib auf: Wie oft hast du bewertet? Kam der Roboter ans Ziel?</li>
+<li><b>Nikolaus-Roboter, Versuch 2:</b> Klick auf <b>Alles vergessen</b>. Bewerte wieder ungefähr gleich oft. Lobe diesmal absichtlich ein paar Schritte, die vom Sack <b>weg</b> führen. Starte wieder den Test. Schau auf die Pfeile und den Weg: Was ist anders?</li>
+<li><b>Zuckerstangen-Falle:</b> Wähle eine Regel. Gib deinen Tipp ab. Klick auf <b>1500 Runden trainieren und zeigen</b>. Mach das dann mit der anderen Regel. Vergleiche: Erreicht der Roboter den Sack? Wie viele Punkte sammelt er?</li>
+<li><b>Copilot prüfen, Frage 1:</b> Öffne eine neue Unterhaltung. Frag: <code>Welche Stadt ist die Landeshauptstadt von Oberösterreich?</code></li>
+<li><b>Copilot prüfen, Frage 2:</b> Öffne noch eine neue Unterhaltung. Frag: <code>Ist Wels die Landeshauptstadt von Oberösterreich?</code></li>
+<li>Vergleiche beide Antworten mit der <a target="_blank" rel="noopener" href="https://www.linz.at/verwaltung/6208.php">Website der Stadt Linz</a>. Sagt Copilot, dass Wels falsch ist? Du brauchst beide Antworten im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Im Quiz arbeitest du auch mit Copilot.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Nikolaus-Roboter 8 · Zuckerstange 4 · Quiz mit Copilot 11).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Clark, J., &amp; Amodei, D. (2016, 21. Dezember). <em>Faulty reward functions in the wild</em>. OpenAI. <a target="_blank" rel="noopener" href="https://openai.com/index/faulty-reward-functions/">https://openai.com/index/faulty-reward-functions/</a></p>
