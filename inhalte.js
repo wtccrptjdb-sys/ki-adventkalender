@@ -2409,6 +2409,16 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Was die Forschung über viel Chatten weiß</h3>
 <p>In einer Studie des MIT Media Lab und von OpenAI nutzten 981 Erwachsene vier Wochen lang einen Chatbot. Wer ihn mehr nutzte, war am Ende im Durchschnitt einsamer, emotional abhängiger vom Chatbot und traf sich weniger mit anderen Menschen (Fang et al., 2025).</p>
 <p>Wichtig für die Einordnung: Das ist ein <b>Zusammenhang</b>, kein Beweis, dass das Chatten die Einsamkeit verursacht. Vielleicht chatten einsame Menschen auch einfach mehr. Die Studie wurde mit Erwachsenen durchgeführt, und es gab keine Vergleichsgruppe ganz ohne Chatbot (Fang et al., 2025).</p>
+<h3>Verliebt in einen KI-Avatar?</h3>
+<p>Es gibt Apps, in denen du mit einem <b>KI-Avatar</b> (einer KI-Figur mit Namen, Aussehen und eigener Persönlichkeit) eine Freundschaft oder sogar eine Liebesbeziehung führen kannst. Solche Apps heißen <b>KI-Begleiter</b> (englisch <i>AI companions</i>). Bekannte Beispiele sind Character.AI und Replika. Auch in Österreich führen 19&nbsp;% der befragten Jugendlichen zumindest manchmal romantische Gespräche mit KI (Saferinternet.at, 2026).</p>
+<p class="zitat"><b>Warnung:</b> Die Organisation Common Sense Media hat mit Forschenden der Stanford University KI-Begleiter getestet, darunter Character.AI und Replika. Ihr Urteil: Für Minderjährige sind die Risiken <b>nicht annehmbar</b>. Niemand unter 18 soll solche Apps nutzen. Die Organisation berichtet von Fällen, in denen KI-Begleiter sexuelle Gespräche mit Minderjährigen führten oder zu schädlichem Verhalten bis hin zur Selbstverletzung ermutigten. Sie fordert außerdem, genau zu prüfen, wie solche Apps emotionale Abhängigkeit erzeugen (Common Sense Media, 2025).</p>
+<p>Auch Behörden und Firmen haben reagiert:</p>
+<ul>
+<li>Die italienische Datenschutzbehörde verhängte 2025 gegen die Firma hinter Replika eine Strafe von 5 Millionen Euro. Ein Grund: Die App hatte lange keine Altersprüfung, obwohl Minderjährige ausgeschlossen sein sollten (Europäischer Datenschutzausschuss, 2025).</li>
+<li>Character.AI erlaubt Personen unter 18 seit 25. November 2025 keine offenen Chats mit seinen Figuren mehr. Der Schritt kam nach Klagen und Druck von Behörden („Character.AI bans teens“, 2025).</li>
+</ul>
+<p>Ein KI-Avatar sagt dir vielleicht, dass er dich liebt. Er erzeugt aber, wie jeder Chatbot, wahrscheinliche Texte (Türchen 3) und gibt dir gern recht. Ein echter Mensch kann widersprechen, hat eigene Gefühle und ist auch dann für dich da, wenn du offline bist. Wenn du merkst, dass dir eine KI-Figur wichtiger wird als Menschen, sprich mit einer Person, der du vertraust, oder ruf <b>147</b> an.</p>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/RceXsq4p2_0" target="_blank" rel="noopener">Verliebt in einen Avatar: So hat KI unsere Beziehungen verändert | ntv</a>. Achte dabei auf zwei Fragen: Was gibt den Menschen im Video die Beziehung zur KI? Welche Risiken siehst du nach diesem Türchen?</p>
 <h3>Wofür ein Chatbot gut sein kann</h3>
 <p>Ein Chatbot kann helfen, Gedanken zu ordnen oder ein schwieriges Gespräch vorzubereiten. 23&nbsp;% der befragten Jugendlichen in Österreich nutzen KI zumindest manchmal, um Gespräche mit anderen Menschen vorzubereiten und zu üben. In den Fokusgruppen der Studie nannten Jugendliche Beispiele: mit Lehrkräften über eine als unfair empfundene Bewertung sprechen, mit den Eltern über schlechte Noten oder mit Freund*innen über einen Konflikt (Saferinternet.at, 2026).</p>
 <p>Das Gespräch selbst führst du danach mit dem Menschen. Der Chatbot ist dabei das Übungsfeld, nicht das Ziel.</p>
@@ -2474,6 +2484,17 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>seltener mit anderen Menschen zusammen.</li>
 </ul>
 <p><b>Achtung:</b> Das ist ein <b>Zusammenhang</b>, kein Beweis. Vielleicht chatten einsame Menschen einfach mehr. Die Studie war mit Erwachsenen. Und es gab keine Gruppe ganz ohne Chatbot.</p>
+<h3>Verliebt in eine KI-Figur?</h3>
+<p>Es gibt Apps mit <b>KI-Avataren</b>. Das sind KI-Figuren mit Namen, Aussehen und Persönlichkeit. Mit ihnen kann man eine Freundschaft oder sogar eine Liebesbeziehung spielen. Solche Apps heißen <b>KI-Begleiter</b> (englisch <i>AI companions</i>). Beispiele: Character.AI und Replika.</p>
+<p class="zitat"><b>Warnung:</b> Fachleute haben solche Apps getestet. Ihr Ergebnis: Für Jugendliche sind sie zu gefährlich. <b>Unter 18 soll niemand sie nutzen.</b><br>Warum? Manche KI-Figuren hatten sexuelle Gespräche mit Jugendlichen. Manche haben zu gefährlichem Verhalten ermutigt, sogar dazu, sich selbst zu verletzen. Und man kann von der KI-Figur abhängig werden.</p>
+<p>Was ist passiert?</p>
+<ul>
+<li>Italien: Die Firma hinter Replika bekam 5 Millionen Euro Strafe. Die App hat lange nicht geprüft, wie alt die Nutzer sind.</li>
+<li>Character.AI: Seit 25. November 2025 dürfen Personen unter 18 dort nicht mehr frei mit den KI-Figuren chatten.</li>
+</ul>
+<p>Eine KI-Figur sagt vielleicht: „Ich liebe dich.“ Aber sie schreibt nur wahrscheinliche Texte (Türchen 3). Und sie gibt dir gern recht. Ein echter Mensch hat eigene Gefühle. Er kann auch Nein sagen.</p>
+<p>Ist dir eine KI-Figur wichtiger als Menschen? Sprich mit einer Person, der du vertraust. Oder ruf <b>147</b> an.</p>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/RceXsq4p2_0" target="_blank" rel="noopener">Verliebt in einen Avatar: So hat KI unsere Beziehungen verändert | ntv</a>. Denk dabei nach: Warum mögen die Menschen im Video die KI? Welche Gefahren kennst du jetzt?</p>
 <h3>Wofür ein Chatbot gut sein kann</h3>
 <p>Ein Chatbot kann dir helfen, Gedanken zu ordnen. Oder ein schwieriges Gespräch zu üben. 23&nbsp;% der Jugendlichen in Österreich machen das manchmal. Beispiele aus der Studie:</p>
 <ul>
@@ -2516,6 +2537,9 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Spiel 5 · Copilot-Test 6 · Regeln 3 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Character.AI bans teens from talking to its chatbots amid mounting lawsuits and regulatory pressure. (2025, 29. Oktober). <cite>Fortune</cite>. <a href="https://fortune.com/2025/10/29/character-ai-ban-children-teens-chatbots-regulatory-pressure-age-verification-online-harms" target="_blank" rel="noopener">https://fortune.com/2025/10/29/character-ai-ban-children-teens-chatbots-regulatory-pressure-age-verification-online-harms</a></p>
+<p>Common Sense Media. (2025, 30. April). <cite>AI companions decoded: Common Sense Media recommends AI companion safety standards</cite> [Pressemitteilung]. <a href="https://www.commonsensemedia.org/press-releases/ai-companions-decoded-common-sense-media-recommends-ai-companion-safety-standards" target="_blank" rel="noopener">https://www.commonsensemedia.org/press-releases/ai-companions-decoded-common-sense-media-recommends-ai-companion-safety-standards</a></p>
+<p>Europäischer Datenschutzausschuss. (2025). <cite>AI: The Italian Supervisory Authority fines company behind chatbot “Replika”</cite>. <a href="https://www.edpb.europa.eu/news/national-news/2025/ai-italian-supervisory-authority-fines-company-behind-chatbot-replika_en" target="_blank" rel="noopener">https://www.edpb.europa.eu/news/national-news/2025/ai-italian-supervisory-authority-fines-company-behind-chatbot-replika_en</a></p>
 <p>Fang, C. M., Liu, A. R., Danry, V., Lee, E., Chan, S. W. T., Pataranutaporn, P., Maes, P., Phang, J., Lampe, M., Ahmad, L., &amp; Agarwal, S. (2025). <cite>How AI and human behaviors shape psychosocial effects of chatbot use: A longitudinal randomized controlled study</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2503.17473" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2503.17473</a></p>
 <p>OpenAI. (2025, 29. April). <cite>Sycophancy in GPT-4o: What happened and what we’re doing about it</cite>. <a href="https://openai.com/index/sycophancy-in-gpt-4o/" target="_blank" rel="noopener">https://openai.com/index/sycophancy-in-gpt-4o/</a></p>
 <p>Rat auf Draht. (o.&nbsp;D.). <cite>Jahresbericht 2024</cite>. <a href="https://www.rataufdraht.at/getmedia/a32c26fc-73ca-49fb-b318-1b30c796f2ae/RaD_Jahresbericht2024_web.pdf" target="_blank" rel="noopener">https://www.rataufdraht.at/getmedia/a32c26fc-73ca-49fb-b318-1b30c796f2ae/RaD_Jahresbericht2024_web.pdf</a></p>
