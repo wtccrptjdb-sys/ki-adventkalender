@@ -119,7 +119,9 @@ window.TUERCHEN = [
 <p>Probier es im Spiel unten aus: Was schreibt ein Modell, das vor allem Rezepte aus Deutschland gelesen hat, und was eines mit Rezepten aus Österreich?</p>
 <h3>Wo entstehen Lücken und Fehler?</h3>
 <p>Menschen sammeln die Trainingsdaten und wählen sie aus. Diese Auswahl bestimmt, welche Sprachen, Gruppen und Sichtweisen in den Daten vorkommen. Sind manche davon selten vertreten, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben in den Daten können in Antworten auftauchen (Autio et al., 2024; Google, 2025).</p>
-<p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>`,
+<p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">Video auf YouTube</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -129,6 +131,50 @@ window.TUERCHEN = [
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ordnest</b> drei Wörter richtig <b>zu</b>: Trainingsdaten, Stichtag und Bias.</li>
+<li>Du <b>leitest ab</b>: Welche Wörter schreibt ein Sprachmodell wahrscheinlich?</li>
+<li>Du <b>bestimmst</b>: Warum hat eine KI-Antwort einen Fehler?</li>
+<li>Du <b>entscheidest</b>: Weiß die KI das schon? Oder braucht sie eine Suche im Internet?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> In Türchen 1 hat ein Spamfilter aus E-Mails gelernt. Woraus lernt ein Chatbot wie Copilot? Schreib deine Idee auf. Prüfe sie beim Lesen.</p>
+<h3>Woraus lernt ein Sprachmodell?</h3>
+<p>Ein <b>Sprachmodell</b> ist ein Programm. Es schätzt: Welches Wort kommt wahrscheinlich als Nächstes?</p>
+<p>Ein Sprachmodell lernt aus sehr vielen Texten. Die Texte kommen aus Büchern, Artikeln und Webseiten. Diese Texte heißen <b>Trainingsdaten</b>. Trainingsdaten sind Beispiele, aus denen ein Programm lernt.</p>
+<p>Das Sprachmodell merkt sich: Welche Wörter stehen oft zusammen? Das sind <b>Sprachmuster</b>. Mit den Sprachmustern schreibt es dann Antworten, Stück für Stück.</p>
+<p>Ein sehr großes Sprachmodell heißt <b>LLM</b>. Das ist Englisch und heißt „Large Language Model“. Chatbots wie ChatGPT, Claude, Gemini und Copilot benutzen LLMs.</p>
+<h3>Beispiel: Sahne oder Schlagobers?</h3>
+<ol>
+<li>Ein Sprachmodell liest viele Rezepte.</li>
+<li>In den Rezepten steht oft „Sahne“. Nur selten steht dort „Schlagobers“.</li>
+<li>Das Modell schreibt in einer Antwort deshalb eher: „200 ml Sahne“.</li>
+</ol>
+<p>Die Regel ist also: <b>Was oft in den Trainingsdaten steht, schreibt das Modell eher.</b></p>
+<figure class="tuer-illustration">
+<img src="trainingsdaten.webp" width="2048" height="683" alt="Links liegen viele Rezeptkarten mit der Aufschrift Sahne und wenige mit Schlagobers. In der Mitte lernt das Modell aus den Rezepten Sprachmuster. Rechts steht in einer möglichen Antwort auf die Frage nach einem Lebkuchendessert „200 ml Sahne“.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p>Probier es unten im Spiel aus: Ein Modell hat Rezepte aus Deutschland gelesen. Ein anderes Modell hat Rezepte aus Österreich gelesen. Was schreiben sie?</p>
+<h3>Warum macht eine KI Fehler?</h3>
+<p><b>Grund 1: Bias.</b> Menschen wählen die Trainingsdaten aus. Manche Gruppen, Sprachen oder Orte kommen darin nur selten vor. Dann sind die Antworten immer wieder einseitig. Diese Verzerrung heißt <b>Bias</b>. Auch über kleine Orte oder Vereine weiß ein Modell oft wenig.</p>
+<p><b>Grund 2: falsche oder alte Texte.</b> Stehen Fehler in den Trainingsdaten, kann die KI die Fehler wiederholen.</p>
+<p><b>Grund 3: der Stichtag.</b> Die Texte für das Training wurden bis zu einem bestimmten Datum gesammelt. Dieses Datum heißt <b>Stichtag</b>. Was danach passiert ist, steht nicht in den Trainingsdaten.</p>
+<p>Deshalb suchen manche Chatbots beim Antworten <b>zusätzlich im Internet</b>, zum Beispiel Copilot. Das brauchst du bei neuen Dingen, zum Beispiel: Welche Filme laufen diese Woche im Kino?</p>
+<p class="zitat"><b>Merke:</b><br>Eine Antwort klingt sicher? Das heißt nicht: Sie stimmt.<br>Prüfe wichtige Antworten mit guten Quellen.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">Video auf YouTube</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li>Spiel unten das Spiel <b>„Was weiß das Modell?“</b>.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Im Quiz arbeitest du auch mit Copilot.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Amazon Web Services. (o. D.). <cite>What is retrieval-augmented generation (RAG)?</cite> <a href="https://aws.amazon.com/what-is-retrieval-augmented-generation/" target="_blank" rel="noopener">https://aws.amazon.com/what-is-retrieval-augmented-generation/</a></p>
