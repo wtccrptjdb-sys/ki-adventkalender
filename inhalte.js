@@ -1981,6 +1981,103 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Tutor-Check und Hinweis-Leiter 5 · Copilot als Tutor 8 · Quiz 8). Der Abschnitt „Zum Weiterlesen“ ist freiwillig.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b> mit Studien: Warum schadet KI dem Lernen, wenn sie nur Lösungen liefert?</li>
+<li>Du <b>ordnest</b> Lernsituationen <b>zu</b>: Generierungseffekt, Testeffekt oder lernförderliche Erschwernis?</li>
+<li>Du <b>bewertest</b> KI-Antworten: Helfen sie dir beim Lernen?</li>
+<li>Du <b>erstellst</b> einen Tutor-Prompt für ein Schulfach. Die KI gibt dir darin Hinweise in Stufen statt der Lösung.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Denk an deine letzte Hausübung. Hätte eine KI sie für dich machen können? Und was kannst du dann bei der Schularbeit? Dort gibt es keine KI.</p>
+<h3>KI zum Lernen, nicht zum Erledigen</h3>
+<p>Fast alle Jugendlichen nutzen KI. Eine Befragung in Deutschland im Sommer 2025 zeigt: 91&nbsp;% der 12- bis 19-Jährigen nutzten mindestens eine KI-Anwendung. Von ihnen nutzten 74&nbsp;% KI für Hausaufgaben oder zum Lernen.</p>
+<p>Du kennst das vielleicht:</p>
+<ul>
+<li><b>Deutsch:</b> Die KI schreibt die Erörterung.</li>
+<li><b>Französisch:</b> Der Chatbot übersetzt. Deine Fehler im <i>passé composé</i> (einer Vergangenheitsform) bleiben.</li>
+<li><b>Latein:</b> Die Übersetzung ist schnell da. Welches Wort das <b>Prädikat</b> ist, weißt du trotzdem nicht.</li>
+<li><b>Mathematik:</b> Die Gleichung ist gelöst. Du hast den Rechenweg nur abgeschrieben.</li>
+<li><b>Geografie:</b> Die Interpretation vom Klimadiagramm ist fertig. Du hast das Diagramm nicht angeschaut.</li>
+<li><b>Geschichte:</b> Die Ursachen vom Ersten Weltkrieg stehen in einer Liste. Aber du kannst Anlass und Ursache nicht unterscheiden.</li>
+</ul>
+<p>Die Hausübung ist fertig. Aber bei der Schularbeit gibt es keine KI.</p>
+<h3>Was die Forschung zeigt</h3>
+<p>In einem großen Experiment in der Türkei übten fast 1000 Schüler*innen Mathematik. Es gab drei Gruppen:</p>
+<ol>
+<li><b>Ohne KI</b></li>
+<li><b>Mit normalem Chatbot</b></li>
+<li><b>Mit KI-Tutor:</b> Ein Programm, das beim Üben anleitet. Es gab nur Hinweise, nicht die Lösung.</li>
+</ol>
+<p>Das Ergebnis:</p>
+<ul>
+<li><b>Normaler Chatbot:</b> Beim Üben 48&nbsp;% besser als ohne KI. Aber in der <b>Prüfung ohne KI</b> 17&nbsp;% <b>schlechter</b> als die Gruppe ohne KI. Viele hatten sich einfach die Lösungen geben lassen.</li>
+<li><b>KI-Tutor:</b> Beim Üben sogar 127&nbsp;% besser. In der Prüfung gab es im Wesentlichen keinen Nachteil.</li>
+</ul>
+<p>Achtung: Ein normaler Chat mit Copilot ist nicht dasselbe wie dieser Tutor aus der Studie. Auch nicht mit einem Tutor-Prompt.</p>
+<p>Das heißt: Wichtig ist nicht, <i>ob</i> du KI benutzt. Wichtig ist, <b>wie</b> du sie benutzt. Auch andere Experimente zeigen:</p>
+<ul>
+<li>KI als <b>Ersatz</b> fürs Lernen: Du schaffst mehr Stoff, verstehst ihn aber schlechter.</li>
+<li>KI als <b>Ergänzung</b>, zum Beispiel für eine Erklärung: Du verstehst mehr.</li>
+</ul>
+<p>Die Lernenden dachten aber, die KI hilft ihnen mehr, als sie wirklich half.</p>
+<h3>Warum Selbermachen hilft</h3>
+<ol>
+<li><b>Generierungseffekt:</b> Was du <b>selbst</b> findest, merkst du dir meist besser als das, was du nur liest. Beispiel: Eine selbst gefundene Übersetzung bleibt besser im Kopf als eine kopierte.</li>
+<li><b>Testeffekt:</b> Frag dich <b>selbst ab</b>. Das hilft mehr als noch einmal lesen. In einem Experiment wussten Studierende nach einer Woche deutlich mehr, wenn sie sich selbst abgefragt hatten. Wer nur noch einmal gelesen hatte, fühlte sich aber <i>sicherer</i>.</li>
+<li><b>Lernförderliche Erschwernis</b> (<i>desirable difficulties</i>): Lernen, das <b>anstrengend</b> ist, bleibt oft länger im Kopf. Wichtig: Die Aufgabe muss trotzdem schaffbar sein. Ein Tutor macht die Aufgabe nicht leichter. Er macht sie lösbar.</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="tutor-statt-loesung.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Lösungsautomat – Die KI denkt für dich“. Eine Sprechblase: „Löse 4x − 5 = 2x + 9“, darunter die Antwort der KI: „x = 7“. Unterschrift: „Übung erledigt, wenig gelernt.“ Mitte: „Tutor – Die KI fragt, du denkst“. Die KI fragt: „Was musst du auf beiden Seiten tun, damit x nur links steht?“ Darunter die Antwort: „− 2x?“. Unterschrift: „Hinweise statt Lösung.“ Rechts: „Selbst erklärt – Du sagst, warum“. Eine Sprechblase: „2x − 5 = 9, also 2x = 14 und x = 7. Probe: 23 = 23“. Darunter: „Lösungsweg + Probe“. Unterschrift: „Was du selbst erzeugst, bleibt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Was hat Sokrates damit zu tun?</h3>
+<p><b>Sokrates</b> war ein griechischer Philosoph (ca. 470–399 v. Chr.). Er hat selbst nichts aufgeschrieben. Wir kennen ihn aus den Texten von seinem Schüler Platon.</p>
+<p>Im Text <cite>Menon</cite> hilft Sokrates einem Jungen bei einer Geometrie-Aufgabe. Der Junge hat nie Geometrie gelernt. Sokrates stellt nur Fragen. Die Aufgabe: Wie lang ist die Seite von einem Quadrat, das doppelt so groß ist? Der Junge rät zuerst falsch: die doppelte Seite. Durch die Fragen merkt er seinen Fehler. Am Ende findet er die Lösung: die Diagonale.</p>
+<p>Diese Art zu fragen heißt <b>sokratische Methode</b> oder <b>Mäeutik</b>. Das ist griechisch und heißt „Hebammenkunst“. Die Idee: Der Lehrer gibt das Wissen nicht hinein. Er hilft, es „zur Welt zu bringen“.</p>
+<p><b>Aber:</b> Viele Fragen von Sokrates sind <b>Suggestivfragen</b>. Auf sie kann man nur „Ja“ sagen. Ein guter Tutor stellt <b>offene Fragen</b>.</p>
+<h3>So baust du einen Tutor-Prompt</h3>
+<p>Ein <b>Prompt</b> ist deine Eingabe an die KI. Ein <b>Tutor-Prompt</b> bittet die KI: Hilf mir mit Fragen und Hinweisen. Er hat fünf Teile:</p>
+<ol>
+<li><b>Rolle und Niveau:</b> <code>Du bist mein Tutor für Latein. Ich bin in der 5. Klasse AHS, 2. Lernjahr.</code></li>
+<li><b>Verbot:</b> <code>Verrate mir die Lösung nicht, auch nicht, wenn ich darum bitte.</code></li>
+<li><b>Methode:</b> <code>Stell mir jeweils nur eine offene Frage. Gib Hinweise in Stufen: zuerst allgemein, dann genauer.</code></li>
+<li><b>Fehler:</b> <code>Wenn ich etwas falsch mache, sag mir nicht die richtige Antwort, sondern frag nach, wie ich darauf komme.</code></li>
+<li><b>Abschluss:</b> <code>Wenn ich fertig bin, lass mich meinen Lösungsweg mit eigenen Worten erklären, und stell mir eine ähnliche Aufgabe zur Kontrolle.</code></li>
+</ol>
+<p>Der ganze Prompt sieht so aus:</p>
+<p><code>Du bist mein Tutor für Latein. Ich bin in der 5. Klasse AHS, 2. Lernjahr. Verrate mir die Lösung nicht, auch nicht, wenn ich darum bitte. Stell mir jeweils nur eine offene Frage und gib Hinweise in Stufen: zuerst allgemein, dann genauer. Wenn ich etwas falsch mache, frag nach, wie ich darauf gekommen bin. Am Ende lass mich meinen Lösungsweg erklären und gib mir einen ähnlichen Satz zur Kontrolle. Mein Satz: „Gallia est omnis divisa in partes tres.“</code></p>
+<p>Du kannst ihn für jedes Fach ändern. Tausch am Anfang das Fach aus. Tausch am Ende die Aufgabe aus. Beispiele für das Ende:</p>
+<ul>
+<li><b>Mathematik:</b> <code>Meine Aufgabe: 4x − 5 = 2x + 9.</code></li>
+<li><b>Französisch:</b> <code>Korrigiere meinen Text nicht, sondern markiere nur, welche Art von Fehler in einem Satz steckt, etwa beim accord oder beim Hilfsverb im passé composé.</code></li>
+<li><b>Geografie:</b> <code>Hilf mir, das Klimadiagramm von Linz zu interpretieren. Frag mich zuerst, was ich darauf ablese.</code></li>
+<li><b>Geschichte:</b> <code>Ich soll die Ursachen des Ersten Weltkriegs erklären. Frag mich zuerst, was ich schon weiß, und hilf mir, Anlass und Ursachen zu unterscheiden.</code></li>
+<li><b>Deutsch:</b> <code>Ich schreibe eine Erörterung. Schreib keinen Text für mich. Stell mir Fragen, die mir helfen, ein Gegenargument zu finden und meine Argumente zu ordnen.</code></li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Auch ein KI-Tutor macht Fehler, zum Beispiel bei einer lateinischen Form oder einer Rechnung. Prüfe wichtige Ergebnisse im Lehrbuch oder frag deine Lehrkraft.</li>
+<li>Chatbots halten sich nicht immer an das Verbot. Erinnere sie: <code>Bitte keine Lösung, nur eine Frage.</code></li>
+<li>Trickst du den Tutor aus, um doch die Lösung zu bekommen? Dann hilft er dir nicht. Du entscheidest: Willst du lernen oder nur fertig werden?</li>
+<li>Für einfache Fakten, zum Beispiel eine Jahreszahl, brauchst du keinen Tutor. Er hilft, wenn du etwas <b>verstehen</b> oder <b>können</b> sollst.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Die fertige Lösung macht die Hausübung fertig, aber dich nicht klüger.<br>Ein guter Tutor fragt, du denkst.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiele unten:</b> Probier den <b>Tutor-Check</b> und die <b>Hinweis-Leiter</b> aus.</li>
+<li><b>Fach wählen:</b> Nimm ein Fach, in dem du gerade eine Hausübung hast.</li>
+<li><b>Selbst versuchen:</b> Schreib kurz deinen eigenen ersten Versuch auf.</li>
+<li><b>Prompt anpassen:</b> Ändere den Tutor-Prompt oben für dein Fach und deine Aufgabe. Speichere ihn. Du brauchst ihn im Quiz.</li>
+<li><b>Mit Copilot lernen:</b> Kopiere deinen Prompt in Copilot. Arbeite etwa 8 Minuten mit Copilot als Tutor.</li>
+<li><b>Prüfen:</b> Hat Copilot die Lösung verraten? Schreib eine Stelle auf, an der Copilot zu viel verraten hat. Oder schreib auf, was Copilot gemacht hat, als du nach der Lösung gefragt hast. Du brauchst das im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Tutor-Check und Hinweis-Leiter 5 · Copilot als Tutor 8 · Quiz 8).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <cite>Proceedings of the National Academy of Sciences, 122</cite>(26), Artikel e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2422633122</a></p>
