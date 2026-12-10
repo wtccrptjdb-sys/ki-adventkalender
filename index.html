@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI-Adventkalender · BORG Linz</title>
-<link rel="stylesheet" href="style.css?v=20261210-kialt">
+<link rel="stylesheet" href="style.css?v=20261210-einfach1">
 </head>
 <body>
 <header class="kopf">
@@ -29,16 +29,20 @@
 
 <dialog id="tuer" aria-labelledby="tuer-titel">
   <article>
-    <button class="zu-btn" id="schliessen" aria-label="Schließen">✕</button>
+    <div class="tuer-leiste">
+      <button class="leiste-btn" id="einfach-btn" aria-pressed="false" hidden>Kurz und einfach</button>
+      <button class="zu-btn" id="vorlesen-btn" aria-pressed="false" aria-label="Vorlesen" title="Vorlesen">🔊</button>
+      <button class="zu-btn" id="schliessen" aria-label="Schließen" autofocus>✕</button>
+    </div>
     <div id="tuer-inhalt"></div>
   </article>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=20261210-kialt"></script>
-<script src="inhalte.js?v=20261210-kialt"></script>
-<script src="codes.js?v=20261210-kialt"></script>
-<script src="app.js?v=20261210-kialt"></script>
+<script src="config.js?v=20261210-einfach1"></script>
+<script src="inhalte.js?v=20261210-einfach1"></script>
+<script src="codes.js?v=20261210-einfach1"></script>
+<script src="app.js?v=20261210-einfach1"></script>
 </body>
 </html>

@@ -48,6 +48,51 @@ window.TUERCHEN = [
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>nennst</b> fünf Beispiele für KI aus deinem Alltag.</li>
+<li>Du <b>ordnest zu</b>: Hat ein Mensch die Regel gemacht? Oder hat das Programm aus Beispielen gelernt?</li>
+<li>Du <b>begründest</b>: Ein richtiges Ergebnis heißt nicht, dass die KI etwas versteht.</li>
+<li>Du <b>vergleichst</b> deine Liste mit der Liste einer KI.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Wo hast du heute ein Programm benutzt? Zum Beispiel am Handy, in einer App, in einem Spiel oder in der Schule. Vielleicht war dort KI dabei. Schreib fünf Beispiele auf. Du brauchst sie im Quiz.</p>
+<h3>Was ist KI?</h3>
+<p><b>KI</b> heißt <b>künstliche Intelligenz</b>. KI ist ein Teil der <b>Informatik</b>. Informatik ist die Wissenschaft vom Computer. KI-Programme können zum Beispiel:</p>
+<ul>
+<li>Bilder erkennen,</li>
+<li>Texte schreiben,</li>
+<li>etwas vorhersagen.</li>
+</ul>
+<h3>Zwei Arten von Programmen</h3>
+<p><b>Art 1: Ein Mensch macht die Regel.</b></p>
+<p>Beispiel: eine Warnung vor Glatteis. Ein Mensch schreibt die Regel: „Die Straße ist nass. Die Straße hat unter 0&nbsp;°C. Dann warne!“ Das Programm lernt nichts. Es folgt nur der Regel.</p>
+<p><b>Art 2: Das Programm lernt aus Beispielen.</b> Das heißt <b>maschinelles Lernen</b>.</p>
+<p>Beispiel: ein <b>Spamfilter</b>. Spam sind E-Mails, die du nicht willst, zum Beispiel Werbung. So lernt der Spamfilter:</p>
+<ol>
+<li>Das Programm bekommt sehr viele E-Mails. Bei jeder E-Mail steht schon: „Spam“ oder „kein Spam“. Diese Lernphase heißt <b>Training</b>.</li>
+<li>Das Programm sucht <b>Muster</b>. Zum Beispiel: Welche Wörter stehen oft in Spam?</li>
+<li>Das Ergebnis heißt <b>Modell</b>. Ein Modell ist eine einfache Beschreibung von dem, was das Programm gelernt hat.</li>
+<li>Eine neue E-Mail kommt. Das Programm vergleicht sie mit den Mustern. Dann entscheidet es: Spam oder kein Spam?</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="spamfilter.webp" width="2048" height="683" alt="Links lernt der Spamfilter aus E-Mails mit den Markierungen Spam und Kein Spam. Rechts ordnet er eine neue E-Mail ein. Ein Fragezeichen zeigt, dass die Zuordnung unsicher sein kann.">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Richtig heißt nicht verstanden</h3>
+<p>Der Spamfilter kann sich irren. Manchmal sortiert er eine wichtige E-Mail aus.</p>
+<p>Und wenn er richtig entscheidet? Dann wissen wir nur eines: Bei dieser E-Mail hat das Modell funktioniert. Versteht der Filter die E-Mail wie ein Mensch? Das zeigt das Ergebnis nicht.</p>
+<p class="zitat"><b>Merke:</b><br>Ein Mensch macht die Regel: Das Programm folgt der Regel.<br>Das Programm lernt aus Beispielen: Das ist maschinelles Lernen.<br>Ein richtiges Ergebnis heißt nicht: Die KI versteht.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li>Spiel unten das Spiel <b>„Regel oder gelernt?“</b>.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2025, 25. August). <cite>Supervised learning</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised" target="_blank" rel="noopener">https://developers.google.com/machine-learning/intro-to-ml/supervised</a></p>

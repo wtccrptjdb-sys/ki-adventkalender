@@ -336,6 +336,37 @@ function neuZeichnen() { zeichne(); }
 // ---------- Türchen öffnen
 const dlg = $("#tuer");
 $("#schliessen").addEventListener("click", () => dlg.close());
+// ---------- Kurz und einfach (einfache Sprache) und Vorlesen
+let einfach = false; try { einfach = localStorage.getItem("einfach") === "1"; } catch (e) {}
+let offenNr = null;
+$("#einfach-btn").addEventListener("click", () => {
+  einfach = !einfach; try { localStorage.setItem("einfach", einfach ? "1" : "0"); } catch (e) {}
+  if (offenNr) oeffne(offenNr); $("#tuer article").scrollTop = 0; dlg.scrollTop = 0;
+});
+const sprache = window.speechSynthesis;
+function vorlesenStopp() {
+  if (sprache) sprache.cancel();
+  document.querySelectorAll(".liest").forEach(x => x.classList.remove("liest"));
+  const b = $("#vorlesen-btn"); b.setAttribute("aria-pressed", "false"); b.textContent = "🔊"; b.setAttribute("aria-label", "Vorlesen"); b.title = "Vorlesen";
+}
+$("#vorlesen-btn").hidden = !sprache;
+$("#vorlesen-btn").addEventListener("click", () => {
+  if (!sprache) return;
+  if (sprache.speaking || sprache.pending) { vorlesenStopp(); return; }
+  const bloecke = [...document.querySelectorAll("#tuer-inhalt .lesetext :is(h2,h3,p,li)")]
+    .filter(el => !el.querySelector("p,li") && el.innerText.trim());
+  if (!bloecke.length) return;
+  const stimme = sprache.getVoices().find(v => /^de(-|_|$)/i.test(v.lang));
+  const b = $("#vorlesen-btn"); b.setAttribute("aria-pressed", "true"); b.textContent = "⏹"; b.setAttribute("aria-label", "Vorlesen stoppen"); b.title = "Vorlesen stoppen";
+  bloecke.forEach((el, i) => {
+    const u = new SpeechSynthesisUtterance(el.innerText.replace(/[💡🔊⏱]/gu, ""));
+    u.lang = "de-DE"; u.rate = 0.9; if (stimme) u.voice = stimme;
+    u.onstart = () => { document.querySelectorAll(".liest").forEach(x => x.classList.remove("liest")); el.classList.add("liest"); el.scrollIntoView({ block: "center", behavior: "smooth" }); };
+    if (i === bloecke.length - 1) u.onend = vorlesenStopp;
+    sprache.speak(u);
+  });
+});
+dlg.addEventListener("close", vorlesenStopp);
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
 
@@ -352,6 +383,10 @@ function oeffne(nr, ausloeser) {
   }
   const t = T.find(x => x.nr === nr);
   const ph = P[t.phase];
+  vorlesenStopp(); offenNr = nr;
+  const eb = $("#einfach-btn"); eb.hidden = !t.einfach;
+  const kurz = einfach && !!t.einfach;
+  eb.setAttribute("aria-pressed", kurz ? "true" : "false");
   const link = C.forms[nr];
   const vorbei = HEUTE > FRIST;
   let quiz = "";
@@ -367,9 +402,11 @@ function oeffne(nr, ausloeser) {
   $("#tuer-inhalt").innerHTML = `
     <span class="badge" style="background:${t.phase ? ph.farbe : farbe(nr)}">${t.phase ? "Phase " + t.phase + ": " + ph.name : "Spezial-Türchen"}</span>
     <p class="tuer-nr">Türchen ${nr}</p>
+    <div class="lesetext">
     <h2 id="tuer-titel">${t.titel}</h2>
-    ${t.text}
-    ${t.aufgabe ? `<h3>Deine Aufgabe</h3><div class="aufgabe">${t.aufgabe}</div>` : ""}
+    ${kurz ? `<p class="einfach-hinweis">Du liest die Fassung <b>Kurz und einfach</b>. Das Spiel und das Quiz sind gleich.</p>${t.einfach}` : t.text}
+    ${(kurz ? t.einfachAufgabe || t.aufgabe : t.aufgabe) ? `<h3>Deine Aufgabe</h3><div class="aufgabe">${kurz ? t.einfachAufgabe || t.aufgabe : t.aufgabe}</div>` : ""}
+    </div>
     <div id="spezial"></div>
     ${quiz}
     ${t.quellen ? `<section class="tuer-quellen">${t.quellen}</section>` : ""}`;
