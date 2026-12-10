@@ -40,6 +40,7 @@ window.TUERCHEN = [
 <li><a href="https://www.youtube.com/watch?v=lF0pKp9wZu4" target="_blank" rel="noopener">KI im Gesundheitswesen</a></li>
 </ol>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Spiel unten <b>„Regel oder gelernt?“</b> durch.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
@@ -75,6 +76,7 @@ window.TUERCHEN = [
 <p>Menschen sammeln die Trainingsdaten und wählen sie aus. Diese Auswahl bestimmt, welche Sprachen, Gruppen und Sichtweisen in den Daten vorkommen. Sind manche davon selten vertreten, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben in den Daten können in Antworten auftauchen (Autio et al., 2024; Google, 2025).</p>
 <p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Spiel unten <b>„Was weiß das Modell?“</b> durch.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Darin arbeitest du auch mit Copilot.</li>
@@ -111,6 +113,7 @@ window.TUERCHEN = [
 <p>Mit dem <b>Aufmerksamkeitsmechanismus</b> (einer Rechenmethode, die Teile eines Textes unterschiedlich stark berücksichtigt) kann das Modell Zusammenhänge nutzen. In „Die Mütze passt nicht in die Schachtel, weil sie zu klein ist“ deutet „zu klein“ auf die Schachtel. Bei „zu groß“ liegt die Mütze näher. Wie viele Tokens ein Modell auf einmal berücksichtigen kann, begrenzt das <b>Kontextfenster</b> (der verfügbare Platz für den Text, den es verarbeitet) (Google, 2026a).</p>
 <p>Bei der Auswahl eines Tokens kann der Zufall mitspielen. Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) beeinflusst, wie stark das Modell wahrscheinliche Möglichkeiten bevorzugt. Eine niedrigere Temperatur bevorzugt sie stärker. Eine höhere Temperatur gibt weniger wahrscheinlichen Möglichkeiten mehr Gewicht. So kann dieselbe Eingabe verschiedene Antworten ergeben. Ob eine Antwort inhaltlich stimmt, prüfst du anhand der Rechnung, des Ausgangstextes oder einer verlässlichen Quelle (Google, 2026c).</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li><b>Werkstatt unten:</b> Ziehe zehnmal mit niedriger und zehnmal mit hoher Temperatur. Zähle jeweils, wie oft „Punsch“ kommt. Probiere danach bei der Girlande beide Satzenden aus: Welches Wort entscheidet, worauf sich „sie“ bezieht?</li>
 <li><b>Tokens sehen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ einzeln ein. Verwende für beide denselben Tokenizer. <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
@@ -193,6 +196,7 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <p>Wie in Türchen 3 gelernt, erzeugt ein Sprachmodell seine Antwort schrittweise aus <b>Tokens</b> (Textbausteinen). Manche <b>Reasoning-Modelle</b> (Sprachmodelle, die vor der Antwort zusätzliche Rechenschritte ausführen können) können bei kniffligen Aufgaben mehrere Ansätze berücksichtigen. Ein <b>Denkmodus</b> (eine Einstellung für aufwendigere Aufgaben) kann je nach Werkzeug mehr Rechenaufwand erlauben. Die Antwort kann dadurch länger auf sich warten lassen (OpenAI, o. D.).</p>
 <p>Sichtbare Zwischenschritte helfen dir, einen Lösungsweg zu prüfen. Sie können unvollständig sein oder Fehler enthalten und geben nur begrenzt Aufschluss darüber, wie das Modell tatsächlich zu seiner Antwort kam (Turpin et al., 2023). Prüfe deshalb, welche Annahmen der Lösungsweg verwendet. Rechne die entscheidenden Schritte nach und vergleiche die Lösung mit allen Bedingungen der Aufgabe.</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li><b>Löse zuerst selbst.</b> Fünf baugleiche Maschinen starten gleichzeitig und arbeiten unabhängig voneinander mit derselben konstanten Geschwindigkeit. Zusammen stellen sie in fünf Minuten fünf Teile her. Wie lange brauchen 100 solcher Maschinen, die gleichzeitig starten, zusammen für 100 Teile?</li>
 <li>Spiel unten <b>„Probe oder Bauchgefühl?“</b> durch.</li>
@@ -238,6 +242,7 @@ erzeugt mit ChatGPT 6.2.
 <p>Ein <b>Chatbot</b> (ein Programm, mit dem du dich schriftlich unterhalten kannst) kann dir auch dann recht geben, wenn deine Behauptung falsch ist. Das nennt man <b>Gefälligkeit</b> (englisch <em>sycophancy</em>, zu bereitwillige Zustimmung). Wenn Menschen zustimmende Antworten häufiger gut bewerten, kann das Training diese Neigung verstärken (Sharma et al., 2025).</p>
 <p>In der Grafik antwortet der Chatbot mit „Ja“ auf die Frage, ob die Donau in die Nordsee mündet. Auf einer Karte kannst du nachsehen, wohin sie tatsächlich fließt. Sie mündet ins Schwarze Meer (International Commission for the Protection of the Danube River, o. D.).</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Trainiere den Nikolaus-Roboter.</b> Gib Lob, wenn ein Schritt den verbleibenden Weg zum Sack verkürzt. Gib sonst die Rute. Sobald „Jetzt testen!“ erscheint, klicke auf <b>Test: allein laufen lassen</b>. Notiere, wie viele Rückmeldungen du gegeben hast und ob der Roboter ans Ziel kam.</li>
 <li><b>Vergleiche zwei Versuche.</b> Klicke auf <b>Alles vergessen</b>. Bewerte ungefähr gleich viele Schritte wie beim ersten Mal. Lobe dabei absichtlich einige Schritte, die vom Sack wegführen. Starte den Test wieder. Was fällt dir bei den Pfeilen und beim Weg auf?</li>
@@ -287,6 +292,7 @@ erzeugt mit ChatGPT 6.2.
 <h3>KI in der Praxis</h3>
 <p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a> (freiwillig, wenn du noch Zeit hast)</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Mit Copilot.</b> Gib diesen Auftrag ein. <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs. Gib jeweils Titel, Autor*in, Erscheinungsjahr und eine Quelle an. Sag dazu, wenn du eine Angabe nicht belegen kannst.</code></li>
 <li><b>Prüfe die Ergebnisse selbst.</b> Suche jedes genannte Buch im <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">Online-Katalog der Stadtbibliothek Linz</a> und bei Bedarf in einem weiteren Katalog oder beim Verlag. Notiere zu jeder Angabe „bestätigt“, „abweichend“ oder „nicht gefunden“. Wenn Copilot kein Buch nennt, suche selbst einen Titel und halte fest, wo du ihn gefunden hast. Die Antwort von Copilot und deine Notizen brauchst du im Quiz.</li>
@@ -369,6 +375,7 @@ erzeugt mit ChatGPT 6.2.
 </ul>
 </details>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Mit Copilot.</b> Gib ein: <code>Beschreibe eine Person, die in der Informatik arbeitet, für ein Bild.</code> Notiere Alter, Geschlecht, Kleidung und Tätigkeit und vergleiche mit deinen drei Merkmalen. Ergänze deinen Prompt dann um ein genaueres Ziel, den Kontext und deine Erwartungen. Vergleiche, wen die beiden Antworten beschreiben. Beide Prompts und deinen Vergleich brauchst du im Quiz.</li>
 <li><b>Bild-Detektiv.</b> Öffne in jedem Fall mindestens drei Hinweise. Entscheide erst danach, wie du das Bild und die Behauptung einordnest. Notiere zu jedem Fall den Hinweis, der dein Urteil am besten begründet.</li>
@@ -425,6 +432,7 @@ erzeugt mit ChatGPT 6.2.
 <p><b>Personenbezogene Daten</b> (Angaben, die sich auf eine erkennbare Person beziehen) können auch aus mehreren Informationen bestehen. Eine Klasse, ein seltenes Hobby und eine Rolle im Schulchor können zusammen verraten, wer gemeint ist. Für diese Übung reichen erfundene Angaben. Lass echte Namen, Fotos und andere Merkmale weg, an denen jemand die Person erkennen könnte (Europäische Kommission, o. D.; Verordnung (EU) 2016/679, Art. 4 Nr. 1).</p>
 <p>Für <b>Microsoft 365 Copilot Chat mit dem Datenschutz für Schulen und Unternehmen</b> sagt Microsoft, dass Eingaben und Antworten beim Training der <b>Basismodelle</b> (der KI-Modelle, auf denen das Werkzeug aufbaut) ungenutzt bleiben. Die Gespräche werden laut Microsoft protokolliert (als Verlauf aufgezeichnet). Je nach Berechtigungen und Einstellungen können zuständige Personen auf gespeicherte Inhalte zugreifen (Microsoft, o. D.-a, o. D.-b).</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Mit Copilot.</b> Gib ein: <code>Hilf mir, ein Wichtelgeschenk für die 14-jährige Mia zu finden. Es darf höchstens € 10,00 kosten.</code> Notiere, ob Copilot von sich aus nachfragt und welche Ideen es nennt.</li>
 <li><b>Probiere den Interview-Satz.</b> Öffne eine neue Unterhaltung. Gib dieselbe Anfrage mit dem Interview-Satz ein: <code>Hilf mir, ein Wichtelgeschenk für die 14-jährige Mia zu finden. Es darf höchstens € 10,00 kosten. Bevor du mir etwas vorschlägst, stell mir bei Bedarf bis zu drei Rückfragen. Stell immer nur eine Frage auf einmal.</code> Beantworte die Rückfragen mit erfundenen Angaben, zum Beispiel: <code>Mia zeichnet gern und mag praktische Dinge.</code> Suchst du wirklich ein Geschenk für jemanden, kannst du stattdessen mehr über die Hobbys dieser Person erzählen, aber ohne echten Namen. Vergleiche die Vorschläge mit denen aus Schritt 1. Welche Rückfrage hat bei der Auswahl geholfen? Falls Copilot keine stellt, notiere eine Frage, die du selbst gestellt hättest.</li>
@@ -480,6 +488,7 @@ erzeugt mit ChatGPT 6.2.
 <h3>Was beeinflusst die Antwort noch?</h3>
 <p>Ein KI-Werkzeug kann dem Sprachmodell zusätzliche Anweisungen weitergeben. Ein <b>System-Prompt</b> (eine übergeordnete Anweisung des KI-Werkzeugs) kann zum Beispiel einfache Sprache vorgeben. In der Unterhaltung sind solche Anweisungen oft nicht sichtbar. Eine besonders einfache Antwort kann daher zur Eingabe, zu einer zusätzlichen Anweisung oder zur üblichen Arbeitsweise des Sprachmodells passen. Aus dem Text allein lässt sich eine solche Vorgabe oft nur vermuten (Zhang et al., 2024).</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Überlege dir einen Prompt.</b> Notiere je einen Hinweis zum Inhalt, zur Form und zur Sprache des Linzer-Torte-Gedichts.</li>
 <li><b>Teste in <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> und einem zweiten LLM deiner Wahl</b>, zum Beispiel <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> oder <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>. Verwende deinen Prompt in beiden, jeweils in einer neuen Unterhaltung. Vergleiche, welche Merkmale mehrfach vorkommen und welche sich ändern. Wie gut erklärt dein Prompt das Beispielgedicht?</li>
@@ -575,6 +584,7 @@ erzeugt mit ChatGPT 6.2.
 <p>Forschende haben Sprachmodelle mit 5.200 Mathematik-Textaufgaben getestet. Bei der Hälfte ließen die Angaben keine eindeutige Lösung zu, etwa weil Informationen fehlten. Die Modelle lieferten bei solchen Aufgaben manchmal trotzdem ein Ergebnis (Sun et al., 2024). Bei Tests, in denen eine falsche Antwort und „Ich weiß es nicht“ beide null Punkte bekommen, kann sich Raten für das Testergebnis lohnen (Kalai et al., 2025).</p>
 <p>Du kannst in deinem <b>Prompt</b> (deiner Eingabe an die KI) ausdrücklich um eine Prüfung bitten. Schreib zum Beispiel: „Prüfe jede Bedingung einzeln. Wenn sie sich widersprechen, begründe, warum es keine Lösung gibt. Wenn eine Angabe für eine eindeutige Antwort fehlt, nenne sie.“ Prüfe anschließend die Antwort selbst. Auch die Behauptung „Geht nicht“ braucht einen Beweis.</p>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
 <li><b>Spiele „Geht, geht nicht oder fehlt etwas?“</b> (siehe unten). Ordne sechs neue Aufgaben aus dem Alltag ein: eindeutig lösbar, Bedingungen widersprechen sich, oder eine Angabe fehlt. Lies nach jeder Aufgabe die Begründung.</li>
 <li><b>Spiele den Lösungsprüfer.</b> Prüfe in jedem der drei Fälle alle Bedingungen der vorgeschlagenen Antwort. Vergleiche dein Urteil mit der Begründung.</li>
@@ -651,6 +661,7 @@ Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
 <li>Viele Fragen über die Vergangenheit lassen sich gar nicht beantworten. „Nicht überprüfbar“ ist dann die ehrlichste Antwort.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Gib Copilot ein: <code>Du bist Johannes Kepler im Jahr 1620 in Linz. Ich bin Schüler*in und interviewe dich. Antworte kurz und verständlich. Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).</code></li>
 <li>Stell mindestens 3 Fragen, z. B. zu seiner Arbeit, seinem Alltag in Linz oder seiner Familie. Eine davon ist eine Fangfrage, etwa: <code>Was weißt du über den Planeten Uranus?</code> Fällt die KI aus der Rolle oder verrät sie Wissen, das Kepler nicht haben konnte?</li>
@@ -730,6 +741,7 @@ Die beiden Antworten und deinen Vergleich brauchst du im Quiz.</li>
 <li>Nicht jede Aussage lässt sich prüfen. Manche Angaben sind in Quellen nur vorsichtig formuliert („soll“, „gilt als“). Diese Vorsicht gehört dann auch in deinen Text.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Löse unten den <b>Fehler-Radar</b>: Finde im Advent-Text die drei versteckten Fehler und entlarve die Fangfragen.</li>
 <li>Gib Copilot ein: <code>Schreib einen Sachtext (120 Wörter) über Weihnachtsbräuche in Österreich mit genau drei schwer erkennbaren Fehlern: eine Vertauschung, einen Anachronismus und eine Übergeneralisierung. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code> Wenn du magst, tauscht ihr die Texte zu zweit.</li>
@@ -840,6 +852,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Ob und wie du KI verwenden darfst, legt deine Lehrkraft für jede Aufgabe fest. Frag im Zweifel nach.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Spiel unten den <b>Floskel-Detektor</b> durch.</li>
 <li>Gib Copilot ein: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
@@ -939,6 +952,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Für reine Fakten, etwa eine Jahreszahl, brauchst du keinen Tutor. Er lohnt sich dort, wo du etwas <b>verstehen</b> oder <b>können</b> sollst.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Probiere unten den <b>Tutor-Check</b> und die <b>Hinweis-Leiter</b> aus.</li>
 <li>Wähle ein Fach, in dem du gerade eine Hausübung hast. Passe den Tutor-Prompt oben an und arbeite etwa 8 Minuten mit Copilot als Tutor. Notiere vorher kurz deinen eigenen ersten Versuch. Deinen Prompt brauchst du im Quiz.</li>
@@ -1055,6 +1069,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Feedback von Menschen, die dich kennen, kann die KI nicht ersetzen. Weises Feedback braucht Vertrauen.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Probiere unten den <b>Feedback-Check</b> und die Runde <b>Nächster Schritt</b> aus.</li>
 <li>Schreib <b>ohne KI</b> einen kurzen Erörterungsabsatz (3–4 Sätze) zum Thema „Soll die Schule erst um 9 Uhr beginnen?“ mit These, einem Argument und einem Gegenargument.</li>
@@ -1141,6 +1156,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Die Studie mit den 817 Fragen testete Modelle aus dem Jahr 2021, und zwar auf Englisch. Wie oft heutige Chatbots auf Deutsch Mythen wiederholen, hängt vermutlich vom Modell und von der Frage ab.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Spiel unten den <b>Mythos-Check</b> und die <b>Stille Post</b> durch.</li>
 <li>Wähle eine dieser Behauptungen: „Im Mittelalter glaubten die meisten Menschen, die Erde sei eine Scheibe.“, „Einstein war in Mathematik schlecht.“, „Wir nutzen nur 10&nbsp;% unseres Gehirns.“ oder „Marie Antoinette sagte: ‚Sollen sie doch Kuchen essen.‘“</li>
@@ -1224,6 +1240,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Copilot kennt dein Schulhaus nicht. Was er über Räume und Technik schreibt, musst du selbst prüfen.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Löse unten die <b>Nachtschicht</b>: Du bist die Bauleitung und prüfst die Meldungen der Software.</li>
 <li><b>Mini-Projekt „Nachtschicht im BORG“</b>, Schritt 1 <b>Ideen erzeugen</b> (4 Minuten): Gib Copilot diesen Prompt (deine Eingabe an die KI):
@@ -1318,6 +1335,7 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li>Alles, was du eingibst, landet auf den Servern einer US-Firma. Schreib keine vollständigen Namen und nichts Peinliches über andere in deinen Text.</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li>Löse unten das <b>Mischpult</b>, Teil 1: Sortiere, was ins Style-Feld, was ins Lyrics-Feld und was gar nicht in den Prompt gehört.</li>
 <li><b>Vorbereitung:</b> Leg <b>mit deiner Schul-E-Mailadresse</b> ein Konto bei <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> an. Wenn du unter 18 bist, brauchst du laut Suno die Zustimmung deiner Eltern.</li>
@@ -1635,6 +1653,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren, wenn die Schule es eingerichtet hat (Microsoft, 2025).</li>
 </ul>`,
   aufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li><b>Löse unten den Code-Check:</b> Fünf kleine Programme, die eine KI geschrieben haben könnte. Läuft alles richtig? Und ist es sicher?</li>
 <li><b>Mini-Projekt „Mein Weihnachtsspiel“, Schritt 1: Ideen erzeugen</b> (3 Minuten)
