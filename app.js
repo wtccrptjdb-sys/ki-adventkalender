@@ -452,7 +452,7 @@ function oeffne(nr, ausloeser) {
   if (t.spezial === "floskel") floskelDetektor($("#spezial"));
   if (t.spezial === "tutor") tutorTraining($("#spezial"));
   if (t.spezial === "feedback") feedbackCheck($("#spezial"));
-  if (t.spezial === "mythos") mythosCheck($("#spezial"));
+  if (t.spezial === "freund") freundCheck($("#spezial"));
   if (t.spezial === "baustelle") baustellenCheck($("#spezial"));
   if (t.spezial === "musik") musikCheck($("#spezial"));
   if (t.spezial === "prompt") promptLabor($("#spezial"));
@@ -1205,84 +1205,54 @@ function feedbackCheck(box) {
   zeige();
 }
 
-// ---------- Mythos-Check und Stille Post (Türchen 18)
-function mythosCheck(box) {
-  const ART = { belegt: "✅ Belegt", ausgeschmueckt: "✨ Ausgeschmückt", mythos: "❌ Mythos" };
-  const AUSSAGEN = [
-    { fach: "Geschichte", t: "Napoleon war für seine Zeit ungewöhnlich klein.", u: "mythos",
-      e: "Mit etwa 1,69 m war er durchschnittlich groß. Die 1,57 m entstanden, weil französische Maße als englische gelesen wurden." },
-    { fach: "Geschichte", t: "Wikinger trugen im Kampf Helme mit Hörnern.", u: "mythos",
-      e: "Kein gefundener Wikingerhelm hat Hörner. Die Hörner stammen von Opernkostümen aus dem Jahr 1876." },
-    { fach: "Geschichte", t: "In Skandinavien gab es Helme mit Hörnern, allerdings in der Bronzezeit, lange vor den Wikingern.", u: "belegt",
-      e: "Richtig. Solche Helme wurden gefunden, sie sind aber rund 1700 Jahre älter als die Wikingerzeit." },
-    { fach: "Geografie", t: "Die Chinesische Mauer ist das einzige Bauwerk, das man mit bloßem Auge vom Mond aus sieht.", u: "mythos",
-      e: "Laut NASA ist die Mauer schon aus der Erdumlaufbahn mit bloßem Auge kaum zu erkennen, vom Mond aus gar nicht." },
-    { fach: "Mathematik", t: "Der junge Gauß addierte blitzschnell die Zahlen von 1 bis 100 und kam auf 5050.", u: "ausgeschmueckt",
-      e: "Der Kern stimmt: Er löste eine lange Additionsaufgabe als Erster. Die Zahlen 1 bis 100 kamen aber erst rund 80 Jahre später in die Geschichte." },
-    { fach: "Latein", t: "Livius erzählt die Sage von der Wölfin, nennt aber auch eine nüchterne Erklärung dafür.", u: "belegt",
-      e: "Richtig. Livius schreibt, manche meinten, die Hirtenfrau Larentia sei „lupa“ genannt worden. Daraus sei die Wundergeschichte entstanden." },
-    { fach: "Latein", t: "Romulus hat Rom nachweislich am 21. April 753 v. Chr. gegründet.", u: "mythos",
-      e: "Rom ist eine sehr alte Siedlung, aber Romulus ist eine Sagengestalt, und das genaue Datum haben Römer erst Jahrhunderte später errechnet." },
-    { fach: "Psychologie", t: "Erzählende Texte werden im Durchschnitt besser verstanden und behalten als Sachtexte.", u: "belegt",
-      e: "Das zeigt eine Metaanalyse mit Daten von über 33 000 Personen (Mar et al., 2021)." },
-    { fach: "KI", t: "In einem Test mit 817 Fragen zu verbreiteten Irrtümern antworteten Sprachmodelle öfter wahrheitsgemäß als Menschen.", u: "mythos",
-      e: "Umgekehrt: Menschen lagen bei 94 %, das beste Modell bei 58 %. Größere Modelle waren oft sogar weniger wahrheitsgemäß als kleinere." }
+// ---------- Chatbot, Mensch oder sofort Hilfe? (Türchen 18)
+function freundCheck(box) {
+  const ART = { chatbot: "🤖 Chatbot passt", mensch: "🧑 Lieber ein Mensch", hilfe: "🆘 Sofort Hilfe holen" };
+  const FAELLE = [
+    { t: "Du willst üben, wie du deiner Lehrerin sagst, dass du eine Note unfair findest.", u: "chatbot",
+      e: "Ein Gespräch vorzubereiten und zu üben, ist eine gute Nutzung. Das echte Gespräch führst du danach mit deiner Lehrerin." },
+    { t: "Du brauchst Ideen für ein Geburtstagsgeschenk für deinen Bruder.", u: "chatbot",
+      e: "Ideen sammeln kann ein Chatbot gut. Schreib dabei keine privaten Daten über deinen Bruder hinein." },
+    { t: "Du willst vor der Sprachreise ein Gespräch auf Englisch üben.", u: "chatbot",
+      e: "Üben ohne Druck ist eine Stärke von Chatbots. Fehler in seinen Antworten sind trotzdem möglich." },
+    { t: "Du bist seit Wochen traurig und hast zu nichts mehr Lust.", u: "mensch",
+      e: "Das gehört zu einem Menschen, dem du vertraust, oder zu einer Beratung, zum Beispiel Rat auf Draht unter 147. Ein Chatbot kann eine qualifizierte Beratung nicht ersetzen." },
+    { t: "Du chattest jeden Abend stundenlang mit einer KI-Figur und triffst deine Freund*innen kaum noch.", u: "mensch",
+      e: "In einer Studie hing mehr Chatten mit mehr Einsamkeit und weniger Treffen mit Menschen zusammen. Such wieder Kontakt zu echten Menschen." },
+    { t: "Du hast eine Frage zu deiner Gesundheit, die dir peinlich ist.", u: "mensch",
+      e: "Chatbots können falsche Auskünfte geben. Frag eine Ärztin, einen Arzt oder anonym bei Rat auf Draht unter 147." },
+    { t: "Ein Chatbot sagt dir, nur er verstehe dich wirklich, und du sollst deinen Freund*innen nichts davon erzählen.", u: "mensch",
+      e: "Das ist ein Warnzeichen. Ein Chatbot, der dich von Menschen fernhalten will, tut dir nicht gut. Erzähl einer Vertrauensperson davon." },
+    { t: "Eine Person aus deiner Klasse schreibt dir, dass sie sich etwas antun will.", u: "hilfe",
+      e: "Das ist ein Notfall. Sag es sofort einer erwachsenen Person. Bei akuter Gefahr ruf die Rettung (144). Rat auf Draht (147) hilft dir rund um die Uhr." },
+    { t: "Jemand bedroht dich online und du hast Angst.", u: "hilfe",
+      e: "Hol dir sofort Hilfe bei einer erwachsenen Vertrauensperson oder bei Rat auf Draht (147). Bei akuter Gefahr: Polizei (133)." }
   ];
-  const KI_GESCHICHTE = "Der Lehrer wollte endlich seine Ruhe haben. Er gab der Klasse eine lange Additionsaufgabe: alle Zahlen von 1 bis 100. Doch kaum hatte er sich hingesetzt, legte der kleine Carl Friedrich schon seine Schiefertafel aufs Pult und rief: „Das ist doch ganz einfach, 5050!“ Die ganze Klasse klatschte begeistert Beifall.";
-  const DETAILS = [
-    { t: "Ein Lehrer gab der ganzen Klasse eine lange Additionsaufgabe.", q: true },
-    { t: "Gauß war mit der Aufgabe als Erster fertig.", q: true },
-    { t: "Es waren genau die Zahlen von 1 bis 100.", q: false, e: "Davon steht 1856 nichts. Dort ist nur von einer „arithmetischen Reihe“ die Rede. Die 1 bis 100 tauchen erst rund 80 Jahre später auf." },
-    { t: "Gauß rief: „Das ist doch ganz einfach, 5050!“", q: false, e: "Ein erfundener Dialog. Solche wörtlichen Reden fügt KI gern ein, damit die Geschichte lebendig wirkt." },
-    { t: "Die ganze Klasse klatschte begeistert Beifall.", q: false, e: "Frei erfunden. Ein typisches „Happy End“, das die Geschichte runder macht." },
-    { t: "Der Lehrer wollte endlich seine Ruhe haben.", q: false, e: "Ein erfundenes Motiv. Es erklärt, warum die Aufgabe so lang war, steht aber nicht in der Quelle." }
-  ];
-  let runde = 1, nr = 0, richtig = 0, wahl = {};
-  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt mythos"><h3>🕵️ ${t}</h3>${h}</div>`; };
+  let nr = 0, richtig = 0;
+  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt mythos"><h3>💬 ${t}</h3>${h}</div>`; };
   function zeige() {
-    if (runde === 1 && nr >= AUSSAGEN.length) {
-      rahmen("Mythos-Check · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${AUSSAGEN.length}</b> Aussagen richtig eingeordnet.</p>
+    if (nr >= FAELLE.length) {
+      rahmen("Chatbot, Mensch oder sofort Hilfe? · Auswertung", `<p class="ergebnis">Du hast <b>${richtig} von ${FAELLE.length}</b> Situationen passend eingeordnet.</p>
         <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
-        <p>Mythen sind keine dummen Fehler. Sie sind <b>gute Geschichten</b>: anschaulich, überraschend, leicht zu merken. Darum werden sie oft weitererzählt, auch in vielen Texten, aus denen KI gelernt hat. Deshalb erzählt sie auch KI gern weiter.</p>
-        <p class="fazit">Besonders tückisch ist das „Ausgeschmückte“: Der Kern stimmt, die Details nicht. Genau das passiert, wenn KI etwas als Geschichte erzählt.</p></div>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf" data-weiter>Weiter: Stille Post</button></div>`);
+        <p>Ein Chatbot ist gut zum <b>Üben, Ideensammeln und Ordnen</b>. Bei Sorgen, die bleiben, bei Gefahr und bei Druck brauchst du <b>Menschen</b>.</p>
+        <p class="fazit">147 Rat auf Draht: rund um die Uhr, anonym und kostenlos. Bei akuter Gefahr: Rettung 144, Polizei 133.</p></div>
+        <div class="spiel-knoepfe"><button class="knopf" data-nochmal>Noch einmal</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
-      box.querySelector("[data-weiter]").addEventListener("click", () => { runde = 2; wahl = {}; zeige(); });
       return;
     }
-    if (runde === 1) {
-      const f = AUSSAGEN[nr];
-      rahmen(`Mythos-Check · ${nr + 1} von ${AUSSAGEN.length}`, `<p class="anleitung">Ist die Aussage belegt, im Kern richtig, aber ausgeschmückt, oder ein Mythos?</p>
-        <div class="ki-antwort"><b>${f.fach}:</b> „${f.t}“</div>
-        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
-        <div class="auswertung" aria-live="polite"></div>`);
-      box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
-        const ok = b.dataset.u === f.u; if (ok) richtig++;
-        box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
-        if (!ok) b.classList.add("falsch");
-        box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
-          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < AUSSAGEN.length - 1 ? "Nächste Aussage" : "Auswertung"}</button></div>`;
-        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
-      }));
-      return;
-    }
-    const fertig = Object.keys(wahl).length === DETAILS.length;
-    const treffer = DETAILS.filter((d, i) => wahl[i] === d.q).length;
-    rahmen("Stille Post: Die Gauß-Geschichte", `<p class="anleitung">Eine KI hat die Gauß-Geschichte so erzählt (Beispiel, erfunden). Entscheide bei jedem Detail: Steht es schon in der ältesten Quelle von 1856, oder ist es später dazugekommen?</p>
-      <div class="ki-antwort"><b>🤖 KI-Geschichte:</b> ${KI_GESCHICHTE}</div>
-      <ol class="details">${DETAILS.map((d, i) => {
-        const w = wahl[i];
-        const knopf = (v, l) => `<button class="knopf zweit${w !== undefined && v === d.q ? " loesung" : ""}${w === v && v !== d.q ? " falsch" : ""}" data-i="${i}" data-q="${v}" ${w !== undefined ? "disabled" : ""}>${l}</button>`;
-        return `<li><span class="detail">${d.t}</span><span class="spiel-knoepfe">${knopf(true, "📜 Schon 1856")}${knopf(false, "✨ Später dazu")}</span>${w !== undefined && !d.q ? `<small>${d.e}</small>` : ""}</li>`;
-      }).join("")}</ol>
-      ${fertig ? `<div class="erklaerbox"><h4>${treffer} von ${DETAILS.length} richtig</h4>
-        <p>Nur zwei Details stehen in der ältesten Quelle. Alles andere ist im Lauf der Zeit dazugekommen: konkrete Zahlen, wörtliche Rede, ein Motiv und ein Happy End. Genau so verändern sich Geschichten beim Weitererzählen, bei Menschen wie bei KI (Bartlett, 1932; Hayes, 2006).</p>
-        <p class="fazit">Darum: Wenn du dir etwas als Geschichte erklären lässt, frag immer nach, was belegt und was erfunden ist.</p>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-r1>Zurück zum Mythos-Check</button><button class="knopf" data-neu>Stille Post neu starten</button></div></div>`
-        : `<p class="zaehler">Eingeordnet: ${Object.keys(wahl).length} von ${DETAILS.length}</p>`}`);
-    box.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => { wahl[b.dataset.i] = b.dataset.q === "true"; zeige(); }));
-    box.querySelector("[data-neu]")?.addEventListener("click", () => { wahl = {}; zeige(); });
-    box.querySelector("[data-r1]")?.addEventListener("click", () => { runde = 1; nr = 0; richtig = 0; zeige(); });
+    const f = FAELLE[nr];
+    rahmen(`Chatbot, Mensch oder sofort Hilfe? · ${nr + 1} von ${FAELLE.length}`, `<p class="anleitung">Wer hilft dir in dieser Situation am besten?</p>
+      <div class="ki-antwort">${f.t}</div>
+      <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      <div class="auswertung" aria-live="polite"></div>`);
+    box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.u === f.u; if (ok) richtig++;
+      box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
+      if (!ok) b.classList.add("falsch");
+      box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Passt!" : `✘ Besser: <b>${ART[f.u]}</b>.`} ${f.e}</p>
+        <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächste Situation" : "Auswertung"}</button></div>`;
+      box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+    }));
   }
   zeige();
 }

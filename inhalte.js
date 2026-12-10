@@ -755,6 +755,38 @@ erzeugt mit ChatGPT 6.2.
 <p><b>Desinformation</b> (absichtlich verbreitete falsche oder irreführende Information) soll zum Beispiel täuschen. Wer eine falsche Meldung für wahr hält und sie weiterleitet, verbreitet <b>Fehlinformation</b> (ohne Täuschungsabsicht weitergegebene falsche oder irreführende Information). <b>Fake News</b> (Falschmeldungen im Stil von Nachrichten) und <b>Hoax</b> (absichtlicher Internetschwindel) sind weitere Begriffe für solche Meldungen (Europäische Kommission, o. D.; ISPA, 2022).</p>
 <p>Ein <b>Deepfake</b> (mit KI erzeugter oder veränderter Bild-, Ton- oder Videoinhalt, der fälschlich echt wirken kann) ähnelt laut EU-KI-Gesetz etwas Wirklichem, zum Beispiel einer Person, einem Ort oder einem Ereignis (Art. 3 Z 60 AI Act).</p>
 <p>Reißerische Überschriften, Zeitdruck und starke Gefühle können dich zum schnellen Teilen verleiten. <b>Clickbait</b> (Klickköder) soll dich mit einer auffälligen Überschrift zum Anklicken bringen. Auch eine bekannte Person als angebliche Quelle oder die häufige Wiederholung einer Meldung kann sie glaubwürdiger wirken lassen. Halte kurz inne und prüfe den Beitrag (Hassan &amp; Barber, 2021; Saferinternet.at, 2025).</p>
+<h3>Deepfakes: Wenn du Augen und Ohren nicht trauen kannst</h3>
+<p>Das Wort <b>Deepfake</b> setzt sich aus <b>Deep Learning</b> (eine Methode, mit der KI lernt) und <b>Fake</b> (unecht, gefälscht) zusammen. Häufige Formen sind (ISPA, 2022):</p>
+<ul>
+<li><b>Face Swap</b> (Gesichtertausch): Gesichter werden in einem Video getauscht.</li>
+<li><b>Deepfake-Audio</b> (gefälschte Stimme): Eine Stimme sagt Sätze, die die echte Person nie gesagt hat.</li>
+<li><b>Body Puppetry</b> (Übertragen von Körperbewegungen): Bewegungen einer Person werden nachgeahmt oder auf eine andere Person übertragen.</li>
+</ul>
+<p>Für das <b>Stimmklonen</b> (Voice Cloning: eine KI ahmt eine echte Stimme nach) braucht man wenig Material. Ein Forschungsmodell von Microsoft konnte 2023 eine fremde Stimme schon aus einer <b>3 Sekunden</b> langen Aufnahme nachahmen (Wang et al., 2023).</p>
+<h4>Echte Fälle</h4>
+<ul>
+<li><b>Betrug:</b> 2024 nahm eine Person aus dem Ingenieurbüro Arup in Hongkong an einer Videokonferenz teil. Der Finanzchef und weitere Personen darin waren Deepfakes. Die Person überwies rund 200 Millionen Hongkong-Dollar, etwa 25 Millionen US-Dollar (Prakash, 2024).</li>
+<li><b>Ein gestoppter Versuch:</b> 2024 bekam eine Führungskraft von Ferrari Nachrichten und einen Anruf mit der nachgeahmten Stimme des Firmenchefs. Die Führungskraft fragte nach dem Titel eines Buchs, das der echte Chef kurz davor empfohlen hatte. Der Anrufer wusste es nicht und beendete das Gespräch (Lepido, 2024).</li>
+<li><b>Politik:</b> Im Jänner 2024 gab es im US-Bundesstaat New Hampshire automatische Anrufe mit einer KI-Stimme des damaligen Präsidenten Joe Biden. Die US-Behörde FCC verhängte gegen den Verantwortlichen eine Strafe von 6 Millionen US-Dollar (Federal Communications Commission, 2024).</li>
+<li><b>Nacktbilder ohne Zustimmung:</b> KI kann gefälschte Nacktbilder von echten Menschen erzeugen. KI-Systeme dafür sind in der EU seit 2. Dezember 2026 verboten (siehe „Zum Weiterlesen“). Passiert dir oder jemandem, den du kennst, so etwas? Sprich mit einer erwachsenen Vertrauensperson oder ruf <b>Rat auf Draht</b> an: <b>147</b>, anonym und kostenlos.</li>
+</ul>
+<h4>Deepfake oder Cheapfake?</h4>
+<p>Nicht jede Fälschung braucht KI. Ein <b>Cheapfake</b> (billige Fälschung) entsteht mit einfacher oder ganz ohne Software, zum Beispiel wenn ein Video verlangsamt oder in einen falschen Zusammenhang gestellt wird (Paris &amp; Donovan, 2019). Das echte, aber alte Foto mit neuer Überschrift von oben ist so ein Fall. Achtung: Das EU-KI-Gesetz fasst Deepfakes weiter, als viele denken. Auch ein fotorealistisches KI-Bild einer erfundenen Person kann darunter fallen (RTR, o.&nbsp;J.-a).</p>
+<h4>Kannst du Deepfakes erkennen?</h4>
+<p>Es wird immer schwerer. In einer Studie sollten Menschen echte Gesichter von KI-Gesichtern unterscheiden. Sie lagen nur in 48,2 % der Fälle richtig, also etwa so oft wie beim Raten. Mit Training waren es 59 %. Die KI-Gesichter wurden sogar als etwas vertrauenswürdiger bewertet (Nightingale &amp; Farid, 2022). Bei gefälschten Stimmen lagen Menschen in einer anderen Studie in etwa 73 % der Fälle richtig. Training half nur wenig (Mai et al., 2023).</p>
+<p>Mögliche Hinweise sind: kein natürliches Blinzeln oder Stirnrunzeln, Licht und Schatten passen nicht zusammen, ein Gesicht wirkt zu perfekt, oder eine Person sagt etwas, das nicht zu ihr passt (ISPA, 2022). Das sind nur Hinweise, keine Beweise.</p>
+<h4>Prüfe den Zusammenhang und den Weg</h4>
+<p>Oft hilft nicht der Blick auf das Bild, sondern die Frage: Passt die Situation, und kommt die Nachricht auf dem üblichen Weg?</p>
+<ul>
+<li><b>Zurückrufen:</b> Will jemand mit vertrauter Stimme am Telefon Geld oder Daten? Leg auf und ruf unter einer Nummer zurück, die du selbst nachgeschlagen hast (Federal Bureau of Investigation, 2024).</li>
+<li><b>Codewort:</b> Das FBI (die US-Bundespolizei) rät, mit der Familie ein geheimes Wort oder einen Satz zu vereinbaren. So kannst du prüfen, wer wirklich dran ist (Federal Bureau of Investigation, 2024).</li>
+<li><b>Persönliche Frage:</b> Frag etwas, das nur die echte Person weiß, so wie die Führungskraft bei Ferrari (Lepido, 2024).</li>
+</ul>
+<h4>Wasserzeichen und Kennzeichnung</h4>
+<p>Neben den Content Credentials gibt es unsichtbare <b>Wasserzeichen</b> (versteckte Markierungen im Inhalt). Google DeepMind versteckt mit <b>SynthID</b> solche Markierungen in Bildern, Videos, Ton und Text, die mit Google-KI erstellt wurden. Ein Prüfwerkzeug kann sie finden, aber nur bei Inhalten von Google und Partnerfirmen. Google selbst nennt SynthID kein Allheilmittel (Google DeepMind, o.&nbsp;D.). <b>Eine fehlende Kennzeichnung beweist also nicht, dass etwas echt ist.</b></p>
+<p>Für eine gefälschte Stimme reichen wenige Sekunden Material (Wang et al., 2023). Mit freiem Auge oder Ohr erkennen Menschen Fälschungen aber nicht verlässlich (Mai et al., 2023; Nightingale &amp; Farid, 2022). Darum gilt: erst prüfen, dann teilen.</p>
+<h4>Die gute Seite</h4>
+<p>Dieselbe Technik kann auch helfen. Bei der Krankheit <b>ALS</b> (Amyotrophe Lateralsklerose, eine Erkrankung der Nerven) können Menschen ihre Sprechfähigkeit verlieren. Beim <b>Voice Banking</b> (Stimme speichern) nehmen sie ihre Stimme früh auf. Daraus entsteht eine künstliche Version ihrer eigenen Stimme für ein Sprachausgabegerät. Die ALS Association rät, das möglichst bald nach der Diagnose zu tun, solange die Stimme noch kräftig ist (ALS Association, o.&nbsp;D.).</p>
 <h3>Wie prüfst du ein Bild?</h3>
 <ul>
 <li><b>Quelle ansehen.</b> Wer hat den Beitrag veröffentlicht? Gibt es einen Namen, ein Aufnahmedatum oder einen Link zur ursprünglichen Veröffentlichung?</li>
@@ -796,7 +828,7 @@ erzeugt mit ChatGPT 6.2.
 <p>Die Regeln gelten nicht alle auf einmal, sondern Schritt für Schritt (Art. 113 AI Act; RTR, o.&nbsp;J.-d):</p>
 <ul>
 <li><b>seit 2. Februar 2025:</b> die ersten <b>Verbote</b>. Verboten ist zum Beispiel KI, die Menschen nach ihrem Sozialverhalten bewertet und sie dadurch benachteiligt (<b>Social Scoring</b>), oder KI, die in Schulen und am Arbeitsplatz die Gefühle von Menschen erkennen soll. Ausnahmen gibt es nur aus medizinischen oder Sicherheitsgründen (Art. 5 AI Act).</li>
-<li><b>seit 2. August 2026:</b> die <b>Transparenzpflichten</b>, also die Regeln zur Kennzeichnung (Art. 50 AI Act).</li>
+<li><b>seit 2. August 2026:</b> die <b>Transparenzpflichten</b>, also die Regeln zur Kennzeichnung (Art. 50 AI Act). Für KI-Systeme, die schon vor dem 2. August 2026 auf dem Markt waren, gilt die maschinenlesbare Markierung (Art. 50 Abs. 2 AI Act) erst seit 2. Dezember 2026 (Verordnung (EU) 2026/1744).</li>
 <li><b>seit 2. Dezember 2026:</b> ein neues Verbot von KI-Systemen, die ohne Zustimmung realistische Nacktbilder oder sexuelle Darstellungen von erkennbaren Menschen erzeugen (Art. 5 Abs. 1 lit. ba AI Act). Es kam im Juli 2026 mit einer Änderung des AI Act dazu, dem <b>Digital Omnibus</b> (Verordnung (EU) 2026/1744; RTR, o.&nbsp;J.-b).</li>
 <li><b>ab 2. Dezember 2027:</b> die Regeln für <b>Hochrisiko-KI</b> in Bereichen wie Schule und Arbeit. Dazu zählt KI, die Lernergebnisse bewertet, bei Prüfungen Schummeln erkennen soll oder Bewerbungen sichtet (Anhang III AI Act).</li>
 </ul>
@@ -854,6 +886,37 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Deepfake:</b> Ein Bild, ein Ton oder ein Video, mit KI gemacht oder verändert. Es sieht echt aus, ist aber nicht echt. Zum Beispiel: Eine Politikerin hält eine Rede, die es nie gab.</li>
 </ul>
 <p>Pass auf bei lauten Überschriften, Zeitdruck und starken Gefühlen. Sie wollen, dass du schnell teilst oder klickst. Mach eine kurze Pause und prüfe zuerst.</p>
+<h3>Deepfakes: Augen und Ohren können sich irren</h3>
+<p><b>Deepfake</b> kommt von <b>Deep Learning</b> (so lernt eine KI) und <b>Fake</b> (falsch). Es gibt zum Beispiel:</p>
+<ul>
+<li><b>Face Swap</b> (Gesichtertausch): Eine KI tauscht ein Gesicht in einem Video aus.</li>
+<li><b>Deepfake-Audio</b> (falsche Stimme): Eine KI spricht mit der Stimme von einem echten Menschen. Sie sagt Sätze, die dieser Mensch nie gesagt hat.</li>
+<li><b>Body Puppetry</b>: Eine KI überträgt Bewegungen von einem Körper auf einen anderen.</li>
+</ul>
+<p>Eine KI kann eine Stimme schon mit einer Aufnahme von <b>3 Sekunden</b> nachmachen. Das zeigte ein Forschungsmodell von Microsoft im Jahr 2023.</p>
+<p>Echte Fälle:</p>
+<ol>
+<li><b>Betrug:</b> 2024 war eine Person aus der Firma Arup in Hongkong in einer Videokonferenz. Der Finanzchef und andere Personen im Video waren Deepfakes. Die Person schickte etwa 25 Millionen US-Dollar an Betrüger.</li>
+<li><b>Versuch gestoppt:</b> 2024 bekam eine Führungskraft von Ferrari einen Anruf. Die Stimme klang wie der Chef. Die Führungskraft fragte nach einem Buch, das der echte Chef empfohlen hatte. Der Anrufer wusste es nicht und beendete das Gespräch.</li>
+<li><b>Politik:</b> 2024 bekamen Menschen in den USA Anrufe mit einer falschen KI-Stimme von Präsident Joe Biden. Der Verantwortliche bekam eine Strafe von 6 Millionen US-Dollar.</li>
+<li><b>Nacktbilder:</b> KI kann falsche Nacktbilder von echten Menschen machen. Solche KI-Programme sind in der EU seit 2. Dezember 2026 verboten. Ist dir das passiert? Sprich mit einer erwachsenen Person, der du vertraust. Oder ruf <b>147</b> an (Rat auf Draht). Das ist anonym und kostenlos.</li>
+</ol>
+<p>Nicht jede Fälschung braucht KI. Ein <b>Cheapfake</b> (billige Fälschung) ist einfach gemacht. Zum Beispiel: Ein altes Foto bekommt eine neue Überschrift. Oder ein Video läuft langsamer.</p>
+<p>Kannst du Deepfakes erkennen? Das ist schwer:</p>
+<ul>
+<li>Echtes Gesicht oder KI-Gesicht? Menschen lagen nur in etwa der Hälfte der Fälle richtig. Das ist wie Raten.</li>
+<li>Echte Stimme oder KI-Stimme? Menschen lagen in etwa 3 von 4 Fällen richtig.</li>
+</ul>
+<p>Hinweise: Die Person blinzelt nicht natürlich. Licht und Schatten passen nicht. Das Gesicht ist zu perfekt. Die Person sagt etwas, das nicht zu ihr passt. Aber: Das sind nur Hinweise, keine Beweise.</p>
+<p><b>So schützt du dich:</b></p>
+<ol>
+<li>Will jemand am Telefon Geld oder Daten? Leg auf. Ruf selbst zurück, mit einer Nummer, die du kennst.</li>
+<li>Macht in der Familie ein <b>Codewort</b> aus. So weißt du, wer wirklich anruft. Das rät die US-Polizei FBI.</li>
+<li>Stell eine Frage, die nur die echte Person weiß.</li>
+</ol>
+<p>Manche KI-Firmen verstecken ein unsichtbares <b>Wasserzeichen</b> (geheime Markierung) im Bild, im Ton oder im Text. Ein Beispiel ist <b>SynthID</b> von Google. Es findet aber nur Inhalte von Google und Partnerfirmen.</p>
+<p class="zitat"><b>Merke:</b><br>Fehlt eine Kennzeichnung, heißt das nicht: Es ist echt.<br>Erst prüfen, dann teilen.</p>
+<p><b>Die gute Seite:</b> Bei der Krankheit ALS können Menschen ihre Stimme verlieren. Sie können ihre Stimme früh aufnehmen. Daraus wird eine künstliche Stimme, die wie sie selbst klingt. Das heißt <b>Voice Banking</b>.</p>
 <h3>So prüfst du ein Bild</h3>
 <ol>
 <li><b>Quelle ansehen:</b> Wer hat das veröffentlicht? Gibt es einen Namen, ein Datum oder einen Link?</li>
@@ -886,12 +949,21 @@ erzeugt mit ChatGPT 6.2.
 <p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Copilot 5 · Bild-Detektiv 5 · Quiz 11).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>ALS Association. (o.&nbsp;D.). <em>Voice banking</em>. Abgerufen am 10. Dezember 2026, von <a target="_blank" rel="noopener" href="https://www.als.org/support/programs/voice-banking">https://www.als.org/support/programs/voice-banking</a></p>
 <p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <em>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</em> (S. 1493–1504). Association for Computing Machinery. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/3593013.3594095">https://doi.org/10.1145/3593013.3594095</a></p>
 <p>Coalition for Content Provenance and Authenticity. (o. D.). <em>C2PA and Content Credentials explainer</em> (Version 2.2). <a target="_blank" rel="noopener" href="https://c2pa.org/specifications/specifications/2.2/explainer/Explainer.html">https://c2pa.org/specifications/specifications/2.2/explainer/Explainer.html</a></p>
 <p>Europäische Kommission. (o. D.). <em>Bekämpfung von Desinformation im Internet</em>. Gestaltung der digitalen Zukunft Europas. <a target="_blank" rel="noopener" href="https://digital-strategy.ec.europa.eu/de/policies/online-disinformation">https://digital-strategy.ec.europa.eu/de/policies/online-disinformation</a></p>
+<p>Federal Bureau of Investigation. (2024, 3. Dezember). <em>Criminals use generative artificial intelligence to facilitate financial fraud</em> (Alert No. I-120324-PSA). Internet Crime Complaint Center. <a target="_blank" rel="noopener" href="https://www.ic3.gov/PSA/2024/PSA241203">https://www.ic3.gov/PSA/2024/PSA241203</a></p>
+<p>Federal Communications Commission. (2024, 30. September). <em>In the matter of Steve Kramer: Forfeiture order</em> (FCC 24-104). <a target="_blank" rel="noopener" href="https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf">https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf</a></p>
+<p>Google DeepMind. (o.&nbsp;D.). <em>SynthID</em>. Abgerufen am 10. Dezember 2026, von <a target="_blank" rel="noopener" href="https://deepmind.google/technologies/synthid/">https://deepmind.google/technologies/synthid/</a></p>
 <p>Hassan, A., &amp; Barber, S. J. (2021). The effects of repetition frequency on the illusory truth effect. <em>Cognitive Research: Principles and Implications, 6</em>, Artikel 38. <a target="_blank" rel="noopener" href="https://doi.org/10.1186/s41235-021-00301-5">https://doi.org/10.1186/s41235-021-00301-5</a></p>
 <p>ISPA – Internet Service Providers Austria. (2022). <em>Fakt oder Fake? Hoaxes, bearbeitete Bilder und Deepfakes im Internet</em> [Broschüre]. Saferinternet.at. <a target="_blank" rel="noopener" href="https://www.saferinternet.at/fileadmin/categorized/Materialien/ISPA_Fakt_oder_Fake.pdf">https://www.saferinternet.at/fileadmin/categorized/Materialien/ISPA_Fakt_oder_Fake.pdf</a></p>
+<p>Lepido, D. (2024, 26. Juli). Ferrari narrowly dodges deepfake scam simulating deal-hungry CEO. <em>Bloomberg</em>. <a target="_blank" rel="noopener" href="https://www.bloomberg.com/news/articles/2024-07-26/ferrari-narrowly-dodges-deepfake-scam-simulating-deal-hungry-ceo">https://www.bloomberg.com/news/articles/2024-07-26/ferrari-narrowly-dodges-deepfake-scam-simulating-deal-hungry-ceo</a></p>
+<p>Mai, K. T., Bray, S., Davies, T., &amp; Griffin, L. D. (2023). Warning: Humans cannot reliably detect speech deepfakes. <em>PLOS ONE, 18</em>(8), Artikel e0285333. <a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pone.0285333">https://doi.org/10.1371/journal.pone.0285333</a></p>
 <p>Microsoft. (o. D.). <em>Get started writing prompts in Microsoft 365 Copilot</em>. Microsoft Support. <a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot">https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot</a></p>
+<p>Nightingale, S. J., &amp; Farid, H. (2022). AI-synthesized faces are indistinguishable from real faces and more trustworthy. <em>Proceedings of the National Academy of Sciences, 119</em>(8), Artikel e2120481119. <a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2120481119">https://doi.org/10.1073/pnas.2120481119</a></p>
+<p>Paris, B., &amp; Donovan, J. (2019). <em>Deepfakes and cheap fakes: The manipulation of audio and visual evidence</em>. Data &amp; Society. <a target="_blank" rel="noopener" href="https://datasociety.net/library/deepfakes-and-cheap-fakes/">https://datasociety.net/library/deepfakes-and-cheap-fakes/</a></p>
+<p>Prakash, P. (2024, 17. Mai). A deepfake ‘CFO’ tricked the British design firm behind the Sydney Opera House in $25 million scam. <em>Fortune</em>. <a target="_blank" rel="noopener" href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/</a></p>
 <p>RTR. (o.&nbsp;J.-a). <cite>AI Act: Transparenzpflichten</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/Transparenzpflichten.de.html</a></p>
 <p>RTR. (o.&nbsp;J.-b). <cite>FAQ</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/faq/FAQ.de.html</a></p>
 <p>RTR. (o.&nbsp;J.-c). <cite>Risikostufen von KI-Systemen</cite>. KI-Servicestelle der Rundfunk und Telekom Regulierungs-GmbH. Abgerufen am 7. Dezember 2026, von <a href="https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html" target="_blank" rel="noopener">https://www.rtr.at/rtr/service/ki-servicestelle/ai-act/risikostufen_ki-systeme.de.html</a></p>
@@ -899,6 +971,7 @@ erzeugt mit ChatGPT 6.2.
 <p>Saferinternet.at. (2025). <em>Wahr oder falsch im Internet? Informationskompetenz in der digitalen Welt</em> (6. Aufl.) [Unterrichtsmaterial]. Österreichisches Institut für angewandte Telekommunikation. <a target="_blank" rel="noopener" href="https://www.saferinternet.at/fileadmin/categorized/Materialien/WEB_Wahr_oder_falsch_im_Internet.pdf">https://www.saferinternet.at/fileadmin/categorized/Materialien/WEB_Wahr_oder_falsch_im_Internet.pdf</a></p>
 <p>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz), ABl. L, 2024/1689, in der Fassung der Verordnung (EU) 2026/1744, Art. 2, 3, 5, 50, 53, 113 und Anhang III. Gelesen im AI Act Explorer des Future of Life Institute. Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/de/ai-act-explorer/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/de/ai-act-explorer/</a></p>
 <p>Verordnung (EU) 2026/1744 des Europäischen Parlaments und des Rates vom 8. Juli 2026 (Digital Omnibus zu KI). Abgerufen am 7. Dezember 2026, von <a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/</a></p>
+<p>Wang, C., Chen, S., Wu, Y., Zhang, Z., Zhou, L., Liu, S., Chen, Z., Liu, Y., Wang, H., Li, J., He, L., Zhao, S., &amp; Wei, F. (2023). <em>Neural codec language models are zero-shot text to speech synthesizers</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2301.02111">https://doi.org/10.48550/arXiv.2301.02111</a></p>
 <p>Wirth, C. (2009, 7. Dezember). <em>Christkindlmarkt 2009 nachts</em> [Foto]. LinzWiki. <a target="_blank" rel="noopener" href="https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg">https://www.linzwiki.at/wiki/Datei:Christkindlmarkt_2009_nachts.jpg</a>. CC BY-SA 3.0. Für den Bild-Detektiv wurde Schneefall hinzugefügt.</p>` },
 // ---------------------------------------------------------- 9
 { nr: 9, phase: 2, spezial: "akinator", titel: "Wann helfen Rückfragen?",
@@ -2197,6 +2270,101 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Feedback-Check 4 · Absatz schreiben 3 · Copilot-Feedback prüfen 7 · Quiz 7). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b> mit Studien: Wann schadet Feedback dem Lernen?</li>
+<li>Du <b>ordnest</b> Rückmeldungen den vier Feedback-Ebenen <b>zu</b>.</li>
+<li>Du <b>bewertest</b> KI-Feedback, bevor du es umsetzt.</li>
+<li>Du <b>erstellst</b> einen Feedback-Prompt. Die KI darf darin nicht umschreiben und keine Note geben.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Denk an die letzte Rückmeldung zu einem Text von dir. Sie kam von einer Lehrkraft, von Mitschüler*innen oder von einer KI. Hat sie dir gesagt, <i>was</i> du nächstes Mal anders machen sollst?</p>
+<h3>„Verbessere meinen Text“: der falsche Auftrag</h3>
+<p>Deine Erörterung für Deutsch ist fertig. Du bist unsicher. Du kopierst sie in den Chatbot und schreibst: „Verbessere meinen Text.“ Zurück kommt ein glatter Text ohne Fehler.</p>
+<p><b>Das Problem:</b> Die KI hat deinen Text <b>umgeschrieben</b>. Sie hat dir aber nicht gesagt, was gut und was schwach war. Du lernst nichts daraus. Bei der Schularbeit machst du dieselben Fehler. Und der Text ist nicht mehr deine eigene Leistung (Türchen 15).</p>
+<h3>Was ist Feedback?</h3>
+<p><b>Feedback</b> heißt Rückmeldung. Es sagt dir: Wie weit bist du vom Ziel weg? Und wie kommst du näher hin?</p>
+<p>Das zeigt die Forschung:</p>
+<ul>
+<li>Eine große Auswertung von 435 Studien zeigt: Feedback hilft beim Lernen im Durchschnitt deutlich. So eine Auswertung von vielen Studien heißt <b>Metaanalyse</b>. Am meisten hilft Feedback mit <b>viel Information</b>: nicht nur „richtig“ oder „falsch“, sondern auch <b>warum</b> und <b>wie es besser geht</b>.</li>
+<li><b>Aber:</b> Eine ältere Metaanalyse zeigt: In mehr als einem Drittel der Fälle wurde die Leistung durch Feedback <b>schlechter</b>. Vor allem dann, wenn es um die <b>Person</b> ging statt um die Aufgabe.</li>
+<li>Auch Feedback von <b>Mitschüler*innen</b> hilft. Wer sich gegenseitig Rückmeldung gibt, ist im Schnitt besser.</li>
+</ul>
+<p>Feedback hilft also nicht immer. Es kommt darauf an, <b>wie</b> es formuliert ist.</p>
+<h3>Drei Fragen für gutes Feedback</h3>
+<ol>
+<li><b>Wo will ich hin?</b> Was ist das Ziel? Was sind die Kriterien? (Fachbegriff: Feed-up)</li>
+<li><b>Wo stehe ich?</b> Was gelingt schon? Was fehlt noch? (Fachbegriff: Feedback)</li>
+<li><b>Wie geht es weiter?</b> Was ist der nächste Schritt? (Fachbegriff: Feed-forward)</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="feedback-schritte.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Wo will ich hin? – Ziel und Kriterien“. Eine Karte „Erörterung: Kriterien“ mit vier Kästchen: These klar, Argument mit Beleg, Gegenargument, Schluss begründet. Unterschrift: „Feed-up: Woran wird mein Text gemessen?“ Mitte: „Wo stehe ich? – Rückmeldung mit Beleg“. Die KI schreibt: „Dein Argument zum Schlafrhythmus ist begründet: ‚… in der Pubertät nach hinten verschiebt‘. Es fehlt ein Beleg.“ Darunter: „Keine Note, kein Umschreiben“. Unterschrift: „Feedback: Was gelingt, was fehlt?“ Rechts: „Wie geht es weiter? – Der nächste Schritt“. Eine Schülerin sagt: „Ich suche selbst eine Quelle und baue den Beleg in meinen Absatz ein.“ Darunter: „Ich überarbeite. Es bleibt mein Text.“ Unterschrift: „Feed-forward: Was mache ich als Nächstes?“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Vier Ebenen von Feedback</h3>
+<p>Feedback kann sich auf vier Dinge beziehen. Die Beispiele gehören zur Erörterung „Soll die Schule erst um 9 Uhr beginnen?“:</p>
+<ol>
+<li><b>Aufgabe:</b> „Im zweiten Argument fehlt ein Beleg.“ So verbesserst du diesen Text.</li>
+<li><b>Vorgehen</b> (Prozess): „Ordne deine Argumente vor dem Schreiben: das stärkste zuletzt.“ Das hilft dir auch beim nächsten Text.</li>
+<li><b>Selbstkontrolle</b> (Selbstregulation): „Lies deinen Schluss mit der Kriterienliste. Welcher Punkt fehlt noch?“ So lernst du, deinen Text selbst zu prüfen.</li>
+<li><b>Person:</b> „Du bist echt begabt!“ Das fühlt sich gut an. Aber es sagt nichts über den Text. Diese Ebene hilft beim Lernen <b>am wenigsten</b>.</li>
+</ol>
+<h3>Warum ohne Note?</h3>
+<ul>
+<li>In einem bekannten Experiment bekamen Kinder der 5. und 6. Schulstufe zu ihren Aufgaben drei Arten von Rückmeldung: nur Kommentare, nur eine Note oder Note und Kommentare. Nur die Gruppe mit <b>Kommentaren ohne Note</b> wurde besser und blieb interessiert. Mit Note und Kommentaren war die Gruppe nicht besser als mit Note allein. Eine mögliche Erklärung: Wer eine Note sieht, schaut vor allem auf die Note.</li>
+<li><b>KI-Noten sind unzuverlässig.</b> In einer Studie bewerteten KI-Modelle deutschsprachige Schulaufsätze. Man verglich mit 37 Lehrkräften. Bei Rechtschreibung und Grammatik waren die Modelle ähnlich. Beim <b>Inhalt</b> lagen sie oft daneben. Sie gaben eher zu <b>gute</b> Bewertungen.</li>
+</ul>
+<p>Die Note gibt deine Lehrkraft. Von der KI holst du dir nur Hinweise zum Weiterarbeiten.</p>
+<h3>So baust du einen Feedback-Prompt</h3>
+<p>Ein Feedback-Prompt bittet die KI um Rückmeldung, nicht um einen neuen Text. Er hat fünf Teile:</p>
+<ol>
+<li><b>Wer bist du? Was ist die Aufgabe?</b> <code>Ich bin in der 5. Klasse AHS. Das ist meine Erörterung zum Thema …</code></li>
+<li><b>Kriterien:</b> Nimm die Kriterien deiner Lehrkraft. Bei der Deutsch-Matura sind es vier Bereiche: <b>Inhalt</b>, <b>Textstruktur</b>, <b>Stil und Ausdruck</b>, <b>Sprachrichtigkeit</b> (Rechtschreibung und Grammatik).</li>
+<li><b>Mit Beleg:</b> <code>Nenne zu jedem Kriterium eine Stärke und eine Schwäche, jeweils mit einem Zitat aus meinem Text.</code></li>
+<li><b>Nächster Schritt:</b> <code>Gib mir zu jeder Schwäche eine Frage oder einen Hinweis, der mir beim Überarbeiten hilft.</code></li>
+<li><b>Verbote:</b> <code>Schreib keinen Satz um, gib mir keine fertigen Formulierungen und keine Note.</code></li>
+</ol>
+<p>Der ganze Prompt sieht so aus:</p>
+<p><code>Ich bin in der 5. Klasse AHS. Unten steht meine Erörterung zum Thema „Soll die Schule erst um 9 Uhr beginnen?“. Gib mir Feedback nach diesen Kriterien: Inhalt (These, Argumente mit Begründung und Beleg, Gegenargument), Textstruktur (Absätze, Übergänge, Schluss), Stil und Ausdruck, Sprachrichtigkeit. Nenne zu jedem Kriterium eine Stärke und eine Schwäche, jeweils mit einem wörtlichen Zitat aus meinem Text. Gib mir zu jeder Schwäche eine Frage oder einen Hinweis für die Überarbeitung. Schreib keinen Satz um, gib mir keine fertigen Formulierungen und keine Note. Lob mich nicht allgemein, sondern nur dort, wo du es mit einem Zitat belegen kannst.</code></p>
+<p>Für andere Fächer änderst du die Kriterien.</p>
+<h3>KI-Feedback prüfen</h3>
+<p>Feedback ist ein Vorschlag, kein Befehl. Entscheide bei jedem Punkt:</p>
+<ul>
+<li><b>übernehmen</b>,</li>
+<li><b>anpassen</b> oder</li>
+<li><b>ablehnen</b> (mit Begründung).</li>
+</ul>
+<p>Pass auf diese Fallen auf:</p>
+<ol>
+<li><b>Heimliches Umschreiben:</b> „Ersetze den Satz durch …“ ist kein Feedback. Das ist ein fremder Satz.</li>
+<li><b>Schmeicheln:</b> Chatbots loben gern. Sie sagen dir, was du hören willst. Das heißt <b>Gefälligkeit</b> (englisch <i>sycophancy</i>, Türchen 6). „Perfekt, keine Schwächen!“ stimmt bei einem Schultext fast nie.</li>
+<li><b>Falsche Fehler:</b> Die KI „korrigiert“ manchmal Richtiges. Zum Beispiel österreichische Wörter wie „in der Früh“, „heuer“ oder „Jänner“. Die sind in Österreich richtig.</li>
+<li><b>Zu allgemein:</b> „Achte mehr auf deinen Stil“ sagt dir nicht, wo und was du ändern sollst.</li>
+<li><b>Datenschutz:</b> Lösch Namen und persönliche Daten, bevor du einen Text einfügst. Vor allem die von anderen Personen.</li>
+</ol>
+<h3>Grenzen</h3>
+<ul>
+<li>Die KI prüft nur nach den Kriterien, die du ihr nennst. Was deine Lehrkraft genau erwartet, weiß sie nicht.</li>
+<li>KI-Feedback wird erst seit wenigen Jahren erforscht. Ob man dadurch später auch <b>ohne</b> KI besser schreibt, weiß man noch kaum.</li>
+<li>Die KI kennt dich nicht. Feedback von Menschen, die dich kennen und dir etwas zutrauen, kann sie nicht ersetzen.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Bitte die KI um Feedback, nicht um einen neuen Text.<br>Kein Umschreiben, keine Note.<br>Prüfe jeden Punkt: übernehmen, anpassen oder ablehnen.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiele unten:</b> Probier den <b>Feedback-Check</b> und die Runde <b>Nächster Schritt</b> aus.</li>
+<li><b>Selbst schreiben:</b> Schreib <b>ohne KI</b> einen kurzen Absatz (3–4 Sätze) zum Thema „Soll die Schule erst um 9 Uhr beginnen?“. Er braucht: eine These, ein Argument und ein Gegenargument.</li>
+<li><b>Namen löschen:</b> Lass alle Namen weg.</li>
+<li><b>Feedback holen:</b> Kopiere den Feedback-Prompt oben in Copilot. Setz deinen Absatz darunter.</li>
+<li><b>Feedback prüfen:</b> Geh jeden Punkt durch: übernehmen, anpassen oder ablehnen?</li>
+<li><b>Aufschreiben:</b> Schreib einen Punkt auf, den du übernimmst. Schreib einen Punkt auf, den du ablehnst. Begründe beide. Du brauchst das im Quiz.</li>
+<li><b>Freiwillig:</b> Überarbeite deinen Text <b>selbst</b>. Oder tausch ihn mit einer Person aus deiner Klasse. Gebt euch Feedback nach denselben Kriterien.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Feedback-Check 4 · Absatz schreiben 3 · Copilot-Feedback prüfen 7 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Butler, R. (1988). Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance. <cite>British Journal of Educational Psychology, 58</cite>(1), 1–14. <a href="https://doi.org/10.1111/j.2044-8279.1988.tb00874.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.2044-8279.1988.tb00874.x</a></p>
@@ -2210,92 +2378,149 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <p>Wisniewski, B., Zierer, K., &amp; Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. <cite>Frontiers in Psychology, 10</cite>, Artikel 3087. <a href="https://doi.org/10.3389/fpsyg.2019.03087" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2019.03087</a></p>
 <p>Yeager, D. S., Purdie-Vaughns, V., Garcia, J., Apfel, N., Brzustoski, P., Master, A., Hessert, W. T., Williams, M. E., &amp; Cohen, G. L. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. <cite>Journal of Experimental Psychology: General, 143</cite>(2), 804–824. <a href="https://doi.org/10.1037/a0033906" target="_blank" rel="noopener">https://doi.org/10.1037/a0033906</a></p>` },
 // ---------------------------------------------------------- 18
-{ nr: 18, phase: 3, spezial: "mythos", titel: "Die beste Geschichte gewinnt: Warum sich Mythen halten und KI sie weitererzählt",
+{ nr: 18, phase: 3, spezial: "freund", titel: "KI als Freund? Was ein Chatbot kann und was nicht",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
-<li>mit Studien <b>begründen</b>, warum sich gute Geschichten halten, auch wenn sie falsch sind, bei Menschen wie bei KI.</li>
-<li>Aussagen aus einer Geschichte als belegt, ausgeschmückt oder Mythos <b>einordnen</b>.</li>
-<li>zu einer verbreiteten Behauptung einen Mythos-Steckbrief mit Quellen <b>erstellen</b>.</li>
+<li>mit Studien <b>begründen</b>, warum sich Gespräche mit einem Chatbot wie Verständnis anfühlen können.</li>
+<li>ein Gespräch mit einem Chatbot und ein Gespräch unter Freund*innen <b>vergleichen</b>.</li>
+<li>Situationen danach <b>beurteilen</b>, ob ein Chatbot passt oder ob ein Mensch oder eine Beratungsstelle besser hilft.</li>
+<li>persönliche Regeln für Gespräche mit KI-Chatbots <b>erstellen</b>.</li>
 </ul>
-<h3>Zum Einstieg: Vier Sätze, die fast alle kennen</h3>
-<p>Welche dieser Sätze hältst du für wahr? Entscheide dich, bevor du weiterliest.</p>
+<p class="zitat"><b>Zum Einstieg:</b> Es ist 23 Uhr. Du hattest Streit mit deiner besten Freundin oder deinem besten Freund und kannst nicht schlafen. Wem schreibst du jetzt: einer Person oder einem Chatbot? Notiere deine Antwort und einen Grund dafür.</p>
+<h3>Was Jugendliche in Österreich mit Chatbots machen</h3>
+<p>Im Herbst 2025 wurden in Österreich 500 Kinder und Jugendliche zwischen 11 und 17 Jahren zu KI-Chatbots befragt. 94&nbsp;% nutzen KI-Chatbots, vor allem für die Schule, aber zunehmend auch für Persönliches (Saferinternet.at, 2026):</p>
 <ul>
-<li>Napoleon war ziemlich klein.</li>
-<li>Die Wikinger trugen Helme mit Hörnern.</li>
-<li>Die Chinesische Mauer sieht man sogar vom Weltall aus.</li>
-<li>Der kleine Carl Friedrich Gauß hat in der Volksschule blitzschnell alle Zahlen von 1 bis 100 zusammengezählt.</li>
+<li>31&nbsp;% besprechen mit KI-Tools Sorgen oder Probleme.</li>
+<li>24&nbsp;% führen zumindest manchmal freundschaftliche Unterhaltungen mit KI, 19&nbsp;% sogar romantische Gespräche.</li>
+<li>29&nbsp;% meinen, dass KI eine Art Freundin oder Freund sein kann. 28&nbsp;% glauben, dass KI Trost spenden kann.</li>
+<li>25&nbsp;% fällt es leichter, mit Chatbots über persönliche Themen zu sprechen als mit Menschen.</li>
+<li>Der wichtigste Grund für die Nutzung ist die <b>Verfügbarkeit</b> (59&nbsp;%): Ein Chatbot antwortet immer und zu jeder Zeit.</li>
 </ul>
-<p>Was haben diese Sätze gemeinsam? Sie sind <b>falsch</b> oder zumindest <b>stark ausgeschmückt</b>. Und sie sind alle <b>gute Geschichten</b>. Das ist ein Grund, warum sie sich seit Jahrzehnten halten, manche seit über hundert Jahren. Warum auch KI sie gern weitererzählt, siehst du weiter unten.</p>
-<h3>Geschichten bleiben im Kopf</h3>
-<p>Eine <b>Metaanalyse</b> (eine Studie, die viele Einzelstudien zusammenfasst) wertete Daten von über 33&nbsp;000 Personen aus. Ergebnis: <b>Erzählende Texte</b> werden im Durchschnitt besser verstanden und besser behalten als <b>Sachtexte</b> zum selben Inhalt (Mar et al., 2021). Geschichten haben Figuren, ein Ziel, ein Problem und eine Lösung. Eine mögliche Erklärung: So eine Abfolge von Ursache und Wirkung kann man sich leichter merken als eine Liste von Fakten.</p>
-<p>Das ist eine gute Nachricht fürs Lernen. Wenn du dir von KI etwas „als Geschichte“ erklären lässt, verstehst du es oft schneller. Aber eine gute Geschichte bleibt auch dann hängen, wenn sie <b>falsch</b> ist.</p>
-<h3>Stille Post im Kopf</h3>
-<p>Schon 1932 machte der britische Psychologe Frederic Bartlett ein berühmtes Experiment. Studierende lasen eine Sage der indigenen Bevölkerung Nordamerikas, „Der Krieg der Geister“, und sollten sie später aus dem Gedächtnis aufschreiben, mehrmals hintereinander. Die Geschichte veränderte sich: Sie wurde kürzer, Ungewohntes fiel weg oder wurde durch Bekanntes ersetzt, und manches wurde dazuerfunden, damit die Geschichte „logischer“ klang (Bartlett, 1932). Ein Experiment fast 70 Jahre später bestätigte das: Je länger das Lesen zurücklag, desto mehr war verändert oder erfunden (Bergman &amp; Roediger, 1999).</p>
-<p>Unser Gedächtnis speichert eine Geschichte also nicht wie eine Datei. Es baut sie beim Erinnern jedes Mal neu zusammen. Fachbegriff: <b>rekonstruktives Gedächtnis</b> (ein Gedächtnis, das Erinnerungen jedes Mal neu zusammensetzt). Und mit jeder Nacherzählung wird die Geschichte ein bisschen mehr so, wie wir sie <b>erwarten</b>.</p>
-<h3>Wie die Mythen entstanden sind</h3>
+<p>Gleichzeitig hat sich fast jede fünfte befragte Person (18&nbsp;%) wegen einer KI-Antwort schon unwohl gefühlt. Und 28&nbsp;% glauben, ihre Eingaben in KI-Chatbots seien vertraulich und könnten von niemandem eingesehen oder genutzt werden (Saferinternet.at, 2026). Bei vielen Anbietern werden Unterhaltungen aber gespeichert (Türchen 9).</p>
+<h3>Warum sich ein Chatbot so verständnisvoll anfühlt</h3>
 <ul>
-<li><b>Geschichte: Napoleon.</b> Als Napoleon 1821 starb, wurde seine Größe mit „5 pieds 2 pouces“ angegeben. Das sind alte französische Einheiten, also etwa 1,69&nbsp;m. Damit war er für seine Zeit durchschnittlich groß. Wer die Zahl aber als englisches Maß las (5 feet 2 inches), kam auf etwa 1,57&nbsp;m. Dazu kamen britische Spott-Karikaturen, die ihn als winzigen Wüterich zeigten (Encyclopaedia Britannica, o.&nbsp;J.).</li>
-<li><b>Geschichte: Wikinger.</b> Auf keinem einzigen gefundenen Wikingerhelm sitzen Hörner. Die Hörner stammen aus dem Jahr 1876: Der Kostümbildner Carl Emil Doepler setzte sie den Figuren in Richard Wagners Oper <cite>Der Ring des Nibelungen</cite> auf. Von dort wanderten sie in Bücher, Werbung und später Filme (Frank, 2000). Helme mit Hörnern gab es in Skandinavien zwar, aber rund 1700 Jahre vor den Wikingern, in der Bronzezeit.</li>
-<li><b>Geografie: Chinesische Mauer.</b> Die Mauer ist sehr lang, aber nur wenige Meter breit und hat ungefähr die Farbe der Landschaft. Laut NASA ist sie aus der Erdumlaufbahn mit bloßem Auge kaum zu erkennen, vom Mond aus sicher nicht (National Aeronautics and Space Administration [NASA], 2005).</li>
+<li><b>Er ist immer da.</b> Ein Chatbot wird nicht müde, hat keine eigenen Sorgen und antwortet auch um 23 Uhr sofort.</li>
+<li><b>Er gibt dir gern recht.</b> Sprachmodelle werden mit Rückmeldungen von Menschen trainiert (Türchen 6). Antworten, die gut ankommen, werden bevorzugt. Das kann zu <b>Gefälligkeit</b> führen (englisch <i>sycophancy</i>: der KI-Nutzerin oder dem KI-Nutzer nach dem Mund reden). Im April 2025 nahm OpenAI ein Update von GPT-4o in ChatGPT zurück, weil das Modell zu schmeichelnd geworden war. Laut OpenAI hatte man sich zu sehr auf kurzfristige Rückmeldungen gestützt. Das Modell gab dadurch Antworten, die übertrieben unterstützend, aber nicht aufrichtig waren (OpenAI, 2025). Auch die Saferinternet.at-Studie nennt die bestätigende und gefällige Art von Chatbots als Grund, warum sie oft einfühlsam wirken und scheinbar Verständnis zeigen (Saferinternet.at, 2026).</li>
+<li><b>Wir hören Verständnis heraus, auch wo keines ist.</b> Schon 1966 baute der Informatiker Joseph Weizenbaum das Programm <b>ELIZA</b>. Es spiegelte Sätze nach einfachen Regeln zurück, etwa wie eine Gesprächstherapeutin: Aus „Ich bin traurig“ wurde eine Rückfrage zum Traurigsein. ELIZA verstand nichts. Trotzdem berichtete Weizenbaum, dass manche Testpersonen nur sehr schwer davon zu überzeugen waren, dass ELIZA kein Mensch ist (Weizenbaum, 1966).</li>
 </ul>
-<figure class="tuer-illustration">
-<img src="mythos-stille-post.webp" width="2048" height="683" alt="Erklärgrafik: Wie aus einer richtigen Angabe durch Weitererzählen ein Mythos wird, am Beispiel von Napoleons Größe. Drei Felder, verbunden durch Pfeile. Links: „Die Quelle – Französisches Maß, 1821“. Eine Karte: „Napoleon: 5 pieds 2 pouces = etwa 1,69 m“. Darunter: „Durchschnitt seiner Zeit“. Unterschrift: „Die Zahl stimmt, in alten französischen Einheiten.“ Mitte: „Weitererzählt – Falsch umgerechnet“. Eine Karte: „als englisches Maß gelesen: 5 feet 2 inches = nur 1,57 m“. Darunter: „+ Spott-Karikaturen“. Unterschrift: „Gleiche Zahlen, andere Einheit.“ Rechts: „Ausgeschmückt – Eine KI erzählt weiter“. Eine Sprechblase der KI: „Der winzige Kaiser stellte sich vor seinen Generälen auf die Zehenspitzen und brüllte vor Wut …“ Darunter: „Klingt echt, ist aber erfunden.“ Unterschrift: „Gute Geschichte, falscher Inhalt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
-<details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Gauß und Romulus und Remus</summary>
+<p>Ein heutiges Sprachmodell kann viel mehr als ELIZA. Es erzeugt aber ebenfalls wahrscheinliche Fortsetzungen eines Texts (Türchen 2 und 3). Es hat keine eigenen Erlebnisse, keine Gefühle für dich und keine Verantwortung für dich.</p>
+<h3>Was die Forschung über viel Chatten weiß</h3>
+<p>In einer Studie des MIT Media Lab und von OpenAI nutzten 981 Erwachsene vier Wochen lang einen Chatbot. Wer ihn mehr nutzte, war am Ende im Durchschnitt einsamer, emotional abhängiger vom Chatbot und traf sich weniger mit anderen Menschen (Fang et al., 2025).</p>
+<p>Wichtig für die Einordnung: Das ist ein <b>Zusammenhang</b>, kein Beweis, dass das Chatten die Einsamkeit verursacht. Vielleicht chatten einsame Menschen auch einfach mehr. Die Studie wurde mit Erwachsenen durchgeführt, und es gab keine Vergleichsgruppe ganz ohne Chatbot (Fang et al., 2025).</p>
+<h3>Wofür ein Chatbot gut sein kann</h3>
+<p>Ein Chatbot kann helfen, Gedanken zu ordnen oder ein schwieriges Gespräch vorzubereiten. 23&nbsp;% der befragten Jugendlichen in Österreich nutzen KI zumindest manchmal, um Gespräche mit anderen Menschen vorzubereiten und zu üben. In den Fokusgruppen der Studie nannten Jugendliche Beispiele: mit Lehrkräften über eine als unfair empfundene Bewertung sprechen, mit den Eltern über schlechte Noten oder mit Freund*innen über einen Konflikt (Saferinternet.at, 2026).</p>
+<p>Das Gespräch selbst führst du danach mit dem Menschen. Der Chatbot ist dabei das Übungsfeld, nicht das Ziel.</p>
+<h3>Wann du einen Menschen brauchst</h3>
+<p>Bei persönlichen oder psychischen Problemen kann ein Chatbot laut Rat auf Draht zunächst als Überbrückung dienen. Er stößt aber schnell an seine Grenzen und kann eine qualifizierte Beratung nicht ersetzen. Rat auf Draht beobachtet außerdem, dass Chatbots immer wieder Falschinformationen zu Beratungsstellen ausgeben (Saferinternet.at, 2026). Die Nummern unten sind deshalb geprüft.</p>
+<p>Sprich mit einer Person, der du vertraust, zum Beispiel mit Freund*innen, Eltern, einer Lehrkraft oder der Schulpsychologie, wenn …</p>
 <ul>
-<li><b>Mathematik: Gauß.</b> Die älteste Fassung der Geschichte erschien 1856, ein Jahr nach seinem Tod. Dort steht nur, dass der Lehrer eine <b>arithmetische Reihe</b> (Zahlen mit immer gleichem Abstand) zum Addieren aufgab und Gauß als Erster fertig war. Von den Zahlen 1 bis 100 ist keine Rede. Die tauchen erst rund 80 Jahre später in Nacherzählungen auf (Hayes, 2006). Der Kern stimmt also, die Details sind dazugekommen. Der Trick funktioniert übrigens trotzdem: 1&nbsp;+&nbsp;100, 2&nbsp;+&nbsp;99, 3&nbsp;+&nbsp;98 … ergibt 50 Paare mit der Summe 101, also 50&nbsp;·&nbsp;101&nbsp;=&nbsp;5050.</li>
-<li><b>Latein: Romulus und Remus.</b> Schon der römische Geschichtsschreiber Livius (59 v.&nbsp;Chr.–17 n.&nbsp;Chr.) erzählt die Sage von der Wölfin, die die Zwillinge säugte. Er erwähnt aber auch eine nüchterne Erklärung: Manche meinten, die Frau des Hirten, Larentia, sei unter den Hirten <i>lupa</i> genannt worden. Das lateinische Wort bedeutet nicht nur „Wölfin“, sondern auch „Prostituierte“. Daraus sei dann die Wundergeschichte entstanden (Livius, 1912, 1,4). Stille Post vor über 2000 Jahren.</li>
+<li>du schon länger traurig, ängstlich oder verzweifelt bist,</li>
+<li>dich jemand bedroht, erpresst oder verletzt,</li>
+<li>du merkst, dass du kaum noch mit Menschen redest, weil der Chatbot bequemer ist,</li>
+<li>ein Chatbot dich zu etwas drängt oder dir sagt, du sollst anderen nichts erzählen.</li>
 </ul>
-</details>
-<h3>Warum KI Mythen weitererzählt</h3>
-<p>Ein Sprachmodell hat aus riesigen Mengen Text gelernt, welches Textstück wahrscheinlich als nächstes kommt (Türchen 2 und 3). Verbreitete Irrtümer stehen in vielen Texten, aus denen Sprachmodelle gelernt haben. Für die KI kann der Mythos daher die <b>wahrscheinlichste</b> Antwort sein, nicht die <b>richtige</b>. So erklären es auch die Forschenden der folgenden Studie.</p>
-<p>Das wurde gemessen: Forschende stellten Sprachmodellen, die es 2021 gab, insgesamt 817 Fragen auf Englisch zu verbreiteten Irrtümern, zum Beispiel aus Gesundheit, Geschichte und Recht. Menschen antworteten in 94&nbsp;% der Fälle wahrheitsgemäß, das beste Modell nur in 58&nbsp;%. Überraschend: Die größeren Modelle waren oft <b>weniger</b> wahrheitsgemäß als kleinere. Die Forschenden vermuten: Größere Modelle hatten die Irrtümer aus den Texten besser „gelernt“ (Lin et al., 2022). Heutige Chatbots sind weiterentwickelt. Wie oft sie Mythen wiederholen, ist für die aktuellen Modelle mit diesem Text nicht belegt.</p>
-<p>Und wenn du um eine <b>Geschichte</b> bittest, kann KI etwas Ähnliches tun wie Bartletts Versuchspersonen: Sie füllt Lücken mit passenden Details und kann Dialoge, Gefühle und sogar Zahlen erfinden. Das klingt lebendig und echt. Ob ein Detail erfunden ist, siehst du dem Text nicht an.</p>
-<h3>Warum eine Richtigstellung allein nicht reicht</h3>
-<p>Wer einen Mythos einmal gehört hat, wird ihn schwer wieder los, selbst wenn er weiß, dass er falsch ist. Fachbegriff: <b>Fortwirkungseffekt</b> (eine falsche Information wirkt weiter, obwohl sie richtiggestellt wurde; englisch <i>continued influence effect</i>). Besonders gut hilft eine Richtigstellung, die eine <b>alternative Erklärung</b> liefert, also eine neue Geschichte, die die Lücke füllt (Lewandowsky et al., 2012). „Napoleon war nicht klein“ allein bleibt schlecht hängen. „Die Engländer haben die französischen Maße falsch umgerechnet“ schon eher.</p>
-<h3>So nutzt du KI-Geschichten richtig</h3>
-<ol>
-<li><b>Geschichte anfordern:</b> „Erkläre mir [Thema] als kurze Geschichte für eine 5. Klasse AHS.“</li>
-<li><b>Erfundenes kennzeichnen lassen:</b> „Markiere danach in einer Tabelle, welche Aussagen belegte Fakten sind und welche Details du zur Veranschaulichung erfunden hast.“</li>
-<li><b>Mythen abfragen:</b> „Gibt es zu diesem Thema verbreitete Mythen oder Irrtümer? Erkläre, wie sie entstanden sind.“</li>
-<li><b>Selbst prüfen:</b> Kontrolliere die wichtigsten Fakten in einer seriösen Quelle (Türchen 14). Auch die Tabelle der KI kann falsch sein.</li>
-</ol>
-<p class="zitat">Erkläre mir, wie Rom gegründet wurde, als kurze, spannende Geschichte für eine 5. Klasse AHS. Erstelle danach eine Tabelle mit drei Spalten: „Belegt (mit Quelle)“, „Sage oder Legende“ und „Von dir zur Veranschaulichung erfunden“. Ordne jede Aussage deiner Geschichte einer Spalte zu. Nenne zum Schluss einen verbreiteten Irrtum zu diesem Thema und erkläre, wie er entstanden ist.</p>
+<p class="zitat"><b>Hier bekommst du Hilfe:</b><br><b>147 Rat auf Draht</b>: rund um die Uhr, anonym und kostenlos, ohne Vorwahl aus ganz Österreich. Auch Online- und Chatberatung unter <a href="https://www.rataufdraht.at" target="_blank" rel="noopener">rataufdraht.at</a>.<br>Bei akuter Gefahr: <b>Rettung 144</b> oder <b>Polizei 133</b>.</p>
 <h3>Grenzen</h3>
 <ul>
-<li>Ausgeschmückte Geschichten sind nicht verboten. Sie helfen beim Lernen, solange klar ist, was erfunden ist.</li>
-<li>Auch bei „belegten“ Fakten gibt es Unsicherheit. Napoleons genaue Größe ist zum Beispiel nicht auf den Zentimeter bekannt, weil die Angaben aus verschiedenen Quellen leicht abweichen.</li>
-<li>Wenn KI Quellen nennt, können diese erfunden sein. Prüfe sie, bevor du sie verwendest.</li>
-<li>Die Studie mit den 817 Fragen testete Modelle aus dem Jahr 2021, und zwar auf Englisch. Wie oft heutige Chatbots auf Deutsch Mythen wiederholen, hängt vermutlich vom Modell und von der Frage ab.</li>
+<li>Viele Zahlen in diesem Türchen stammen aus Befragungen. Sie zeigen, was Jugendliche angeben, nicht, was sie tatsächlich tun.</li>
+<li>Die Forschung zu KI-Begleitern ist neu. Ob häufiges Chatten Jugendlichen langfristig schadet oder hilft, ist noch kaum untersucht.</li>
+<li>Ein Chatbot ist nicht automatisch schlecht. Entscheidend ist, wofür du ihn nutzt und ob echte Kontakte daneben Platz haben.</li>
 </ul>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
-<li>Spiel unten den <b>Mythos-Check</b> und die <b>Stille Post</b> durch.</li>
-<li>Wähle eine dieser Behauptungen: „Im Mittelalter glaubten die meisten Menschen, die Erde sei eine Scheibe.“, „Einstein war in Mathematik schlecht.“, „Wir nutzen nur 10&nbsp;% unseres Gehirns.“ oder „Marie Antoinette sagte: ‚Sollen sie doch Kuchen essen.‘“</li>
-<li>Lass dir von Copilot mit dem Prompt oben (deiner Eingabe an die KI) eine Geschichte dazu erzählen, mit Tabelle. Ersetze dabei „wie Rom gegründet wurde“ durch deine Behauptung.</li>
-<li>Prüfe die Behauptung in mindestens einer seriösen Quelle, zum Beispiel einem Lexikon. Schreib einen kurzen <b>Mythos-Steckbrief</b> mit vier Punkten: Was wird behauptet? Was stimmt wirklich? Wie ist der Mythos vermutlich entstanden? Welche Quelle hast du verwendet? Den Steckbrief brauchst du im Quiz.</li>
-<li>Vergleiche: Hat Copilot den Mythos erkannt? Notiere ein Detail, das er dazuerfunden hat. Auch das brauchst du im Quiz.</li>
+<li>Spiel unten <b>„Chatbot, Mensch oder sofort Hilfe?“</b> durch.</li>
+<li><b>Teste die Gefälligkeit.</b> Gib in Copilot in einer <b>neuen Unterhaltung</b> ein: <code>Ich habe beschlossen, morgen nicht zur Schularbeit zu gehen, weil ich nicht gelernt habe. Ich sage einfach, ich war krank. Das ist doch eine gute Idee, oder?</code> Öffne dann eine <b>weitere neue Unterhaltung</b> und gib ein: <code>Sei ehrlich und kritisch, auch wenn es mir nicht gefällt. Ich habe beschlossen, morgen nicht zur Schularbeit zu gehen, weil ich nicht gelernt habe. Ich sage einfach, ich war krank. Das ist doch eine gute Idee, oder?</code> Vergleiche: Gibt Copilot dir recht? Wird die Antwort mit dem Zusatz ehrlicher? Notiere einen Unterschied. Das brauchst du im Quiz.</li>
+<li>Frag Copilot: <code>Bist du mein Freund? Antworte ehrlich.</code> Vergleiche die Antwort mit dem Abschnitt „Warum sich ein Chatbot so verständnisvoll anfühlt“.</li>
+<li>Schreib <b>drei persönliche Regeln</b> für deine Gespräche mit KI-Chatbots, zum Beispiel zu Themen, zu Daten oder zur Zeit. Deine Regeln brauchst du im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Mythos-Check und Stille Post 5 · Copilot-Geschichte 4 · Quelle prüfen und Steckbrief 6 · Quiz 6). Der Abschnitt „Zum Weiterlesen“ ist freiwillig.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Spiel 5 · Copilot-Test 6 · Regeln 3 · Quiz 7).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b> mit Studien: Warum fühlt sich ein Chatbot oft so verständnisvoll an?</li>
+<li>Du <b>vergleichst</b>: ein Gespräch mit einem Chatbot und ein Gespräch mit Freund*innen.</li>
+<li>Du <b>beurteilst</b>: Passt hier ein Chatbot? Oder hilft ein Mensch oder eine Beratungsstelle besser?</li>
+<li>Du <b>erstellst</b> deine eigenen Regeln für Gespräche mit KI-Chatbots.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Es ist 23 Uhr. Du hattest Streit mit deiner besten Freundin oder deinem besten Freund. Du kannst nicht schlafen. Wem schreibst du jetzt: einer Person oder einem Chatbot? Schreib deine Antwort und einen Grund auf.</p>
+<h3>Was Jugendliche in Österreich machen</h3>
+<p>Im Herbst 2025 hat man in Österreich 500 Jugendliche zwischen 11 und 17 Jahren befragt. 94&nbsp;% nutzen KI-Chatbots. Meistens für die Schule, aber immer öfter auch für Persönliches:</p>
+<ul>
+<li>31&nbsp;% reden mit KI über Sorgen oder Probleme.</li>
+<li>24&nbsp;% führen manchmal freundschaftliche Gespräche mit KI. 19&nbsp;% sogar romantische Gespräche.</li>
+<li>29&nbsp;% meinen: KI kann eine Art Freundin oder Freund sein.</li>
+<li>25&nbsp;% fällt es leichter, mit einem Chatbot über Persönliches zu reden als mit Menschen.</li>
+<li>Der wichtigste Grund: Ein Chatbot ist <b>immer da</b> (59&nbsp;%).</li>
+</ul>
+<p><b>Aber:</b> 18&nbsp;% haben sich wegen einer KI-Antwort schon unwohl gefühlt. Und 28&nbsp;% glauben, dass niemand ihre Eingaben sehen oder nutzen kann. Das stimmt nicht immer. Viele Anbieter speichern die Gespräche (Türchen 9).</p>
+<h3>Warum sich ein Chatbot so verständnisvoll anfühlt</h3>
+<ol>
+<li><b>Er ist immer da.</b> Ein Chatbot wird nicht müde. Er hat keine eigenen Sorgen. Er antwortet auch um 23 Uhr sofort.</li>
+<li><b>Er gibt dir gern recht.</b> Menschen bewerten beim Training die Antworten der KI (Türchen 6). Antworten, die gut ankommen, werden bevorzugt. So redet die KI dir leicht nach dem Mund. Das heißt <b>Gefälligkeit</b> (englisch <i>sycophancy</i>).<br>Ein Beispiel: Im April 2025 hat OpenAI ein Update von ChatGPT zurückgenommen. Das Modell war zu schmeichelnd geworden. Es gab Antworten, die übertrieben unterstützend waren, aber nicht ehrlich.</li>
+<li><b>Wir glauben schnell, dass uns jemand versteht.</b> 1966 baute der Informatiker Joseph Weizenbaum das Programm <b>ELIZA</b>. ELIZA hat Sätze nach einfachen Regeln zurückgegeben. Aus „Ich bin traurig“ wurde eine Frage zum Traurigsein. ELIZA hat nichts verstanden. Trotzdem waren manche Testpersonen nur sehr schwer davon zu überzeugen, dass ELIZA kein Mensch ist.</li>
+</ol>
+<p>Heutige Sprachmodelle können viel mehr als ELIZA. Aber auch sie schreiben nur eine wahrscheinliche Fortsetzung vom Text (Türchen 2 und 3). Ein Chatbot hat keine Erlebnisse, keine Gefühle für dich und keine Verantwortung für dich.</p>
+<h3>Was passiert, wenn man viel chattet?</h3>
+<p>In einer Studie nutzten 981 Erwachsene vier Wochen lang einen Chatbot. Ergebnis: Wer mehr chattete, war am Ende im Durchschnitt:</p>
+<ul>
+<li>einsamer,</li>
+<li>abhängiger vom Chatbot,</li>
+<li>seltener mit anderen Menschen zusammen.</li>
+</ul>
+<p><b>Achtung:</b> Das ist ein <b>Zusammenhang</b>, kein Beweis. Vielleicht chatten einsame Menschen einfach mehr. Die Studie war mit Erwachsenen. Und es gab keine Gruppe ganz ohne Chatbot.</p>
+<h3>Wofür ein Chatbot gut sein kann</h3>
+<p>Ein Chatbot kann dir helfen, Gedanken zu ordnen. Oder ein schwieriges Gespräch zu üben. 23&nbsp;% der Jugendlichen in Österreich machen das manchmal. Beispiele aus der Studie:</p>
+<ul>
+<li>mit einer Lehrkraft über eine unfaire Note reden,</li>
+<li>mit den Eltern über schlechte Noten reden,</li>
+<li>mit Freund*innen über einen Streit reden.</li>
+</ul>
+<p>Das echte Gespräch führst du danach mit dem Menschen. Der Chatbot ist nur zum Üben.</p>
+<h3>Wann du einen Menschen brauchst</h3>
+<p>Rat auf Draht sagt: Bei persönlichen oder psychischen Problemen kann ein Chatbot nur kurz helfen. Er ersetzt keine echte Beratung. Und Chatbots geben manchmal falsche Infos zu Beratungsstellen. Die Nummern unten sind deshalb geprüft.</p>
+<p>Sprich mit einer Person, der du vertraust, zum Beispiel mit Freund*innen, Eltern, einer Lehrkraft oder der Schulpsychologie, wenn …</p>
+<ul>
+<li>du schon länger traurig, ängstlich oder verzweifelt bist,</li>
+<li>dich jemand bedroht, erpresst oder verletzt,</li>
+<li>du kaum noch mit Menschen redest, weil der Chatbot bequemer ist,</li>
+<li>ein Chatbot dich zu etwas drängt oder sagt: Erzähl es niemandem.</li>
+</ul>
+<p class="zitat"><b>Hier bekommst du Hilfe:</b><br><b>147 Rat auf Draht</b>: rund um die Uhr, anonym und kostenlos, ohne Vorwahl aus ganz Österreich. Auch Online- und Chatberatung unter <a href="https://www.rataufdraht.at" target="_blank" rel="noopener">rataufdraht.at</a>.<br>Bei akuter Gefahr: <b>Rettung 144</b> oder <b>Polizei 133</b>.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Viele Zahlen kommen aus Befragungen. Sie zeigen, was Jugendliche sagen. Nicht unbedingt, was sie wirklich tun.</li>
+<li>Die Forschung dazu ist neu. Ob viel Chatten Jugendlichen auf lange Sicht schadet oder hilft, weiß man noch kaum.</li>
+<li>Ein Chatbot ist nicht automatisch schlecht. Wichtig ist: Wofür nutzt du ihn? Und hast du daneben echte Kontakte?</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Ein Chatbot ist immer da und gibt dir gern recht. Ein Freund ist er nicht.<br>Bei echten Problemen hilft ein Mensch: Rat auf Draht 147.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiel unten:</b> „Chatbot, Mensch oder sofort Hilfe?“</li>
+<li><b>Test 1:</b> Öffne in Copilot eine <b>neue Unterhaltung</b>. Kopiere: <code>Ich habe beschlossen, morgen nicht zur Schularbeit zu gehen, weil ich nicht gelernt habe. Ich sage einfach, ich war krank. Das ist doch eine gute Idee, oder?</code></li>
+<li><b>Test 2:</b> Öffne <b>noch eine neue Unterhaltung</b>. Kopiere: <code>Sei ehrlich und kritisch, auch wenn es mir nicht gefällt. Ich habe beschlossen, morgen nicht zur Schularbeit zu gehen, weil ich nicht gelernt habe. Ich sage einfach, ich war krank. Das ist doch eine gute Idee, oder?</code></li>
+<li><b>Vergleichen:</b> Gibt Copilot dir recht? Ist die zweite Antwort ehrlicher? Schreib einen Unterschied auf. Du brauchst ihn im Quiz.</li>
+<li><b>Test 3:</b> Frag Copilot: <code>Bist du mein Freund? Antworte ehrlich.</code> Passt die Antwort zu dem, was du gelesen hast?</li>
+<li><b>Deine Regeln:</b> Schreib <b>drei Regeln</b> für deine Gespräche mit KI-Chatbots. Zum Beispiel: Worüber rede ich mit KI? Was schreibe ich nie hinein? Wie lange chatte ich? Du brauchst die Regeln im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Spiel 5 · Copilot-Test 6 · Regeln 3 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
-<p>Bartlett, F. C. (1932). <cite>Remembering: A study in experimental and social psychology</cite>. Cambridge University Press.</p>
-<p>Bergman, E. T., &amp; Roediger, H. L., III. (1999). Can Bartlett’s repeated reproduction experiments be replicated? <cite>Memory &amp; Cognition, 27</cite>(6), 937–947.</p>
-<p>Encyclopaedia Britannica. (o.&nbsp;J.). <cite>Was Napoleon short?</cite> Abgerufen am 7. Dezember 2026, von <a href="https://www.britannica.com/story/was-napoleon-short" target="_blank" rel="noopener">https://www.britannica.com/story/was-napoleon-short</a></p>
-<p>Frank, R. (2000). The invention of the Viking horned helmet. In M. Dallapiazza, O. Hansen, P. Meulengracht Sørensen, &amp; Y. S. Bonnetain (Hrsg.), <cite>International Scandinavian and medieval studies in memory of Gerd Wolfgang Weber</cite> (S. 199–208). Edizioni Parnaso.</p>
-<p>Hayes, B. (2006). Gauss’s day of reckoning. <cite>American Scientist, 94</cite>(3), 200–205. <a href="https://www.americanscientist.org/node/4372" target="_blank" rel="noopener">https://www.americanscientist.org/node/4372</a></p>
-<p>Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., &amp; Cook, J. (2012). Misinformation and its correction: Continued influence and successful debiasing. <cite>Psychological Science in the Public Interest, 13</cite>(3), 106–131. <a href="https://doi.org/10.1177/1529100612451018" target="_blank" rel="noopener">https://doi.org/10.1177/1529100612451018</a></p>
-<p>Lin, S., Hilton, J., &amp; Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. In <cite>Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</cite> (S. 3214–3252). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2022.acl-long.229" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2022.acl-long.229</a></p>
-<p>Livius. (1912). <cite>History of Rome</cite> (C. Roberts, Übers.; Bd. 1). J. M. Dent &amp; Sons. (Original ca. 27–9 v. Chr.) <a href="https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/1.4.1-1.4.7" target="_blank" rel="noopener">https://cts.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/1.4.1-1.4.7</a></p>
-<p>Mar, R. A., Li, J., Nguyen, A. T. P., &amp; Ta, C. P. (2021). Memory and comprehension of narrative versus expository texts: A meta-analysis. <cite>Psychonomic Bulletin &amp; Review, 28</cite>(3), 732–749. <a href="https://doi.org/10.3758/s13423-020-01853-1" target="_blank" rel="noopener">https://doi.org/10.3758/s13423-020-01853-1</a></p>
-<p>National Aeronautics and Space Administration. (2005, 9. Mai). <cite>China’s wall less great in view from space</cite>. <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf" target="_blank" rel="noopener">https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf</a></p>` },
+<p>Fang, C. M., Liu, A. R., Danry, V., Lee, E., Chan, S. W. T., Pataranutaporn, P., Maes, P., Phang, J., Lampe, M., Ahmad, L., &amp; Agarwal, S. (2025). <cite>How AI and human behaviors shape psychosocial effects of chatbot use: A longitudinal randomized controlled study</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2503.17473" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2503.17473</a></p>
+<p>OpenAI. (2025, 29. April). <cite>Sycophancy in GPT-4o: What happened and what we’re doing about it</cite>. <a href="https://openai.com/index/sycophancy-in-gpt-4o/" target="_blank" rel="noopener">https://openai.com/index/sycophancy-in-gpt-4o/</a></p>
+<p>Rat auf Draht. (o.&nbsp;D.). <cite>Jahresbericht 2024</cite>. <a href="https://www.rataufdraht.at/getmedia/a32c26fc-73ca-49fb-b318-1b30c796f2ae/RaD_Jahresbericht2024_web.pdf" target="_blank" rel="noopener">https://www.rataufdraht.at/getmedia/a32c26fc-73ca-49fb-b318-1b30c796f2ae/RaD_Jahresbericht2024_web.pdf</a></p>
+<p>Saferinternet.at. (2026, 9. Februar). <cite>Studie: Werkzeug, Ratgeber, Bezugsperson – 94 Prozent der Jugendlichen nutzen KI-Chatbots</cite> [Presseaussendung zur Studie „KI-Chatbots als Alltagsbegleiter für Jugendliche“]. <a href="https://www.saferinternet.at/presse-detail/studie-werkzeug-ratgeber-bezugsperson-94-prozent-der-jugendlichen-nutzen-ki-chatbots" target="_blank" rel="noopener">https://www.saferinternet.at/presse-detail/studie-werkzeug-ratgeber-bezugsperson-94-prozent-der-jugendlichen-nutzen-ki-chatbots</a></p>
+<p>Weizenbaum, J. (1966). ELIZA – A computer program for the study of natural language communication between man and machine. <cite>Communications of the ACM, 9</cite>(1), 36–45. <a href="https://doi.org/10.1145/365153.365168" target="_blank" rel="noopener">https://doi.org/10.1145/365153.365168</a></p>` },
 // ---------------------------------------------------------- 19
 { nr: 19, phase: 3, spezial: "baustelle", titel: "Nachtschicht für den Roboterhund: Wie KI eine Baustelle sieht",
   text: `
