@@ -728,7 +728,7 @@ Du brauchst die Antwort von Copilot und deine Notizen im Quiz.</li>
 <p><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a target="_blank" rel="noopener" href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">Gerichtsbeschluss vom 22. Juni 2023</a></p>
 <p>Stadt Linz. (o. D.). <em>Online-Katalog der Stadtbibliothek Linz</em>. <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">https://stadtbibliothek.linz.at/</a></p>` },
 // ---------------------------------------------------------- 8
-{ nr: 8, phase: 1, spezial: "detektiv", titel: "Wie erkennst du Klischees und prüfst Bilder?",
+{ nr: 8, phase: 1, spezial: "detektiv", titel: "Klischees und Prompt Engineering",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
@@ -742,7 +742,7 @@ Du brauchst die Antwort von Copilot und deine Notizen im Quiz.</li>
 <h3>Warum sehen KI-Bilder manchmal ähnlich aus?</h3>
 <p>Du bittest eine KI um „ein Bild von einer Person, die in der Informatik arbeitet“. In zwei Versuchen zeigt sie jeweils einen jungen Mann mit Kapuzenpulli. Das kann ein <b>Klischee</b> sein (eine vereinfachte, oft einseitige Vorstellung von einer Gruppe). Bildprogramme lernen Muster aus <b>Trainingsdaten</b> (Beispielen, aus denen das Programm lernt). In einer Studie zeigten mehrere untersuchte Programme bei manchen Berufen einseitige Ergebnisse, auch wenn die Anfrage kein Geschlecht vorgab. Wie oft ein bestimmtes Motiv in den Trainingsdaten vorkam, lässt sich an zwei Bildern allein nicht erkennen (Bianchi et al., 2023).</p>
 <h3>Wie fragst du genauer?</h3>
-<p>Ein <b>Prompt</b> (deine Eingabe an die KI) kann aus mehreren Bausteinen bestehen. Das <b>Ziel</b> sagt, was die KI tun soll. Der <b>Kontext</b> (Informationen zur Situation) erklärt, wofür und für wen du das Ergebnis brauchst. Eine <b>Quelle</b> liefert Angaben, etwa einen Text, den die KI verwenden soll. <b>Erwartungen</b> beschreiben, wie das Ergebnis aussehen soll. Auch eine <b>Rolle</b> kann helfen, zum Beispiel „Du bist Bildredakteurin unserer Schülerzeitung“. Eine solche Rolle kann die Formulierung beeinflussen. Überprüfe wichtige Angaben trotzdem selbst (Microsoft, o. D.).</p>
+<p>Ein <b>Prompt</b> (deine Eingabe an die KI) kann aus mehreren Bausteinen bestehen. Das gezielte Formulieren und Verbessern von Prompts nennt man <b>Prompt Engineering</b>. Das <b>Ziel</b> sagt, was die KI tun soll. Der <b>Kontext</b> (Informationen zur Situation) erklärt, wofür und für wen du das Ergebnis brauchst. Eine <b>Quelle</b> liefert Angaben, etwa einen Text, den die KI verwenden soll. <b>Erwartungen</b> beschreiben, wie das Ergebnis aussehen soll. Auch eine <b>Rolle</b> kann helfen, zum Beispiel „Du bist Bildredakteurin unserer Schülerzeitung“. Eine solche Rolle kann die Formulierung beeinflussen. Überprüfe wichtige Angaben trotzdem selbst (Microsoft, o. D.).</p>
 <p>Ein Beispiel für einen genaueren Prompt lautet <code>Erstelle für unsere Schülerzeitung ein Bild von einem Team in der Informatik. Zeige Menschen unterschiedlichen Alters und Geschlechts bei der gemeinsamen Arbeit.</code> Vergleiche, welche Personen und Tätigkeiten die KI zeigt. Präzisiere deine Eingabe, wenn das Bild weiterhin einseitig ausfällt. Auch bei einer genauen Eingabe können Klischees vorkommen (Bianchi et al., 2023).</p>
 <figure class="tuer-illustration">
 <img src="bilder-und-quellen-pruefen.webp" width="2172" height="724" alt="Links führen offene Anfragen in diesem Beispiel zu zwei ähnlichen Darstellungen. In der Mitte zeigt eine genauere Anfrage ein Team bei der Arbeit. Rechts behauptet ein Beitrag, das Foto zeige Schneechaos am Hauptplatz von heute. Bei der Prüfung stellt sich heraus, dass die Aufnahme von 2009 stammt." loading="lazy">
@@ -762,6 +762,14 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Das Ereignis überprüfen.</b> Suche nach einer unabhängigen Bestätigung. Bei einer Meldung über einen Unterrichtsausfall ist die Schule die zuständige Quelle.</li>
 <li><b>Inhaltsnachweise lesen.</b> <b>Content Credentials</b> (digitale Angaben zur Herkunft und Bearbeitung eines Inhalts) können Hinweise auf die Entstehung geben. Sie belegen für sich allein keine Behauptung im Beitrag. Ein fehlender Nachweis lässt die Herkunft offen. Auch sichtbare Bildfehler sind nur Hinweise (Coalition for Content Provenance and Authenticity, o. D.).</li>
 </ul>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir diese Videos an:</p>
+<ol>
+<li><a href="https://www.youtube.com/shorts/hTSDhSgTDdQ" target="_blank" rel="noopener">Klischee in der KI</a></li>
+<li><a href="https://www.youtube.com/shorts/2lncWZ_UfMc" target="_blank" rel="noopener">Was ist Prompt Engineering eigentlich?</a></li>
+<li><a href="https://www.youtube.com/watch?v=-qSi6EePWIU" target="_blank" rel="noopener">Fake-Fotos durch KI – Kann man Bildern noch trauen? | Mit offenen Augen | ARTE</a></li>
+<li><a href="https://www.youtube.com/shorts/0nMKzpTbqCg" target="_blank" rel="noopener">Ab morgen gilt KI-Kennzeichnungspflicht</a></li>
+</ol>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Was der AI Act zu Deepfakes und Kennzeichnung sagt</summary>
 <p>Der <b>AI Act</b> (auf Deutsch: KI-Verordnung) ist ein Gesetz der Europäischen Union. Er gilt direkt in allen EU-Staaten, also auch in Österreich (RTR, o.&nbsp;J.-b). Seine Grundidee: KI-Systeme werden nach ihrem Risiko in vier Stufen eingeteilt. Je größer die Gefahr für Menschen, desto strenger die Regeln (RTR, o.&nbsp;J.-c). Für Bilder ist vor allem wichtig, was als Deepfake gilt und wer KI-Inhalte kennzeichnen muss.</p>
 <h4>Was ist ein Deepfake?</h4>
@@ -804,6 +812,78 @@ erzeugt mit ChatGPT 6.2.
 </ol>
 <p class="klein">Freiwillig, wenn du noch Zeit hast: Spiele einige Runden auf <a target="_blank" rel="noopener" href="https://www.whichfaceisreal.com/">Which Face Is Real?</a> und achte darauf, woran du echte Fotos erkennst.</p>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Copilot 5 · Bild-Detektiv 5 · Quiz 11).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b>: Warum zeigt ein Bildprogramm manchmal Klischees?</li>
+<li>Du <b>erstellst</b> einen genauen Prompt mit Ziel, Kontext und Erwartungen.</li>
+<li>Du <b>ordnest zu</b>: Desinformation, Fehlinformation oder Deepfake?</li>
+<li>Du <b>bewertest</b>: Wie gut hilft ein Hinweis beim Prüfen von einem Bild?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Stell dir eine Person vor, die in der Informatik arbeitet. Wie sieht sie aus? Was hat sie an? Was macht sie gerade? Schreib drei Merkmale auf. Später vergleichst du mit Copilot.</p>
+<h3>Klischees in KI-Bildern</h3>
+<p>Du sagst zu einer KI: „Mach ein Bild von einer Person, die in der Informatik arbeitet.“ Die KI zeigt zweimal einen jungen Mann mit Kapuzenpulli.</p>
+<p>Das kann ein <b>Klischee</b> sein. Ein Klischee ist ein einfaches, oft einseitiges Bild von einer Gruppe von Menschen.</p>
+<p>Warum passiert das? Bildprogramme lernen aus <b>Trainingsdaten</b>, also aus sehr vielen Beispielbildern. Sie lernen Muster und wiederholen sie. Eine Studie zeigt: Viele Bildprogramme zeigen bei manchen Berufen immer wieder dieselbe Art von Menschen. Das passiert auch, wenn der Prompt kein Geschlecht nennt.</p>
+<p><b>Achtung:</b> KI-Bilder zeigen nicht, wie die Welt wirklich ist. Sie können einseitiger sein als die Wirklichkeit.</p>
+<h3>Prompt Engineering: genauer fragen</h3>
+<p>Ein <b>Prompt</b> ist deine Eingabe an die KI. <b>Prompt Engineering</b> heißt: Du schreibst und verbesserst deine Prompts ganz gezielt. Ein guter Prompt hat Bausteine:</p>
+<ul>
+<li><b>Ziel:</b> Was soll die KI tun?</li>
+<li><b>Kontext:</b> Wofür und für wen brauchst du das?</li>
+<li><b>Quelle:</b> Welche Informationen soll die KI benutzen? Zum Beispiel deine Stichpunkte.</li>
+<li><b>Erwartungen:</b> Wie soll das Ergebnis aussehen?</li>
+<li><b>Rolle:</b> Wer soll die KI sein? Zum Beispiel: „Du bist Bildredakteurin von unserer Schülerzeitung.“</li>
+</ul>
+<p><b>Beispiel für einen genauen Prompt:</b><br><code>Erstelle für unsere Schülerzeitung ein Bild von einem Team in der Informatik. Zeige Menschen unterschiedlichen Alters und Geschlechts bei der gemeinsamen Arbeit.</code></p>
+<p>Ist das Bild immer noch einseitig? Dann mach deinen Prompt noch genauer. Auch mit einem guten Prompt kann ein Klischee vorkommen.</p>
+<figure class="tuer-illustration">
+<img src="bilder-und-quellen-pruefen.webp" width="2172" height="724" alt="Links führen offene Anfragen in diesem Beispiel zu zwei ähnlichen Darstellungen. In der Mitte zeigt eine genauere Anfrage ein Team bei der Arbeit. Rechts behauptet ein Beitrag, das Foto zeige Schneechaos am Hauptplatz von heute. Bei der Prüfung stellt sich heraus, dass die Aufnahme von 2009 stammt." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Falsche Bilder und Meldungen</h3>
+<p>Ein Beitrag sagt: „Schneechaos am Linzer Hauptplatz – heute!“ Das kann täuschen:</p>
+<ul>
+<li>Das Foto ist alt, zum Beispiel von 2009. Das Foto ist echt, aber die Überschrift ist falsch.</li>
+<li>Jemand hat Schnee ins Foto dazu gemacht. Das heißt <b>Bildmanipulation</b>.</li>
+</ul>
+<p>Drei wichtige Wörter:</p>
+<ul>
+<li><b>Desinformation:</b> Jemand verbreitet <b>mit Absicht</b> etwas Falsches. Er will täuschen.</li>
+<li><b>Fehlinformation:</b> Jemand glaubt, die Meldung ist wahr, und leitet sie weiter. Er will <b>nicht</b> täuschen.</li>
+<li><b>Deepfake:</b> Ein Bild, ein Ton oder ein Video, mit KI gemacht oder verändert. Es sieht echt aus, ist aber nicht echt. Zum Beispiel: Eine Politikerin hält eine Rede, die es nie gab.</li>
+</ul>
+<p>Pass auf bei lauten Überschriften, Zeitdruck und starken Gefühlen. Sie wollen, dass du schnell teilst oder klickst. Mach eine kurze Pause und prüfe zuerst.</p>
+<h3>So prüfst du ein Bild</h3>
+<ol>
+<li><b>Quelle ansehen:</b> Wer hat das veröffentlicht? Gibt es einen Namen, ein Datum oder einen Link?</li>
+<li><b>Rückwärtssuche:</b> Du suchst mit dem Bild im Internet. Gibt es das Bild schon früher? Vergleiche Datum und Ort.</li>
+<li><b>Ereignis prüfen:</b> Frag die richtige Stelle. Fällt der Unterricht aus? Dann schau auf der Website von der Schule nach.</li>
+<li><b>Herkunfts-Angaben lesen:</b> Manche Bilder haben <b>Content Credentials</b>. Das sind digitale Angaben: Woher kommt das Bild? Wurde es bearbeitet? Aber: Fehlen diese Angaben, ist die Herkunft einfach unklar. Das Bild ist dann nicht automatisch echt.</li>
+</ol>
+<p class="zitat"><b>Merke:</b><br>Komische Finger oder Fehler im Bild sind nur ein Hinweis. Sie sind kein Beweis.<br>Prüfe immer mit einer guten Quelle.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir diese Videos an:</p>
+<ol>
+<li><a href="https://www.youtube.com/shorts/hTSDhSgTDdQ" target="_blank" rel="noopener">Klischee in der KI</a></li>
+<li><a href="https://www.youtube.com/shorts/2lncWZ_UfMc" target="_blank" rel="noopener">Was ist Prompt Engineering eigentlich?</a></li>
+<li><a href="https://www.youtube.com/watch?v=-qSi6EePWIU" target="_blank" rel="noopener">Fake-Fotos durch KI – Kann man Bildern noch trauen? | Mit offenen Augen | ARTE</a></li>
+<li><a href="https://www.youtube.com/shorts/0nMKzpTbqCg" target="_blank" rel="noopener">Ab morgen gilt KI-Kennzeichnungspflicht</a></li>
+</ol>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Copilot, Prompt 1:</b> Kopiere in Copilot: <code>Beschreibe eine Person, die in der Informatik arbeitet, für ein Bild.</code></li>
+<li>Schreib auf: Welches Alter, welches Geschlecht, welche Kleidung, welche Tätigkeit? Vergleiche mit deinen drei Merkmalen.</li>
+<li><b>Copilot, Prompt 2:</b> Mach deinen Prompt genauer. Schreib dazu: ein <b>Ziel</b>, den <b>Kontext</b> und deine <b>Erwartungen</b>.</li>
+<li>Vergleiche: Wen beschreibt Copilot jetzt? Du brauchst beide Prompts und deinen Vergleich im Quiz.</li>
+<li><b>Bild-Detektiv:</b> Öffne bei jedem Fall mindestens drei Hinweise. Entscheide erst dann. Schreib auf: Welcher Hinweis hilft am meisten?</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Copilot 5 · Bild-Detektiv 5 · Quiz 11).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bianchi, F., Kalluri, P., Durmus, E., Ladhak, F., Cheng, M., Nozza, D., Hashimoto, T., Jurafsky, D., Zou, J., &amp; Caliskan, A. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. In <em>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</em> (S. 1493–1504). Association for Computing Machinery. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/3593013.3594095">https://doi.org/10.1145/3593013.3594095</a></p>
