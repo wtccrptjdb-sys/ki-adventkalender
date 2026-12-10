@@ -643,8 +643,12 @@ erzeugt mit ChatGPT 6.2.
 <h3>Wie prüfst du eine Antwort?</h3>
 <p>Bei einem genannten Buch hilft ein <b>Bibliothekskatalog</b> (ein Suchverzeichnis einer Bibliothek). Suche nach Titel und Autor*in. Achte beim Erscheinungsjahr darauf, welche Ausgabe im Katalog steht. Fehlt der Titel in einem Katalog, suche in einem weiteren Katalog oder beim Verlag. Bleibt die Angabe unbelegt, halte fest, dass du sie nicht bestätigen konntest.</p>
 <p>Ein KI-Werkzeug kann mit einer <b>Websuche</b> (Suche im Internet) passende Quellen finden. Öffne den angegebenen Link und prüfe, ob die Seite die Aussage wirklich belegt. Widersprechen sich Antworten auf dieselbe Frage, ist das ein Warnzeichen. Auch Antworten, die sich wiederholen, können falsch sein (Farquhar et al., 2024).</p>
-<h3>KI in der Praxis</h3>
-<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a> (freiwillig, wenn du noch Zeit hast)</p>`,
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir eines dieser Videos an:</p>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-ttJuqi8Rho">Lügt ChatGPT? 4 Wege, um KI-Fehler zu vermeiden &amp; Tools für genauere Ergebnisse | Kurz erklärt</a></li>
+</ol>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
@@ -655,6 +659,67 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>erkennst</b> in Beispielen eine <b>Halluzination</b>.</li>
+<li>Du <b>begründest</b>: Warum klingt eine KI-Antwort gut, ist aber trotzdem falsch?</li>
+<li>Du <b>ermittelst</b> mit einem Bibliothekskatalog: Stimmen Titel, Autor*in und Jahr von einem Buch?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Du fragst Copilot nach drei Büchern über den Pöstlingberg in Linz. Schätze: Wie viele Angaben zu Titel, Autor*in und Jahr stimmen? Schreib deine Schätzung auf. Am Ende vergleichst du.</p>
+<h3>Was ist eine Halluzination?</h3>
+<p>Du fragst eine KI nach einem Buch über den Pöstlingberg. Die KI nennt einen Titel, eine Autorin und ein Jahr. Das klingt gut. Du suchst das Buch. Aber es ist in einem anderen Jahr erschienen.</p>
+<p>So eine falsche Angabe heißt bei KI <b>Halluzination</b>. Eine Halluzination ist eine Aussage, die erfunden oder falsch ist. Die KI sagt sie aber so, als wäre sie sicher.</p>
+<p>Halluzinationen gibt es auch beim <b>Zusammenfassen</b>. Dann schreibt die KI etwas dazu, das gar nicht im Text steht.</p>
+<figure class="tuer-illustration">
+<img src="erscheinungsjahr-pruefen.webp" width="2172" height="724" alt="Die Frage lautet „Kennst du ein Buch über den Pöstlingberg?“ Die KI nennt als Erscheinungsjahr 2020. Der Katalog nennt für dieselbe Ausgabe 2018." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2. Die Jahreszahlen sind frei gewählt.</figcaption>
+</figure>
+<p><b>Ein echter Fall:</b> 2023 haben zwei Anwälte in New York einem Gericht alte Urteile gezeigt. Diese Urteile hatte ChatGPT erfunden. Die Anwälte und ihre Kanzlei mussten deshalb Geld zahlen.</p>
+<h3>Warum erfindet eine KI etwas?</h3>
+<p><b>Grund 1: So schreibt ein Sprachmodell.</b> Es baut die Antwort Stück für Stück aus <b>Tokens</b> (Türchen 3). Es rechnet: Was passt gut als Nächstes? Auch eine falsche Jahreszahl passt gut in einen Satz. Das Modell prüft nicht, ob es das Buch wirklich gibt.</p>
+<p><b>Grund 2: seltene Themen.</b> Über seltene Themen gibt es in den <b>Trainingsdaten</b> nur wenige Texte. Dann irrt sich das Modell leichter.</p>
+<p><b>Grund 3: Raten bringt Punkte.</b> Stell dir einen Test vor:</p>
+<ul>
+<li>Richtige Antwort: 1 Punkt.</li>
+<li>Falsche Antwort: 0 Punkte.</li>
+<li>„Ich weiß es nicht“: auch 0 Punkte.</li>
+</ul>
+<p>Wer rät, bekommt vielleicht einen Punkt. Werden KI-Modelle mit solchen Tests ausgewählt, lernen sie eher zu raten.</p>
+<p><b>Grund 4: eine falsche Frage.</b> Du fragst: „Warum mündet die Donau in die Nordsee?“ Dann erfindet die KI vielleicht eine Erklärung. Frag lieber offen: „In welches Meer mündet die Donau?“ (Türchen 6)</p>
+<h3>So prüfst du eine Antwort</h3>
+<ol>
+<li><b>Bücher:</b> Such im <b>Bibliothekskatalog</b>. Ein Bibliothekskatalog ist das Suchverzeichnis von einer Bibliothek. Such nach Titel und Autor*in. Schau beim Jahr genau: Welche Ausgabe ist es?</li>
+<li><b>Nicht gefunden?</b> Such in einem anderen Katalog oder beim Verlag.</li>
+<li><b>Immer noch nicht gefunden?</b> Dann schreib: „Ich konnte die Angabe nicht bestätigen.“</li>
+<li><b>Links:</b> Manche KI sucht im Internet und gibt Links an. Öffne den Link. Steht die Aussage dort wirklich?</li>
+</ol>
+<p class="zitat"><b>Merke:</b><br>Die KI sagt: „Ja, das stimmt.“ Das ist kein Beweis.<br>Prüfe mit einer echten Quelle, zum Beispiel einem Bibliothekskatalog.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir eines dieser Videos an:</p>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Xd-9eYDHDhg&amp;t=10s">Video zu Halluzinationen bei KI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-ttJuqi8Rho">Lügt ChatGPT? 4 Wege, um KI-Fehler zu vermeiden &amp; Tools für genauere Ergebnisse | Kurz erklärt</a></li>
+</ol>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Mit Copilot:</b> Kopiere diesen Auftrag in Copilot: <code>Nenne drei Bücher über die Geschichte des Linzer Pöstlingbergs. Gib jeweils Titel, Autor*in, Erscheinungsjahr und eine Quelle an. Sag dazu, wenn du eine Angabe nicht belegen kannst.</code></li>
+<li><b>Prüfe jedes Buch:</b> Such es im <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">Online-Katalog der Stadtbibliothek Linz</a>. Findest du es nicht? Such in einem anderen Katalog oder beim Verlag.</li>
+<li><b>Schreib zu jeder Angabe ein Wort:</b>
+<ul>
+<li><b>bestätigt</b> = Die Angabe stimmt.</li>
+<li><b>abweichend</b> = Die Angabe ist anders.</li>
+<li><b>nicht gefunden</b> = Du findest das Buch nicht.</li>
+</ul>
+Du brauchst die Antwort von Copilot und deine Notizen im Quiz.</li>
+<li>Copilot nennt kein Buch? Dann such selbst ein Buch. Schreib auf, wo du es gefunden hast.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <em>Nature, 630</em>(8017), 625–630. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-024-07421-0">https://doi.org/10.1038/s41586-024-07421-0</a></p>
