@@ -1,4 +1,5 @@
-// Bewerbungsmappe JKU – optimierte Version „Hochschule / Kepler“ (A4, 3 Seiten)
+// Bewerbungsmappe JKU – Version „Hochschule / Kepler“ im Stil des Logos (A4, 3 Seiten)
+// Typografie wie das Logo: geometrische, fette Groteskschrift in Versalien, ausschließlich Schwarz und Grau.
 // Gestaltungsidee: Das Deckblatt ist wie das Titelblatt einer wissenschaftlichen Arbeit gesetzt
 // (zentrierte Serifenschrift, Kapitälchen, Doppellinie, „eingereicht von“).
 // Das Bewerbungsfoto steht im Brennpunkt von Planetenbahnen (Keplersche Gesetze, inkl. „gleiche Flächen in gleichen Zeiten“).
@@ -15,10 +16,10 @@ const cm = (v) => Math.round(v * 566.929);
 const px = (v) => Math.round(v / 2.54 * 96);
 const emu = (v) => Math.round(v * 360000);
 const INK = '1A1A18';    // Leitfarbe: Schwarz der Logoschrift (gemessen)
-const GOLD = 'A8864F';   // Zweitfarbe: gedämpftes Akademie-Gold (nur Linien, Ziffern, Akzente)
+const GOLD = '8A8A87';   // Zweitfarbe: neutrales Grau (Logo ist rein schwarz)
 const GREY = '6B6B68';
-const HEAD = 'Palatino Linotype';
-const BODY = 'Cambria';
+const HEAD = 'Century Gothic';
+const BODY = 'Calibri';
 const PAGE_W = 11906, PAGE_H = 16838;
 
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
@@ -40,22 +41,22 @@ const floatImg = (file, wcm, hcm, name, x, y, yRel) => img(file, wcm, hcm, name,
 const styles = {
   default: {
     document: { run: { font: BODY, size: 22, color: '000000' }, paragraph: { spacing: { before: 0, after: 0, line: 240, lineRule: 'auto' } } },
-    title: { run: { font: HEAD, size: 64, color: INK, allCaps: true, characterSpacing: 140 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: 0, after: 160 }, keepNext: true } },
-    heading1: { run: { font: HEAD, size: 52, color: INK, smallCaps: true, characterSpacing: 20 }, paragraph: { spacing: { before: 0, after: 60 }, keepNext: true } },
-    heading2: { run: { font: HEAD, size: 26, color: INK, smallCaps: true, characterSpacing: 15 }, paragraph: { spacing: { before: 240, after: 90 }, keepNext: true, border: { bottom: line(4, 'CFCFCB') } } },
+    title: { run: { font: HEAD, size: 72, bold: true, color: INK, allCaps: true, characterSpacing: 40 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: 0, after: 160 }, keepNext: true } },
+    heading1: { run: { font: HEAD, size: 44, bold: true, color: INK, allCaps: true, characterSpacing: 20 }, paragraph: { spacing: { before: 0, after: 60 }, keepNext: true } },
+    heading2: { run: { font: HEAD, size: 21, bold: true, color: INK, allCaps: true, characterSpacing: 20 }, paragraph: { spacing: { before: 240, after: 90 }, keepNext: true, border: { bottom: line(12, INK) } } },
   },
   paragraphStyles: [
     { id: 'Bild', name: 'Bildabsatz', basedOn: 'Normal', run: { size: 2 } },
     { id: 'Anker', name: 'Anker Deckblatt', basedOn: 'Normal', run: { size: 2 }, paragraph: { spacing: { line: 20, lineRule: 'exact' } } },
-    { id: 'Kopfband', name: 'Deckblatt Kopfband', basedOn: 'Normal', run: { font: HEAD, size: 19, color: GREY, smallCaps: true, characterSpacing: 40 }, paragraph: { alignment: AlignmentType.CENTER, border: { top: line(6, INK, BorderStyle.DOUBLE) }, spacing: { before: cm(0.5) } } },
-    { id: 'Untertitel', name: 'Deckblatt Untertitel', basedOn: 'Normal', run: { font: HEAD, size: 30, italics: true, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 40 } } },
-    { id: 'Eckdaten', name: 'Deckblatt Eckdaten', basedOn: 'Normal', run: { font: HEAD, size: 19, color: GREY }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.35) } } },
+    { id: 'Kopfband', name: 'Deckblatt Kopfband', basedOn: 'Normal', run: { font: HEAD, size: 17, bold: true, color: INK, allCaps: true, characterSpacing: 60 }, paragraph: { alignment: AlignmentType.CENTER, border: { top: line(24, INK) }, spacing: { before: cm(0.5) } } },
+    { id: 'Untertitel', name: 'Deckblatt Untertitel', basedOn: 'Normal', run: { font: HEAD, size: 28, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 40 } } },
+    { id: 'Eckdaten', name: 'Deckblatt Eckdaten', basedOn: 'Normal', run: { font: HEAD, size: 17, color: GREY }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.35) } } },
     { id: 'Foto', name: 'Fotoplatzhalter', basedOn: 'Normal', run: { size: 18, color: GREY }, paragraph: { alignment: AlignmentType.CENTER } },
-    { id: 'Eingereicht', name: 'Deckblatt eingereicht von', basedOn: 'Normal', run: { font: HEAD, size: 20, italics: true, color: GREY }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 60 } } },
-    { id: 'NameDeckblatt', name: 'Name Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 46, color: INK, smallCaps: true, characterSpacing: 30 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 120 } } },
-    { id: 'Kontakt', name: 'Kontakt Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 20, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 30 } } },
-    { id: 'Anlagen', name: 'Anlagen Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 18, color: GREY, smallCaps: true, characterSpacing: 20 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.45) } } },
-    { id: 'Zitat', name: 'Deckblatt Zitat', basedOn: 'Normal', run: { font: HEAD, size: 20, italics: true, color: GREY }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'Eingereicht', name: 'Deckblatt eingereicht von', basedOn: 'Normal', run: { font: HEAD, size: 15, bold: true, color: GREY, allCaps: true, characterSpacing: 60 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 80 } } },
+    { id: 'NameDeckblatt', name: 'Name Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 40, bold: true, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 120 } } },
+    { id: 'Kontakt', name: 'Kontakt Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 19, color: INK }, paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 30 } } },
+    { id: 'Anlagen', name: 'Anlagen Deckblatt', basedOn: 'Normal', run: { font: HEAD, size: 15, color: GREY, allCaps: true, characterSpacing: 30 }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(0.45) } } },
+    { id: 'Zitat', name: 'Deckblatt Zitat', basedOn: 'Normal', run: { font: HEAD, size: 19, color: GREY }, paragraph: { alignment: AlignmentType.CENTER } },
     { id: 'Kurzabsender', name: 'Kurzabsender', basedOn: 'Normal', run: { size: 15, color: GREY } },
     { id: 'Vermerk', name: 'Beförderungsvermerk', basedOn: 'Normal', run: { size: 20 } },
     { id: 'Anschrift', name: 'Anschrift', basedOn: 'Normal', run: { size: 22 } },
@@ -63,8 +64,8 @@ const styles = {
     { id: 'Betreff', name: 'Betreff', basedOn: 'Normal', next: 'Normal', run: { size: 22, bold: true, color: INK } },
     { id: 'BeilagenTitel', name: 'Beilagen', basedOn: 'Normal', run: { size: 18, bold: true } },
     { id: 'BeilagenListe', name: 'Beilagen Liste', basedOn: 'Normal', run: { size: 18 } },
-    { id: 'Kopf', name: 'Kopfzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 18, color: GREY, smallCaps: true, characterSpacing: 30 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(16.5) }], border: { bottom: line(6, INK, BorderStyle.DOUBLE) }, spacing: { after: 0 } } },
-    { id: 'Fuss', name: 'Fußzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 18, color: GREY, smallCaps: true, characterSpacing: 20 }, paragraph: { alignment: AlignmentType.CENTER } },
+    { id: 'Kopf', name: 'Kopfzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 15, bold: true, color: INK, allCaps: true, characterSpacing: 40 }, paragraph: { tabStops: [{ type: TabStopType.RIGHT, position: cm(16.5) }], border: { bottom: line(18, INK) }, spacing: { after: 0 } } },
+    { id: 'Fuss', name: 'Fußzeile Bewerbung', basedOn: 'Normal', run: { font: HEAD, size: 14, color: GREY, allCaps: true, characterSpacing: 40 }, paragraph: { alignment: AlignmentType.CENTER } },
     { id: 'LLLinks', name: 'Lebenslauf Zeitraum', basedOn: 'Normal', run: { size: 19, color: GREY }, paragraph: { spacing: { after: 50 } } },
     { id: 'LLRechts', name: 'Lebenslauf Inhalt', basedOn: 'Normal', run: { size: 21 }, paragraph: { spacing: { after: 50 } } },
     { id: 'Unterschrift', name: 'Unterschriftslinie', basedOn: 'Normal', run: { size: 16, color: GREY }, paragraph: { border: { top: line(6, INK) } } },
@@ -78,7 +79,7 @@ const shadow = floatImg('kepler_shadow.png', 8.6, 8.6 * 1.3, 'Schattenriss eines
 // Logo 770 × 125 px (Hintergrund weiß), 8,5 cm breit, zentriert
 const logoP = new Paragraph({ alignment: AlignmentType.CENTER, children: [img('logo.png', 8.5, 8.5 * 125 / 770, 'Logo Johannes Kepler Universität Linz'), shadow] });
 
-const dot = new TextRun({ text: '   ·   ', color: GOLD, bold: true });
+const dot = new TextRun({ text: '   |   ', color: INK, bold: true });
 const eckdaten = P([new TextRun('Zeitraum: [Juli – August 2027]'), dot, new TextRun('Bereich: [Institut]'), dot, new TextRun('Ref.-Nr.: [falls vorhanden]')], { style: 'Eckdaten' });
 
 // Planetenbahnen: 19 × 9 cm, Brennpunkt in der Bildmitte = Fotomitte.
@@ -91,7 +92,7 @@ const foto = new Table({
   width: { size: FW, type: WidthType.DXA }, columnWidths: [FW], alignment: AlignmentType.CENTER,
   rows: [new TableRow({ height: { value: cm(6), rule: HeightRule.EXACT }, cantSplit: true, children: [
     new TableCell({ width: { size: FW, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, shading: fill('F6F6F4'),
-      borders: { top: line(8, INK), left: line(8, INK), right: line(8, INK), bottom: line(8, INK) },
+      borders: { top: line(24, INK), left: line(24, INK), right: line(24, INK), bottom: line(24, INK) },
       children: [P('[Bewerbungsfoto]', { style: 'Foto' }), P('ca. 4,5 × 6 cm', { style: 'Foto' })] }),
   ] })],
 });
@@ -114,8 +115,8 @@ const cover = [
   P('[Telefonnummer]  ·  [E-Mail-Adresse]', { style: 'Kontakt' }),
   P('Anlagen: Bewerbungsschreiben · Lebenslauf · Zeugnis', { style: 'Anlagen' }),
   gap(1.0),
-  new Paragraph({ style: 'Zitat', indent: { left: cm(5), right: cm(5) }, border: { top: line(4, GOLD, BorderStyle.SINGLE) }, spacing: { before: 0 }, children: [new TextRun('„Ubi materia, ibi geometria.“')] }),
-  P([new TextRun({ text: 'Johannes Kepler (1571–1630)', italics: false, smallCaps: true, size: 17 })], { style: 'Zitat' }),
+  new Paragraph({ style: 'Zitat', indent: { left: cm(5), right: cm(5) }, border: { top: line(18, INK) }, spacing: { before: 0 }, children: [new TextRun('„Ubi materia, ibi geometria.“')] }),
+  P([new TextRun({ text: 'Johannes Kepler (1571–1630)', bold: true, allCaps: true, characterSpacing: 30, size: 14 })], { style: 'Zitat' }),
 ];
 
 // ---------- Seite 2: Bewerbungsschreiben (ÖNORM A 1080) ----------
@@ -181,7 +182,7 @@ const row = (left, rights) => new TableRow({ cantSplit: true, children: [
 const ROM = ['I.', 'II.', 'III.', 'IV.', 'V.'];
 let rn = 0;
 const rubrik = (t) => { const n = ROM[rn]; rn += 1; return new TableRow({ cantSplit: true, children: [
-  cell(TW, [new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: rn === 1 ? 0 : 240, after: 90 }, children: [new TextRun({ text: n, color: GOLD }), new TextRun(' ' + t)] })], { columnSpan: 2 }),
+  cell(TW, [new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: rn === 1 ? 0 : 240, after: 90 }, children: [new TextRun({ text: '\u00A0' + n + '\u00A0', color: 'FFFFFF', shading: { type: ShadingType.CLEAR, color: 'auto', fill: INK } }), new TextRun(' ' + t)] })], { columnSpan: 2 }),
 ] }); };
 
 const cv = new Table({
@@ -223,7 +224,7 @@ const sig = new Table({
 
 const cvPage = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Lebenslauf')] }),
-  new Paragraph({ spacing: { after: 240 }, border: { top: line(8, GOLD) }, indent: { right: TW - cm(3.5) }, children: [] }),
+  new Paragraph({ spacing: { after: 240 }, border: { top: line(36, INK) }, indent: { right: TW - cm(2.5) }, children: [] }),
   cv, gap(0.4), sig,
 ];
 

@@ -1,7 +1,7 @@
 import math
 from PIL import Image, ImageDraw, ImageFilter
 h2r=lambda h:tuple(int(h[i:i+2],16) for i in (0,2,4))
-INK='1A1A18'; GOLD='A8864F'; GREY='9A9A96'
+INK='1A1A18'; GOLD='1A1A18'; GREY='9A9A96'
 S=200; SS=2; W,H=int(19*S),int(9*S)
 img=Image.new('RGBA',(W*SS,H*SS),(0,0,0,0)); d=ImageDraw.Draw(img)
 fx,fy=W*SS/2,H*SS/2
@@ -9,18 +9,18 @@ def ell(a,b,sg,rot,t):
   A,B=a*S*SS,b*S*SS; c=math.sqrt(A*A-B*B)
   x=sg*c+A*math.cos(t); y=B*math.sin(t); r=math.radians(rot)
   return (fx+x*math.cos(r)-y*math.sin(r), fy+x*math.sin(r)+y*math.cos(r))
-orbits=[(3.1,2.75,+1,8,INK,4,'solid'),(4.2,3.3,-1,-12,GREY,3,'dash'),(5.5,4.1,+1,2,GOLD,5,'solid'),(5.7,4.3,-1,0,INK,3,'solid')]
+orbits=[(3.1,2.75,+1,8,INK,6,'solid'),(4.2,3.3,-1,-12,GREY,5,'dash'),(5.5,4.1,+1,2,INK,11,'solid'),(5.7,4.3,-1,0,GREY,5,'solid')]
 for i,(a,b,sg,rot,col,w,sty) in enumerate(orbits):
   pts=[ell(a,b,sg,rot,math.radians(k/2)) for k in range(721)]
   if i==2:   # 2. Keplersches Gesetz: gleiche Flächen in gleichen Zeiten
     for t0,t1 in ((150,176),(330,341)):
       poly=[(fx,fy)]+[ell(a,b,sg,rot,math.radians(t0+(t1-t0)*k/40)) for k in range(41)]
-      d.polygon(poly,fill=h2r(GOLD)+(55,))
+      d.polygon(poly,fill=h2r('1A1A18')+(28,))
   if sty=='dash':
     for k in range(0,720,8): d.line(pts[k:k+5],fill=h2r(col),width=w*SS)
   else: d.line(pts,fill=h2r(col),width=w*SS,joint='curve')
-  t=math.radians([205,60,128,300][i]); x,y=ell(a,b,sg,rot,t); r=[15,11,19,13][i]*SS
-  d.ellipse([x-r,y-r,x+r,y+r],fill=h2r(GOLD if i%2==0 else INK))
+  t=math.radians([205,60,128,300][i]); x,y=ell(a,b,sg,rot,t); r=[18,14,24,15][i]*SS
+  d.ellipse([x-r,y-r,x+r,y+r],fill=h2r(INK if i%2==0 else GREY))
 # Apsidenlinie
 for x in range(int(fx-8.6*S*SS),int(fx+8.6*S*SS),24): d.line([(x,fy),(x+10,fy)],fill=h2r(GREY),width=2*SS)
 img.resize((W,H),Image.LANCZOS).save('orbits.png')
