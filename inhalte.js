@@ -941,6 +941,55 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>teilst</b> Anfragen <b>ein</b>: mehrdeutig oder unterbestimmt?</li>
+<li>Du <b>erkennst</b> gute Rückfragen.</li>
+<li>Du <b>erstellst</b> einen Prompt mit dem Interview-Satz.</li>
+<li>Du <b>entscheidest</b>: Was darfst du über eine Person in eine KI schreiben?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Du sagst in einem Geschäft: „Ich suche ein Geschenk.“ Was fragt die Verkäuferin zurück? Schreib zwei Fragen auf. Eine KI fragt oft nicht von selbst. Heute lernst du, warum.</p>
+<h3>Zwei Probleme bei Anfragen</h3>
+<p><b>Problem 1: mehrdeutig.</b> Du schreibst: <code>Hilf mir mit einem Wichtelgeschenk.</code> Was willst du? Eine Idee für ein Geschenk? Oder wie du es verpackst? Die Anfrage hat mehrere Bedeutungen. Sie ist <b>mehrdeutig</b>.</p>
+<p><b>Problem 2: unterbestimmt.</b> Du schreibst: <code>Schlag mir ein Wichtelgeschenk vor.</code> Jetzt ist das Ziel klar. Aber es fehlen wichtige Angaben: Was ist das Hobby? Wie viel darf es kosten? Die Anfrage ist <b>unterbestimmt</b>.</p>
+<p>Manchmal gibt es beide Probleme zugleich.</p>
+<p>Studien zeigen: Manche KI-Modelle antworten sofort. Sie nehmen einfach eine Bedeutung an. Ob eine KI nachfragt, hängt vom Modell und von deiner Anfrage ab.</p>
+<h3>Der Interview-Satz</h3>
+<p>Du kannst die KI zum Fragen bringen. Schreib diesen Satz zu deinem <b>Prompt</b> dazu. Er heißt hier <b>Interview-Satz</b>:</p>
+<p><code>Bevor du mir etwas vorschlägst, stell mir bei Bedarf bis zu drei Rückfragen. Stell immer nur eine Frage auf einmal.</code></p>
+<p>Warum nur <b>eine</b> Frage auf einmal? Dann kann die nächste Frage zu deiner Antwort passen. So fragt die KI Schritt für Schritt genauer.</p>
+<h3>Gute Rückfragen</h3>
+<p>Eine gute Rückfrage ist <b>entscheidungsrelevant</b>. Das heißt: Die Antwort ändert den Vorschlag.</p>
+<ul>
+<li><b>Gute Frage:</b> „Was macht die Person gern in ihrer Freizeit?“ Zeichnet sie gern? Dann passt vielleicht ein Skizzenbuch.</li>
+<li><b>Schwache Frage:</b> „Soll ich eine Schleife um das Geschenk binden?“ Das hilft nicht bei der Wahl vom Geschenk.</li>
+</ul>
+<p>Im Spiel unten siehst du: Eine gute Frage schließt <b>viele</b> Geschenke aus. Dann bleiben weniger übrig.</p>
+<figure class="tuer-illustration">
+<img src="wichtel-rueckfragen-borg.webp" width="2172" height="724" alt="Ein möglicher Durchlauf im Wichtel-Akinator. Von 16 Geschenkideen bleiben nach der Angabe Zeichnen vier übrig. Die Geschenkart Praktisch lässt zwei übrig. Im Preisrahmen von € 5,00 bis € 10,00 bleibt ein Vorschlag, ein Skizzenbuch mit feinen Stiften." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p>Die KI nennt ein Produkt? Prüfe selbst: Gibt es das wirklich? Stimmt der Preis? (Türchen 7)</p>
+<h3>Was darfst du über eine Person schreiben?</h3>
+<p><b>Personenbezogene Daten</b> sind Angaben, mit denen man eine Person erkennen kann. Das ist nicht nur der Name. Auch mehrere kleine Angaben zusammen können die Person verraten. Beispiel: die Klasse, ein seltenes Hobby und eine Rolle im Schulchor.</p>
+<p><b>Deshalb:</b> Erfinde für diese Übung eine Person. Schreib keine echten Namen. Lade keine Fotos hoch. Schreib nichts, woran man die Person erkennt.</p>
+<p><b>Copilot mit Schulkonto:</b> Microsoft sagt: Deine Eingaben werden <b>nicht</b> zum Trainieren der KI benutzt. Aber die Gespräche werden <b>gespeichert</b>. Zuständige Personen können sie je nach Einstellung sehen.</p>
+<p class="zitat"><b>Merke:</b><br>Kein Name heißt nicht: anonym.<br>Erfinde Personen für Übungen mit KI.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Copilot ohne Interview-Satz:</b> Kopiere in Copilot: <code>Hilf mir, ein Wichtelgeschenk für die 14-jährige Mia zu finden. Es darf höchstens € 10,00 kosten.</code> Schreib auf: Fragt Copilot nach? Welche Ideen nennt Copilot?</li>
+<li><b>Copilot mit Interview-Satz:</b> Öffne eine <b>neue Unterhaltung</b>. Kopiere: <code>Hilf mir, ein Wichtelgeschenk für die 14-jährige Mia zu finden. Es darf höchstens € 10,00 kosten. Bevor du mir etwas vorschlägst, stell mir bei Bedarf bis zu drei Rückfragen. Stell immer nur eine Frage auf einmal.</code></li>
+<li><b>Antworte mit erfundenen Angaben</b>, zum Beispiel: <code>Mia zeichnet gern und mag praktische Dinge.</code></li>
+<li><b>Vergleiche:</b> Sind die Ideen jetzt anders als in Schritt 1? Welche Rückfrage hat geholfen? Stellt Copilot keine Frage? Dann schreib eine Frage auf, die du gestellt hättest.</li>
+<li><b>Wichtel-Akinator:</b> Spiel unten das Ratespiel mit einer erfundenen Person. Welche Frage schließt die meisten Geschenke aus? Wie viele Fragen brauchst du?</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Europäische Kommission. (o. D.). <em>What is personal data?</em> <a target="_blank" rel="noopener" href="https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en">https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en</a></p>
