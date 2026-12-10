@@ -1495,7 +1495,7 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <p>Shao, Y., Li, L., Dai, J., &amp; Qiu, X. (2023). Character-LLM: A trainable agent for role-playing. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 13153–13187). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.814" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.814</a></p>
 <p>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <cite>Teachers College Record, 121</cite>(11), 1–40. <a href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">https://doi.org/10.1177/016146811912101102</a></p>` },
 // ---------------------------------------------------------- 14
-{ nr: 14, phase: 2, spezial: "falle", titel: "Finde die Falle: Warum flüssige Texte Fehler verstecken",
+{ nr: 14, phase: 2, spezial: "falle", titel: "Automatisierungs-Bias",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
@@ -1512,6 +1512,13 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <h3>Warum Flüssiges wahr wirkt</h3>
 <p>Wie leicht sich ein Satz lesen lässt, heißt <b>Verarbeitungsflüssigkeit</b>. Sie beeinflusst, ob wir ihn für wahr halten: In einem Experiment wurden gut lesbar gedruckte Aussagen häufiger als wahr beurteilt als schlecht lesbare, bei genau gleichem Inhalt (Reber &amp; Schwarz, 1999). Auch <b>Wiederholung</b> macht Behauptungen glaubwürdiger. Dieser <b>Wahrheitseffekt</b> (<i>illusory truth effect</i>) tritt sogar dann auf, wenn man es eigentlich besser weiß (Fazio et al., 2015).</p>
 <p>KI-Texte sind genau darauf gebaut: Ein Sprachmodell erzeugt Sätze, die sprachlich wahrscheinlich und glatt sind (Türchen 2). Ob sie inhaltlich stimmen, ist eine ganz andere Frage. Gute Fehler stecken deshalb nicht in holprigen Sätzen, sondern in stimmigen: ein vertauschter Name, eine Person aus der falschen Zeit, eine Verallgemeinerung wie „alle“ oder „immer“.</p>
+<h3>Automatisierungs-Bias</h3>
+<p>Ein <b>Bias</b> (eine Verzerrung: eine Neigung, die unser Urteil in eine bestimmte Richtung lenkt) kann auch beim Umgang mit Technik auftreten. Der <b>Automatisierungs-Bias</b> (englisch <i>automation bias</i>) ist die Neigung, sich auf Vorschläge eines automatischen Systems zu verlassen, statt Informationen selbst aufmerksam zu suchen und zu prüfen (Parasuraman &amp; Manzey, 2010). Dabei kommt es zu zwei Arten von Fehlern:</p>
+<ul>
+<li><b>Unterlassungsfehler</b> (englisch <i>omission error</i>): Ein Problem fällt nicht auf, weil das System nicht darauf hinweist.</li>
+<li><b>Ausführungsfehler</b> (englisch <i>commission error</i>): Man folgt einem falschen Vorschlag des Systems.</li>
+</ul>
+<p>Eine Übersichtsarbeit über viele Studien kommt zu dem Ergebnis, dass Training oder Anweisungen allein den Automatisierungs-Bias nicht verhindern (Parasuraman &amp; Manzey, 2010). Auch der <b>AI Act</b> (das KI-Gesetz der EU) nennt ihn ausdrücklich: Menschen, die ein Hochrisiko-KI-System beaufsichtigen, sollen sich dieser Neigung bewusst bleiben (Europäische Kommission, o. D.). Eine KI-Antwort ist ebenfalls ein Vorschlag eines automatischen Systems. Prüfe sie deshalb so, wie es der nächste Abschnitt zeigt.</p>
 <h3>Zerlegen statt überfliegen</h3>
 <p>Fachleute, die die Genauigkeit von KI-Texten messen, zerlegen sie in <b>einzeln prüfbare Aussagen</b> (Fachbegriff: <i>atomare Fakten</i>): kleinste Aussagen, die jeweils für sich wahr oder falsch sein können. Aus „Gruber schrieb 1818 die Melodie“ werden zwei Aussagen: Gruber schrieb die Melodie, und das geschah 1818. Mit dieser Methode prüfte eine Studie Biografien, die ChatGPT 2023 geschrieben hatte: Nur rund 58&nbsp;% der einzelnen Aussagen wurden durch die englischsprachige Wikipedia gestützt (Min et al., 2023).</p>
 <figure class="tuer-illustration">
@@ -1547,7 +1554,9 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <li>Auch aufmerksame Menschen übersehen Fehler. Das ist kein Zeichen von Dummheit, sondern eine Eigenschaft unseres Lesens. Schutz bietet nur ein bewusstes Vorgehen: zerlegen und einzeln prüfen.</li>
 <li>Auch Suchmaschinen zeigen falsche Seiten an. Ein hoher Platz in der Trefferliste ist kein Qualitätssiegel.</li>
 <li>Nicht jede Aussage lässt sich prüfen. Manche Angaben sind in Quellen nur vorsichtig formuliert („soll“, „gilt als“). Diese Vorsicht gehört dann auch in deinen Text.</li>
-</ul>`,
+</ul>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/wN5Xunx3zYQ" target="_blank" rel="noopener">Warum wir lügenden KIs vertrauen</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -1560,16 +1569,120 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Fehler-Radar 6 · Copilot-Text prüfen 8 · Quiz 7).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b>: Warum überlesen wir Fehler in Texten, die gut klingen?</li>
+<li>Du <b>findest</b> versteckte Fehler. Dafür zerlegst du einen Text in einzelne Aussagen.</li>
+<li>Du <b>ordnest</b> Fehler den vier Fehlerarten <b>zu</b>.</li>
+<li>Du <b>vergleichst</b>: Wie arbeitet eine Suchmaschine? Wie arbeitet ein Sprachmodell?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Antworte schnell, ohne lange zu denken: <i>Wie viele Tiere jeder Art nahm Moses mit auf die Arche?</i> Merk dir deine Antwort.</p>
+<h3>Die Moses-Illusion</h3>
+<p>Die meisten Menschen sagen: „zwei“. Aber in der Bibel-Geschichte baut nicht <b>Moses</b> die Arche, sondern <b>Noah</b>. In einem bekannten Experiment haben viele Menschen trotzdem „zwei“ gesagt. Später wussten sie aber: Noah hat die Arche gebaut.</p>
+<p>Das heißt <b>Moses-Illusion</b> (oder <b>semantische Illusion</b>). Ein falsches Wort fällt nicht auf, weil es gut passt. Moses und Noah sind beide Figuren aus der Bibel. Mit einem ganz anderen Namen wie „Nixon“ haben fast alle den Fehler bemerkt.</p>
+<p>Das zeigt: Wir lesen oft <b>oberflächlich</b>. Klingt ein Satz im Großen und Ganzen richtig? Dann prüft unser Gehirn nicht jedes Detail.</p>
+<p>Noch ein Beispiel: „Ein Flugzeug stürzt an einer Grenze ab. Wo begräbt man die <i>Überlebenden</i>?“ Viele merken nicht: Überlebende begräbt man nicht.</p>
+<h3>Warum glatte Texte wahr wirken</h3>
+<ul>
+<li><b>Verarbeitungsflüssigkeit:</b> So nennt man, wie leicht sich ein Satz lesen lässt. In einem Experiment hielten Menschen gut lesbare Sätze öfter für wahr. Der Inhalt war genau gleich.</li>
+<li><b>Wahrheitseffekt</b> (<i>illusory truth effect</i>): Eine Behauptung wird oft wiederholt. Dann wirkt sie glaubwürdiger. Das passiert sogar, wenn man es eigentlich besser weiß.</li>
+</ul>
+<p>Ein Sprachmodell schreibt Sätze, die glatt klingen (Türchen 2). Ob der Inhalt stimmt, ist eine andere Frage. Deshalb sind Fehler oft in Sätzen versteckt, die gut klingen. Zum Beispiel: ein vertauschter Name, eine Person aus der falschen Zeit oder ein Wort wie „alle“ oder „immer“.</p>
+<h3>Automatisierungs-Bias</h3>
+<p>Ein <b>Bias</b> ist eine Verzerrung. Das heißt: Unser Urteil kippt leicht in eine Richtung.</p>
+<p>Der <b>Automatisierungs-Bias</b> heißt: Wir verlassen uns zu sehr auf ein automatisches System, zum Beispiel einen Computer oder eine KI. Wir suchen und prüfen die Informationen nicht mehr selbst. Auf Englisch heißt das <i>automation bias</i>.</p>
+<p>Dabei passieren zwei Arten von Fehlern:</p>
+<ol>
+<li><b>Unterlassungsfehler:</b> Das System warnt nicht. Darum bemerkst du ein Problem nicht.</li>
+<li><b>Ausführungsfehler:</b> Das System macht einen falschen Vorschlag. Du folgst ihm.</li>
+</ol>
+<p>Forschende haben viele Studien dazu ausgewertet. Ergebnis: Training oder Anweisungen allein verhindern den Automatisierungs-Bias nicht.</p>
+<p>Auch das KI-Gesetz der EU (<b>AI Act</b>) nennt den Automatisierungs-Bias. Menschen, die eine Hochrisiko-KI kontrollieren, sollen an diese Gefahr denken.</p>
+<p>Eine KI-Antwort ist auch ein Vorschlag von einem automatischen System. Prüf sie deshalb so wie im nächsten Abschnitt.</p>
+<h3>Zerlegen statt überfliegen</h3>
+<p>Fachleute zerlegen KI-Texte in <b>kleine Aussagen</b>. Jede Aussage kann für sich wahr oder falsch sein. Fachbegriff: <i>atomare Fakten</i>.</p>
+<p><b>Beispiel:</b> „Gruber schrieb 1818 die Melodie.“ Daraus werden zwei Aussagen:</p>
+<ol>
+<li>Gruber schrieb die Melodie.</li>
+<li>Das war 1818.</li>
+</ol>
+<p>Eine Studie hat so Lebensläufe geprüft, die ChatGPT 2023 geschrieben hat. Nur etwa 58&nbsp;% der kleinen Aussagen wurden von der englischen Wikipedia bestätigt.</p>
+<figure class="tuer-illustration">
+<img src="fehler-radar.webp" width="2048" height="683" alt="Erklärgrafik in zwei Feldern zum Zerlegen und Prüfen einer Aussage. Links: „Aussage zerlegen“. Eine Karte „Stille Nacht“ mit dem Satz „Joseph Mohr schrieb den Text und komponierte die Melodie.“ Die beiden Satzteile sind verschieden farbig markiert. Ein Pfeil führt nach rechts zu „Einzeln prüfen“: Neben einer Lupe stehen zwei Zettel. „Text: Joseph Mohr“ hat ein grünes Häkchen. Der zweite Zettel trägt den Vermerk „Korrektur“ und „Melodie: Franz Xaver Gruber“." loading="lazy">
+<figcaption>erstellt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p><b>Vier typische versteckte Fehler:</b></p>
+<ol>
+<li><b>Vertauschung:</b> Zwei richtige Namen oder Zahlen stehen am falschen Platz.</li>
+<li><b>Anachronismus:</b> Eine Person oder Sache kommt in einer Zeit vor, in der es sie nicht gab (Türchen 13).</li>
+<li><b>Übergeneralisierung:</b> Aus „meistens“ oder „früher“ wird „alle“, „immer“ oder „noch heute“.</li>
+<li><b>Falsche Verknüpfung:</b> Ort, Jahr und Person stimmen einzeln. Aber sie gehören nicht zusammen.</li>
+</ol>
+<h3>Wie eine Suchmaschine arbeitet</h3>
+<p>Eine Suchmaschine wie Google arbeitet in drei Schritten:</p>
+<ol>
+<li><b>Crawling</b> (Durchsuchen): Programme rufen immer wieder Webseiten auf. Sie folgen den Links zu neuen Seiten. Diese Programme heißen <b>Crawler</b>. Bei Google heißt der Crawler „Googlebot“.</li>
+<li><b>Indexierung:</b> Google speichert den Inhalt der Seiten in einem riesigen Verzeichnis. Das heißt <b>Index</b>. Er ist wie das Stichwortverzeichnis hinten in einem Buch.</li>
+<li><b>Ranking:</b> Du suchst etwas. Google sucht im Index passende Seiten. Dann ordnet Google sie. Die Reihenfolge heißt <b>Ranking</b>. Schon die erste Google-Version hat dafür auch Links gezählt: Viele wichtige Seiten verlinken auf eine Seite? Dann gilt sie als wichtiger. Das heißt <b>PageRank</b>.</li>
+</ol>
+<p><b>Wichtig:</b> Platz 1 heißt: „Passt gut zur Suche und wird oft verlinkt.“ Platz 1 heißt <b>nicht</b>: „Ist sicher richtig.“</p>
+<h3>Suchmaschine oder KI: Was ist anders?</h3>
+<ul>
+<li>Eine <b>Suchmaschine findet</b> Texte, die es schon gibt. Sie zeigt dir, <b>wo</b> sie stehen. Du siehst, wer etwas sagt: ein Museum, ein Lexikon oder eine unbekannte Person in einem Forum. Du kannst mehrere Treffer vergleichen (laterales Lesen, Türchen 13).</li>
+<li>Ein <b>Sprachmodell schreibt</b> einen neuen Text. Es nutzt Muster aus dem Training. Es gibt keine Fundstelle für einen Satz. Du siehst nicht, woher die Information kommt. Viele Quellen werden zu einer glatten Antwort. Forschende kritisieren: So fehlen dir Informationen, die du zum Prüfen einer Quelle brauchst.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="suche-vs-ki.webp" width="2048" height="683" alt="Vergleichsgrafik in zwei Feldern. Links: „Websuche“. Ein alter Computer zeigt zwei Treffer, „Museum“ und „Lexikon“. Rechts: „Quellenlink prüfen“. Eine KI-Sprechblase behauptet „Melodie: Joseph Mohr [1]“. Ein Pfeil führt von der Fußnote [1] zu einem aufgeschlagenen Buch „Quelle [1]“. Dort steht unterstrichen „Melodie: Franz Xaver Gruber“: Die Quelle stützt den Satz der KI nicht." loading="lazy">
+<figcaption>erstellt mit ChatGPT 6.2.</figcaption>
+</figure>
+<p><b>Und KI mit Quellen?</b> Copilot oder die KI-Übersicht bei Google suchen zuerst im Internet. Dann schreibt ein Sprachmodell eine Antwort mit Fußnoten. Man nennt das <b>generative Suchmaschine</b>. Das hilft. Aber es ist kein Beweis. Eine Untersuchung von 2023 hat vier solche Suchmaschinen geprüft:</p>
+<ul>
+<li>Nur 51,5&nbsp;% der Sätze waren ganz durch ihre Quellen gestützt.</li>
+<li>Nur 74,5&nbsp;% der Quellen stützten den Satz, bei dem sie standen.</li>
+</ul>
+<p>Auch Google schreibt: KI-Übersichten können Fehler haben.</p>
+<p><b>Für dich heißt das:</b></p>
+<ul>
+<li>Bei einer Trefferliste prüfst du: <b>Wer</b> sagt das?</li>
+<li>Bei einer KI-Antwort prüfst du auch: <b>Steht das wirklich in der Quelle?</b> Öffne die Fußnote. Such den Satz darin.</li>
+</ul>
+<h3>Grenzen</h3>
+<ul>
+<li>Auch aufmerksame Menschen übersehen Fehler. Das ist nicht dumm. So funktioniert unser Lesen. Es hilft nur: zerlegen und einzeln prüfen.</li>
+<li>Auch Suchmaschinen zeigen falsche Seiten. Platz 1 ist kein Qualitätssiegel.</li>
+<li>Nicht jede Aussage kann man prüfen. Manche Quellen schreiben vorsichtig: „soll“ oder „gilt als“. Dann schreibst du auch vorsichtig.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Glatt heißt nicht richtig.<br>Verlass dich nicht blind auf ein automatisches System.<br>Zerlege den Text in kleine Aussagen und prüfe jede einzeln.<br>Öffne die Quelle: Steht das wirklich dort?</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/wN5Xunx3zYQ" target="_blank" rel="noopener">Warum wir lügenden KIs vertrauen</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Fehler-Radar:</b> Spiel unten das Spiel. Finde im Advent-Text die drei versteckten Fehler. Löse die Fangfragen.</li>
+<li><b>Text mit Fehlern holen:</b> Kopiere in Copilot: <code>Schreib einen Sachtext (120 Wörter) über Weihnachtsbräuche in Österreich mit genau drei schwer erkennbaren Fehlern: eine Vertauschung, einen Anachronismus und eine Übergeneralisierung. Verrate sie erst, wenn ich „Auflösung“ schreibe.</code> Wenn du magst: Tauscht die Texte zu zweit.</li>
+<li><b>Zerlegen:</b> Teile den Text in kleine Aussagen. Welche Aussagen sind verdächtig?</li>
+<li><b>Prüfen:</b> Prüfe die verdächtigen Aussagen mit einer Suchmaschine.</li>
+<li><b>Aufschreiben:</b> Schreib einen Fehler auf. Welche Fehlerart ist es? Welche Quelle zeigt, dass es falsch ist? Du brauchst das im Quiz.</li>
+<li><b>Auflösung:</b> Schreib in Copilot „Auflösung“. Vergleiche: Welche Fehler hast du mit einer Quelle belegt? Welche nennt Copilot? Achtung: Vielleicht hat Copilot mehr oder weniger als drei Fehler eingebaut.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Fehler-Radar 6 · Copilot-Text prüfen 8 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Barton, S. B., &amp; Sanford, A. J. (1993). A case study of anomaly detection: Shallow semantic processing and cohesion establishment. <cite>Memory &amp; Cognition, 21</cite>(4), 477–487. <a href="https://doi.org/10.3758/BF03197179" target="_blank" rel="noopener">https://doi.org/10.3758/BF03197179</a></p>
 <p>Brin, S., &amp; Page, L. (1998). The anatomy of a large-scale hypertextual Web search engine. <cite>Computer Networks and ISDN Systems, 30</cite>(1–7), 107–117. <a href="https://doi.org/10.1016/S0169-7552(98)00110-X" target="_blank" rel="noopener">https://doi.org/10.1016/S0169-7552(98)00110-X</a></p>
 <p>Erickson, T. D., &amp; Mattson, M. E. (1981). From words to meaning: A semantic illusion. <cite>Journal of Verbal Learning and Verbal Behavior, 20</cite>(5), 540–551. <a href="https://doi.org/10.1016/S0022-5371(81)90165-1" target="_blank" rel="noopener">https://doi.org/10.1016/S0022-5371(81)90165-1</a></p>
+<p>Europäische Kommission. (o. D.). <em>Article 14: Human oversight</em>. AI Act Service Desk. <a target="_blank" rel="noopener" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14">https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14</a></p>
 <p>Fazio, L. K., Brashier, N. M., Payne, B. K., &amp; Marsh, E. J. (2015). Knowledge does not protect against illusory truth. <cite>Journal of Experimental Psychology: General, 144</cite>(5), 993–1002. <a href="https://doi.org/10.1037/xge0000098" target="_blank" rel="noopener">https://doi.org/10.1037/xge0000098</a></p>
 <p>Google. (o. D.-a). <cite>In-depth guide to how Google Search works</cite>. Google Search Central. <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">https://developers.google.com/search/docs/fundamentals/how-search-works</a></p>
 <p>Google. (o. D.-b). <cite>Übersicht mit KI: Informationen in der Google Suche schneller und einfacher finden</cite>. Google Suche-Hilfe. <a href="https://support.google.com/websearch/answer/14901683?hl=de" target="_blank" rel="noopener">https://support.google.com/websearch/answer/14901683?hl=de</a></p>
 <p>Liu, N. F., Zhang, T., &amp; Liang, P. (2023). Evaluating verifiability in generative search engines. In <cite>Findings of the Association for Computational Linguistics: EMNLP 2023</cite> (S. 7001–7025). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.findings-emnlp.467" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.findings-emnlp.467</a></p>
 <p>Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W., Koh, P. W., Iyyer, M., Zettlemoyer, L., &amp; Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long form text generation. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 12076–12100). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.741" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.741</a></p>
+<p>Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. <em>Human Factors, 52</em>(3), 381–410. <a target="_blank" rel="noopener" href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a></p>
 <p>Reber, R., &amp; Schwarz, N. (1999). Effects of perceptual fluency on judgments of truth. <cite>Consciousness and Cognition, 8</cite>(3), 338–342. <a href="https://doi.org/10.1006/ccog.1999.0386" target="_blank" rel="noopener">https://doi.org/10.1006/ccog.1999.0386</a></p>
 <p>Shah, C., &amp; Bender, E. M. (2022). Situating search. In <cite>Proceedings of the 2022 Conference on Human Information Interaction and Retrieval</cite> (S. 221–232). Association for Computing Machinery. <a href="https://doi.org/10.1145/3498366.3505816" target="_blank" rel="noopener">https://doi.org/10.1145/3498366.3505816</a></p>
 <h3>Quellen zum Fehler-Radar</h3>
