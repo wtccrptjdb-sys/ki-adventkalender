@@ -1495,7 +1495,7 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <p>Shao, Y., Li, L., Dai, J., &amp; Qiu, X. (2023). Character-LLM: A trainable agent for role-playing. In <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite> (S. 13153–13187). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.814" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2023.emnlp-main.814</a></p>
 <p>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <cite>Teachers College Record, 121</cite>(11), 1–40. <a href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">https://doi.org/10.1177/016146811912101102</a></p>` },
 // ---------------------------------------------------------- 14
-{ nr: 14, phase: 2, spezial: "falle", titel: "Automatisierungs-Bias",
+{ nr: 14, phase: 2, spezial: "falle", titel: "Automatisierungs-Bias: Glauben oder prüfen?",
   text: `
 <h3>Lernziele</h3>
 <p>Nach diesem Türchen kannst du …</p>
