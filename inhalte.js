@@ -1771,7 +1771,9 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Eine Floskel-Liste ist kein KI-Detektor. Verdächtige niemanden, nur weil ein Text „nach KI klingt“. Dieses Urteil ist oft falsch und trifft besonders Menschen, die in einer Zweitsprache schreiben.</li>
 <li>Nicht jede feste Wendung ist schlecht. In Einleitungen oder höflichen Briefen haben sie ihren Platz.</li>
 <li>Ob und wie du KI verwenden darfst, legt deine Lehrkraft für jede Aufgabe fest. Frag im Zweifel nach.</li>
-</ul>`,
+</ul>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/JXgGCHOZU14" target="_blank" rel="noopener">7 Merkmale, an denen du einen KI-Text erkennst</a> Denk dabei an den Abschnitt „Warum man KI-Texte trotzdem nicht sicher erkennt“: Merkmale können Hinweise sein, aber kein Beweis.</p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -1785,6 +1787,102 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 10 · Floskel-Detektor 5 · Copilot-Text überarbeiten 7 · Quiz mit Hilfsmittel-Vermerk 8). Die Abschnitte „Zum Weiterlesen“ sind freiwillig.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ordnest</b> Floskeln den typischen Mustern <b>zu</b>.</li>
+<li>Du <b>begründest</b>: Warum erkennen weder Menschen noch Programme sicher, ob ein Text von einer KI ist?</li>
+<li>Du <b>erstellst</b> mit einem Prompt einen Text ohne Floskeln und ohne erfundene Details.</li>
+<li>Du <b>erstellst</b> einen vollständigen Vermerk „Verwendete Hilfsmittel“.</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Lies den Satz: „Der Advent spielt eine entscheidende Rolle in unserem Leben.“ Was erfährst du daraus? Schreib in einem Satz: Was bedeutet der Advent für dich genau? Vergleiche die zwei Sätze.</p>
+<h3>Was ist eine Floskel?</h3>
+<p>Eine <b>Floskel</b> klingt gut, sagt aber fast nichts. Man könnte sie in fast jeden Text schreiben, egal zu welchem Thema. Auch Menschen schreiben Floskeln. In KI-Texten fallen diese fünf Muster oft auf:</p>
+<ol>
+<li><b>Leerer Einstieg:</b> „In der heutigen schnelllebigen Welt …“, „Hast du dich jemals gefragt, …?“</li>
+<li><b>Aufgeblähte Bedeutung:</b> „… spielt eine entscheidende Rolle“, „… ist ein wichtiger Meilenstein“</li>
+<li><b>Werbesprache:</b> „Tauche ein in die faszinierende Welt von …“, „ein wahres Highlight“</li>
+<li><b>Absicherungsfloskel:</b> „Es ist wichtig zu beachten, dass …“, „Es lässt sich nicht leugnen, dass …“</li>
+<li><b>Schablone im Aufbau:</b> „nicht nur …, sondern auch …“, sehr viele Dreierlisten, alle Absätze gleich lang, Schluss mit „Zusammenfassend lässt sich sagen …“. Aber: „nicht nur …, sondern auch …“ mit zwei echten Aussagen ist keine Floskel.</li>
+</ol>
+<p>Markiere eine Wendung nur, wenn sie im Satz wenig sagt. <b>Wichtig:</b> Floskeln zeigen nicht, dass eine KI den Text geschrieben hat. Diese Listen beruhen vor allem auf Beobachtungen aus der Praxis. Forschung dazu gibt es fast nur für <b>englische</b> Texte.</p>
+<h3>Was die Forschung zeigt</h3>
+<p>Studien mit Millionen Texten zeigen: Seit 2023 kommen manche Lieblingswörter von Sprachmodellen viel öfter vor. Ein Beispiel ist das englische Wort <i>delves</i>. Sprachmodelle schreiben auch öfter im <b>Nominalstil</b>. Das heißt: viele Hauptwörter, zum Beispiel „die Verbesserung der Umsetzung“ statt „etwas besser machen“.</p>
+<p><b>Aber:</b> Diese Studien zählen Wörter in <b>sehr vielen</b> Texten. Sie sagen nichts über <b>einen einzelnen</b> Text. Das sagen die Forschenden selbst.</p>
+<h3>Warum man KI-Texte nicht sicher erkennt</h3>
+<ul>
+<li><b>Lehrkräfte:</b> In zwei Experimenten mit fast 300 Lehrkräften konnten sie ChatGPT-Aufsätze nicht sicher von Aufsätzen von Schüler*innen unterscheiden. Sie waren sich dabei sicherer, als sie sein durften.</li>
+<li><b>KI-Detektoren</b> (Programme, die KI-Texte erkennen sollen): Forschende testeten 14 solche Programme, auch Turnitin. Keines war genau und zuverlässig. Wurde ein KI-Text ein wenig umgeschrieben, rutschte er meistens durch.</li>
+<li><b>Falscher Verdacht:</b> Sieben Detektoren hielten im Schnitt 61&nbsp;% der englischen Prüfungsaufsätze von Menschen mit einer anderen Muttersprache fälschlich für KI-Texte. Bei Aufsätzen von Menschen mit Englisch als Muttersprache passierte das fast nie. Der Grund: Mit kleinerem Wortschatz schreibt man vorhersagbarer. Das halten die Programme für ein KI-Zeichen. Für deutsche Texte ist das noch nicht untersucht.</li>
+<li><b>Floskeln sind auch menschlich:</b> Reden, Werbung und Bewerbungen waren schon vor ChatGPT voller Floskeln. Und man kann einer KI sagen: „Schreib ohne Floskeln.“ Ein Text ohne Floskeln beweist also nicht, dass ein Mensch ihn geschrieben hat.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="floskel-konkret.webp?v=20261207-t15-bild" width="2048" height="683" alt="Links steht die vage Formulierung „Der Advent ist eine besondere Zeit.“ Rechts beschreibt ein Beispiel, wer am ersten Adventsonntag die erste Kerze anzündet. Daneben steht ein Adventkranz mit vier roten Kerzen. Eine Kerze brennt." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Konkret schreiben, aber ehrlich</h3>
+<p>Gegen Floskeln hilft: <b>konkret</b> schreiben. Das heißt: Beispiele, Orte, Zeitpunkte, eigene Erlebnisse.</p>
+<ul>
+<li>Vage: „Der Advent ist eine besondere Zeit.“</li>
+<li>Konkret: „Bei uns zündet am ersten Adventsonntag die jüngste Person die erste Kerze an.“</li>
+</ul>
+<p><b>Aber Vorsicht:</b> Bittest du eine KI um „mehr Konkretes“, erfindet sie oft Zahlen, Studien oder Zitate (Türchen 7 und 14). Ein erfundenes Detail ist schlimmer als eine Floskel. Es klingt glaubwürdig und ist trotzdem falsch.</p>
+<h3>So entfernst du Floskeln</h3>
+<ol>
+<li><b>Selbst markieren:</b> Unterstreiche jeden Satz, der auch in einem Text über ein ganz anderes Thema stehen könnte.</li>
+<li><b>Mit Prompt überarbeiten lassen.</b> Der Prompt verbietet der KI, Fakten zu erfinden:
+<p><code>Überarbeite den folgenden Text. Streiche Floskeln und Füllsätze, z. B. „In der heutigen Zeit“, „spielt eine entscheidende Rolle“, „Es ist wichtig zu beachten“ und „Zusammenfassend lässt sich sagen“. Schreib kurze, aktive Sätze mit Verben statt Hauptwortketten. Erfinde keine Zahlen, Studien, Zitate oder Beispiele. Wo ein konkretes Detail fehlt, schreib [BEISPIEL ERGÄNZEN]. Liste danach in einer Tabelle jede Änderung auf: vorher – nachher – Grund. Text: …</code></p></li>
+<li><b>Platzhalter selbst füllen:</b> mit eigenen Erlebnissen oder mit Fakten, die du in einer Quelle geprüft hast.</li>
+<li><b>Tabelle prüfen:</b> Hat die KI etwas Wichtiges gestrichen? Hat sie trotzdem etwas erfunden?</li>
+<li><b>Offenlegen</b> unter „Verwendete Hilfsmittel“ (siehe unten).</li>
+</ol>
+<h3>„Verwendete Hilfsmittel“: KI-Nutzung offenlegen</h3>
+<p>Bei der <b>abschließenden Arbeit</b> (früher VWA) an der AHS musst du offenlegen, wenn du KI benutzt hast. Das steht in der Prüfungsordnung. Das Bildungsministerium empfiehlt: Schreib dazu, in welchen Arbeitsschritten und Kapiteln du KI benutzt hast. Für den Inhalt bist immer <b>du</b> verantwortlich.</p>
+<p>Bei Referaten, Hausübungen und Präsentationen entscheidet deine Lehrkraft: Darfst du KI benutzen? Wie gibst du sie an? In diesem Kalender schreibst du einen eigenen Abschnitt <b>„Verwendete Hilfsmittel“</b> nach dem Quellenverzeichnis. Er hat <b>vier Bausteine</b>:</p>
+<ol>
+<li><b>Welche KI:</b> Name, Anbieter, Version (wenn angegeben) und Datum. Beispiel: „Microsoft Copilot, genutzt am 15.12.2026“. Nur „KI“ oder „ein Chatbot“ reicht nicht.</li>
+<li><b>Wofür:</b> In welchem Schritt oder Kapitel? Was hat die KI gemacht? Zum Beispiel: Ideen gesammelt, Floskeln gestrichen, übersetzt, ein Bild gemacht. Gut ist auch der wichtigste Prompt.</li>
+<li><b>Eigene Prüfung:</b> Wie hast du das Ergebnis kontrolliert? Zum Beispiel: Fakten in Quellen geprüft, mit dem Original verglichen, Platzhalter selbst gefüllt.</li>
+<li><b>Verantwortung:</b> Du schreibst klar: Ich übernehme die Verantwortung für den Inhalt. Fehler der KI sind dann deine Fehler.</li>
+</ol>
+<p class="zitat"><b>Verwendete Hilfsmittel</b><br>
+Microsoft Copilot (genutzt am 15.12.2026): Ideensammlung für die Gliederung; Überarbeitung von Kapitel 2, bei der Floskeln gestrichen wurden. Prompt: „Überarbeite den folgenden Text. Streiche Floskeln und Füllsätze …“ (siehe oben).<br>
+Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Platzhalter mit eigenen Beispielen gefüllt und alle Fakten in den angeführten Quellen geprüft. Für den Inhalt dieser Arbeit übernehme ich die Verantwortung.</p>
+<p>Übernimmst du einen KI-Text <b>wörtlich</b>? Dann kennzeichne ihn wie ein Zitat. Gib die KI im Quellenverzeichnis an. Nach APA 7 ist der Anbieter der Autor, zum Beispiel: <i>Microsoft. (2026). Copilot [Large language model]. https://copilot.microsoft.com/</i>. Aber: Eine KI ist nie eine Quelle für Fakten. Fakten belegst du immer mit echten Quellen.</p>
+<h3>Und wenn jemand heimlich KI benutzt?</h3>
+<p>Jemand gibt einen KI-Text als eigene Arbeit ab, obwohl KI verboten war? Oder jemand verschweigt, dass er KI benutzt hat? Dann kann das als <b>Vortäuschen einer Leistung</b> gelten.</p>
+<p>Die Leistungsbeurteilungsverordnung sagt klar: <b>Vorgetäuschte Leistungen werden nicht beurteilt.</b></p>
+<ul>
+<li>Eine Schularbeit, die deshalb nicht beurteilt wird, zählt wie eine versäumte Schularbeit.</li>
+<li>Unerlaubte Hilfsmittel werden abgenommen.</li>
+<li>Kann die Lehrkraft deshalb das ganze Semester nicht beurteilen, muss sie eine Prüfung über den Stoff ansetzen.</li>
+</ul>
+<p>Auch das Vertrauen der Lehrkraft leidet. Ehrlich offenlegen schützt dich.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Eine Floskel-Liste ist kein KI-Detektor. Verdächtige niemanden, nur weil ein Text „nach KI klingt“. Das ist oft falsch. Es trifft besonders Menschen, die in einer Zweitsprache schreiben.</li>
+<li>Nicht jede feste Wendung ist schlecht. In Einleitungen oder höflichen Briefen passen sie.</li>
+<li>Ob du KI benutzen darfst, entscheidet deine Lehrkraft für jede Aufgabe. Frag im Zweifel nach.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Floskeln sagen wenig. Schreib konkret, aber erfinde nichts.<br>Kein Mensch und kein Programm erkennt KI-Texte sicher.<br>Leg deine KI-Nutzung offen: mit allen vier Bausteinen.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/JXgGCHOZU14" target="_blank" rel="noopener">7 Merkmale, an denen du einen KI-Text erkennst</a> Achtung: Solche Merkmale können Hinweise sein. Sie sind aber kein Beweis.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Floskel-Detektor:</b> Spiel unten das Spiel.</li>
+<li><b>Text holen:</b> Kopiere in Copilot: <code>Schreib einen kurzen Text (120 Wörter) darüber, warum Weihnachten wichtig ist.</code></li>
+<li><b>Floskeln markieren:</b> Markiere drei Floskeln. Zu welchem der fünf Muster gehören sie? Findest du weniger als drei? Dann schreib in Copilot: <code>Schreib den Text noch einmal, diesmal feierlicher.</code></li>
+<li><b>Überarbeiten lassen:</b> Kopiere den Prompt aus „So entfernst du Floskeln“ in Copilot. Setz deinen Text dahinter.</li>
+<li><b>Platzhalter füllen:</b> Füll jedes [BEISPIEL ERGÄNZEN] mit einem eigenen Beispiel.</li>
+<li><b>Tabelle prüfen:</b> Hat die KI trotzdem etwas erfunden? Speichere den fertigen Text. Du brauchst ihn im Quiz.</li>
+<li><b>Hilfsmittel-Vermerk:</b> Den Abschnitt „Verwendete Hilfsmittel“ mit allen vier Bausteinen schreibst du direkt im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 10 · Floskel-Detektor 5 · Copilot-Text überarbeiten 7 · Quiz mit Hilfsmittel-Vermerk 8).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Bundesministerium für Bildung, Wissenschaft und Forschung. (2023). <cite>Verwendung KI-basierter Tools bei abschließenden Arbeiten an AHS und BMHS</cite> [Handreichung]. <a href="https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf" target="_blank" rel="noopener">https://www.bmbwf.gv.at/dam/jcr:3bc6eb26-f4b1-499c-a601-675e7fd6fa0f/ki_abarb.pdf</a></p>
