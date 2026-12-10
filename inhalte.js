@@ -1394,7 +1394,9 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <li>Ein KI-Interview kann Geschichte lebendig machen. Es ist aber <b>keine Quelle</b>: Zitiere nie „Kepler“, wenn eigentlich die KI gesprochen hat.</li>
 <li>Gib erfundene Aussagen echter Menschen nicht als echt weiter, auch nicht als Spaß in sozialen Medien.</li>
 <li>Viele Fragen über die Vergangenheit lassen sich gar nicht beantworten. „Nicht überprüfbar“ ist dann die ehrlichste Antwort.</li>
-</ul>`,
+</ul>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/lGsVujschdo" target="_blank" rel="noopener">Lügt die KI? Falsch – sie erfindet</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
@@ -1407,6 +1409,77 @@ Teilt Copilot einen Lebkuchen? Dann ist eine Bedingung verletzt. Schreib das auf
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 9 · Interview 6 · Faktencheck-Spiel 4 · Quellen prüfen 5 · Quiz 7).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>begründest</b>: Warum mischt eine KI in der Rolle einer historischen Person Wahres, Falsches und Erfundenes?</li>
+<li>Du <b>ordnest</b> Fehler <b>ein</b>: Sachfehler, Anachronismus oder erfundenes Detail?</li>
+<li>Du <b>bewertest</b> Aussagen mit Quellen: belegt, falsch oder nicht überprüfbar?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Du darfst Johannes Kepler eine Frage stellen. Welche Frage wäre das? Schreib sie auf. Überleg dann: Eine KI spielt Kepler. Woher weiß die KI die Antwort?</p>
+<h3>Kepler in Linz: Das ist belegt</h3>
+<p><b>Johannes Kepler</b> (1571–1630) war Astronom. Er erforschte die Sterne und Planeten.</p>
+<ul>
+<li><b>1612</b> kam Kepler nach Linz. Er arbeitete als Mathematiker für die <b>Landstände</b>. Das war die Vertretung von Adel, Kirche und Städten in Oberösterreich. Er unterrichtete an ihrer Schule.</li>
+<li><b>1609</b> veröffentlichte er seine ersten zwei Gesetze über die Planeten. Das erste Gesetz sagt: Die Planeten fliegen nicht im Kreis. Sie fliegen auf einer <b>Ellipse</b>. Das ist ein gestreckter Kreis. Die Sonne ist nicht in der Mitte. Sie ist in einem von zwei besonderen Punkten. Diese Punkte heißen <b>Brennpunkte</b>.</li>
+<li><b>1619</b> erschien in Linz sein Buch <cite>Harmonices mundi</cite> („Weltharmonik“). Darin steht sein <b>drittes Gesetz</b>: Je weiter ein Planet von der Sonne weg ist, desto länger braucht er für eine Runde.</li>
+<li>Ab <b>1615</b> wurde seine Mutter Katharina angeklagt. Man warf ihr Hexerei vor. Kepler verteidigte sie selbst. <b>1621</b> kam sie frei.</li>
+<li><b>1626</b> gab es einen Bauernaufstand in Oberösterreich. Bauern belagerten auch Linz. Im selben Jahr verließ Kepler Linz. <b>1627</b> ließ er in Ulm die <cite>Rudolfinischen Tafeln</cite> drucken. Das sind Tabellen, mit denen man ausrechnet, wo die Planeten stehen.</li>
+</ul>
+<p><b>Nicht alles ist klar:</b> Kepler wohnte im heutigen <b>Keplerhaus</b> in der Rathausgasse 5. Oberösterreich Tourismus sagt: ab 1622. Manche Reiseführer im Internet sagen: ab 1621. Quellen können sich widersprechen. Dann prüfst du: Welche Quelle ist verlässlicher?</p>
+<h3>Was beim Rollenspiel passiert</h3>
+<p>Du schreibst: „Du bist Johannes Kepler.“ Dann spielt die KI eine Rolle. Diese Rolle heißt <b>Persona</b>.</p>
+<p>Die KI ist aber nicht Kepler. Sie hat keine Erinnerungen und hat nichts erlebt. Sie <b>simuliert</b> Kepler. Das heißt: Sie macht ihn nach. Sie schreibt den Text so weiter, wie es wahrscheinlich zur Rolle passt (Türchen 2).</p>
+<p>Über Kepler wissen wir viel, aber nicht alles. Was hat er an einem Tag gegessen? Was hat er gedacht? Das wissen wir meistens nicht. Diese Lücken füllt die KI. Sie erfindet Details, die gut klingen (Türchen 7).</p>
+<figure class="tuer-illustration">
+<img src="kepler-quelle.webp" width="2000" height="667" alt="Erklärgrafik zum Faktencheck: Eine Aussage aus dem KI-Rollenspiel wird mit einer Quelle geprüft. Links: „KI-Rollenspiel“. Ein alter Bildschirm mit dem Namen Kepler und der Sprechblase: „Mein Buch erschien 1619 in Linz.“ Pfeil nach rechts zu „Quelle prüfen“: ein aufgeschlagenes altes Buch mit Lupe und einer Karte „Harmonices mundi, Linz, 1619“ mit grünem Häkchen „Belegt“." loading="lazy">
+<figcaption>erstellt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Drei typische Fehler</h3>
+<ol>
+<li><b>Sachfehler:</b> Eine Angabe ist falsch. Quellen zeigen das. Beispiel: „Die Planeten ziehen auf vollkommenen Kreisen.“ Gerade Kepler hat gezeigt: Das stimmt nicht.</li>
+<li><b>Anachronismus:</b> Etwas passt nicht in diese Zeit. Beispiel: „Der äußerste Planet, den ich kenne, ist Uranus.“ Man hat Uranus aber erst 1781 als Planet erkannt. Da war Kepler schon 151 Jahre tot.</li>
+<li><b>Erfundenes Detail:</b> Es gibt keinen Beleg dafür. Beispiel: „Mein Lieblingsessen ist Linzer Torte.“ Das älteste bekannte Rezept für Linzer Torte ist von 1653. Aber vielleicht gab es ältere Rezepte, die verloren sind. Wichtig: Kein Beleg heißt nicht automatisch „falsch“.</li>
+</ol>
+<p>Forschende kennen das Problem: KI-Figuren verraten manchmal Wissen, das die echte Person damals noch nicht haben konnte.</p>
+<h3>Faktencheck wie die Profis</h3>
+<p>Beim <b>Faktencheck</b> prüfst du eine Aussage mit Quellen. Erst dann glaubst du sie oder gibst sie weiter.</p>
+<ul>
+<li><b>Primärquelle:</b> Sie stammt aus der Zeit selbst. Beispiele: Keplers Bücher, Briefe oder Gerichtsakten. Das Original der <cite>Harmonices mundi</cite> kannst du online ansehen. Auf der ersten Seite steht der Druckort Linz. Auf Latein heißt das <i>Lincii Austriae</i>.</li>
+<li><b>Sekundärquelle:</b> Fachleute haben sie später geschrieben. Sie werten Primärquellen aus. Beispiele: ein Fachlexikon oder eine Biografie.</li>
+<li><b>Laterales Lesen</b> heißt „seitliches Lesen“. Du bleibst nicht auf einer Seite. Du öffnest neue Tabs. Du prüfst, was andere Quellen sagen. So arbeiten Profis beim Faktencheck. In einer Studie kamen sie so schneller zu einem gut begründeten Urteil als Geschichte-Fachleute mit Doktortitel und als Studierende.</li>
+</ul>
+<p>Am Ende ordnest du jede Aussage ein:</p>
+<ul>
+<li><b>belegt:</b> Eine verlässliche Quelle bestätigt sie.</li>
+<li><b>falsch:</b> Eine verlässliche Quelle zeigt das Gegenteil.</li>
+<li><b>nicht überprüfbar:</b> Keine Quelle sagt etwas dazu.</li>
+</ul>
+<p><b>Tipp:</b> Schreib in deinen Prompt: „Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).“ Aber Achtung: Auch diese Markierung macht die KI. Sie kann also auch falsch sein.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Ein KI-Interview ist <b>keine Quelle</b>. Schreib nie „Kepler sagt …“, wenn die KI das gesagt hat.</li>
+<li>Gib erfundene Sätze von echten Menschen nicht als echt weiter. Auch nicht als Spaß in sozialen Medien.</li>
+<li>Viele Fragen über früher kann niemand beantworten. Dann ist „nicht überprüfbar“ die ehrlichste Antwort.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Eine KI in einer Rolle ist keine Quelle.<br>Prüfe jede Aussage: belegt, falsch oder nicht überprüfbar?</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/lGsVujschdo" target="_blank" rel="noopener">Lügt die KI? Falsch – sie erfindet</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Interview starten:</b> Kopiere in Copilot: <code>Du bist Johannes Kepler im Jahr 1620 in Linz. Ich bin Schüler*in und interviewe dich. Antworte kurz und verständlich. Markiere Aussagen, die nicht historisch belegt sind, mit (erfunden).</code></li>
+<li><b>Fragen stellen:</b> Stell mindestens 3 Fragen. Zum Beispiel zu seiner Arbeit, zu seinem Alltag in Linz oder zu seiner Familie.</li>
+<li><b>Fangfrage stellen:</b> Eine Frage ist eine Falle, zum Beispiel: <code>Was weißt du über den Planeten Uranus?</code> Schau: Fällt die KI aus der Rolle? Weiß sie etwas, das Kepler nicht wissen konnte?</li>
+<li><b>Spiel unten den Kepler-Faktencheck.</b></li>
+<li><b>Zwei Aussagen prüfen:</b> Wähl 2 Aussagen aus deinem Interview. Prüf sie in mindestens einer verlässlichen Quelle. Beispiel: Öffne das Titelblatt der <cite>Harmonices mundi</cite> (Link bei den Quellen). Such unten den Ort und das Jahr. Stimmen sie mit der KI-Antwort überein?</li>
+<li><b>Aufschreiben:</b> Schreib zu jeder Aussage: belegt, falsch oder nicht überprüfbar? Und welche Quelle? Du brauchst das im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 9 · Interview 6 · Faktencheck-Spiel 4 · Quellen prüfen 5 · Quiz 7).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Ahn, J., Lee, T., Lim, J., Kim, J.-H., Yun, S., Lee, H., &amp; Kim, G. (2024). TimeChara: Evaluating point-in-time character hallucination of role-playing large language models. In <cite>Findings of the Association for Computational Linguistics: ACL 2024</cite> (S. 3291–3325). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.findings-acl.197" target="_blank" rel="noopener">https://doi.org/10.18653/v1/2024.findings-acl.197</a></p>
