@@ -1034,7 +1034,9 @@ erzeugt mit ChatGPT 6.2.
 <p><code>Schreib einen Vierzeiler über Linzer Torte.</code> und <code>Schreib ein kurzes Adventgedicht über ein Gebäck mit Teiggitter.</code> können zu ähnlichen Texten führen. Umgekehrt kann auch dieselbe Eingabe unterschiedliche Ergebnisse liefern. Ein <b>Sprachmodell</b> (englisch <i>Large Language Model</i>, kurz <b>LLM</b>) erzeugt eine Antwort aus <b>Tokens</b> (Textbausteinen). Bei der Auswahl eines passenden Tokens kann je nach Einstellung der Zufall mitspielen (siehe Türchen 3). Die <b>Temperatur</b> (eine Einstellung für diese Auswahl) kann beeinflussen, wie stark wahrscheinliche Möglichkeiten bevorzugt werden (Google, 2026).</p>
 <p>Ein erratener Prompt ist eine <b>Hypothese</b> (eine begründete Vermutung, die du überprüfen kannst). Probiere ihn aus. Vergleiche, ob dein Text dieselben Merkmale aufweist. Damit prüfst du, wie gut deine Vermutung als mögliche Eingabe passt. Eine ähnliche Antwort belegt für sich allein keine bestimmte ursprüngliche Eingabe (Morris et al., 2024; Zhang et al., 2024).</p>
 <h3>Was beeinflusst die Antwort noch?</h3>
-<p>Ein KI-Werkzeug kann dem Sprachmodell zusätzliche Anweisungen weitergeben. Ein <b>System-Prompt</b> (eine übergeordnete Anweisung des KI-Werkzeugs) kann zum Beispiel einfache Sprache vorgeben. In der Unterhaltung sind solche Anweisungen oft nicht sichtbar. Eine besonders einfache Antwort kann daher zur Eingabe, zu einer zusätzlichen Anweisung oder zur üblichen Arbeitsweise des Sprachmodells passen. Aus dem Text allein lässt sich eine solche Vorgabe oft nur vermuten (Zhang et al., 2024).</p>`,
+<p>Ein KI-Werkzeug kann dem Sprachmodell zusätzliche Anweisungen weitergeben. Ein <b>System-Prompt</b> (eine übergeordnete Anweisung des KI-Werkzeugs) kann zum Beispiel einfache Sprache vorgeben. In der Unterhaltung sind solche Anweisungen oft nicht sichtbar. Eine besonders einfache Antwort kann daher zur Eingabe, zu einer zusätzlichen Anweisung oder zur üblichen Arbeitsweise des Sprachmodells passen. Aus dem Text allein lässt sich eine solche Vorgabe oft nur vermuten (Zhang et al., 2024).</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Wenn du noch Zeit hast, schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/QCt4VC0_kIA" target="_blank" rel="noopener">KI-Begriff: PROMPT – so redest du richtig mit KI</a></p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
@@ -1047,6 +1049,64 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 8 · Prompt schreiben und testen 8 · Prompt-Detektiv 5 · Quiz 9).</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>findest</b> zu einem KI-Text einen möglichen Prompt. Du achtest auf Inhalt, Form und Sprache.</li>
+<li>Du <b>begründest</b>: Warum passen oft mehrere Prompts zum selben Text?</li>
+<li>Du <b>nennst</b>: Was verändert die Antwort der KI noch, außer deinem Prompt?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Deine Freundin Alina zeigt dir ein Gedicht über Kekse. Sie hat es mit KI gemacht. Was hat sie wohl eingegeben? Schreib deine Idee auf. Lies dann weiter.</p>
+<h3>Was verrät das Gedicht?</h3>
+<p>Lies das Gedicht:</p>
+<p class="zitat">Im Ofen duftet’s, Zimt und Nuss,<br />
+die Linzer Torte ist ein Muss.<br />
+Mit Gitter oben, rot und fein –<br />
+so schmeckt der Advent daheim.</p>
+<p>Ein <b>Prompt</b> ist deine Eingabe an die KI. Hier gehst du den Weg rückwärts: Du hast nur den Text. Du suchst den Prompt. Das heißt <b>Reverse Prompting</b> (rückwärts zum Prompt).</p>
+<p>Wie ein Detektiv sammelst du <b>Indizien</b>. Indizien sind Hinweise. Achte auf drei Dinge:</p>
+<ol>
+<li><b>Inhalt:</b> Worum geht es? Linzer Torte, Zimt, Nuss, Advent.</li>
+<li><b>Form:</b> Wie ist der Text gebaut? Er hat vier Zeilen. Eine Zeile im Gedicht heißt <b>Vers</b>. Immer zwei Zeilen hintereinander reimen sich. Das heißt <b>Paarreim</b>. „Nuss“ und „Muss“ reimen sich genau. „Fein“ und „daheim“ klingen nur ähnlich. Das heißt <b>unreiner Reim</b>.</li>
+<li><b>Sprache:</b> Wie klingt der Text? Wörter wie „duftet’s“ und „daheim“ klingen gemütlich.</li>
+</ol>
+<p>So bekommst du eine Idee für den Prompt. Aber: Du weißt nicht sicher, ob Alina den Reim oder die gemütliche Stimmung verlangt hat.</p>
+<figure class="tuer-illustration">
+<img src="gedicht-und-eingaben.webp" width="2172" height="724" alt="Links steht das vierzeilige Gedicht über die Linzer Torte. In der Mitte stehen drei Hinweise dazu. Der Inhalt ist die Linzer Torte, die Form hat vier Verse und die Sprache wirkt gemütlich. Die Pfeile führen zu zwei möglichen Eingaben. Die erste bittet um einen Vierzeiler über Linzer Torte, die zweite um ein kurzes Adventgedicht über ein Gebäck mit Teiggitter." loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
+</figure>
+<h3>Warum passen mehrere Prompts?</h3>
+<p>Diese zwei Prompts sind verschieden:</p>
+<ul>
+<li><code>Schreib einen Vierzeiler über Linzer Torte.</code></li>
+<li><code>Schreib ein kurzes Adventgedicht über ein Gebäck mit Teiggitter.</code></li>
+</ul>
+<p>Trotzdem können die Texte ähnlich werden.</p>
+<p>Auch umgekehrt geht es: <b>Derselbe</b> Prompt kann <b>verschiedene</b> Texte geben. Warum? Ein <b>Sprachmodell</b> (LLM) baut die Antwort aus <b>Tokens</b>. Tokens sind kleine Textbausteine. Bei der Wahl vom nächsten Token kann der Zufall mitspielen (Türchen 3). Die <b>Temperatur</b> ist eine Einstellung dafür. Sie verändert, wie stark die KI die wahrscheinlichen Tokens bevorzugt.</p>
+<p>Dein geratener Prompt ist eine <b>Hypothese</b>. Das ist eine Vermutung mit Gründen. Du kannst sie prüfen: Probier deinen Prompt aus. Hat der neue Text dieselben Merkmale?</p>
+<p>Wichtig: Ein ähnlicher Text ist ein guter Hinweis. Er ist <b>kein Beweis</b> für den echten Prompt.</p>
+<h3>Was verändert die Antwort noch?</h3>
+<p>Das KI-Programm kann dem Sprachmodell eigene Anweisungen geben. So eine Anweisung heißt <b>System-Prompt</b>. Du siehst sie im Chat meistens nicht. Beispiel: „Antworte in einfacher Sprache.“</p>
+<p>Eine Antwort ist sehr einfach? Dafür gibt es mehrere mögliche Gründe. Es kann am Prompt liegen. Es kann an einem System-Prompt liegen. Oder das Sprachmodell schreibt einfach so. Vom Text allein weißt du das oft nicht sicher.</p>
+<p class="zitat"><b>Merke:</b><br>Inhalt, Form und Sprache sind Indizien für den Prompt.<br>Ein geratener Prompt ist eine Hypothese, kein Beweis.</p>
+<h3>Mehr dazu (freiwillig)</h3>
+<p>Hast du noch Zeit? Dann schau dir dieses Kurzvideo an: <a href="https://www.youtube.com/shorts/QCt4VC0_kIA" target="_blank" rel="noopener">KI-Begriff: PROMPT – so redest du richtig mit KI</a></p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Indizien sammeln:</b> Schreib zum Linzer-Torte-Gedicht auf: einen Hinweis zum <b>Inhalt</b>, einen zur <b>Form</b>, einen zur <b>Sprache</b>.</li>
+<li><b>Prompt schreiben:</b> Schreib einen Prompt, der zum Gedicht passt.</li>
+<li><b>Testen:</b> Gib deinen Prompt in <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> ein. Nimm eine <b>neue Unterhaltung</b>.</li>
+<li><b>Noch einmal testen:</b> Gib denselben Prompt in ein zweites LLM ein, zum Beispiel <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> oder <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>. Auch hier: neue Unterhaltung.</li>
+<li><b>Vergleichen:</b> Was ist in beiden Texten gleich? Was ist anders? Passt dein Prompt gut zum Gedicht? Schreib es auf. Du brauchst es im Quiz.</li>
+<li><b>Prompt-Detektiv:</b> Spiel unten die drei Fälle. Achte auf die Merkmale. Beim Gedicht können mehrere Prompts gut passen.</li>
+<li><b>Freiwillig, zu zweit:</b> Eine Person lässt Copilot einen kurzen Text schreiben. Sie zeigt nur den Text. Die andere Person rät den Prompt und begründet. Vergleicht dann beide Prompts.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 8 · Prompt schreiben und testen 8 · Prompt-Detektiv 5 · Quiz 9).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2026, 13. April). <em>Machine learning glossary: Generative AI</em>. Google for Developers. <a target="_blank" rel="noopener" href="https://developers.google.com/machine-learning/glossary/generative#temperature">https://developers.google.com/machine-learning/glossary/generative#temperature</a></p>
