@@ -120,6 +120,30 @@ window.TUERCHEN = [
 <h3>Wo entstehen Lücken und Fehler?</h3>
 <p>Menschen sammeln die Trainingsdaten und wählen sie aus. Diese Auswahl bestimmt, welche Sprachen, Gruppen und Sichtweisen in den Daten vorkommen. Sind manche davon selten vertreten, kann das zu <b>Bias</b> (einer wiederkehrenden Verzerrung in den Ergebnissen) beitragen. Auch falsche oder veraltete Angaben in den Daten können in Antworten auftauchen (Autio et al., 2024; Google, 2025).</p>
 <p>Ein Sprachmodell hat einen <b>Stichtag</b> (das Datum, bis zu dem Texte für sein Training gesammelt wurden). Spätere Ereignisse kommen in seinen Trainingsdaten nicht vor. Manche KI-Werkzeuge (zum Beispiel Chatbots wie Copilot) suchen deshalb beim Antworten zusätzlich im Internet oder nutzen einen mitgegebenen Text (Amazon Web Services, o. D.). Ob eine Antwort stimmt, lässt sich an ihrer Formulierung allein nicht erkennen. Verlässliche Quellen helfen beim Überprüfen.</p>
+<h3>Gelernt oder nachgeschlagen?</h3>
+<p>Eine KI kann Informationen auf zwei Wegen nutzen:</p>
+<ul>
+<li><b>Beim Training gelernt:</b> Was in den Trainingsdaten häufig vorkam, steckt danach in den Parametern des Modells. Forschende nennen das auch das <b>parametrische Gedächtnis</b> (Lewis et al., 2020). Deshalb weiß ein Chatbot zum Beispiel, wie ein Bewerbungsschreiben aufgebaut ist.</li>
+<li><b>Beim Antworten bekommen:</b> Was in deinem Prompt, in einer hochgeladenen Datei oder in Suchergebnissen steht, liest das Modell erst beim Antworten. Über dich und deine Stärken weiß es nur, was du ihm mitgibst. Wie viel Text es dabei auf einmal berücksichtigen kann, begrenzt das <b>Kontextfenster</b> (Türchen 3).</li>
+</ul>
+<h3>RAG: erst nachschlagen, dann antworten</h3>
+<p>Viele KI-Werkzeuge verbinden beide Wege. Das Verfahren heißt <b>Retrieval-Augmented Generation</b> (kurz <b>RAG</b>, auf Deutsch etwa „durch Abrufen erweitertes Erzeugen“). Forschende stellten es 2020 vor (Lewis et al., 2020). Es läuft in drei Schritten ab (Amazon Web Services, o. D.):</p>
+<ol>
+<li><b>Retrieval</b> (Abrufen): Das System sucht in externen Quellen passende Stellen, zum Beispiel im Internet, in Dokumenten oder in einer Datenbank.</li>
+<li><b>Augmentation</b> (Anreichern): Die gefundenen Stellen werden zusammen mit deiner Frage an das Sprachmodell übergeben.</li>
+<li><b>Generation</b> (Erzeugen): Das Sprachmodell schreibt die Antwort und nutzt dabei die gefundenen Stellen.</li>
+</ol>
+<p>Der Vorteil: Für neue oder spezielle Informationen muss das Modell nicht neu trainiert werden (Amazon Web Services, o. D.). In Türchen 22 lernst du ein Werkzeug kennen, das nur aus Quellen antwortet, die du selbst hochlädst.</p>
+<h3>Wie findet die Suche das Passende?</h3>
+<p>Viele RAG-Systeme suchen nicht nur nach gleichen Wörtern, sondern nach ähnlicher <b>Bedeutung</b>. Dazu werden Texte in <b>Einbettungen</b> (englisch <i>embeddings</i>: lange Zahlenfolgen) umgewandelt. Wörter, die in ähnlichen Zusammenhängen vorkommen, liegen dabei nahe beieinander (Google, o. D.). Eine Suche nach Bedeutung statt nach genau gleichen Wörtern heißt <b>semantische Suche</b> (Amazon Web Services, o. D.).</p>
+<p>Ein Beispiel: Eine Stellenanzeige für ein Ferialpraktikum verlangt „Erfahrung in Teamleitung“. In deinem Lebenslauf steht: „Ich habe eine Gruppe von vier Mitschüler*innen koordiniert.“ Die Wörter sind verschieden, die Bedeutung ist ähnlich. Eine semantische Suche kann diese Stelle trotzdem finden.</p>
+<h3>Warum auch RAG danebenliegen kann</h3>
+<ul>
+<li>Die Suche findet eine unpassende Stelle oder übersieht die richtige.</li>
+<li>Die Quelle selbst ist falsch oder veraltet.</li>
+<li>Das Modell gibt die Quelle ungenau wieder oder ergänzt etwas, das dort gar nicht steht.</li>
+</ul>
+<p>Ein Beispiel: Forschende der Stanford University testeten KI-Werkzeuge für Rechtsrecherche, die mit RAG arbeiten. Manche Anbieter hatten damit geworben, dass RAG erfundene Angaben verhindert. Trotzdem enthielten die Antworten bei mindestens etwa jeder sechsten Testfrage (17&nbsp;%) falsche oder nicht durch die Quelle gedeckte Angaben (Magesh et al., 2025). Darum gilt auch bei RAG: Schau selbst in die angegebene Quelle.</p>
 <h3>Mehr dazu (freiwillig)</h3>
 <p>Wenn du noch Zeit hast, schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">IT kurz erklärt: Wie lernt eine generative KI?</a></p>`,
   aufgabe: `
@@ -130,7 +154,7 @@ window.TUERCHEN = [
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 35 Minuten (Lesen 9 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   einfach: `
 <h3>Das lernst du heute</h3>
 <ul>
@@ -162,7 +186,27 @@ window.TUERCHEN = [
 <p><b>Grund 2: falsche oder alte Texte.</b> Stehen Fehler in den Trainingsdaten, kann die KI die Fehler wiederholen.</p>
 <p><b>Grund 3: der Stichtag.</b> Die Texte für das Training wurden bis zu einem bestimmten Datum gesammelt. Dieses Datum heißt <b>Stichtag</b>. Was danach passiert ist, steht nicht in den Trainingsdaten.</p>
 <p>Deshalb suchen manche Chatbots beim Antworten <b>zusätzlich im Internet</b>, zum Beispiel Copilot. Das brauchst du bei neuen Dingen, zum Beispiel: Welche Filme laufen diese Woche im Kino?</p>
-<p class="zitat"><b>Merke:</b><br>Eine Antwort klingt sicher? Das heißt nicht: Sie stimmt.<br>Prüfe wichtige Antworten mit guten Quellen.</p>
+<h3>Gelernt oder nachgeschlagen?</h3>
+<p>Eine KI hat zwei Wege:</p>
+<ol>
+<li><b>Gelernt:</b> Beim Training hat die KI sehr viele Texte gelesen. Darum weiß sie zum Beispiel, wie eine Bewerbung aussieht.</li>
+<li><b>Bekommen:</b> Beim Antworten liest die KI deine Frage, eine Datei oder Suchergebnisse. Über dich weiß sie nur, was du ihr sagst.</li>
+</ol>
+<p>Viele KI-Programme machen beides. Das heißt <b>RAG</b> (Retrieval-Augmented Generation). Es geht in drei Schritten:</p>
+<ol>
+<li><b>Suchen</b> (Retrieval): Das Programm sucht passende Stellen, zum Beispiel im Internet oder in Dokumenten.</li>
+<li><b>Dazugeben</b> (Augmentation): Es gibt die Stellen zusammen mit deiner Frage an die KI.</li>
+<li><b>Schreiben</b> (Generation): Die KI schreibt die Antwort mit diesen Stellen.</li>
+</ol>
+<p>Die Suche achtet oft auf die <b>Bedeutung</b>, nicht nur auf gleiche Wörter. Beispiel: In einer Stellenanzeige steht „Erfahrung in Teamleitung“. In deinem Lebenslauf steht „Ich habe eine Gruppe von vier Personen koordiniert“. Andere Wörter, ähnliche Bedeutung. Das heißt <b>semantische Suche</b>.</p>
+<p><b>Aber:</b> Auch mit RAG kann eine Antwort falsch sein:</p>
+<ul>
+<li>Die Suche findet die falsche Stelle.</li>
+<li>Die Quelle ist falsch oder alt.</li>
+<li>Die KI schreibt etwas dazu, das nicht in der Quelle steht.</li>
+</ul>
+<p>In einer Studie haben KI-Programme mit RAG trotzdem bei mindestens jeder sechsten Frage Fehler gemacht.</p>
+<p class="zitat"><b>Merke:</b><br>Eine Antwort klingt sicher? Das heißt nicht: Sie stimmt.<br>Prüfe wichtige Antworten mit guten Quellen.<br>Nennt die KI eine Quelle? Schau selbst nach.</p>
 <h3>Mehr dazu (freiwillig)</h3>
 <p>Hast du noch Zeit? Dann schau dir dieses Video an: <a href="https://www.youtube.com/watch?v=oLphBadhqWk" target="_blank" rel="noopener">IT kurz erklärt: Wie lernt eine generative KI?</a></p>`,
   einfachAufgabe: `
@@ -174,13 +218,16 @@ window.TUERCHEN = [
 <li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
 <li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
 </ol>
-<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 5 · Spiel 5 · Quiz mit Copilot 20).</p>`,
+<p class="klein">⏱ Zeit: etwa 35 Minuten (Lesen 9 · Spiel 5 · Quiz mit Copilot 20).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Amazon Web Services. (o. D.). <cite>What is retrieval-augmented generation (RAG)?</cite> <a href="https://aws.amazon.com/what-is-retrieval-augmented-generation/" target="_blank" rel="noopener">https://aws.amazon.com/what-is-retrieval-augmented-generation/</a></p>
 <p>Autio, C., Schwartz, R., Dunietz, J., Jain, S., Stanley, M., Tabassi, E., Hall, P., &amp; Roberts, K. (2024). <cite>Artificial intelligence risk management framework: Generative artificial intelligence profile</cite> (NIST AI 600-1). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.AI.600-1</a></p>
+<p>Google. (o. D.). <cite>Embeddings: Embedding space and static embeddings</cite>. Google for Developers. Abgerufen am 11. Dezember 2026, von <a href="https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space</a></p>
 <p>Google. (2025, 3. Dezember). <cite>Fairness: Types of bias</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias</a></p>
-<p>Google. (2026, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>` },
+<p>Google. (2026, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>
+<p>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In <cite>Advances in Neural Information Processing Systems 33</cite>. <a href="https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html" target="_blank" rel="noopener">https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html</a></p>
+<p>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). Hallucination-free? Assessing the reliability of leading AI legal research tools. <cite>Journal of Empirical Legal Studies, 22</cite>, 216–242. <a href="https://doi.org/10.1111/jels.12413" target="_blank" rel="noopener">https://doi.org/10.1111/jels.12413</a></p>` },
 // ---------------------------------------------------------- 3
 { nr: 3, phase: 1, spezial: "werkstatt", titel: "Wie ein Sprachmodell schreibt",
   text: `
@@ -2892,7 +2939,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>Im September 2024 stellte Google in seinem Werkzeug NotebookLM eine neue Funktion vor: Mit einem Klick beginnen zwei KI-Stimmen ein Gespräch über die Dokumente, die man hochgeladen hat (Wang, 2024). Im Juli 2026 benannte Google NotebookLM in <b>Gemini Notebook</b> um (TechCrunch, 2026).</p>
 <ul>
 <li><b>Quellen:</b> Du lädst Material hoch, zum Beispiel PDFs, Websites, YouTube-Videos oder Audiodateien. Ein <b>Notebook</b> ist eine Sammlung von Quellen für ein Projekt (Google, o.&nbsp;J.-a, o.&nbsp;J.-e).</li>
-<li><b>Quellenbasiert:</b> Gemini Notebook antwortet auf Grundlage deiner Quellen und zeigt an, woher eine Aussage stammt. Steht etwas nicht in den Quellen, kann es die Frage nicht beantworten (Google, o.&nbsp;J.-a, o.&nbsp;J.-f). Ein normaler Chatbot greift dagegen auf alles zurück, was er im Training gelernt hat (Türchen 2).</li>
+<li><b>Quellenbasiert:</b> Gemini Notebook antwortet auf Grundlage deiner Quellen und zeigt an, woher eine Aussage stammt. Steht etwas nicht in den Quellen, kann es die Frage nicht beantworten (Google, o.&nbsp;J.-a, o.&nbsp;J.-f). Ein normaler Chatbot greift dagegen auf alles zurück, was er im Training gelernt hat (Türchen 2). Erst in Quellen nachschlagen, dann antworten: Dieses Prinzip heißt <b>RAG</b> (Türchen 2).</li>
 <li><b>Audio-Zusammenfassung:</b> Im Bereich <b>Studio</b> erzeugt Gemini Notebook daraus ein Gespräch. Du wählst ein <b>Format</b>, zum Beispiel „Detaillierte Analyse“ mit zwei KI-Moderator:innen oder „Diskussion“, außerdem die <b>Sprache</b>. Mit einem eigenen <b>Prompt</b> legst du fest, worauf sich das Gespräch konzentrieren und wie fachlich es sein soll (Google, o.&nbsp;J.-b).</li>
 </ul>
 <p>Laut Google sollen die Audio-Zusammenfassungen die Inhalte der Quellen sachlich wiedergeben, ohne eigene Wertungen. Gleichzeitig warnt Google: Die Zusammenfassungen und die Stimmen sind KI-generiert und können <b>Ungenauigkeiten</b> enthalten (Google, o.&nbsp;J.-b).</p>
