@@ -690,6 +690,18 @@ erzeugt mit ChatGPT 6.2.
 <h3>Wie prüfst du eine Antwort?</h3>
 <p>Bei einem genannten Buch hilft ein <b>Bibliothekskatalog</b> (ein Suchverzeichnis einer Bibliothek). Suche nach Titel und Autor*in. Achte beim Erscheinungsjahr darauf, welche Ausgabe im Katalog steht. Fehlt der Titel in einem Katalog, suche in einem weiteren Katalog oder beim Verlag. Bleibt die Angabe unbelegt, halte fest, dass du sie nicht bestätigen konntest.</p>
 <p>Ein KI-Werkzeug kann mit einer <b>Websuche</b> (Suche im Internet) passende Quellen finden. Öffne den angegebenen Link und prüfe, ob die Seite die Aussage wirklich belegt. Widersprechen sich Antworten auf dieselbe Frage, ist das ein Warnzeichen. Auch Antworten, die sich wiederholen, können falsch sein (Farquhar et al., 2024).</p>
+<h3>Lohnt sich KI für diese Aufgabe?</h3>
+<p>Noch besser ist es, schon vorher zu überlegen, ob du eine Aufgabe überhaupt einer KI geben solltest. Dabei hilft ein Entscheidungsbaum des Juristen Aleksandr Tiulkanov vom Jänner 2023. Die UNESCO hat ihn in einen Leitfaden für Hochschulen aufgenommen (Sabzalieva &amp; Valentini, 2023; Tiulkanov, 2023). Er nennt ChatGPT, die Fragen passen aber genauso zu Copilot und anderen Chatbots:</p>
+<ol>
+<li><b>Ist es wichtig, dass das Ergebnis stimmt?</b> Wenn nicht, kannst du KI ohne Bedenken nutzen, zum Beispiel für Ideen zu einem Weihnachtsgedicht.</li>
+<li><b>Kannst du selbst prüfen, ob das Ergebnis stimmt?</b> Dafür brauchst du genug Fachwissen oder eine verlässliche Quelle, etwa einen Bibliothekskatalog. Wenn nicht, nutze KI für diese Aufgabe lieber nicht.</li>
+<li><b>Übernimmst du die volle Verantwortung für Fehler, die du übersiehst?</b> Gemeint ist zum Beispiel die rechtliche und moralische Verantwortung. Wenn nicht, nutze KI lieber nicht. Wenn ja, kannst du KI nutzen. Prüfe dann aber jedes Wort und jeden Satz: Stimmt das? Ergibt das Sinn?</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="ki-entscheidungsbaum.webp" width="2048" height="900" alt="Entscheidungsbaum mit dem Titel „Kann ich KI für diese Aufgabe nutzen? Drei Fragen, bevor du loslegst“. Von „Start“ führt ein Pfeil zu Frage 1: „Ist es wichtig, dass das Ergebnis stimmt?“ Bei Nein: grünes Feld „KI nutzen: kein Problem“, zum Beispiel Ideen für ein Gedicht. Bei Ja: Frage 2: „Kannst du selbst prüfen, ob das Ergebnis stimmt?“ Bei Nein: rotes Feld „KI dafür lieber nicht nutzen“, zum Beispiel Angaben für ein Referat, die du nicht prüfen kannst. Bei Ja: Frage 3: „Übernimmst du die volle Verantwortung für übersehene Fehler?“ Bei Nein: ebenfalls das rote Feld. Bei Ja: gelbes Feld „KI nutzen möglich*“ mit dem Hinweis: Prüfe aber jedes Wort und jeden Satz. Unten: Nach Aleksandr Tiulkanov (2023): „Is it safe to use ChatGPT for your task?“, CC BY 4.0. Übersetzt und neu gestaltet." loading="lazy">
+<figcaption>erstellt mit Claude, nach Tiulkanov (2023), CC BY 4.0.</figcaption>
+</figure>
+<p>Die Bücherliste zum Pöstlingberg kann im gelben Feld landen: Die Angaben sollen stimmen, und mit dem Bibliothekskatalog kannst du sie prüfen. Auch die Anwälte aus New York hätten die erfundenen Urteile prüfen können. Sie haben es nicht getan, und das Gericht hat sie dafür zur Verantwortung gezogen (Mata v. Avianca, Inc., 2023).</p>
 <h3>Mehr dazu (freiwillig)</h3>
 <p>Wenn du noch Zeit hast, schau dir eines dieser Videos an:</p>
 <ol>
@@ -705,7 +717,7 @@ erzeugt mit ChatGPT 6.2.
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 32 Minuten (Lesen 9 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
   einfach: `
 <h3>Das lernst du heute</h3>
 <ul>
@@ -742,6 +754,18 @@ erzeugt mit ChatGPT 6.2.
 <li><b>Links:</b> Manche KI sucht im Internet und gibt Links an. Öffne den Link. Steht die Aussage dort wirklich?</li>
 </ol>
 <p class="zitat"><b>Merke:</b><br>Die KI sagt: „Ja, das stimmt.“ Das ist kein Beweis.<br>Prüfe mit einer echten Quelle, zum Beispiel einem Bibliothekskatalog.</p>
+<h3>Soll ich dafür KI nutzen?</h3>
+<p>Frag dich vorher drei Dinge:</p>
+<ol>
+<li><b>Muss das Ergebnis stimmen?</b> Nein? Dann kannst du KI ruhig nutzen. Zum Beispiel für Ideen für ein Weihnachtsgedicht.</li>
+<li><b>Kannst du selbst prüfen, ob es stimmt?</b> Nein? Dann nutze KI dafür lieber nicht.</li>
+<li><b>Übernimmst du die Verantwortung für Fehler?</b> Nein? Dann nutze KI lieber nicht. Ja? Dann kannst du KI nutzen. Aber prüfe jedes Wort und jeden Satz.</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="ki-entscheidungsbaum.webp" width="2048" height="900" alt="Entscheidungsbaum mit dem Titel „Kann ich KI für diese Aufgabe nutzen? Drei Fragen, bevor du loslegst“. Von „Start“ führt ein Pfeil zu Frage 1: „Ist es wichtig, dass das Ergebnis stimmt?“ Bei Nein: grünes Feld „KI nutzen: kein Problem“, zum Beispiel Ideen für ein Gedicht. Bei Ja: Frage 2: „Kannst du selbst prüfen, ob das Ergebnis stimmt?“ Bei Nein: rotes Feld „KI dafür lieber nicht nutzen“, zum Beispiel Angaben für ein Referat, die du nicht prüfen kannst. Bei Ja: Frage 3: „Übernimmst du die volle Verantwortung für übersehene Fehler?“ Bei Nein: ebenfalls das rote Feld. Bei Ja: gelbes Feld „KI nutzen möglich*“ mit dem Hinweis: Prüfe aber jedes Wort und jeden Satz. Unten: Nach Aleksandr Tiulkanov (2023): „Is it safe to use ChatGPT for your task?“, CC BY 4.0. Übersetzt und neu gestaltet." loading="lazy">
+<figcaption>erstellt mit Claude, nach Tiulkanov (2023), CC BY 4.0.</figcaption>
+</figure>
+<p>Beispiel: Die Bücher zum Pöstlingberg sollen stimmen. Du kannst sie im Bibliothekskatalog prüfen. Dann darfst du KI nutzen, aber du prüfst jede Angabe.</p>
 <h3>Mehr dazu (freiwillig)</h3>
 <p>Hast du noch Zeit? Dann schau dir eines dieser Videos an:</p>
 <ol>
@@ -766,14 +790,16 @@ Du brauchst die Antwort von Copilot und deine Notizen im Quiz.</li>
 <li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
 <li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
 </ol>
-<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
+<p class="klein">⏱ Zeit: etwa 32 Minuten (Lesen 9 · Copilot 3 · Katalog prüfen 10 · Quiz 10).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <em>Nature, 630</em>(8017), 625–630. <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41586-024-07421-0">https://doi.org/10.1038/s41586-024-07421-0</a></p>
 <p>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. <em>ACM Computing Surveys, 55</em>(12), Artikel 248. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a></p>
 <p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). <em>Why language models hallucinate</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2509.04664">https://doi.org/10.48550/arXiv.2509.04664</a></p>
 <p><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023). <a target="_blank" rel="noopener" href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">Gerichtsbeschluss vom 22. Juni 2023</a></p>
-<p>Stadt Linz. (o. D.). <em>Online-Katalog der Stadtbibliothek Linz</em>. <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">https://stadtbibliothek.linz.at/</a></p>` },
+<p>Sabzalieva, E., &amp; Valentini, A. (2023). <em>ChatGPT and artificial intelligence in higher education: Quick start guide</em> (ED/HE/IESALC/IP/2023/12). UNESCO International Institute for Higher Education in Latin America and the Caribbean. <a target="_blank" rel="noopener" href="https://www.iesalc.unesco.org/wp-content/uploads/2023/04/ChatGPT-and-Artificial-Intelligence-in-higher-education-Quick-Start-guide_EN_FINAL.pdf">https://www.iesalc.unesco.org/wp-content/uploads/2023/04/ChatGPT-and-Artificial-Intelligence-in-higher-education-Quick-Start-guide_EN_FINAL.pdf</a></p>
+<p>Stadt Linz. (o. D.). <em>Online-Katalog der Stadtbibliothek Linz</em>. <a target="_blank" rel="noopener" href="https://stadtbibliothek.linz.at/">https://stadtbibliothek.linz.at/</a></p>
+<p>Tiulkanov, A. (2023, 19. Jänner). <em>Is it safe to use ChatGPT for your task?</em> [Flussdiagramm]. Lizenz CC BY 4.0. Abgedruckt in Sabzalieva &amp; Valentini (2023). Für dieses Türchen ins Deutsche übersetzt und neu gestaltet.</p>` },
 // ---------------------------------------------------------- 8
 { nr: 8, phase: 1, spezial: "detektiv", titel: "Klischees und Prompt Engineering",
   text: `
