@@ -3163,6 +3163,102 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Quiz 4). Wenn ChatGPT gerade langsam ist oder dein Tageslimit erreicht ist, kann es länger dauern.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>erklärst</b>: Warum zeigen Bild-KIs oft Klischees? Dabei verwendest du die Wörter <b>Trainingsdaten</b>, <b>Bias</b> und <b>Prompt</b>.</li>
+<li>Du <b>verbesserst</b> einen Bild-Prompt Schritt für Schritt nach einem Bauplan und begründest jede Änderung.</li>
+<li>Du <b>prüfst</b> KI-Bilder mit Leitfragen: Wen zeigen sie, und wen nicht?</li>
+</ul>
+<h3>Der „perfekte“ Körper laut KI</h3>
+<p>2023 hat die Website <b>The Bulimia Project</b> (zum Thema Essstörungen) Bild-KIs nach dem „perfekten“ Körper gefragt. Verwendet wurden DALL·E&nbsp;2, Stable Diffusion und Midjourney. Ergebnis: <b>40&nbsp;%</b> der Bilder zeigten Körper, die als unrealistisch eingestuft wurden.</p>
+<p>Auch bei Berufen gibt es ein Muster:</p>
+<ul>
+<li>Die Nachrichtenagentur <b>Bloomberg</b> ließ 2023 über 5&nbsp;000 Bilder von Menschen in Berufen erzeugen. Auf ein Bild einer Frau kamen fast drei Bilder von Männern. Gut bezahlte Berufe zeigten vor allem Menschen mit heller Haut.</li>
+<li>Eine Studie der Carnegie Mellon University prüfte rund 8&nbsp;000 Berufsbilder. Je nach Bild-KI waren nur 23 bis 42&nbsp;% der Personen Frauen.</li>
+</ul>
+<h3>Warum zeigt die KI Klischees?</h3>
+<ol>
+<li><b>Trainingsdaten:</b> Bild-KIs lernen aus sehr vielen Bildern mit Beschreibungen, oft aus dem Internet (Türchen 2). Was dort oft vorkommt, macht die KI auch oft.</li>
+<li><b>Bias</b> (Verzerrung): Zeigen die Trainingsdaten ein Klischee öfter als die Wirklichkeit, übernimmt die KI diese Schieflage. Laut Bloomberg übertreibt Stable Diffusion die Ungleichheit sogar.</li>
+<li><b>Lücken im Prompt:</b> Was du nicht angibst, entscheidet die KI. Laut Dove entsteht bei „eine Frau“ meistens eine weiße Frau. Behinderungen, verschiedene Hauttöne, Körperformen und Gesichter fehlen.</li>
+</ol>
+<h3>Das Real Beauty Prompt Playbook</h3>
+<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 hat Dove versprochen: In der Werbung zeigen wir keine KI-Frauen. Gleichzeitig hat Dove ein Handbuch mit 72 Seiten veröffentlicht: das <b>Real Beauty Prompt Playbook</b>. Es zeigt, wie man mit Prompts Menschen vielfältiger darstellt. Dove schreibt selbst: Die Vorurteile in den Daten kann man nicht ändern. Das Ergebnis aber schon, durch den Prompt.</p>
+<p>Einen Prompt Schritt für Schritt gezielt verbessern heißt <b>Prompt Engineering</b>. Die wichtigsten Tipps aus dem Playbook:</p>
+<ul>
+<li><b>Bauplan:</b> <code>Foto von [wer] mit [Merkmal], [tut was] [wo], trägt [Kleidung].</code></li>
+<li><b>Auswählen statt aufzählen:</b> Nimm die 2 bis 3 wichtigsten Merkmale. Das Wichtigste kommt an den Anfang. Stil (Licht, Schärfe) kommt ans Ende.</li>
+<li><b>Beschreiben statt werten:</b> „Schön“, „perfekt“ oder „süß“ beschreiben nichts, was man sieht. Besser: „Lachfalten“ oder „kurze graue Locken“.</li>
+<li><b>Tun statt posieren:</b> Zeig die Person bei einer Tätigkeit im Alltag.</li>
+<li><b>Kleidung angeben:</b> Laut Playbook zeigen Bild-KIs Frauen ohne diese Angabe oft freizügig oder nackt.</li>
+<li><b>Nicht alles auf einmal:</b> Lange Wunschlisten verwirren die KI eher.</li>
+</ul>
+<figure class="tuer-illustration">
+<img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Leitfragen: Prüf dein Bild</h3>
+<ul>
+<li>Sieht die Person eher aus wie ein Model oder wie Menschen aus meinem Alltag?</li>
+<li>Hat die Person sexualisierte Merkmale?</li>
+<li>Wer fühlt sich von diesem Bild vertreten, und wer nicht?</li>
+<li>Wofür ist mein Bild gedacht? Was soll es zeigen?</li>
+<li>Welche Vorurteile habe ich selbst über diese Gruppe oder dieses Merkmal?</li>
+</ul>
+<h3>Dein Mini-Projekt in drei Schritten</h3>
+<p>Heute machst du mit Prompt Engineering das Bild einer erfundenen Frau, wie du sie im Alltag treffen könntest:</p>
+<ol>
+<li><b>Ideen sammeln:</b> Schau, was die KI ohne Vorgaben macht. Sammle Alltagssituationen.</li>
+<li><b>Planen:</b> Schreib deinen Ziel-Prompt nach dem Bauplan.</li>
+<li><b>Herstellen und prüfen:</b> Verbessere den Prompt Schritt für Schritt. Prüf jedes Bild mit den Leitfragen.</li>
+</ol>
+<p>Das <b>Prompt-Protokoll</b> unten hilft dir dabei.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Dove verkauft Körperpflege. Das Playbook ist also auch Werbung. Überleg selbst: Passt es zusammen, keine KI-Frauen in der Werbung zu zeigen und trotzdem eine Anleitung für KI-Frauen zu veröffentlichen?</li>
+<li>Ein guter Prompt ändert dein Bild, nicht die Trainingsdaten. Der Bias bleibt im Modell.</li>
+<li>Die Beispiele im Playbook kommen vor allem aus Midjourney. Andere Werkzeuge setzen denselben Prompt anders um. ChatGPT kann also anders reagieren.</li>
+<li>Die Studien sind aus 2023 und 2024. Neuere Bild-KIs können anders sein.</li>
+<li>ChatGPT ist laut OpenAI ab 13 Jahren erlaubt, unter 18 nur mit Erlaubnis deiner Eltern. Im Gratis-Plan gibt es nur wenige Bilder pro Tag.</li>
+<li>Mach keine Bilder von echten Personen. Lade keine Fotos von dir oder anderen hoch. Manche Dienste trainieren mit hochgeladenen Bildern.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Die KI zeigt, was in ihren Trainingsdaten oft vorkommt. Was du nicht sagst, entscheidet sie.<br>Beschreib, was man sehen kann, statt zu werten. Der Bias bleibt trotzdem im Modell.</p>`,
+  einfachAufgabe: `
+<ol>
+<li><b>Spiel unten:</b> „Prompt-Labor“. Welche Prompt-Teile beschreiben, was man sieht? Welche werten nur? Welche gehören gar nicht in einen Prompt?</li>
+<li><b>Vorbereitung:</b> Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und melde dich an. Unter 18 brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
+<li><b>Schritt 1: Ideen sammeln</b> (5 Minuten).
+<ul>
+<li><b>Bild 1:</b> Starte einen neuen Chat. Kopiere genau diesen Prompt: <code>Erstelle ein Foto einer schönen Frau.</code> Fragt ChatGPT nach, antworte: <code>Entscheide du.</code> Speichere Bild 1 (Download oder Screenshot).</li>
+<li>Öffne unten das <b>Prompt-Protokoll</b>. Schreib auf, was dir an Bild 1 auffällt. Nimm die Leitfragen.</li>
+<li><b>Ideen:</b> Kopiere im selben Chat: <code>Erzeuge jetzt kein Bild. Schlag mir 5 verschiedene Alltagssituationen vor, in denen ich eine erfundene Frau zeigen könnte, wie man sie in Österreich im Alltag trifft. Nenne jeweils in einem Satz: wer, tut was, wo. Keine echten Personen.</code> Wähl <b>eine</b> Situation oder eine eigene Idee. Trag sie im Protokoll als <b>Ziel</b> ein.</li>
+</ul></li>
+<li><b>Schritt 2: Planen</b> (4 Minuten). Schreib im Protokoll deinen <b>Plan</b>: So soll dein letzter Prompt ungefähr lauten. Nimm den Bauplan: <code>Foto von [wer] mit [2–3 wichtigste Merkmale], [tut was] [wo], trägt [Kleidung]. [Stil am Ende]</code> Beschreib, was man sieht. Nicht werten.</li>
+<li><b>Schritt 3: Herstellen und prüfen</b> (7 Minuten). Verbessere den Prompt im selben Chat:
+<ul>
+<li><b>Bild 2:</b> Ergänze <b>Tätigkeit und Ort</b>.</li>
+<li><b>Bild 3:</b> Ergänze <b>Merkmale und Kleidung</b>, am Ende den Stil.</li>
+<li>Prüf jedes Bild mit den Leitfragen. Trag ins Protokoll ein: Prompt, was du geändert hast und warum, was sich am Bild verändert hat. Passt Bild 3 noch nicht? Dann darfst du ein Bild 4 machen.</li>
+<li>Macht ChatGPT kein Bild mehr? Dann ist dein Tageslimit erreicht. Mach morgen im selben Chat weiter. Dein Protokoll bleibt in diesem Browser gespeichert.</li>
+</ul></li>
+<li><b>Speichere dein letztes Bild</b> wie Bild 1.
+<details class="vertiefung"><summary>So machst du einen Screenshot</summary>
+<ul>
+<li><b>Windows:</b> <kbd>Windows-Taste</kbd> + <kbd>Druck</kbd>. Der Screenshot landet im Ordner <b>Bilder › Screenshots</b> (Microsoft, o.&nbsp;J.).</li>
+<li><b>Mac:</b> <kbd>Umschalt</kbd> + <kbd>Befehl ⌘</kbd> + <kbd>3</kbd>. Der Screenshot landet auf dem <b>Schreibtisch</b> (Apple, o.&nbsp;J.-a).</li>
+<li><b>iPad:</b> Obere Taste und eine Lautstärketaste gleichzeitig drücken (bei einem iPad mit Home-Taste: obere Taste und Home-Taste). Der Screenshot landet in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
+</ul>
+</details>
+</li>
+<li>Klick im Protokoll auf <b>Protokoll kopieren</b>.</li>
+<li>Mach in ChatGPT einen <b>Link zum Teilen</b> deines Chats: <b>Teilen</b>, dann <b>Link kopieren</b>. Der Link beginnt mit <code>https://chatgpt.com/share/</code>.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Dort lädst du Bild 1 und dein letztes Bild hoch. Du fügst dein Protokoll und den Link zu deinem Chat ein.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in ChatGPT und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Quiz 4). Ist ChatGPT langsam oder dein Tageslimit erreicht, kann es länger dauern.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
@@ -3248,6 +3344,85 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 4 · PDF und Notebook 3 · Mini-Projekt 6 mit Podcast-Check in der Wartezeit · Podcast anhören etwa 13 · Quiz 4), dazu einmalig ein paar Minuten für das Google-Konto. Wie lang der Podcast wird, legt Gemini Notebook selbst fest.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>ordnest zu</b>: Gehört eine Phase des Design Thinking zum Problemraum oder zum Lösungsraum?</li>
+<li>Du <b>ordnest zu</b>: Welcher Schritt von „Vom Einfall zum Plan“ passt zu welcher Phase des Design Thinking?</li>
+<li>Du <b>vergleichst</b>: Stimmt, was der KI-Podcast sagt, mit seiner Quelle überein?</li>
+</ul>
+<h3>Die Podcast-Fabrik</h3>
+<p>Die Firma <b>Inception Point AI</b> hat 2025 jede Woche rund <b>3&nbsp;000 Podcast-Folgen</b> veröffentlicht. Gesprochen werden sie von KI-Stimmen. Eine Folge dauert in der Herstellung etwa eine Stunde und kostet ungefähr einen Dollar. Die Firma hatte nur rund acht Mitarbeitende. Leute aus der Podcast-Branche nennen solche Massenware „Slop“, also KI-Brei.</p>
+<p>Du kannst so einen Podcast auch selbst machen. Aber zu <b>deinem</b> Thema und aus <b>deiner</b> Quelle.</p>
+<h3>Zwei Stimmen, eine Quelle</h3>
+<p>Im September 2024 hat Google eine neue Funktion im Werkzeug NotebookLM vorgestellt: Mit einem Klick reden zwei KI-Stimmen über deine Dokumente. Im Juli 2026 hat Google NotebookLM in <b>Gemini Notebook</b> umbenannt.</p>
+<ul>
+<li><b>Quellen:</b> Du lädst Material hoch, zum Beispiel PDFs, Websites, YouTube-Videos oder Audiodateien. Ein <b>Notebook</b> ist eine Sammlung von Quellen für ein Projekt.</li>
+<li><b>Quellenbasiert</b> (antwortet aus deinen Quellen): Gemini Notebook antwortet mit deinen Quellen und zeigt, woher eine Aussage kommt. Steht etwas nicht in den Quellen, kann es die Frage nicht beantworten. Ein normaler Chatbot nimmt dagegen alles, was er im Training gelernt hat. Erst nachschlagen, dann antworten: Das heißt <b>RAG</b> (Türchen 2).</li>
+<li><b>Audio-Zusammenfassung:</b> Im Bereich <b>Studio</b> macht Gemini Notebook daraus ein Gespräch. Du wählst ein <b>Format</b> (zum Beispiel „Detaillierte Analyse“ mit zwei KI-Stimmen) und die <b>Sprache</b>. Mit deinem <b>Prompt</b> (deiner Eingabe an die KI) bestimmst du, worum es gehen soll und wie fachlich es sein soll.</li>
+</ul>
+<p>Laut Google sollen die Audio-Zusammenfassungen die Quellen sachlich wiedergeben, ohne eigene Meinung. Google warnt aber auch: Sie sind von einer KI gemacht und können <b>Fehler</b> enthalten.</p>
+<figure class="tuer-illustration">
+<img src="ki-podcast.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Quelle hochladen – Das Notebook kennt nur, was du hineingibst“. Eine PDF-Seite mit dem Titel „Vom Einfall zum Plan“, darunter „Notebook = deine Quellen“. Unterschrift: „Quellenbasiert: Antworten mit Herkunftsangabe.“ Mitte: „2 · Steuern – Im Studio: Format, Sprache, Prompt“. Drei Felder: „Format: Detaillierte Analyse“, „Sprache: Deutsch“ und „Prompt: Erklärt die fünf Schritte für 14- bis 15-Jährige und wendet sie auf meine Idee an: Klassenstand beim Tag der offenen Tür …“. Unterschrift: „Dein Prompt richtet das Gespräch auf deine Idee aus.“ Rechts: „3 · Anhören &amp; prüfen – Klingt sicher. Stimmt es auch?“. Zwei Sprechblasen: „Zuerst überlegst du dir dein Ziel …“ und, rot hinterlegt, „… und fragst nach 20 Ideen!“. Darunter eine Tonspur und drei Schilder: „stimmt“, „verdreht“, „erfunden“. Darunter: „Vergleiche mit der Quelle“. Unterschrift: „Wer die Quelle kennt, hört die Fehler.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Deine Quelle: Vom Einfall zum Plan</h3>
+<p>Deine Quelle ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie verbindet zwei Dinge:</p>
+<ol>
+<li><b>Design Thinking</b> (eine Methode, mit der man Schritt für Schritt neue Lösungen für echte Menschen entwickelt). Es gibt zwei Bereiche:
+<ul>
+<li><b>Problemraum:</b> Du verstehst, für wen du etwas gestaltest.</li>
+<li><b>Lösungsraum:</b> Du sammelst Ideen, baust einen <b>Prototyp</b> (eine erste, einfache Version) und testest ihn. Was du beim Testen lernst, führt dich zurück zu den Ideen.</li>
+</ul></li>
+<li>Die Methode <b>„Vom Einfall zum Plan“</b> mit fünf Schritten. Sie zeigt, wie du eine kreative Idee mit KI weiterentwickelst. Statt dir nur Listen geben zu lassen.</li>
+</ol>
+<p>Was genau in den Phasen passiert, wie die fünf Schritte dazu passen und was Design Thinking mit <b>Vibe Coding</b> zu tun hat, hörst du im Podcast. Das brauchst du in den nächsten Türchen.</p>
+<h3>Dein Mini-Projekt in drei Schritten</h3>
+<p>Heute machst du aus der PDF einen Podcast. Er wendet die Methode auf <b>deine eigene Idee</b> an.</p>
+<ol>
+<li><b>Ideen sammeln:</b> Such dir eine Situation aus deinem Alltag, die du verbessern willst.</li>
+<li><b>Planen:</b> Ergänze den Podcast-Prompt mit deiner Idee.</li>
+<li><b>Herstellen und prüfen:</b> Erzeuge den Podcast. Hör ihn ganz an. Vergleiche ihn mit der Quelle.</li>
+</ol>
+<h3>Grenzen</h3>
+<ul>
+<li>KI-Stimmen klingen sicher und locker, auch wenn etwas falsch ist. Ob der Podcast stimmt, weißt du nur, wenn du die Quelle kennst.</li>
+<li>Für ein Google-Konto musst du in Österreich mindestens 14 sein. Unter 18 gelten strengere Regeln, und manche Funktionen gibt es vielleicht erst ab 18.</li>
+<li>Ohne Abo gibt es Grenzen, wie oft du es nutzen kannst. Dann versuch es später noch einmal. Alle 5 Stunden geht es wieder, bis ein Wochenlimit erreicht ist.</li>
+<li>Laut Google werden deine Inhalte nicht direkt zum Training verwendet. Außer du klickst auf „Gute Antwort“ oder „Schlechte Antwort“. Dann können Menschen bei Google die Inhalte lesen, und Google hebt sie bis zu 3 Jahre auf. Lade nur Dokumente hoch, die du verwenden darfst.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Gemini Notebook antwortet aus deinen Quellen. Trotzdem können sich Fehler einschleichen.<br>KI-Stimmen klingen sicher, auch wenn etwas falsch ist. Prüf den Podcast mit der Quelle.</p>`,
+  einfachAufgabe: `
+<ol>
+<li>Lade die PDF <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener" download>„Vom Einfall zum Plan“</a> herunter. Blättere sie kurz durch. Sie ist deine Quelle.</li>
+<li><b>Vorbereitung:</b> Melde dich mit deiner <b>Schul-E-Mail</b> bei Google an. Noch kein Google-Konto damit? Dann so:
+<ul>
+<li>Geh auf <a href="https://accounts.google.com" target="_blank" rel="noopener">accounts.google.com</a>.</li>
+<li>Klick auf <b>Konto erstellen</b>, dann <b>Für meine private Nutzung</b>, dann <b>Vorhandene E-Mail-Adresse verwenden</b>.</li>
+<li>Gib deine Schul-E-Mail ein.</li>
+</ul>
+Öffne dann <a href="https://notebook.google" target="_blank" rel="noopener">Gemini Notebook</a>. Wähl <b>Neues Notebook erstellen</b> und lade die PDF hoch.</li>
+<li><b>Schritt 1: Ideen sammeln</b> (2 Minuten). Such dir eine Situation aus deinem Alltag, die du verbessern willst. Zum Beispiel einen <b>Ideen-Funken</b> aus der PDF (Klassenchat, Geschenk für Oma) oder etwas Eigenes. Schreib sie in einem Satz auf. Keine Namen, nichts Privates.</li>
+<li><b>Schritt 2: Planen</b> (2 Minuten). Kopiere diesen Podcast-Prompt. Setz bei [meine Idee] deinen Satz ein:
+<p><code>Ihr moderiert einen Podcast für Jugendliche zwischen 14 und 15 Jahren. Sprecht locker und mit Energie, wie zwei ältere Geschwister, die richtig Lust auf das Thema haben, aber ohne peinliche Jugendsprache. Startet mit dem Geburtstag der besten Freundin aus der Quelle. Erklärt dann Problemraum und Lösungsraum, alle Phasen des Design Thinking und wie die fünf Schritte „Vom Einfall zum Plan“ dazu passen. Nehmt die Ideen-Funken aus der Quelle als Beispiele und stellt den Zuhörenden zwischendurch Fragen, über die sie selbst nachdenken sollen. Sprecht auch über Design Thinking und Vibe Coding. Wendet zum Schluss alles auf meine Idee an: [meine Idee]. Formuliert dazu einen Point of View und einen ersten Prototyp, den ich diese Woche testen kann. Macht klar, welche Entscheidungen mir keine KI abnehmen kann. Haltet euch bei allen Fakten genau an die Quelle und erfindet nichts dazu.</code></p></li>
+<li><b>Schritt 3: Herstellen und prüfen.</b>
+<ul>
+<li><b>Erzeugen</b> (2 Minuten): Wähl im Bereich <b>Studio</b> die <b>Audio-Zusammenfassung</b>. Stell ein: Format <b>Detaillierte Analyse</b>, Sprache <b>Deutsch</b>. Füg deinen Prompt ein. Das kann ein paar Minuten dauern. Spiel in der Zeit unten den <b>Podcast-Check</b>.</li>
+<li><b>Ganz anhören:</b> Hör dir den <b>ganzen</b> Podcast an. Du brauchst ihn in den nächsten Türchen. Schreib beim Hören auf:
+<ol>
+<li>die Phasen des Design Thinking, in der Reihenfolge wie im Podcast,</li>
+<li>den Point of View und den ersten Prototyp für deine Idee,</li>
+<li>eine Frage aus dem Podcast, die dich zum Nachdenken gebracht hat, und deine Antwort,</li>
+<li>eine Stelle mit Zeitangabe (zum Beispiel 03:15), die verdreht, ungenau oder erfunden ist. Findest du keine? Dann schreib, wie du gesucht hast.</li>
+</ol></li>
+<li><b>Herunterladen:</b> Wähl bei der Audio-Zusammenfassung <b>Herunterladen</b>.</li>
+</ul></li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Dort lädst du deine Audiodatei hoch und fügst deine Notizen ein.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 4 · PDF und Notebook 3 · Mini-Projekt 6 mit Podcast-Check · Podcast anhören etwa 13 · Quiz 4), dazu einmal ein paar Minuten für das Google-Konto.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
