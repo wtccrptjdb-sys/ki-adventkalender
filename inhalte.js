@@ -3576,6 +3576,7 @@ aufgabe: `
 <li>Klicke unten auf <b>„Zum Escape-Room“</b>. Er öffnet sich in einem neuen Fenster.</li>
 <li>Gib dort deine Codewörter aus den Türchen 1 bis 23 ein.</li>
 <li>Löse die drei Rätsel und hol dir dein Abschlusszertifikat.</li>
+<li>Speichere dein Zertifikat als <b>PDF</b> und lade die PDF-Datei in <b>Microsoft Teams</b> hoch.</li>
 </ol>`,
 gruss: `
 <div class="fest-wunsch">

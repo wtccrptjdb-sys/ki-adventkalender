@@ -160,7 +160,7 @@ code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;
   body *{visibility:hidden}
   .zertifikat,.zertifikat *{visibility:visible}
   .zertifikat{position:fixed;inset:2cm;margin:0}
-  .zertifikat button{display:none}
+  .zertifikat button,.zert-anleitung{display:none}
   dialog{box-shadow:none}
 }
 @media (max-width:560px){dialog article{padding:1.2rem 1rem 1.6rem} body{font-size:16px}}

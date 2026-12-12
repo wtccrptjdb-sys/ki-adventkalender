@@ -2917,7 +2917,7 @@ function escapeRoom(box) {
     return `<div class="zertifikat">
       <p>🎓</p><h3>Abschlusszertifikat</h3>
       <p>KI-Adventkalender · Informatik · BORG Linz</p>
-      <p class="zert-anleitung">Tippe deinen Namen ein. Dann kannst du das Zertifikat ausdrucken oder als PDF speichern.</p>
+      <p class="zert-anleitung">So gibst du dein Zertifikat ab:<br>1. Tippe deinen Namen ein.<br>2. Klicke unten auf den Knopf. Wähle im Druckfenster als Drucker <b>„Als PDF speichern“</b> und speichere die Datei.<br>3. Lade die PDF-Datei in <b>Microsoft Teams</b> hoch. Das ist dein Nachweis, dass du den Escape-Room geschafft hast.</p>
       <input class="zert-name" placeholder="Dein Name" value="${esc(daten.name)}" aria-label="Dein Name für das Zertifikat">
       <p>hat alle drei Räume des KI-Escape-Rooms gelöst:<br><b>KI verstehen · Prompten & prüfen · KI zum Lernen nutzen</b></p>
       <div class="zert-farben">${ZWEIGE.map(f => `<i style="background:${f}"></i>`).join("")}</div>
@@ -2942,7 +2942,7 @@ if (params.has("escape")) {
     <ol><li><b>Codewörter eintippen:</b> Am Ende jedes Quiz in Microsoft Forms hast du ein Codewort bekommen. Du brauchst alle 23.</li>
     <li><b>Rätsel lösen:</b> In jedem Raum wartet ein kleines Rätsel. Es gibt Tipps, falls du nicht weiterkommst.</li>
     <li><b>Tür öffnen:</b> Stimmt alles, geht die Tür auf und der nächste Raum wird frei.</li></ol>
-    <p>Nach Raum 3 bekommst du dein <b>Abschlusszertifikat</b>.</p>
+    <p>Nach Raum 3 bekommst du dein <b>Abschlusszertifikat</b>. Speichere es als PDF und lade es in <b>Microsoft Teams</b> hoch.</p>
     <p><b>Codewort vergessen?</b> Mach das Quiz zu diesem Türchen noch einmal. Am Ende siehst du das Codewort wieder.<br>
     <b>Gut zu wissen:</b> Was du eintippst, bleibt in diesem Browser gespeichert. Du kannst also eine Pause machen und später weitermachen. Im Internet wird nichts gespeichert.</p></div>
     <div id="escape-box"></div>` : `<p class="hinweis">Der Escape-Room öffnet sich am <b>24. Dezember</b>, zusammen mit Türchen 24.</p>`}
