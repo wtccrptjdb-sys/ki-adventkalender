@@ -1075,7 +1075,26 @@ erzeugt mit ChatGPT 6.2.
 </figure>
 <h3>Welche Angaben kannst du verwenden?</h3>
 <p><b>Personenbezogene Daten</b> (Angaben, die sich auf eine erkennbare Person beziehen) können auch aus mehreren Informationen bestehen. Eine Klasse, ein seltenes Hobby und eine Rolle im Schulchor können zusammen verraten, wer gemeint ist. Für diese Übung reichen erfundene Angaben. Lass echte Namen, Fotos und andere Merkmale weg, an denen jemand die Person erkennen könnte (Europäische Kommission, o. D.; Verordnung (EU) 2016/679, Art. 4 Nr. 1).</p>
-<p>Für <b>Microsoft 365 Copilot Chat mit dem Datenschutz für Schulen und Unternehmen</b> sagt Microsoft, dass Eingaben und Antworten beim Training der <b>Basismodelle</b> (der KI-Modelle, auf denen das Werkzeug aufbaut) ungenutzt bleiben. Die Gespräche werden laut Microsoft protokolliert (als Verlauf aufgezeichnet). Je nach Berechtigungen und Einstellungen können zuständige Personen auf gespeicherte Inhalte zugreifen (Microsoft, o. D.-a, o. D.-b).</p>`,
+<p>Für <b>Microsoft 365 Copilot Chat mit dem Datenschutz für Schulen und Unternehmen</b> sagt Microsoft, dass Eingaben und Antworten beim Training der <b>Basismodelle</b> (der KI-Modelle, auf denen das Werkzeug aufbaut) ungenutzt bleiben. Die Gespräche werden laut Microsoft protokolliert (als Verlauf aufgezeichnet). Je nach Berechtigungen und Einstellungen können zuständige Personen auf gespeicherte Inhalte zugreifen (Microsoft, o. D.-a, o. D.-b).</p>
+<h3>Wie bleiben deine Daten sicher?</h3>
+<p>Nicht alle Angaben sind gleich heikel. Dein Lieblingsmusikstil verrät wenig. Ein Passwort, eine Ausweisnummer oder eine ärztliche Diagnose können dagegen echten Schaden anrichten, wenn sie in falsche Hände geraten. Die DSGVO schützt manche Daten besonders streng, zum Beispiel Gesundheitsdaten, religiöse oder politische Überzeugungen und <b>biometrische Daten</b> (Körpermerkmale wie Gesichtsbilder, mit denen man eine Person eindeutig erkennen kann) (Verordnung (EU) 2016/679, Art. 4 Nr. 14, Art. 9).</p>
+<p>So kann Privates bei der Nutzung von KI nach außen gelangen:</p>
+<ol>
+<li><b>Gespeicherte Chats:</b> Was du eintippst, wird oft gespeichert, bei Copilot mit Schulkonto zum Beispiel als Verlauf (siehe oben). Bei ChatGPT können normale Chats zum Training verwendet werden, wenn die Einstellung zur Modellverbesserung eingeschaltet ist. <b>Temporäre Chats</b> werden laut OpenAI nicht zum Training verwendet (OpenAI, o. D.).</li>
+<li><b>Auswendig gelernte Trainingsdaten:</b> Sprachmodelle können Stellen aus ihren Trainingsdaten wörtlich wiedergeben. Forschende brachten das Modell GPT-2 dazu, Namen, Telefonnummern und E-Mail-Adressen aus seinen Trainingsdaten auszugeben, teils sogar Angaben, die nur in einem einzigen Dokument vorkamen (Carlini et al., 2021).</li>
+<li><b>Schlüsse aus kleinen Hinweisen:</b> Eine KI kann erraten, was du nie gesagt hast. In einer Studie leiteten Sprachmodelle aus öffentlichen Reddit-Beiträgen persönliche Merkmale ab, zum Beispiel Wohnort, Alter oder Geschlecht. Das beste Modell, GPT-4, lag in etwa 85&nbsp;% der Fälle richtig. Namen und andere offensichtliche Angaben zu entfernen, schützte kaum davor (Staab et al., 2024).</li>
+<li><b>Gesichter und Stimmen:</b> Auch Fotos und Sprachaufnahmen sind personenbezogene Daten. Eine KI kann eine Stimme schon aus wenigen Sekunden Aufnahme nachahmen. Betrüger nutzen das, zum Beispiel für gefälschte Anrufe (Türchen 8).</li>
+</ol>
+<p><b>Gute Gewohnheiten:</b></p>
+<ul>
+<li><b>Gib weniger preis.</b> Schreib nur, was die KI für die Aufgabe wirklich braucht.</li>
+<li><b>Verwende Platzhalter.</b> Schreib <code>[Name]</code>, <code>[Schule]</code> oder <code>[Adresse]</code> statt der echten Angaben.</li>
+<li><b>Prüf die Einstellungen.</b> Schau nach, ob deine Chats gespeichert oder zum Training verwendet werden und wie du den Verlauf löschst.</li>
+<li><b>Denk an andere.</b> Lade keine Fotos, Nachrichten oder Texte anderer Personen ohne deren Erlaubnis hoch (siehe auch Türchen 17).</li>
+<li><b>Sei vorsichtig bei dringenden Bitten.</b> Will jemand mit vertrauter Stimme schnell Geld oder Daten? Leg auf und ruf unter einer Nummer zurück, die du selbst kennst (Türchen 8).</li>
+</ul>
+<p><b>Deine Rechte:</b> Nach der DSGVO kannst du von einem Unternehmen erfahren, welche Daten es über dich gespeichert hat (Art. 15). Unter bestimmten Voraussetzungen kannst du verlangen, dass sie gelöscht werden (Art. 17; Verordnung (EU) 2016/679).</p>
+<p><b>Die Abwägung:</b> Bei den Rückfragen oben hast du gesehen: Je mehr du verrätst, desto passender kann die KI helfen. Je weniger du verrätst, desto besser sind deine Daten geschützt. Es geht nicht darum, KI zu meiden, sondern nur so viel preiszugeben, wie du für die Aufgabe brauchst. Unsere Faustregel: Was du nicht auf ein Plakat schreiben würdest, gehört auch nicht in ein KI-Werkzeug.</p>`,
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol type="1">
@@ -1086,7 +1105,7 @@ erzeugt mit ChatGPT 6.2.
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 35 Minuten (Lesen 10 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
   einfach: `
 <h3>Das lernst du heute</h3>
 <ul>
@@ -1121,7 +1140,26 @@ erzeugt mit ChatGPT 6.2.
 <p><b>Personenbezogene Daten</b> sind Angaben, mit denen man eine Person erkennen kann. Das ist nicht nur der Name. Auch mehrere kleine Angaben zusammen können die Person verraten. Beispiel: die Klasse, ein seltenes Hobby und eine Rolle im Schulchor.</p>
 <p><b>Deshalb:</b> Erfinde für diese Übung eine Person. Schreib keine echten Namen. Lade keine Fotos hoch. Schreib nichts, woran man die Person erkennt.</p>
 <p><b>Copilot mit Schulkonto:</b> Microsoft sagt: Deine Eingaben werden <b>nicht</b> zum Trainieren der KI benutzt. Aber die Gespräche werden <b>gespeichert</b>. Zuständige Personen können sie je nach Einstellung sehen.</p>
-<p class="zitat"><b>Merke:</b><br>Kein Name heißt nicht: anonym.<br>Erfinde Personen für Übungen mit KI.</p>`,
+<h3>Wie bleiben deine Daten sicher?</h3>
+<p>Manche Daten sind harmlos, zum Beispiel deine Lieblingsmusik. Andere sind gefährlich, wenn Fremde sie haben: ein Passwort, eine Ausweisnummer oder eine Krankheit. Die DSGVO schützt zum Beispiel Gesundheitsdaten besonders.</p>
+<p>So kann Privates nach außen kommen:</p>
+<ol>
+<li><b>Gespeicherte Chats:</b> Was du schreibst, wird oft gespeichert. Manche Anbieter trainieren ihre KI damit, wenn du es nicht ausschaltest.</li>
+<li><b>Auswendig gelernt:</b> Eine KI kann Teile aus ihren Trainingsdaten wörtlich wiedergeben. In einer Studie waren das auch Namen, Telefonnummern und E-Mail-Adressen.</li>
+<li><b>Erraten:</b> Eine KI kann aus kleinen Hinweisen erraten, wo du wohnst oder wie alt du bist. Auch wenn du es nie gesagt hast.</li>
+<li><b>Gesicht und Stimme:</b> Auch Fotos und Sprachnachrichten sind persönliche Daten. Eine KI kann eine Stimme nachmachen (Türchen 8).</li>
+</ol>
+<p><b>So schützt du dich:</b></p>
+<ol>
+<li>Schreib nur, was die KI wirklich braucht.</li>
+<li>Schreib Platzhalter: <code>[Name]</code> statt dem echten Namen.</li>
+<li>Schau in die Einstellungen: Werden die Chats gespeichert? Kannst du sie löschen?</li>
+<li>Lade keine Fotos von anderen hoch, ohne zu fragen.</li>
+<li>Jemand will am Telefon schnell Geld? Leg auf. Ruf selbst unter einer Nummer zurück, die du kennst.</li>
+</ol>
+<p><b>Deine Rechte:</b> Du darfst eine Firma fragen: Welche Daten hast du über mich? Und oft kannst du verlangen: Lösch meine Daten.</p>
+<p><b>Abwägen:</b> Mehr Infos bedeuten oft bessere Hilfe von der KI. Weniger Infos bedeuten mehr Schutz. Gib nur so viel preis, wie du brauchst.</p>
+<p class="zitat"><b>Merke:</b><br>Kein Name heißt nicht: anonym.<br>Erfinde Personen für Übungen mit KI.<br>Was du nicht auf ein Plakat schreibst, gehört nicht in eine KI.</p>`,
   einfachAufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
 <ol>
@@ -1135,13 +1173,16 @@ erzeugt mit ChatGPT 6.2.
 <li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
 <li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
 </ol>
-<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
+<p class="klein">⏱ Zeit: etwa 35 Minuten (Lesen 10 · Copilot 7 · Wichtel-Akinator 4 · Quiz 12).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
+<p>Carlini, N., Tramèr, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., Roberts, A., Brown, T., Song, D., Erlingsson, Ú., Oprea, A., &amp; Raffel, C. (2021). Extracting training data from large language models. In <em>Proceedings of the 30th USENIX Security Symposium</em> (S. 2633–2650). USENIX Association. <a target="_blank" rel="noopener" href="https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting">https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting</a></p>
 <p>Europäische Kommission. (o. D.). <em>What is personal data?</em> <a target="_blank" rel="noopener" href="https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en">https://commission.europa.eu/law/law-topic/data-protection/reform/what-personal-data_en</a></p>
 <p>Kuhn, L., Gal, Y., &amp; Farquhar, S. (2023). <em>CLAM: Selective clarification for ambiguous questions with generative language models</em> [Preprint, Version 2]. arXiv. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2212.07769v2">https://arxiv.org/abs/2212.07769v2</a></p>
 <p>Microsoft. (o. D.-a). <em>Data, privacy, and security for Microsoft 365 Copilot</em>. Microsoft Learn. <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy">https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy</a></p>
 <p>Microsoft. (o. D.-b). <em>Data protection when using Microsoft Copilot Chat for work or school</em>. Microsoft Support. <a target="_blank" rel="noopener" href="https://support.microsoft.com/en-US/Privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school">https://support.microsoft.com/en-US/Privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school</a></p>
+<p>OpenAI. (o. D.). <em>Data controls FAQ</em>. OpenAI Help Center. Abgerufen am 12. Dezember 2026, von <a target="_blank" rel="noopener" href="https://help.openai.com/en/articles/7730893-data-controls-faq">https://help.openai.com/en/articles/7730893-data-controls-faq</a></p>
+<p>Staab, R., Vero, M., Balunović, M., &amp; Vechev, M. (2024). Beyond memorization: Violating privacy via inference with large language models. In <em>The Twelfth International Conference on Learning Representations</em>. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2310.07298">https://doi.org/10.48550/arXiv.2310.07298</a></p>
 <p>Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung). (2016). <em>Amtsblatt der Europäischen Union, L 119</em>, 1–88. <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></p>
 <p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <em>A prompt pattern catalog to enhance prompt engineering with ChatGPT</em> [Preprint]. arXiv. <a target="_blank" rel="noopener" href="https://doi.org/10.48550/arXiv.2302.11382">https://doi.org/10.48550/arXiv.2302.11382</a></p>
 <p>Zhang, M. J. Q., Knox, W. B., &amp; Choi, E. (2025). <em>Modeling future conversation turns to teach LLMs to ask clarifying questions</em> [Preprint, Version 2]. arXiv. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2410.13788v2">https://arxiv.org/abs/2410.13788v2</a></p>
