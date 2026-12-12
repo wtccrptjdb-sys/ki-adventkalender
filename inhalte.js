@@ -2952,6 +2952,110 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Mischpult 3 · Mini-Projekt 16 · Quiz 4), dazu einmalig ein paar Minuten für das Suno-Konto.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>erklärst</b>: Wie macht eine KI einen Song, Baustein für Baustein?</li>
+<li>Du <b>schreibst</b> einen Musik-Prompt: den Liedtext (Lyrics) getrennt von den Klangangaben (Style).</li>
+<li>Du <b>begründest</b>: Warum klagt die Musikbranche gegen KI-Musikfirmen?</li>
+<li>Du <b>beurteilst</b>: Wem gehört ein Song, den eine KI gemacht hat?</li>
+</ul>
+<h3>Die Band, die es nicht gab</h3>
+<p>Im Sommer 2025 hatte die Band <b>The Velvet Sundown</b> auf Spotify Hunderttausende Hörer:innen im Monat. Aber die Band gab es gar nicht. Fans wurden misstrauisch. Danach stand in der Beschreibung: Das Projekt ist mit Hilfe von KI entstanden. Ein Sprecher nannte als Werkzeug den KI-Musikgenerator <b>Suno</b>.</p>
+<p class="zitat"><b>Zum Start:</b> Wäre dir das aufgefallen?</p>
+<p>In einer Umfrage für den Streamingdienst Deezer hörten rund 9&nbsp;000 Menschen drei kurze Musikstücke. Zwei davon waren komplett von einer KI. <b>97&nbsp;%</b> konnten nicht sicher sagen, welche Stücke von Menschen sind. <b>Achtung:</b> Deezer baut selbst Programme, die KI-Musik erkennen. Die Firma hat also ein Interesse an diesem Ergebnis.</p>
+<p>Laut Deezer kam im Juni 2026 erstmals mehr als die Hälfte aller neu hochgeladenen Songs von einer KI. Das sind rund 90&nbsp;000 Stücke pro Tag. Gehört werden sie aber selten: Nur 1 bis 3&nbsp;% aller Streams bei Deezer sind KI-Songs.</p>
+<h3>Wie macht eine KI Musik?</h3>
+<p>Wie Suno genau funktioniert, hat die Firma nicht verraten. Es gibt aber offen beschriebene Modelle, zum Beispiel <b>MusicGen</b> von Meta. Daran sieht man das Prinzip:</p>
+<ol>
+<li><b>Trainingsdaten:</b> Das Modell lernt aus sehr vielen Musikstücken (Türchen 2).</li>
+<li><b>Klang-Tokens:</b> Ein Programm zerlegt die Tonspur in kleine, nummerierte Klangbausteine. Das ist ähnlich wie bei Text, der in Tokens zerlegt wird (Türchen 3).</li>
+<li><b>Vorhersage:</b> Ein Sprachmodell sagt Baustein für Baustein voraus, was als Nächstes kommt. Gesteuert wird es durch deinen <b>Prompt</b> (deine Eingabe an die KI).</li>
+<li>Am Ende wird aus den Bausteinen wieder Klang, den man hören kann.</li>
+</ol>
+<figure class="tuer-illustration">
+<img src="ki-song.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Training – Sehr viele Songs als Beispiele“. Drei Karten mit Tonspuren, darunter „Tonspur in kleine Klang-Bausteine“ und eine Reihe bunter Kästchen. Unterschrift: „Klang wird in Tokens zerlegt, wie Text in Türchen 3.“ Mitte: „2 · Prompt – Was gesungen wird und wie es klingt“. Eine Karte „Lyrics (Text)“ mit „[Chorus] Wir sind die 5C, wir halten zusammen …“ und eine Karte „Style (Klang)“ mit „indie folk, joyful, 100 BPM, female vocals, acoustic guitar, piano“. Unterschrift: „Du bestimmst Text und Wirkung, die KI den Klang.“ Rechts: „3 · Song – Baustein für Baustein vorhergesagt“. Eine Reihe bunter Kästchen endet mit einem Fragezeichen: „Welcher Baustein kommt als Nächstes?“. Darunter eine Tonspur: „Am Ende: eine neue Tonspur“. Unterschrift: „Aus den Bausteinen wird wieder Klang.“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Prompten wie ein Musikproduzent</h3>
+<p>Im <b>Custom-Modus</b> von Suno gibst du drei Dinge getrennt ein:</p>
+<ul>
+<li><b>Lyrics:</b> den Liedtext, also was gesungen wird.</li>
+<li><b>Styles:</b> wie es klingen soll.</li>
+<li><b>Titel:</b> den Namen deines Songs.</li>
+</ul>
+<p>Mit dem Schalter <b>Instrumental</b> entsteht ein Stück ohne Gesang.</p>
+<p>Wer nur „Mach ein Lied über meine Klasse“ eintippt, lässt die KI alles entscheiden. Eine Produzentin oder ein Produzent entscheidet selbst. Das gehört in den Style:</p>
+<ul>
+<li><b>Genre</b> (Musikrichtung): zum Beispiel Pop, Rock, Hip-Hop, Chanson.</li>
+<li><b>Wirkung</b> (englisch <i>mood</i>): fröhlich, nachdenklich, kraftvoll oder entspannt?</li>
+<li><b>Tempo</b> in <b>BPM</b> (Schläge pro Minute): Wenige BPM wirken ruhig. Viele BPM treiben an.</li>
+<li><b>Stimme:</b> zum Beispiel weiblich, männlich, Chor, Duett. Beschreib, wie sie klingt (hell, rau, hauchig). Nenn keinen Star.</li>
+<li><b>Instrumente:</b> Klavier, Gitarre, Streicher, Synthesizer … Wenige gute Instrumente sind oft besser als zehn.</li>
+</ul>
+<p><b>Aufbau im Liedtext:</b> Schreib Abschnittsmarken in eckige Klammern: <code>[Verse]</code> (Strophe), <code>[Chorus]</code> (Refrain), <code>[Bridge]</code> (Überleitung). Daraus erkennt Suno, wie der Song aufgebaut ist.</p>
+<h3>Woher kennt die KI all die Musik?</h3>
+<ul>
+<li><b>USA, 2024:</b> Die großen Musikfirmen Universal, Sony und Warner verklagten Suno und Udio. Der Vorwurf: Verletzung des <b>Urheberrechts</b> (das Recht der Künstler:innen an ihren Werken). Suno gab zu: Das Modell hat mit fast aller Musik gelernt, die frei im Internet zu finden ist. Suno sagt, das ist als <b>fair use</b> (eine Ausnahme im US-Urheberrecht) erlaubt.</li>
+<li><b>Ende 2025:</b> Warner und Suno haben sich geeinigt. Suno soll neue Modelle mit Erlaubnis der Rechteinhaber bauen. Downloads gibt es nur noch für zahlende Nutzer:innen.</li>
+<li><b>Deutschland, 31. Juli 2026:</b> Die <b>GEMA</b> (sie sammelt Geld für Komponist:innen und Textdichter:innen) hat gegen Suno geklagt. Das Landgericht München I hat großteils für die GEMA entschieden: Suno hat mit dem Training an fremden Liedern das Urheberrecht verletzt. Es ging zum Beispiel um „Atemlos durch die Nacht“. Das Urteil ist noch nicht endgültig.</li>
+</ul>
+<h3>Wem gehört dein Song?</h3>
+<ul>
+<li><b>Gratis-Plan:</b> Laut Suno gehören Songs aus dem kostenlosen Basic-Plan <b>Suno</b>. Du darfst sie nicht verkaufen und nicht auf Spotify veröffentlichen.</li>
+<li><b>Rechtlich:</b> Das US Copyright Office (die US-Behörde für Urheberrecht) sagt: Ein Prompt allein macht dich nicht zur Urheberin oder zum Urheber. Auch nicht nach vielen Verbesserungen. Was du selbst kreativ beiträgst, zum Beispiel einen eigenen Liedtext, kann aber geschützt sein.</li>
+</ul>
+<p>Für dich heißt das: Den <b>Liedtext</b> hast du gemacht. Die <b>Musik</b> hat die KI gemacht.</p>
+<h3>Dein Mini-Projekt: der Klassen-Soundtrack</h3>
+<p>Heute machst du einen kurzen Song über deine Klasse. Wieder in drei Schritten:</p>
+<ol>
+<li><b>Ideen sammeln:</b> Themen sammeln und eines auswählen.</li>
+<li><b>Planen:</b> den Liedtext schreiben und festlegen, wie der Song wirken soll.</li>
+<li><b>Herstellen und prüfen:</b> den Song erzeugen, anhören und gezielt verbessern.</li>
+</ol>
+<p>Copilot hilft beim Ideensammeln und bei Reimen. Den Liedtext schreibst du selbst. Die Musik macht Suno.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Die KI macht nur Klänge, die ihren Trainingsdaten ähnlich sind. Ein wirklich neuer Musikstil entsteht so kaum.</li>
+<li>Du steuerst nur mit Worten. Ob der Song so wirkt, wie du wolltest, musst du selbst anhören.</li>
+<li>Laut Suno: Unter 18 nur mit Zustimmung deiner Eltern. Unter 13 gar nicht.</li>
+<li>Alles, was du eingibst, landet auf Servern einer US-Firma. Schreib keine vollständigen Namen und nichts Peinliches über andere.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Lyrics = was gesungen wird. Style = wie es klingt.<br>Deinen Liedtext hast du gemacht, die Musik die KI. Im Gratis-Plan gehört der Song Suno.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiel unten:</b> „Mischpult“, Teil 1. Sortiere: Was gehört ins Style-Feld? Was ins Lyrics-Feld? Was gar nicht in den Prompt?</li>
+<li><b>Vorbereitung:</b> Mach mit deiner <b>Schul-E-Mail</b> ein Konto bei <a href="https://suno.com" target="_blank" rel="noopener">Suno</a>. Unter 18 brauchst du laut Suno die Zustimmung deiner Eltern.</li>
+<li><b>Schritt 1: Ideen sammeln</b> (3 Minuten). Kopiere in Copilot: <code>Ich schreibe einen kurzen Song über meine Schulklasse. Schlag mir 5 verschiedene Themen dafür vor, jeweils in einem Satz, zum Beispiel ein gemeinsames Erlebnis, ein typischer Schultag oder etwas, das unsere Klasse besonders macht. Verwende keine Namen.</code><br>Copilot kennt eure Klasse nicht. Wähl <b>ein</b> Thema, das zu euch passt. Oder nimm eine eigene Idee.</li>
+<li><b>Schritt 2: Planen</b> (6 Minuten).
+<ul>
+<li><b>Liedtext:</b> Öffne im Mischpult die <b>Vorlage für deinen Liedtext</b>. Schreib selbst eine Strophe (<code>[Verse 1]</code>, 4 Zeilen) und einen Refrain (<code>[Chorus]</code>, 2 bis 4 Zeilen). Keine vollständigen Namen. Niemanden bloßstellen.</li>
+<li><b>Kein Reim?</b> Kopiere in Copilot: <code>Nenne mir 8 deutsche Wörter, die sich auf „[Wort]“ reimen. Schreib keine Liedzeilen für mich.</code></li>
+<li><b>Wirkung:</b> Ergänze den Satz: <b>„Mein Song soll ___ wirken, weil ___.“</b> Stell dann im Mischpult, Teil 2, passend dazu ein: Genre, Wirkung, Tempo, Stimme und 1 bis 3 Instrumente.</li>
+</ul></li>
+<li><b>Schritt 3: Herstellen und prüfen</b> (7 Minuten).
+<ul>
+<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Liedtext ins Lyrics-Feld, Style ins Style-Feld, Titel eingeben, Song erzeugen.</li>
+<li><b>Hör-Check:</b> Hör dir den Song an. Antworte mit Ja oder Nein: Wirkt er so, wie du geplant hast? Hört man, wo der Refrain beginnt? Versteht man deinen Text?</li>
+<li><b>Verbessern:</b> Ändere <b>genau eine</b> Angabe im Style, die zu einem Nein passt, zum Beispiel das Tempo. Erzeuge den Song noch einmal. Vergleiche beide Versionen.</li>
+<li><b>Schreib für das Quiz auf:</b> deinen Wirkungs-Satz, was du geändert hast und warum, und was sich dadurch verändert hat.</li>
+</ul></li>
+<li><b>Screenshot</b> (Bildschirmfoto): Fotografiere deine Eingabe in Suno. Man muss dein Style-Feld und dein Lyrics-Feld sehen. Kopiere auch den <b>Link zum Teilen</b> deines Songs.
+<details class="vertiefung"><summary>So machst du einen Screenshot</summary>
+<ul>
+<li><b>Windows:</b> Drück <kbd>Windows-Taste</kbd> + <kbd>Druck</kbd>. Der ganze Bildschirm wird fotografiert und automatisch im Ordner <b>Bilder › Screenshots</b> gespeichert (Microsoft, o.&nbsp;J.).<br>Nur einen Ausschnitt fotografierst du mit <kbd>Windows-Taste</kbd> + <kbd>Umschalt</kbd> + <kbd>S</kbd>. Ein solcher Ausschnitt wird in die Zwischenablage kopiert und nur dann in <b>Bilder › Screenshots</b> gespeichert, wenn das automatische Speichern eingeschaltet ist (Microsoft, o.&nbsp;J.). Wenn du ihn dort nicht findest, nimm die erste Variante.</li>
+<li><b>Mac:</b> Drück gleichzeitig <kbd>Umschalt</kbd> + <kbd>Befehl ⌘</kbd> + <kbd>3</kbd>. Der Screenshot liegt danach auf dem <b>Schreibtisch</b> (Apple, o.&nbsp;J.-a).</li>
+<li><b>iPad:</b> Drück gleichzeitig die obere Taste und eine Lautstärketaste und lass beide schnell wieder los. Bei einem iPad mit Home-Taste drückst du stattdessen die obere Taste und die Home-Taste. Der Screenshot ist danach in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
+</ul>
+</details>
+</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Dort lädst du den Screenshot hoch und fügst den Link ein.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Mischpult 3 · Mini-Projekt 16 · Quiz 4), dazu einmal ein paar Minuten für das Suno-Konto.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>404 Media. (2024). <cite>AI music generator Suno admits it was trained on ‘essentially all music files on the internet’</cite>. <a href="https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/" target="_blank" rel="noopener">https://www.404media.co/ai-music-generator-suno-admits-it-was-trained-on-essentially-all-music-files-on-the-internet/</a></p>
