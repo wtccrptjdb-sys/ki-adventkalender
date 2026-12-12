@@ -2126,8 +2126,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Lernförderliche Erschwernisse</b> (<i>desirable difficulties</i>): Lernen, das sich anstrengend anfühlt, ist oft nachhaltiger als Lernen, das sich leicht anfühlt. Entscheidend ist, dass die Schwierigkeit bewältigbar bleibt (Bjork &amp; Bjork, 2011). Genau hier hilft ein Tutor: Er macht die Aufgabe nicht leichter, sondern lösbar.</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="tutor-statt-loesung.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Lösungsautomat – Die KI denkt für dich“. Eine Sprechblase: „Löse 4x − 5 = 2x + 9“, darunter die Antwort der KI: „x = 7“. Unterschrift: „Übung erledigt, wenig gelernt.“ Mitte: „Tutor – Die KI fragt, du denkst“. Die KI fragt: „Was musst du auf beiden Seiten tun, damit x nur links steht?“ Darunter die Antwort: „− 2x?“. Unterschrift: „Hinweise statt Lösung.“ Rechts: „Selbst erklärt – Du sagst, warum“. Eine Sprechblase: „2x − 5 = 9, also 2x = 14 und x = 7. Probe: 23 = 23“. Darunter: „Lösungsweg + Probe“. Unterschrift: „Was du selbst erzeugst, bleibt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="tutor-statt-loesung.webp?v=20261212-t16-bild" width="2172" height="724" alt="Links liegt unter „Fertige Lösung“ ein Lösungsblatt. Rechts steht unter „Ein Hinweis“ die Gleichung 3x + 4 = x + 12 in einem offenen Heft. Daneben steht die Frage „Was kannst du auf beiden Seiten abziehen?“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Was Sokrates damit zu tun hat</h3>
 <p>Der griechische Philosoph <b>Sokrates</b> (ca. 470–399 v. Chr.) hat selbst nichts geschrieben. Wir kennen ihn vor allem aus den Dialogen seines Schülers Platon. Im Dialog <cite>Menon</cite> führt Sokrates einen Jungen, der nie Geometrie gelernt hat, nur durch Fragen zur Lösung: Wie lang muss die Seite eines Quadrats sein, das doppelt so groß ist wie ein gegebenes? Der Junge rät zuerst falsch (doppelt so lange Seite), merkt durch Nachfragen seinen Fehler und findet schließlich die Lösung: die Diagonale (Platon, 1924, 82b–85b).</p>
@@ -2215,8 +2215,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Lernförderliche Erschwernis</b> (<i>desirable difficulties</i>): Lernen, das <b>anstrengend</b> ist, bleibt oft länger im Kopf. Wichtig: Die Aufgabe muss trotzdem schaffbar sein. Ein Tutor macht die Aufgabe nicht leichter. Er macht sie lösbar.</li>
 </ol>
 <figure class="tuer-illustration">
-<img src="tutor-statt-loesung.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern. Links: „Lösungsautomat – Die KI denkt für dich“. Eine Sprechblase: „Löse 4x − 5 = 2x + 9“, darunter die Antwort der KI: „x = 7“. Unterschrift: „Übung erledigt, wenig gelernt.“ Mitte: „Tutor – Die KI fragt, du denkst“. Die KI fragt: „Was musst du auf beiden Seiten tun, damit x nur links steht?“ Darunter die Antwort: „− 2x?“. Unterschrift: „Hinweise statt Lösung.“ Rechts: „Selbst erklärt – Du sagst, warum“. Eine Sprechblase: „2x − 5 = 9, also 2x = 14 und x = 7. Probe: 23 = 23“. Darunter: „Lösungsweg + Probe“. Unterschrift: „Was du selbst erzeugst, bleibt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="tutor-statt-loesung.webp?v=20261212-t16-bild" width="2172" height="724" alt="Links liegt unter „Fertige Lösung“ ein Lösungsblatt. Rechts steht unter „Ein Hinweis“ die Gleichung 3x + 4 = x + 12 in einem offenen Heft. Daneben steht die Frage „Was kannst du auf beiden Seiten abziehen?“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT 6.2.</figcaption>
 </figure>
 <h3>Was hat Sokrates damit zu tun?</h3>
 <p><b>Sokrates</b> war ein griechischer Philosoph (ca. 470–399 v. Chr.). Er hat selbst nichts aufgeschrieben. Wir kennen ihn aus den Texten von seinem Schüler Platon.</p>
