@@ -154,13 +154,17 @@ code{background:#eef2f3;padding:.15rem .35rem;border-radius:5px;font-size:.92em;
 .zertifikat h3{font-size:1.6rem;color:var(--orange);margin:.2rem 0}
 .zert-name{text-transform:none;max-width:22rem;text-align:center;margin:.4rem auto}
 .zert-farben{display:flex;justify-content:center;gap:6px;margin:.8rem 0}
-.zert-farben i{width:14px;height:44px;border-radius:7px;display:block}
+.zert-farben i{width:14px;height:44px;border-radius:7px;display:block;animation:balkenLeuchten 2.8s ease-in-out infinite;animation-delay:var(--verz)}
+/* Balken der Schulzweige leuchten abwechselnd auf, wie die Säulen am Schulgebäude */
+@keyframes balkenLeuchten{0%,100%{box-shadow:0 0 3px 0 var(--c);filter:brightness(1) saturate(1)}50%{box-shadow:0 0 14px 4px var(--c);filter:brightness(1.15) saturate(1.25)}}
+.glitzerstaub.ganz{position:fixed;z-index:50}
 
 @media print{
   body *{visibility:hidden}
   .zertifikat,.zertifikat *{visibility:visible}
   .zertifikat{position:fixed;inset:2cm;margin:0}
-  .zertifikat button,.zert-anleitung{display:none}
+  .zertifikat button,.zert-anleitung,.glitzerstaub{display:none}
+  .zert-farben i{animation:none;box-shadow:none}
   dialog{box-shadow:none}
 }
 @media (max-width:560px){dialog article{padding:1.2rem 1rem 1.6rem} body{font-size:16px}}
@@ -557,7 +561,7 @@ details.vertiefung[open] summary{margin-bottom:.4rem}
 .fest-wunsch .fest-titel{font-size:clamp(1.6rem,5vw,2.2rem)}
 .fest-kranz{width:110px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 .fest-gez{font-family:Georgia,serif;font-style:italic;color:#f4d26b}
-@media (prefers-reduced-motion:reduce){.lichterkette span::after,.fest-christkind{animation:none}.lichterkette span::after{opacity:.75}.glitzerstaub{display:none}}
+@media (prefers-reduced-motion:reduce){.lichterkette span::after,.fest-christkind,.zert-farben i{animation:none}.lichterkette span::after{opacity:.75}.glitzerstaub{display:none}}
 @media (max-width:560px){.lichterkette span:nth-child(n+11){display:none}}
 .lebraetsel .knopf.loesung{background:#e4efd8;color:#2f4f22;border-color:#7a9c5a;opacity:1}
 .lebraetsel .knopf.falsch{background:#f7d9db;color:#8f2f2a;border-color:#d28b91;opacity:1}

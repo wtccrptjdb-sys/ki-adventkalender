@@ -424,10 +424,7 @@ function oeffne(nr, ausloeser) {
     // Weihnachtsdeko: Lichterkette oben, Glitzerstaub über dem ganzen Türchen (nur Deko, für Screenreader ausgeblendet)
     // Lämpchen wie an den Tannen: warmweiße Kugeln, goldener Schein, Nachbarn pulsieren abwechselnd
     const kette = Array.from({ length: 18 }, (_, i) => `<span class="${i % 2 ? "b" : "a"}"></span>`).join("");
-    // Goldener Glitzerstaub wie beim Christkind über dem Schulgebäude: gleiche Goldtöne, kleine Punkte und Sternchen
-    const gold = ["#f2c230", "#e0a521", "#ffd95a", "#d4a017", "#ffe98a", "#c99312"];
-    const flocken = Array.from({ length: 90 }, (_, i) => { const z = k => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
-      return `<span class="${z(1) < .3 ? "stern" : ""}" style="left:${(z(2) * 100).toFixed(1)}%;--g:${(2.5 + z(3) * 4).toFixed(1)}px;--f:${gold[i % 6]};--d:${(14 + z(4) * 10).toFixed(1)}s;--v:-${(z(5) * 24).toFixed(1)}s;--w:${(z(6) * 2 + 1.2).toFixed(1)}s"></span>`; }).join("");
+    const flocken = glitzerFlocken(90);
     $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="glitzerstaub" aria-hidden="true">${flocken}</div>`);
   }
   if (t.spezial === "vibe") {
@@ -2737,6 +2734,13 @@ function nikolausSpiel(box) {
   reset();
 }
 
+// Goldener Glitzerstaub wie beim Christkind über dem Schulgebäude: gleiche Goldtöne, kleine Punkte und Sternchen (Türchen 24, Zertifikat)
+function glitzerFlocken(anzahl) {
+  const gold = ["#f2c230", "#e0a521", "#ffd95a", "#d4a017", "#ffe98a", "#c99312"];
+  return Array.from({ length: anzahl }, (_, i) => { const z = k => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+      return `<span class="${z(1) < .3 ? "stern" : ""}" style="left:${(z(2) * 100).toFixed(1)}%;--g:${(2.5 + z(3) * 4).toFixed(1)}px;--f:${gold[i % 6]};--d:${(14 + z(4) * 10).toFixed(1)}s;--v:-${(z(5) * 24).toFixed(1)}s;--w:${(z(6) * 2 + 1.2).toFixed(1)}s"></span>`; }).join("");
+}
+
 // ---------- Escape-Room
 async function pruefsumme(w) {
   let n = w.toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
@@ -2821,6 +2825,9 @@ function escapeRoom(box) {
   function render() {
     box.innerHTML = `<div class="esc-fortschritt"><p><b>0</b> von 23 Codewörtern gefunden</p><div class="esc-balken"><i></i></div></div>`
       + RAEUME.map(raumHTML).join("") + (daten.geloest.length === 3 ? zertifikat() : "");
+    // Nach dem Finale: goldener Regen über die ganze Seite wie beim Christkind (nur Deko)
+    if (daten.geloest.length === 3 && !document.querySelector(".glitzerstaub.ganz"))
+      document.body.insertAdjacentHTML("beforeend", `<div class="glitzerstaub ganz" aria-hidden="true">${glitzerFlocken(120)}</div>`);
     fortschritt();
     // gespeicherte Codewörter (auch aus gelösten Räumen) für die Anzeige prüfen
     Object.entries(daten.codes).forEach(async ([n, w]) => {
@@ -2920,7 +2927,7 @@ function escapeRoom(box) {
       <p class="zert-anleitung">So gibst du dein Zertifikat ab:<br>1. Tippe deinen Namen ein.<br>2. Klicke unten auf den Knopf. Wähle im Druckfenster als Drucker <b>„Als PDF speichern“</b> und speichere die Datei.<br>3. Lade die PDF-Datei in <b>Microsoft Teams</b> hoch. Das ist dein Nachweis, dass du den Escape-Room geschafft hast.</p>
       <input class="zert-name" placeholder="Dein Name" value="${esc(daten.name)}" aria-label="Dein Name für das Zertifikat">
       <p>hat alle drei Räume des KI-Escape-Rooms gelöst:<br><b>KI verstehen · Prompten & prüfen · KI zum Lernen nutzen</b></p>
-      <div class="zert-farben">${ZWEIGE.map(f => `<i style="background:${f}"></i>`).join("")}</div>
+      <div class="zert-farben" aria-hidden="true">${ZWEIGE.map((f, i) => `<i style="--c:${f};background:${f};--verz:${-(i * .4).toFixed(1)}s"></i>`).join("")}</div>
       <p><i>Der wichtigste Teil jeder KI-Nutzung bist du: der Mensch, der denkt, prüft und entscheidet.</i></p>
       <p>${d}</p>
       <button class="knopf" data-drucken>Zertifikat drucken / als PDF speichern</button>
