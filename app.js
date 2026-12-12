@@ -1847,19 +1847,20 @@ function codeCheck(box) {
   zeige();
 }
 
-// ---------- Bau-Lotse (Türchen 23): Schritt für Schritt zum eigenen Spiel (Tic-Tac-Toe, 4 gewinnt, virtuelles Haustier)
+// ---------- Bau-Lotse (Türchen 23): Schritt für Schritt zum eigenen Spiel (Memory, 4 gewinnt, virtuelles Haustier)
 function bauLotse(box) {
-  const PROMPT_TTT = "Erstelle ein Tic-Tac-Toe-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎄, Spieler 2 ist ⛄. Zeig an, wer gerade dran ist. Wenn jemand drei in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const PROMPT_MEM = "Erstelle ein Memory-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Es gibt 12 Karten in 3 Reihen zu je 4 Karten. Auf den Karten sind 6 Weihnachtsbilder, jedes genau zweimal: 🎄, ⛄, 🎁, ⭐, 🔔 und 🦌. Am Anfang liegen alle Karten verdeckt und sind zufällig gemischt. Ein Klick deckt eine Karte auf. Wenn zwei Karten aufgedeckt sind und dasselbe Bild zeigen, bleiben sie offen. Zeigen sie verschiedene Bilder, werden sie nach einer Sekunde wieder umgedreht. Zeig an, wie viele Züge man schon gebraucht hat. Ein Zug ist das Aufdecken von zwei Karten. Wenn alle Paare gefunden sind, zeig „Gewonnen!“ und die Zahl der Züge. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
   const GANZ = " Gib mir danach bitte die ganze Datei noch einmal, nicht nur die geänderten Zeilen.";
-  // Klickfolgen sind Feldnummern 1–9 (oben links = 1, unten rechts = 9)
-  const TESTS_TTT = [
-    { name: "Waagrecht gewinnen", klick: "1 → 4 → 2 → 5 → 3", soll: "🎄 hat oben eine Reihe (1, 2, 3). Es wird angezeigt, dass 🎄 gewonnen hat." },
-    { name: "Diagonal gewinnen", klick: "2 → 1 → 3 → 5 → 4 → 9", soll: "⛄ hat die Diagonale (1, 5, 9). Es wird angezeigt, dass ⛄ gewonnen hat." },
-    { name: "Unentschieden", klick: "1 → 2 → 3 → 5 → 4 → 6 → 8 → 7 → 9", soll: "Alle Felder sind voll, niemand hat drei in einer Reihe. Es wird „Unentschieden!“ angezeigt." },
-    { name: "Sieg mit dem letzten Zug", fies: 1, klick: "2 → 1 → 3 → 5 → 6 → 4 → 7 → 8 → 9", soll: "Mit dem 9. Klick ist das Spielfeld voll, aber 🎄 hat rechts eine Reihe (3, 6, 9). Es muss ein Sieg für 🎄 angezeigt werden, nicht „Unentschieden!“." },
-    { name: "Besetztes Feld", fies: 1, klick: "5 → 5", soll: "Beim zweiten Klick passiert nichts: Feld 5 bleibt 🎄, und ⛄ ist weiter dran." },
-    { name: "Klick nach dem Sieg", fies: 1, klick: "1 → 4 → 2 → 5 → 3, danach 9", soll: "🎄 hat gewonnen. Der Klick auf Feld 9 darf nichts mehr ändern: Feld 9 bleibt leer." },
-    { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und 🎄 ist dran." },
+  // Kartennummern 1–12 (oben links = 1, unten rechts = 12). Die Bilder liegen bei jedem Spiel woanders.
+  const TESTS_MEM = [
+    { name: "Karte aufdecken", klick: "1", soll: "Karte 1 dreht sich um, und ihr Bild ist zu sehen." },
+    { name: "Paar finden", klick: "Zwei Karten mit gleichem Bild nacheinander", soll: "Beide Karten bleiben offen. Der Zähler zeigt 1 Zug mehr." },
+    { name: "Kein Paar", klick: "Zwei Karten mit verschiedenen Bildern nacheinander", soll: "Nach etwa einer Sekunde sind beide wieder verdeckt. Der Zähler zeigt 1 Zug mehr." },
+    { name: "Dieselbe Karte zweimal", fies: 1, klick: "1 → 1", soll: "Karte 1 bleibt einfach offen. Sie zählt nicht als Paar, und der Zähler ändert sich nicht." },
+    { name: "Dritte Karte zu schnell", fies: 1, klick: "Zwei Karten mit verschiedenen Bildern, dann sofort eine dritte", soll: "Solange die zwei Karten offen sind, dreht sich die dritte nicht um. Es sind nie drei Karten gleichzeitig offen." },
+    { name: "Gefundenes Paar anklicken", fies: 1, klick: "Ein Paar finden, dann eine der beiden Karten noch einmal", soll: "Nichts ändert sich: Die Karte bleibt offen, und der Zähler bleibt gleich." },
+    { name: "Gewinnen", klick: "Alle 6 Paare finden. Zähl dabei deine Züge selbst mit.", soll: "Nach dem letzten Paar steht „Gewonnen!“ da, mit derselben Zahl an Zügen, die du gezählt hast." },
+    { name: "Neues Spiel", klick: "Ein paar Karten aufdecken, dann „Neues Spiel“", soll: "Alle Karten sind wieder verdeckt, der Zähler steht auf 0, und die Bilder liegen an anderen Stellen." },
   ];
   const HAENGER = [
     ["Ich sehe nur Text, kein Spiel.", "Deine Datei heißt wahrscheinlich <code>DATEI.txt</code>. Speichere sie im Editor noch einmal mit <i>Datei → Speichern unter</i>. Wähle bei <i>Dateityp</i> unbedingt „Alle Dateien“."],
@@ -1869,11 +1870,11 @@ function bauLotse(box) {
     ["Die Seite bleibt leer, oder beim Klicken passiert nichts.", "Schreib Copilot, was du siehst:", "Wenn ich die Datei im Browser öffne, bleibt die Seite leer oder es passiert beim Klicken nichts. Bitte finde den Fehler." + GANZ],
     ["Ich finde meine Datei nicht mehr.", "Speichere im Editor noch einmal mit <i>Datei → Speichern unter</i> und wähle links den <b>Desktop</b>. Dann findest du die Datei auf dem Startbildschirm."],
   ];
-  const IDEEN_TTT = [
-    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft 🎄 und wie oft ⛄ gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
-    ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die drei Felder der Gewinnreihe goldgelb aufleuchten."],
-    ["❄️ Schneeflocken", "Lass im Hintergrund langsam Schneeflocken fallen. Sie dürfen das Spielfeld nicht verdecken und die Klicks nicht stören."],
-    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer ⛄ und setzt auf ein zufälliges freies Feld."],
+  const IDEEN_MEM = [
+    ["⏱️ Stoppuhr", "Zeig neben dem Zähler eine Stoppuhr, die beim ersten Klick startet und beim letzten Paar stehen bleibt. Bei „Neues Spiel“ steht sie wieder auf 0."],
+    ["🏆 Bestwert", "Merk dir, wie wenige Züge man bisher für ein ganzes Spiel gebraucht hat, und zeig diesen Bestwert an. Er gilt nur, solange die Seite offen ist. Speichere ihn nicht."],
+    ["🔄 Karten drehen sich", "Lass die Karten sich sichtbar umdrehen, wie echte Karten. Klicks während des Umdrehens dürfen nichts kaputt machen."],
+    ["👥 Zu zweit spielen", "Füge einen Modus für zwei Personen hinzu: 🎄 und ⛄ decken abwechselnd auf. Wer ein Paar findet, ist noch einmal dran. Zeig an, wie viele Paare jede Person hat und wer am Ende gewonnen hat."],
   ];
   const PROMPT_VIER = "Erstelle ein 4-gewinnt-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Das Spielfeld hat 7 Spalten und 6 Reihen. Über jeder Spalte steht ihre Nummer von 1 bis 7. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎁, Spieler 2 ist ⭐. Ein Klick auf eine Spalte lässt den Stein in das unterste freie Feld dieser Spalte fallen. Zeig an, wer gerade dran ist. Wenn jemand vier in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Danach kann man keine Steine mehr setzen. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
   // Klickfolgen sind Spaltennummern 1–7 (links = 1), 🎁 beginnt
@@ -1909,11 +1910,11 @@ function bauLotse(box) {
     ["🌙 Tag und Nacht", "Während das Rentier schläft, wird der Hintergrund dunkelblau mit Sternen, danach wieder hell."],
     ["⚽ Spielen", "Füge einen Knopf „Spielen“ hinzu: Er erhöht Fröhlich um 15, senkt aber Ausgeschlafen um 10."],
   ];
-  const feldTTT = `<div class="lotse-feld" aria-label="Spielfeld mit den Feldnummern 1 bis 9: oben 1, 2, 3; Mitte 4, 5, 6; unten 7, 8, 9">${[1,2,3,4,5,6,7,8,9].map(n => `<span>${n}</span>`).join("")}</div>`;
+  const feldMEM = `<div class="lotse-feld m4" aria-label="Spielfeld mit den Kartennummern 1 bis 12: oben 1 bis 4, Mitte 5 bis 8, unten 9 bis 12">${Array.from({ length: 12 }, (_, i) => `<span>${i + 1}</span>`).join("")}</div>`;
   const SPIELE = {
-    ttt: { knopf: "🎄 Tic-Tac-Toe", titel: "Dein Weihnachts-Tic-Tac-Toe", das: "das Tic-Tac-Toe", datei: "tictactoe.html", prompt: PROMPT_TTT, tests: TESTS_TTT, ideen: IDEEN_TTT,
-      kopf: feldTTT, kopfText: "So sind die Felder <b>nummeriert</b>. 🎄 beginnt immer. Klicke die Felder genau in der angegebenen Reihenfolge an.",
-      fehler: "Mein Tic-Tac-Toe hat einen Fehler. Die Felder sind von 1 (oben links) bis 9 (unten rechts) nummeriert. Ich habe so geklickt:" },
+    mem: { knopf: "🃏 Memory", titel: "Dein Weihnachts-Memory", das: "das Memory", datei: "memory.html", prompt: PROMPT_MEM, tests: TESTS_MEM, ideen: IDEEN_MEM,
+      kopf: feldMEM, kopfText: "So sind die Karten <b>nummeriert</b>. Die Bilder liegen bei jedem Spiel woanders. Darum steht bei manchen Tests keine Nummer, sondern was du aufdecken sollst.",
+      fehler: "Mein Memory hat einen Fehler. Die Karten liegen in 3 Reihen zu je 4 und sind von 1 (oben links) bis 12 (unten rechts) nummeriert. Ich habe Folgendes gemacht:" },
     vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "das 4 gewinnt", datei: "viergewinnt.html", prompt: PROMPT_VIER, tests: TESTS_VIER, ideen: IDEEN_VIER,
       kopf: "", kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). 🎁 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
       fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
@@ -1921,7 +1922,7 @@ function bauLotse(box) {
       kopf: "", kopfText: "Mach die Schritte genau wie angegeben. Die Zahlen müssen nicht exakt stimmen, aber die Richtung muss passen. Für Test 7 brauchst du etwas Geduld.",
       fehler: "Mein virtuelles Haustier hat einen Fehler. Ich habe Folgendes gemacht:" },
   };
-  let spiel = "ttt", G = SPIELE.ttt, TESTS = G.tests, IDEEN = G.ideen;
+  let spiel = "mem", G = SPIELE.mem, TESTS = G.tests, IDEEN = G.ideen;
   const ST = [
     { t: "Beschreiben", f: "#f26d6f", h: "#fbd0d0", i: "💬" },
     { t: "Speichern", f: "#f5c341", h: "#fde7a6", i: "💾" },
@@ -1975,7 +1976,7 @@ function bauLotse(box) {
     if (s === 4) {
       const nein = erg.map((x, i) => x === false ? i : -1).filter(i => i >= 0);
       return (nein.length ? `<p><b>Zuerst die Fehler!</b> Für jeden Test mit ❌ steht hier eine fertige Nachricht an Copilot. Schreib ins Feld, was bei dir passiert ist. Die Nachricht ergänzt sich dann von selbst. Schick immer nur <b>eine</b> Nachricht, also einen Fehler, auf einmal.</p>
-        ${nein.map(i => `<div class="lotse-fehler"><label for="lw${i}"><b>Test ${i + 1} (${TESTS[i].name}):</b> Was ist bei dir passiert?</label><input id="lw${i}" data-was="${i}" type="text" maxlength="200" placeholder="z. B. Es stand „Unentschieden!“ da." value="${esc(was[i]).replace(/"/g, "&quot;")}">${kopierKarte(fehlerPrompt(i), `Nachricht an Copilot zu Test ${i + 1}`, `data-fp="${i}"`)}</div>`).join("")}`
+        ${nein.map(i => `<div class="lotse-fehler"><label for="lw${i}"><b>Test ${i + 1} (${TESTS[i].name}):</b> Was ist bei dir passiert?</label><input id="lw${i}" data-was="${i}" type="text" maxlength="200" placeholder="z. B. Es ist gar nichts passiert." value="${esc(was[i]).replace(/"/g, "&quot;")}">${kopierKarte(fehlerPrompt(i), `Nachricht an Copilot zu Test ${i + 1}`, `data-fp="${i}"`)}</div>`).join("")}`
         : `<p>${erg.every(x => x === true) ? "Alle Tests stimmen! 🎉" : "Du hast noch nicht alle Tests gemacht. Geh am besten zurück zu Station 3."} Wünsch dir <b>eine</b> Verbesserung. Klicke auf eine Idee, dann bekommst du die passende Nachricht an Copilot:</p>
         <div class="lotse-ideen">${IDEEN.map(([t], i) => `<button type="button" class="knopf zweit" data-idee="${i}">${t}</button>`).join("")}</div><div class="lotse-idee"></div>`)
         + `<h4 class="lotse-h">So tauschst du den alten Code gegen den neuen aus:</h4>${ERSETZEN}

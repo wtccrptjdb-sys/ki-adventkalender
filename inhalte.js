@@ -3451,7 +3451,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
 <h3>Zum Einstieg: Programmieren ohne Programmieren?</h3>
-<p>Stell dir vor, du schreibst Copilot nur einen Satz: „Bau mir ein Tic-Tac-Toe mit Christbaum gegen Schneemann.“ Und wenige Sekunden später kannst du spielen. Was meinst du: Funktioniert dieses Spiel dann sicher richtig? Notiere deine Vermutung, bevor du weiterliest.</p>
+<p>Stell dir vor, du schreibst Copilot nur einen Satz: „Bau mir ein Weihnachts-Memory mit Christbaum, Schneemann und Rentier.“ Und wenige Sekunden später kannst du spielen. Was meinst du: Funktioniert dieses Spiel dann sicher richtig? Notiere deine Vermutung, bevor du weiterliest.</p>
 <h3>Programmieren mit Worten</h3>
 <p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-d): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
@@ -3463,7 +3463,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <img src="vibe-coding-kreislauf.webp" width="2048" height="930" alt="Erklärgrafik: Wie du mit KI in Runden ein Spiel baust. Vier farbige Karten nebeneinander, verbunden durch Pfeile. Darüber ein gelbes Band: „Du entscheidest: Läuft es? Funktioniert es richtig? Ist es sicher?“ Karte 1, rot, „Beschreiben“, mit Sprechblase: Sag der KI in Alltagssprache, was dein Spiel können soll, und was es nicht tun soll, zum Beispiel keine Daten speichern. Karte 2, gelb, „Generieren“, mit Code-Fenster: Die KI schreibt den Code Stück für Stück als wahrscheinlichste Fortsetzung. Sieht fertig aus, ist aber noch nicht geprüft. Karte 3, blau, „Testen“, mit Checkliste und Lupe: Spiel selbst und lass echte Menschen spielen. Fiese Testfälle: besetztes Feld, Sieg im letzten Zug, Neustart. Karte 4, grün, „Verbessern“, mit Werkzeug: Beschreib ein Problem genau: was du gemacht hast, was du erwartet hast und was passiert ist. Dann wieder testen, Runde für Runde. Ein gepunkteter Pfeil führt von Karte 4 zurück zu Karte 1: „Nächste Runde: Arbeitsschritte geplant wiederholen nennt man iterative Entwicklung.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
-<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> hat drei Teile: Was mache ich? Was <i>sollte</i> passieren? Was passiert <i>wirklich</i>? Passen die letzten beiden nicht zusammen, hast du einen <b>Bug</b> gefunden (einen Fehler im Programm). Besonders wertvoll sind <b>fiese Testfälle</b>: Situationen, an die man beim Bauen leicht nicht denkt, zum Beispiel ein Klick auf ein Feld, das schon besetzt ist.</p>
+<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> hat drei Teile: Was mache ich? Was <i>sollte</i> passieren? Was passiert <i>wirklich</i>? Passen die letzten beiden nicht zusammen, hast du einen <b>Bug</b> gefunden (einen Fehler im Programm). Besonders wertvoll sind <b>fiese Testfälle</b>: Situationen, an die man beim Bauen leicht nicht denkt, zum Beispiel zwei Klicks hintereinander auf dieselbe Memory-Karte.</p>
 <h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
 <ul>
 <li><b>Läuft es?</b> Das Programm startet ohne Fehlermeldung.</li>
@@ -3479,7 +3479,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ol>
 <p>Du hast drei Spiele zur Wahl:</p>
 <ul>
-<li><b>Tic-Tac-Toe</b></li>
+<li>ein <b>Memory</b> mit Weihnachtsbildern</li>
 <li><b>4 gewinnt</b></li>
 <li>ein <b>virtuelles Haustier</b> (vergleichbar mit einem Tamagotchi), das du fütterst, streichelst, badest, schlafen legst und dessen Haufen du wegmachst</li>
 </ul>
@@ -3501,7 +3501,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <ul>
 <li><b>Du bist verantwortlich, nicht die KI.</b> Wenn du Code verwendest, den du nicht getestet hast, weißt du nicht, was er wirklich tut.</li>
 <li><b>Tests finden Fehler, aber sie beweisen nicht, dass es keine gibt.</b> Darum hilft es, wenn auch andere Menschen dein Programm ausprobieren.</li>
-<li><b>Klein ist gut.</b> Tic-Tac-Toe kannst du komplett durchtesten. Bei einer App mit Anmeldung, Passwörtern und Daten anderer Menschen reicht Vibe Coding allein nicht.</li>
+<li><b>Klein ist gut.</b> Ein Memory mit 12 Karten kannst du in wenigen Minuten gründlich testen. Bei einer App mit Anmeldung, Passwörtern und Daten anderer Menschen reicht Vibe Coding allein nicht.</li>
 <li><b>Keine persönlichen Daten in den Prompt.</b> Dein Spiel braucht weder deinen Namen noch die Namen deiner Mitschüler:innen.</li>
 <li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren, wenn die Schule es eingerichtet hat (Microsoft, 2025).</li>
 </ul>`,
