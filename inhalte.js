@@ -2744,6 +2744,90 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
 <p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4). Der Abschnitt „Zum Weiterlesen“ mit dem Video ist freiwillig.</p>`,
+  einfach: `
+<h3>Das lernst du heute</h3>
+<ul>
+<li>Du <b>wählst aus</b>: Welche Aufgaben kann ein Roboter mit Laserscanner erfüllen?</li>
+<li>Du <b>begründest</b>: Wo im Schulhaus kann es Fehlalarme geben, und warum?</li>
+<li>Du <b>prüfst</b>: Erfindet Copilot in einem Einsatzplan Fähigkeiten, die der Roboter gar nicht hat?</li>
+</ul>
+<p class="zitat"><b>Zum Start:</b> Stell dir vor: Nach Schulschluss geht ein Roboter allein durch das BORG. Er vermisst mit einem Laser jeden Gang. Was könnte er dort sinnvoll prüfen? Schreib eine Idee auf. Am Ende planst du genau so einen Einsatz.</p>
+<h3>Ein Roboterhund auf der Baustelle</h3>
+<p>Der Roboterhund <b>Spot</b> ist von der US-Firma Boston Dynamics. Er läuft auf vier Beinen über Baustellen und scannt die Räume. Die Firma Drees &amp; Sommer aus Stuttgart hat das zum Beispiel getestet.</p>
+<p>Warum? Am Bau wird die Arbeit nur sehr langsam effizienter. 20 Jahre lang stieg die Leistung pro Arbeitsstunde am Bau nur um etwa 1&nbsp;% pro Jahr. In der ganzen Wirtschaft waren es 2,8&nbsp;%. Der Roboter soll helfen, den Baufortschritt zu prüfen und festzuhalten.</p>
+<h3>Wie der Roboter sieht</h3>
+<ol>
+<li><b>Laserscanner</b> (Fachbegriff: <b>Lidar</b>): Er schickt Laserlicht los. Er misst, wie lange das Licht bis zur Wand und zurück braucht. Daraus rechnet er die Entfernung aus.</li>
+<li><b>Punktwolke</b> (ein 3D-Bild des Raumes aus vielen Messpunkten): Aus sehr vielen Messungen entsteht ein Abbild des Raumes.</li>
+<li><b>SLAM</b> (gleichzeitig orten und eine Karte bauen): Der Roboter baut die Karte Schritt für Schritt auf. Dabei rechnet er immer mit, wo er gerade steht.</li>
+</ol>
+<p><b>Wichtig:</b> Ein Laserscanner misst <b>nur Entfernungen</b>. Farben, Schrift oder Gesichter erkennt er nicht.</p>
+<h3>Wo steckt die KI?</h3>
+<p>Für ein neues Gebäude gibt es einen digitalen 3D-Plan (Fachbegriff: <b>BIM</b>, ein digitales Gebäudemodell). Eine Software vergleicht den Scan mit dem Plan: Steht jede Wand dort, wo sie stehen soll? Das heißt <b>Soll-Ist-Vergleich</b>.</p>
+<p>Forschende der TU München haben dafür auch <b>maschinelles Lernen</b> genutzt (ein Modell lernt aus Beispielen, Türchen 2). Ein trainiertes Modell erkennt Bauteile auf Fotos. Es prüft: Wurde die richtige Art von Bauteil gebaut?</p>
+<figure class="tuer-illustration">
+<img src="roboterhund-scan.webp" width="2048" height="683" alt="Erklärgrafik: Wie ein Scan-Roboter eine Baustelle mit dem Plan vergleicht, in drei Schritten. Links: „1 · Scannen – Laser misst Entfernungen“. Ein gezeichneter Roboterhund mit Scanner auf dem Rücken sendet gestrichelte rote Laserstrahlen in alle Richtungen. Darüber die Formel: „Strecke = c · t : 2“. Unterschrift: „Licht hin und zurück: Die Laufzeit verrät die Entfernung.“ Mitte: „2 · Punktwolke – Sehr viele Messpunkte“. Ein Grundriss aus vielen schwarzen Punkten zeigt einen Raum mit einer Zwischenwand. Darunter: „Jede Wand wird zu einer Punktreihe“. Unterschrift: „Der Roboter weiß dabei, wo er selbst ist (SLAM).“ Rechts: „3 · Soll-Ist – KI vergleicht mit dem Plan“. Über den Punkten liegt der Plan in Grün. Die Zwischenwand aus roten Punkten steht links neben der geplanten grünen Linie, ein Pfeil zeigt die Verschiebung. Ein Hinweis: „Wand 40 cm versetzt!“. Darunter: „grün = Plan · Punkte = Scan“. Unterschrift: „Ein Mensch prüft: echter Fehler oder Scanfehler?“" loading="lazy">
+<figcaption>erstellt mit Claude.</figcaption>
+</figure>
+<h3>Wie lernt ein Modell, Bauteile zu erkennen?</h3>
+<p>Das Modell der TU München ist ein <b>neuronales Netz</b> (ein Rechenmodell aus vielen verbundenen Recheneinheiten). Es hat mit über 5.000 Fotos von fünf Baustellen gelernt. So funktioniert es, ganz einfach erklärt:</p>
+<ol>
+<li><b>Eingabe:</b> Ein Foto besteht aus <b>Pixeln</b> (Bildpunkten). Jedes Pixel ist eine Zahl für Helligkeit oder Farbe. Diese Zahlen gehen ins Netz.</li>
+<li><b>Neuronen</b> (kleine Recheneinheiten): Jedes Neuron bekommt mehrere Zahlen. Jede Zahl wird mit einem <b>Gewicht</b> (einem einstellbaren Zahlenwert) malgenommen. Das Neuron zählt alles zusammen und gibt eine neue Zahl weiter.</li>
+<li><b>Schichten:</b> Die erste Schicht erkennt meistens Kanten. Spätere Schichten erkennen daraus Muster, dann Teile, dann ganze Dinge, zum Beispiel eine Wand. Viele Schichten hintereinander heißen <b>Deep Learning</b> (tiefes Lernen).</li>
+<li><b>Ausgabe:</b> Am Ende steht, was das Netz erkannt hat, zum Beispiel „Wand“.</li>
+</ol>
+<p><b>Training:</b> Das Netz bekommt sehr viele Beispiele mit der richtigen Antwort. Ein Programm misst, wie falsch das Netz liegt. Dann werden die Gewichte ein kleines Stück verändert, damit der Fehler kleiner wird. Das passiert sehr oft. Große Netze haben Hunderte Millionen Gewichte. Das sind die <b>Parameter</b> aus Türchen 2.</p>
+<p><b>Aber:</b> Das Netz versteht nicht, was eine Wand ist. Es hat nur gelernt, welche Zahlenmuster zu „Wand“ passen. Sieht ein Bauteil anders aus als die Beispiele, kann es sich irren.</p>
+<h3>Wenn der Scan täuscht: Fehlalarme</h3>
+<p>Der Laser misst nur, was das Licht zurückwirft. Diese vier Fehlalarme brauchst du für dein Projekt:</p>
+<ul>
+<li><b>Glas und Spiegel:</b> Glas lässt das meiste Licht durch. Die Fläche fehlt im Scan, und es entstehen falsche Messpunkte.</li>
+<li><b>Schwarz und glänzend:</b> Schwarze Flächen schlucken das Licht. Glänzende Flächen streuen es. Die Messung wird ungenau.</li>
+<li><b>Bewegung:</b> Geht jemand während des Scans vorbei, entstehen <b>Geisterpunkte</b>.</li>
+<li><b>Scanschatten:</b> Was verdeckt ist, zum Beispiel hinter einem Gerüst, trifft der Laser nicht. Dort bleiben Löcher im Scan.</li>
+</ul>
+<p>Darum entscheidet am Ende ein <b>Mensch</b> mit Fachwissen: Ist das ein echtes Problem oder ein Scanfehler?</p>
+<h3>Versprechen und Wirklichkeit</h3>
+<p>Boston Dynamics sagt: Spot kann eine gespeicherte Route allein ablaufen und sich selbst aufladen. Bei Drees &amp; Sommer wurde er 2022 aber noch mit einem Tablet gesteuert. Allein laufen war auf der Baustelle oft nicht erlaubt.</p>
+<p>Achte darauf, wer etwas behauptet. Hersteller und Beratungsfirmen verdienen mit der Technik Geld.</p>
+<h3>Dein Mini-Projekt in drei Schritten</h3>
+<p>Ab heute baust du in jedem Türchen ein kleines KI-Projekt. Etwas Neues erschaffen geht in drei Schritten:</p>
+<ol>
+<li><b>Ideen sammeln</b> und eine auswählen.</li>
+<li><b>Planen:</b> Wie soll die Lösung aussehen? Wo sind ihre Grenzen?</li>
+<li><b>Herstellen und prüfen:</b> bauen, testen, verbessern.</li>
+</ol>
+<p>Copilot hilft dir. Die Entscheidungen triffst du.</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Der Laser erfasst nur, was er trifft. Verdecktes, Durchsichtiges oder Spiegelndes fehlt oder ist falsch.</li>
+<li>Ein trainiertes Modell erkennt nur Bauteile, die seinen Beispielen ähnlich sind.</li>
+<li>Ein Roboter, der scannt, erfasst auch Menschen. Wer die Daten sehen darf, muss vorher geregelt sein.</li>
+<li>Copilot kennt dein Schulhaus nicht. Was er über Räume und Technik schreibt, musst du selbst prüfen.</li>
+</ul>
+<p class="zitat"><b>Merke:</b><br>Ein Laserscanner misst nur Entfernungen. Schrift, Farben und Gesichter erkennt er nicht.<br>Die KI vergleicht Scan und Plan. Ob eine Meldung stimmt, entscheidet ein Mensch.</p>`,
+  einfachAufgabe: `
+<p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
+<ol>
+<li><b>Spiel unten:</b> „Nachtschicht“. Du bist die Bauleitung und prüfst die Meldungen der Software.</li>
+<li><b>Schritt 1: Ideen sammeln</b> (4 Minuten). Kopiere in Copilot: <code>Ich plane für meine Schule einen Roboter, der nach Schulschluss allein durch das Gebäude geht. Er misst nur Entfernungen mit einem Laserscanner (Lidar) und vergleicht sie mit dem Bauplan. Er hat keine Kamera. Nenne mir 5 verschiedene sinnvolle Aufgaben für ihn, jeweils in einem Satz.</code><br>Streich alles, was ein Laserscanner nicht kann. Wähl dann eine Aufgabe aus. Oder nimm deine Idee vom Start.</li>
+<li><b>Schritt 2: Planen</b> (5 Minuten). Schreib selbst einen Steckbrief mit fünf Punkten:
+<ul>
+<li><b>Aufgabe:</b> Was soll der Roboter prüfen?</li>
+<li><b>Route:</b> drei Orte im Schulhaus</li>
+<li><b>Vergleich:</b> Was wird mit dem Plan verglichen?</li>
+<li><b>Fehlalarm:</b> Welcher droht dort, und warum? (Glas, Glanz, Bewegung oder Scanschatten)</li>
+<li><b>Mensch:</b> Wer prüft die Meldungen?</li>
+</ul></li>
+<li><b>Schritt 3: Herstellen und prüfen</b> (6 Minuten). Kopiere in Copilot und füg deinen Steckbrief ein: <code>Erstelle aus meinem Steckbrief einen Einsatzplan als Tabelle mit den Spalten „Ort“, „Was wird geprüft“, „Möglicher Fehlalarm“ und „Wer entscheidet“. Erfinde keine Fähigkeiten dazu: Der Roboter hat nur einen Laserscanner. [Steckbrief einfügen]</code></li>
+<li><b>Prüfen:</b> Verspricht Copilot etwas, das ein Laserscanner nicht kann? Zum Beispiel Farben oder Gesichter erkennen? Verbessere mindestens einen Punkt. Einsatzplan und Verbesserung brauchst du im Quiz.</li>
+<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
+<li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
+<li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
+<li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
+</ol>
+<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Adrian, N., &amp; Pham, Q.-C. (2019). <cite>Locating transparent objects to millimetre accuracy</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1903.02908" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1903.02908</a></p>
