@@ -3358,8 +3358,8 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>
 <p>Laut Google sollen die Audio-Zusammenfassungen die Inhalte der Quellen sachlich wiedergeben, ohne eigene Wertungen. Gleichzeitig warnt Google: Die Zusammenfassungen und die Stimmen sind KI-generiert und können <b>Ungenauigkeiten</b> enthalten (Google, o.&nbsp;J.-b).</p>
 <figure class="tuer-illustration">
-<img src="ki-podcast.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Quelle hochladen – Das Notebook kennt nur, was du hineingibst“. Eine PDF-Seite mit dem Titel „Vom Einfall zum Plan“, darunter „Notebook = deine Quellen“. Unterschrift: „Quellenbasiert: Antworten mit Herkunftsangabe.“ Mitte: „2 · Steuern – Im Studio: Format, Sprache, Prompt“. Drei Felder: „Format: Detaillierte Analyse“, „Sprache: Deutsch“ und „Prompt: Erklärt die fünf Schritte für 14- bis 15-Jährige und wendet sie auf meine Idee an: Klassenstand beim Tag der offenen Tür …“. Unterschrift: „Dein Prompt richtet das Gespräch auf deine Idee aus.“ Rechts: „3 · Anhören &amp; prüfen – Klingt sicher. Stimmt es auch?“. Zwei Sprechblasen: „Zuerst überlegst du dir dein Ziel …“ und, rot hinterlegt, „… und fragst nach 20 Ideen!“. Darunter eine Tonspur und drei Schilder: „stimmt“, „verdreht“, „erfunden“. Darunter: „Vergleiche mit der Quelle“. Unterschrift: „Wer die Quelle kennt, hört die Fehler.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="ki-podcast.webp?v=20261213-t22-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Schritten. Quelle lesen: Auf Seite 4 der PDF „Vom Einfall zum Plan“ steht „Lieber schnell bauen als perfekt.“ Podcast anhören: Eine KI-Stimme sagt im Beispiel „Erst testen, wenn alles perfekt ist.“ Aussage prüfen: Die Aussage ist verdreht. Die Quelle empfiehlt frühes Testen." loading="lazy">
+<figcaption>Beispiel nach „Vom Einfall zum Plan“ (S. 4). Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Deine Quelle: Vom Einfall zum Plan</h3>
 <p>Deine Quelle für heute ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie verbindet zwei Dinge:</p>
@@ -3426,8 +3426,8 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>
 <p>Laut Google sollen die Audio-Zusammenfassungen die Quellen sachlich wiedergeben, ohne eigene Meinung. Google warnt aber auch: Sie sind von einer KI gemacht und können <b>Fehler</b> enthalten.</p>
 <figure class="tuer-illustration">
-<img src="ki-podcast.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Quelle hochladen – Das Notebook kennt nur, was du hineingibst“. Eine PDF-Seite mit dem Titel „Vom Einfall zum Plan“, darunter „Notebook = deine Quellen“. Unterschrift: „Quellenbasiert: Antworten mit Herkunftsangabe.“ Mitte: „2 · Steuern – Im Studio: Format, Sprache, Prompt“. Drei Felder: „Format: Detaillierte Analyse“, „Sprache: Deutsch“ und „Prompt: Erklärt die fünf Schritte für 14- bis 15-Jährige und wendet sie auf meine Idee an: Klassenstand beim Tag der offenen Tür …“. Unterschrift: „Dein Prompt richtet das Gespräch auf deine Idee aus.“ Rechts: „3 · Anhören &amp; prüfen – Klingt sicher. Stimmt es auch?“. Zwei Sprechblasen: „Zuerst überlegst du dir dein Ziel …“ und, rot hinterlegt, „… und fragst nach 20 Ideen!“. Darunter eine Tonspur und drei Schilder: „stimmt“, „verdreht“, „erfunden“. Darunter: „Vergleiche mit der Quelle“. Unterschrift: „Wer die Quelle kennt, hört die Fehler.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="ki-podcast.webp?v=20261213-t22-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Schritten. Quelle lesen: Auf Seite 4 der PDF „Vom Einfall zum Plan“ steht „Lieber schnell bauen als perfekt.“ Podcast anhören: Eine KI-Stimme sagt im Beispiel „Erst testen, wenn alles perfekt ist.“ Aussage prüfen: Die Aussage ist verdreht. Die Quelle empfiehlt frühes Testen." loading="lazy">
+<figcaption>Beispiel nach „Vom Einfall zum Plan“ (S. 4). Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Deine Quelle: Vom Einfall zum Plan</h3>
 <p>Deine Quelle ist die PDF <b>„Vom Einfall zum Plan“</b>. Sie verbindet zwei Dinge:</p>
