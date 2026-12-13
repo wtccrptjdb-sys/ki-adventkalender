@@ -3514,7 +3514,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
 <h3>Das Rentier hat 110 von 100 Punkten</h3>
-<p>Du startest das Rentier-Spiel neu und klickst schnell dreimal auf <b>Füttern</b>. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel, prüfst solche Fälle und lässt Fehler gezielt beheben.</p>
+<p>Dein Rentierbaby ist gerade geschlüpft. Du fütterst es dreimal. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel und prüfst solche Fälle.</p>
 <h3>Programmieren mit Worten</h3>
 <p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-c): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
@@ -3524,16 +3524,16 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <h3>So testest und verbesserst du dein Spiel</h3>
 <p>Du beschreibst die Spielregeln und lässt Copilot den Code schreiben. Dann öffnest du das Spiel im Browser und probierst eine Regel aus. Wenn du einen Fehler findest, beschreibst du ihn Copilot. Mit dem geänderten Code probierst du dasselbe noch einmal. Die Agile Alliance (o.&nbsp;J.) nennt diese Arbeitsweise <b>iterative Entwicklung</b> (ein Programm in mehreren Runden testen und verbessern).</p>
 <figure class="tuer-illustration">
-<img src="vibe-coding-kreislauf.webp?v=20261213-t23-testen" width="2172" height="724" alt="Vier Schritte am Beispiel eines Rentier-Spiels. Beschreiben: Der Wert für „Satt“ darf höchstens 100 sein. Code erzeugen: Die KI schreibt das Spiel. Testen: Nach einem Neustart schnell dreimal füttern. Erwartet: Satt 100. Beobachtet: Satt 110. Verbessern: Nach der Korrektur zeigt ein neuer Test Satt 100. Ein Pfeil führt von der Verbesserung zurück zum Testen." loading="lazy">
+<img src="vibe-coding-kreislauf.webp?v=20261213-t23-testen" width="2172" height="724" alt="Vier Schritte am Beispiel eines Rentier-Spiels. Beschreiben: Der Wert für „Satt“ darf höchstens 100 sein. Code erzeugen: Die KI schreibt das Spiel. Testen: Das Rentierbaby nach dem Schlüpfen dreimal füttern. Erwartet: Satt 100. Beobachtet: Satt 110. Verbessern: Nach der Korrektur zeigt ein neuer Test Satt 100. Ein Pfeil führt von der Verbesserung zurück zum Testen." loading="lazy">
 <figcaption>Testfall aus dem Bau-Lotsen. Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <p>So hältst du einen <b>Testfall</b> (einen gezielten Versuch) fest:</p>
 <ol>
-<li><b>Was mache ich?</b> Ich starte das Spiel neu und klicke schnell dreimal auf „Füttern“.</li>
+<li><b>Was mache ich?</b> Ich lasse das Rentierbaby schlüpfen und füttere es dreimal.</li>
 <li><b>Was sollte passieren?</b> Der Wert „Satt“ steigt auf 100, weil 100 die Obergrenze ist.</li>
 <li><b>Was passiert wirklich?</b> Im Beispiel zeigt das Spiel 110 an.</li>
 </ol>
-<p>Die 110 verraten einen <b>Bug</b> (Fehler im Programm). Beim schnellen Füttern prüfst du eine Situation, die du beim normalen Spielen leicht übersiehst. Einen solchen Versuch nennen wir einen <b>fiesen Testfall</b>. Du könntest auch testen, was passiert, wenn du das Rentier fütterst, während es schläft.</p>
+<p>Die 110 verraten einen <b>Bug</b> (Fehler im Programm). Du hast geprüft, ob das Spiel an einer Obergrenze richtig reagiert. Das ist ein <b>fieser Testfall</b>. Du kannst auch prüfen, was passiert, wenn du das Rentier füttern willst, während es schläft.</p>
 <h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
 <ul>
 <li><b>Läuft es?</b> Das Programm öffnet sich im Browser, und du kannst losspielen.</li>
@@ -3549,9 +3549,9 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ol>
 <p>Du hast drei Spiele zur Wahl:</p>
 <ul>
-<li>ein <b>Memory</b> mit Weihnachtsbildern</li>
-<li><b>4 gewinnt</b></li>
-<li>ein <b>virtuelles Haustier</b> (vergleichbar mit einem Tamagotchi), das du fütterst, streichelst, badest, schlafen legst und dessen Haufen du wegmachst</li>
+<li><b>Memory:</b> Du schreibst die Regeln für sechs Paare mit Weihnachtsbildern.</li>
+<li><b>4 gewinnt:</b> Du schreibst die Regeln für zwei Personen an einem Gerät.</li>
+<li><b>Virtuelles Haustier:</b> Aus einem Ei schlüpft ein Rentierbaby, um das du dich im Spiel kümmerst. Seine Gedankenblase sagt dir, was es braucht. Dafür bekommst du einen fertigen Masterprompt (eine ausführliche Anweisung für die KI).</li>
 </ul>
 <p>Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ist KI-Code schneller und sicher?</summary>
@@ -3571,18 +3571,17 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>`,
   aufgabe: `
 <p><b>So spielst du kostenlos:</b> Lass dir von einem KI-Chat den Code geben. Speichere ihn im Editor als <code>.html</code>-Datei und öffne die Datei im Browser. Der Bau-Lotse zeigt dir jeden Schritt.</p>
+<p><a href="tuerchen-23-bildanleitung.pdf" target="_blank" rel="noopener">Bebilderte Windows-Anleitung für Memory (PDF)</a></p>
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
 <li><b>Mini-Projekt „Mein Weihnachtsspiel“, Schritt 1: Ideen erzeugen</b> (3 Minuten)
 <ul>
 <li>Wähle im <b>Bau-Lotsen</b> eines der drei Spiele.</li>
-<li>Gib Copilot diesen Prompt (deine Eingabe an die KI) und ersetze <code>[Spiel]</code> durch dein Spiel:<br>
-<code>Ich baue mit dir ein [Spiel] als Browserspiel. Schlag mir 5 verschiedene Ideen vor, wie ich es weihnachtlich und persönlich gestalten kann, zum Beispiel mit anderen Figuren, Farben oder einer kleinen Zusatzregel. Jede Idee in einem Satz. Das Spiel soll keine Daten speichern oder verschicken.</code></li>
-<li>Wähle <b>eine</b> Idee aus.</li>
+<li>Wähle <b>eine</b> Gestaltungsidee, zum Beispiel eigene Weihnachtsbilder oder andere Farben. Ein KI-Chat kann dir beim Sammeln von Ideen helfen.</li>
 </ul></li>
 <li><b>Schritt 2: Planen</b> (3 Minuten). Schreib selbst auf:
 <ul>
-<li><b>Was soll dein Spiel tun?</b> Zwei Sätze, mit deiner Idee.</li>
+<li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Regeln und deine Gestaltungsidee in das Feld in Station 1. Beim Rentier lies zuerst die Einführung und notiere, woran du erkennst, dass es bereit zum Wachsen ist.</li>
 <li><b>Deinen eigenen fiesen Testfall</b> mit allen drei Teilen:
 <ol>
 <li>Was mache ich?</li>
@@ -3593,7 +3592,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Schritt 3: Herstellen und prüfen</b> (11 Minuten)
 <ul>
 <li>Geh im Bau-Lotsen durch die Stationen <b>1 Beschreiben</b>, <b>2 Speichern</b>, <b>3 Testen</b> und <b>5 Verbessern</b>.</li>
-<li>Ergänze den Prompt in Station 1 um deine Idee.</li>
+<li>Kopiere in Station 1 die Anweisung für dein Spiel und schicke sie an den KI-Chat. Bei Memory und 4 gewinnt fügt der Bau-Lotse deine Regeln ein. Beim Rentier kopierst du den fertigen Masterprompt.</li>
 <li>Mach die vorgegebenen Testfälle und deinen eigenen.</li>
 <li><b>Beschreib den Fehler und teste erneut:</b> Nutze in Station 5 die fertige Nachricht für den vorgegebenen Test oder die Vorlage für deinen eigenen Testfall. Sobald du den geänderten Code gespeichert hast, führst du deinen Test und die vorgegebenen Tests noch einmal aus.</li>
 </ul></li>
@@ -3601,7 +3600,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 27 Minuten (Lesen 6 · Mini-Projekt 17 · Quiz 4). Die Stationen Testperson und Code-Lupe im Bau-Lotsen und der Abschnitt „Zum Weiterlesen“ sind freiwillig.</p>`,
+<p class="klein">Plane für deinen ersten Durchgang etwa eine Unterrichtsstunde ein. Die Stationen Testperson und Code-Lupe im Bau-Lotsen und der Abschnitt „Zum Weiterlesen“ sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>

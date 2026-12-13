@@ -1736,7 +1736,7 @@ function rechtCheck(box) {
 
 // ---------- Bau-Lotse (Türchen 23): Schritt für Schritt zum eigenen Spiel (Memory, 4 gewinnt, virtuelles Haustier)
 function bauLotse(box) {
-  const PROMPT_MEM = "Erstelle ein Memory-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Es gibt 12 Karten in 3 Reihen zu je 4 Karten. Auf den Karten sind 6 Weihnachtsbilder, jedes genau zweimal: 🎄, ⛄, 🎁, ⭐, 🔔 und 🦌. Am Anfang liegen alle Karten verdeckt und sind zufällig gemischt. Ein Klick deckt eine Karte auf. Wenn zwei Karten aufgedeckt sind und dasselbe Bild zeigen, bleiben sie offen. Zeigen sie verschiedene Bilder, werden sie nach einer Sekunde wieder umgedreht. Zeig an, wie viele Züge man schon gebraucht hat. Ein Zug ist das Aufdecken von zwei Karten. Wenn alle Paare gefunden sind, zeig „Gewonnen!“ und die Zahl der Züge. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const RAHMEN = `Gib eine vollständige HTML-Datei ab, von <!doctype html> bis </html>, in einem einzigen HTML-Codeblock. Die Datei enthält HTML, CSS und JavaScript und muss nach einem Doppelklick offline im Browser funktionieren. Setze <html lang="de-AT"> und <meta charset="utf-8"> ein. Verwende keine externen Dateien, Bibliotheken, Netzwerkanfragen oder Datenspeicher. Zeig den Spielstand und das Ende auf der Seite an. Verwende gut lesbare Beschriftungen, passende Kontraste und Schaltflächen, die sich mit Maus, Touch und Tastatur bedienen lassen. Erkläre unter dem Codeblock in drei kurzen Sätzen, wofür HTML, CSS und JavaScript in diesem Spiel da sind.`;
   const GANZ = " Gib mir danach bitte die ganze Datei noch einmal, nicht nur die geänderten Zeilen.";
   // Kartennummern 1–12 (oben links = 1, unten rechts = 12). Die Bilder liegen bei jedem Spiel woanders.
   const TESTS_MEM = [
@@ -1744,10 +1744,10 @@ function bauLotse(box) {
     { name: "Paar finden", klick: "Zwei Karten mit gleichem Bild nacheinander", soll: "Beide Karten bleiben offen. Der Zähler zeigt 1 Zug mehr." },
     { name: "Kein Paar", klick: "Zwei Karten mit verschiedenen Bildern nacheinander", soll: "Nach etwa einer Sekunde sind beide wieder verdeckt. Der Zähler zeigt 1 Zug mehr." },
     { name: "Dieselbe Karte zweimal", fies: 1, klick: "1 → 1", soll: "Karte 1 bleibt einfach offen. Sie zählt nicht als Paar, und der Zähler ändert sich nicht." },
-    { name: "Dritte Karte zu schnell", fies: 1, klick: "Zwei Karten mit verschiedenen Bildern, dann sofort eine dritte", soll: "Solange die zwei Karten offen sind, dreht sich die dritte nicht um. Es sind nie drei Karten gleichzeitig offen." },
+    { name: "Dritte Karte zu schnell", fies: 1, klick: "Zwei Karten mit verschiedenen Bildern, dann sofort eine weitere verdeckte Karte", soll: "Solange die zwei Bilder ohne Paar offen sind, dreht sich keine weitere verdeckte Karte um. Schon gefundene Paare bleiben offen." },
     { name: "Gefundenes Paar anklicken", fies: 1, klick: "Ein Paar finden, dann eine der beiden Karten noch einmal", soll: "Nichts ändert sich: Die Karte bleibt offen, und der Zähler bleibt gleich." },
     { name: "Gewinnen", klick: "Alle 6 Paare finden. Zähl dabei deine Züge selbst mit.", soll: "Nach dem letzten Paar steht „Gewonnen!“ da, mit derselben Zahl an Zügen, die du gezählt hast." },
-    { name: "Neues Spiel", klick: "Ein paar Karten aufdecken, dann „Neues Spiel“", soll: "Alle Karten sind wieder verdeckt, der Zähler steht auf 0, und die Bilder liegen an anderen Stellen." },
+    { name: "Neues Spiel", fies: 1, klick: "Zwei verschiedene Karten aufdecken. Gleich auf „Neues Spiel“ klicken und eine Karte der neuen Runde öffnen.", soll: "Die neue Runde startet mit 12 verdeckten, neu gemischten Karten und 0 Zügen. Die neu geöffnete Karte bleibt offen, auch wenn die Wartezeit der alten Runde endet." },
   ];
   const HAENGER = [
     ["Ich sehe nur Text, kein Spiel.", "Deine Datei heißt wahrscheinlich <code>DATEI.txt</code>. Speichere sie im Editor noch einmal mit <i>Datei → Speichern unter</i>. Wähle bei <i>Dateityp</i> unbedingt „Alle Dateien“."],
@@ -1763,53 +1763,62 @@ function bauLotse(box) {
     ["🔄 Karten drehen sich", "Lass die Karten sich sichtbar umdrehen, wie echte Karten. Klicks während des Umdrehens dürfen nichts kaputt machen."],
     ["👥 Zu zweit spielen", "Füge einen Modus für zwei Personen hinzu: 🎄 und ⛄ decken abwechselnd auf. Wer ein Paar findet, ist noch einmal dran. Zeig an, wie viele Paare jede Person hat und wer am Ende gewonnen hat."],
   ];
-  const PROMPT_VIER = "Erstelle ein 4-gewinnt-Spiel als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Das Spielfeld hat 7 Spalten und 6 Reihen. Über jeder Spalte steht ihre Nummer von 1 bis 7. Zwei Personen spielen abwechselnd am selben Computer: Spieler 1 ist 🎁, Spieler 2 ist ⭐. Ein Klick auf eine Spalte lässt den Stein in das unterste freie Feld dieser Spalte fallen. Zeig an, wer gerade dran ist. Wenn jemand vier in einer Reihe hat (waagrecht, senkrecht oder diagonal), zeig an, wer gewonnen hat. Danach kann man keine Steine mehr setzen. Wenn alle Felder voll sind und niemand gewonnen hat, zeig „Unentschieden!“. Darunter kommt ein Knopf „Neues Spiel“. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
-  // Klickfolgen sind Spaltennummern 1–7 (links = 1), 🎁 beginnt
+  // Klickfolgen sind Spaltennummern 1–7 (links = 1), Person 1 beginnt
   const TESTS_VIER = [
-    { name: "Senkrecht gewinnen", klick: "1 → 2 → 1 → 2 → 1 → 2 → 1", soll: "🎁 hat in Spalte 1 vier Steine übereinander. Es wird angezeigt, dass 🎁 gewonnen hat." },
-    { name: "Waagrecht gewinnen", klick: "1 → 1 → 2 → 2 → 3 → 3 → 4", soll: "🎁 hat unten vier nebeneinander (Spalten 1 bis 4). Es wird angezeigt, dass 🎁 gewonnen hat." },
-    { name: "Stein fällt nach unten", klick: "4", soll: "Der 🎁 liegt ganz unten in Spalte 4, nicht oben." },
-    { name: "Diagonal gewinnen", fies: 1, klick: "1 → 2 → 2 → 3 → 3 → 4 → 3 → 4 → 4 → 7 → 4", soll: "🎁 hat eine schräge Reihe von links unten nach rechts oben (Spalten 1 bis 4). Es wird angezeigt, dass 🎁 gewonnen hat." },
-    { name: "Volle Spalte", fies: 1, klick: "1 → 1 → 1 → 1 → 1 → 1, danach noch einmal 1", soll: "Spalte 1 ist nach sechs Steinen voll. Der siebte Klick ändert nichts, und 🎁 ist weiter dran." },
-    { name: "Klick nach dem Sieg", fies: 1, klick: "1 → 2 → 1 → 2 → 1 → 2 → 1, danach 5", soll: "🎁 hat gewonnen. Der Klick auf Spalte 5 darf nichts mehr ändern." },
-    { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und 🎁 ist dran." },
+    { name: "Senkrecht gewinnen", klick: "1 → 2 → 1 → 2 → 1 → 2 → 1", soll: "Person 1 hat in Spalte 1 vier Steine übereinander. Es wird angezeigt, dass Person 1 gewonnen hat." },
+    { name: "Waagrecht gewinnen", klick: "1 → 1 → 2 → 2 → 3 → 3 → 4", soll: "Person 1 hat unten vier nebeneinander (Spalten 1 bis 4). Es wird angezeigt, dass Person 1 gewonnen hat." },
+    { name: "Stein fällt nach unten", klick: "4", soll: "Der erste Stein liegt ganz unten in Spalte 4, nicht oben." },
+    { name: "Diagonal gewinnen", fies: 1, klick: "1 → 2 → 2 → 3 → 3 → 4 → 3 → 4 → 4 → 7 → 4", soll: "Person 1 hat eine schräge Reihe von links unten nach rechts oben (Spalten 1 bis 4). Es wird angezeigt, dass Person 1 gewonnen hat." },
+    { name: "Zweite Diagonale", fies: 1, klick: "7 → 6 → 6 → 5 → 5 → 4 → 5 → 4 → 4 → 1 → 4", soll: "Person 1 hat eine schräge Reihe von links oben nach rechts unten (Spalten 4 bis 7). Es wird angezeigt, dass Person 1 gewonnen hat." },
+    { name: "Volle Spalte", fies: 1, klick: "1 → 1 → 1 → 1 → 1 → 1, danach noch einmal 1", soll: "Spalte 1 ist nach sechs Steinen voll. Der siebte Klick ändert nichts, und Person 1 ist weiter dran." },
+    { name: "Klick nach dem Sieg", fies: 1, klick: "1 → 2 → 1 → 2 → 1 → 2 → 1, danach 5", soll: "Person 1 hat gewonnen. Der Klick auf Spalte 5 darf nichts mehr ändern." },
+    { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und Person 1 ist dran." },
   ];
   const IDEEN_VIER = [
-    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft 🎁 und wie oft ⭐ gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
+    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft jede Person gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
     ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die vier Felder der Gewinnreihe goldgelb aufleuchten."],
     ["⬇️ Steine fallen sichtbar", "Lass jeden Stein sichtbar von oben in sein Feld fallen. Klicks während des Fallens dürfen nichts kaputt machen."],
-    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer ⭐ und wählt eine zufällige Spalte, die noch nicht voll ist."],
+    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer als Person 2 und wählt eine zufällige Spalte, die noch nicht voll ist."],
   ];
-  const PROMPT_TIER = "Erstelle ein virtuelles Haustier als eine einzige HTML-Datei mit CSS und JavaScript, ohne externe Dateien. Schreib <meta charset=\"utf-8\"> in den Kopf. Das Haustier ist ein Rentier 🦌. Es hat vier Werte von 0 bis 100, die als Balken mit Zahl angezeigt werden: Satt, Sauber, Fröhlich und Ausgeschlafen. Am Anfang steht jeder Wert auf 50. Es gibt fünf Knöpfe: „Füttern“ erhöht Satt um 20. „Streicheln“ erhöht Fröhlich um 20. „Baden“ erhöht Sauber um 20. „Schlafen“ lässt das Rentier 10 Sekunden schlafen (zeig 💤), danach steht Ausgeschlafen auf 100; während es schläft, bewirken die anderen Knöpfe nichts. Nach jedem dritten Füttern macht das Rentier einen Haufen 💩. Solange ein Haufen da ist, sinkt Sauber doppelt so schnell. „Haufen wegmachen“ entfernt den Haufen. Alle 5 Sekunden sinkt jeder Wert um 5. Kein Wert darf unter 0 oder über 100 gehen. Wenn ein Wert 0 erreicht, zeig eine passende Warnung, zum Beispiel „Ich habe Hunger!“. Darunter kommt ein Knopf „Neues Spiel“, der alles auf den Anfang setzt. Speichere und sende keine Daten. Erkläre danach in drei Sätzen, welcher Teil des Codes was macht.";
+  const PROMPT_TIER = `Erstelle das Browserspiel „Mein Rentier wächst“. Zeige ein Ei, ein kleines Rentierbaby und später ein deutlich größeres Rentier mit eigener Gestaltung. Zeige in jeder Phase eine gut sichtbare Gedankenblase, die nach jeder Aktion aktualisiert wird.
+
+1. Ei: Das Spiel beginnt mit einem Ei. Von den Pflegeknöpfen ist nur „Streicheln“ aktiv. Zeige in der Blase „Streichle mein Ei“ und den Fortschritt von 0/3 bis 2/3. Beim dritten Streicheln schlüpft sofort das Rentierbaby. Das Streicheln des Eis zählt nicht für die Babypflege.
+2. Baby: Zeige vier Balken mit Zahl: „Satt“, „Sauber“, „Fröhlich“ und „Ausgeschlafen“. Jeder beginnt bei 50, bleibt zwischen 0 und 100 und ändert sich durch Pflege oder neu entstehende Haufen. „Füttern“ erhöht Satt um 20, bis höchstens 100. Genau drei Fütterungen zählen: 50 → 70 → 90 → 100. Beim zweiten und dritten Füttern entsteht jeweils ein Haufen, der Sauber um 25 senkt. Zeige, wie viele Haufen gerade da sind. „Haufen wegmachen“ entfernt per Klick einen vorhandenen Haufen, erhöht Sauber um 50 (höchstens 100) und zählt eine erledigte Pflegeaktion. Am Ende sind zwei Haufen entfernt. „Streicheln“ zählt höchstens fünfmal, „Spielen“ höchstens zweimal. Beide erhöhen „Fröhlich“ pro erfolgreichem Klick um 10 (höchstens 100). Streicheln und Spielen zählen weiter bis zu ihren eigenen Vorgaben, auch wenn „Fröhlich“ bereits 100 zeigt. Zeige für jede Aufgabe ihren Fortschritt. Sperre erfüllte Pflegeknöpfe sowie „Haufen wegmachen“, wenn gerade kein Haufen da ist.
+3. Schlaf: „Schlafen legen“ startet einmalig zehn Sekunden Schlaf. Zeige 💤 und in der Gedankenblase „Ich schlafe gerade.“ Währenddessen sind die Pflegeknöpfe gesperrt. Erst beim Aufwachen erreicht „Ausgeschlafen“ 100 und der Schlaf zählt als erledigt.
+4. Zufriedenheit und Wachstum: Die Zufriedenheit beginnt beim Schlüpfen bei 0. Jede der drei Fütterungen bringt 10 Punkte, jedes der fünf Streicheln 4, jedes der zwei Spiele 10, jeder der zwei entfernten Haufen 10 und der abgeschlossene Schlaf 10. Das ergibt genau 100 Punkte. Jede Aktion zählt höchstens bis zu ihrer Vorgabe. Bei 100 und erst wenn alle Aufgaben erledigt sind, wächst das Baby sofort zu einem größeren Rentier. Zeige „Dein Rentier ist gewachsen!“ und lass die Zufriedenheit auf 100. Die Pflege endet, „Neues Spiel“ bleibt verfügbar.
+5. Gedankenblase: Beim Baby zeigt sie zuerst „Mach bitte meinen Haufen weg“, falls einer da ist. Bei Sauber 0 zeige dabei „Hilf mir bitte: Mach meine Haufen weg!“ Sonst zeigt sie die erste noch offene Aufgabe in dieser Reihenfolge: füttern, streicheln, spielen, schlafen legen. Während des Schlafs hat „Ich schlafe gerade“ Vorrang. Beim großen Rentier steht „Ich bin groß! Magst du mit einem neuen Ei beginnen?“
+6. Neustart: „Neues Spiel“ zeigt sofort wieder das Ei mit 0/3. Setze alle Werte, Zähler und Hinweise zurück und brich einen laufenden Schlaf ab. Eine alte Wartezeit darf in einer neuen Runde nichts ändern.`;
   const TESTS_TIER = [
-    { name: "Füttern", klick: "„Neues Spiel“, dann 1 × Füttern", soll: "Satt steigt um 20, also von etwa 50 auf etwa 70." },
-    { name: "Nicht über 100", fies: 1, klick: "„Neues Spiel“, dann 3 × schnell Füttern", soll: "Satt steht höchstens auf 100, nie auf 110." },
-    { name: "Haufen", klick: "„Neues Spiel“, dann 3 × Füttern", soll: "Ein Haufen 💩 erscheint." },
-    { name: "Haufen wegmachen", klick: "Nach Test 3: „Haufen wegmachen“", soll: "Der Haufen ist weg." },
-    { name: "Wegmachen ohne Haufen", fies: 1, klick: "„Neues Spiel“, dann „Haufen wegmachen“", soll: "Nichts geht kaputt: keine Fehlermeldung, kein Wert ändert sich falsch." },
-    { name: "Schlafen sperrt Knöpfe", fies: 1, klick: "„Neues Spiel“, dann Schlafen, sofort danach Füttern", soll: "Während 💤 zu sehen ist, ändert Füttern nichts. Nach dem Aufwachen steht Ausgeschlafen auf 100." },
-    { name: "Nicht unter 0", fies: 1, klick: "„Neues Spiel“, dann etwa eine Minute nichts tun", soll: "Alle Werte sinken, aber keiner unter 0. Bei 0 erscheint eine Warnung." },
-    { name: "Neues Spiel", klick: "Irgendetwas klicken, dann „Neues Spiel“", soll: "Alle Werte stehen wieder auf 50, kein Haufen ist zu sehen." },
+    { name: "Schlüpfen", klick: "Streichle das Ei erst zweimal und dann ein drittes Mal.", soll: "Nach zwei Klicks siehst du noch das Ei. Nach dem dritten schlüpft das Baby. Es startet bei Satt 50 und 0/5 Streicheleinheiten. Die Blase bittet ums Füttern." },
+    { name: "Nicht über 100", fies: 1, klick: "Lass das Baby schlüpfen und füttere es dreimal. Versuch es ein viertes Mal.", soll: "Satt steigt von 50 auf 70, 90 und 100. Ein vierter Klick ändert weder Satt noch Zufriedenheit. Die Blase erinnert ans Wegmachen." },
+    { name: "Zwei Haufen wegmachen", klick: "Lass das Baby schlüpfen, füttere es dreimal und mache beide Haufen nacheinander weg.", soll: "Nach dem zweiten Füttern gibt es einen Haufen, nach dem dritten zwei, und Sauber steht bei 0. Jeder Klick macht einen Haufen weg und hebt Sauber um 50. Danach bittet die Blase ums Streicheln." },
+    { name: "Streicheln und spielen", klick: "Lass das Baby schlüpfen, streichle es fünfmal und spiel zweimal mit ihm. Versuche beides noch einmal.", soll: "Die Zähler bleiben bei 5/5 und 2/2. Die Zufriedenheit liegt bei 40. Das Baby darf noch nicht wachsen." },
+    { name: "Während des Schlafs", fies: 1, klick: "Lass das Baby schlüpfen. Lege es schlafen und versuche sofort, es zu füttern.", soll: "Die Blase zeigt „Ich schlafe gerade.“ Satt bleibt bei 50. Nach zehn Sekunden steht Ausgeschlafen bei 100 und die Zufriedenheit steigt auf 10." },
+    { name: "Wachsen bei 100", klick: "Lass das Baby schlüpfen. Füttere es dreimal, mache zwei Haufen weg, streichle es fünfmal und spiel zweimal. Lege es zum Schluss schlafen.", soll: "Vor dem Schlaf bleibt es bei 90 Zufriedenheit ein Baby. Erst beim Aufwachen erreicht es 100 und wird sichtbar größer." },
+    { name: "Neues Spiel während des Schlafs", fies: 1, klick: "Lass das Baby schlüpfen, lege es schlafen und klicke gleich auf „Neues Spiel“. Warte zehn Sekunden.", soll: "Das Ei bleibt sichtbar, der Fortschritt steht bei 0/3. Die alte Schlafzeit ändert nichts an der neuen Runde." },
   ];
   const IDEEN_TIER = [
     ["🏷️ Name geben", "Füge ein Eingabefeld hinzu, in dem man dem Rentier einen Namen gibt. Der Name steht über dem Rentier. Speichere ihn nicht."],
-    ["😊 Gesicht zeigt die Laune", "Zeig neben dem Rentier ein Gesicht: 😊, wenn alle Werte über 50 sind, 😐 sonst, und 😢, wenn ein Wert unter 20 ist."],
+    ["🧣 Schal fürs Rentier", "Gib dem großen Rentier beim Wachsen einen Schal. Lass die Pflege- und Wachstumsregeln gleich."],
+    ["🛁 Baden", "Füge beim wachen Rentierbaby einen Knopf „Baden“ hinzu. Baden erhöht Sauber um 20 auf höchstens 100. Die Haufen und die Zähler für Wachstum und Zufriedenheit bleiben davon unabhängig."],
     ["🌙 Tag und Nacht", "Während das Rentier schläft, wird der Hintergrund dunkelblau mit Sternen, danach wieder hell."],
-    ["⚽ Spielen", "Füge einen Knopf „Spielen“ hinzu: Er erhöht Fröhlich um 15, senkt aber Ausgeschlafen um 10."],
   ];
   const feldMEM = `<div class="lotse-feld m4" aria-label="Spielfeld mit den Kartennummern 1 bis 12: oben 1 bis 4, Mitte 5 bis 8, unten 9 bis 12">${Array.from({ length: 12 }, (_, i) => `<span>${i + 1}</span>`).join("")}</div>`;
   const SPIELE = {
-    mem: { knopf: "🃏 Memory", titel: "Dein Weihnachts-Memory", das: "das Memory", datei: "memory.html", prompt: PROMPT_MEM, tests: TESTS_MEM, ideen: IDEEN_MEM,
+    mem: { knopf: "🃏 Memory", titel: "Dein Weihnachts-Memory", das: "das Memory", datei: "memory.html", tests: TESTS_MEM, ideen: IDEEN_MEM,
+      regelhilfe: "Plane sechs Paare mit insgesamt zwölf Karten. Überleg dir die Motive. Wann zählt ein Zug? Was passiert bei einem Paar, bei zwei verschiedenen Karten und beim Neustart? Schau dir auch die Beispiele in Station 3 an.",
       kopf: feldMEM, kopfText: "So sind die Karten <b>nummeriert</b>. Die Bilder liegen bei jedem Spiel woanders. Darum steht bei manchen Tests keine Nummer, sondern was du aufdecken sollst.",
       fehler: "Mein Memory hat einen Fehler. Die Karten liegen in 3 Reihen zu je 4 und sind von 1 (oben links) bis 12 (unten rechts) nummeriert. Ich habe Folgendes gemacht:" },
-    vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "das 4 gewinnt", datei: "viergewinnt.html", prompt: PROMPT_VIER, tests: TESTS_VIER, ideen: IDEEN_VIER,
-      kopf: "", kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). 🎁 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
+    vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "4 gewinnt", datei: "viergewinnt.html", tests: TESTS_VIER, ideen: IDEEN_VIER,
+      regelhilfe: "Plane ein Spiel für zwei Personen mit sieben Spalten und sechs Reihen. Was passiert nach einem Klick? Wann wechselt der Zug? In welchen Richtungen kann man gewinnen? Was passiert bei einer vollen Spalte oder wenn niemand gewinnt?",
+      kopf: "", kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). Person 1 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
       fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
     tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein virtuelles Haustier", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
-      kopf: "", kopfText: "Mach die Schritte genau wie angegeben. Die Zahlen müssen nicht exakt stimmen, aber die Richtung muss passen. Für Test 7 brauchst du etwas Geduld.",
+      kopf: "", kopfText: "Nach „Neues Spiel“ erscheint wieder das Ei. Für die Pflege-Tests lässt du es jeweils durch dreimaliges Streicheln schlüpfen.",
       fehler: "Mein virtuelles Haustier hat einen Fehler. Ich habe Folgendes gemacht:" },
   };
   let spiel = "mem", G = SPIELE.mem, TESTS = G.tests, IDEEN = G.ideen;
+  const eigeneRegeln = { mem: "", vier: "" };
   const ST = [
     { t: "Beschreiben", f: "#f26d6f", h: "#fbd0d0", i: "💬" },
     { t: "Speichern", f: "#f5c341", h: "#fde7a6", i: "💾" },
@@ -1820,18 +1829,26 @@ function bauLotse(box) {
   ];
   let s = 0, erg = TESTS.map(() => null), was = TESTS.map(() => "");
   const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const kopierKarte = (txt, label = "Prompt", id = "") => `<div class="lotse-prompt"><div class="lp-kopf">${label}<button type="button" class="knopf lp-kopieren" data-kopie>📋 Kopieren</button></div><p ${id}>${esc(txt)}</p></div>`;
+  const kopierKarte = (txt, label = "Prompt", attr = "", deaktiviert = false) => `<div class="lotse-prompt"><div class="lp-kopf">${label}<button type="button" class="knopf lp-kopieren" data-kopie${deaktiviert ? " disabled" : ""}>📋 Kopieren</button></div><p ${attr}>${esc(txt)}</p></div>`;
+  const startPrompt = () => G.prompt
+    ? `${G.prompt}\n\n${RAHMEN}`
+    : `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${eigeneRegeln[spiel].trim()}\n\n${RAHMEN}`;
   const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
   const ERSETZEN = `<ol class="lotse-liste"><li>Klicke bei Copilot beim neuen Code auf den Knopf zum <b>Kopieren</b>.</li><li>Klicke im Editor in deinen alten Code und drück <i>Strg + A</i>. Jetzt ist alles markiert.</li><li>Drück <i>Strg + V</i>. Der neue Code ersetzt den alten.</li><li>Speichere mit <i>Strg + S</i>.</li><li>Lade das Spiel im Browser neu: <i>F5</i>.</li></ol>`;
   function inhalt() {
     if (s === 0) return `<p>Du brauchst: <b>Copilot</b> (mit deinem Schulkonto), den <b>Editor</b> von Windows und einen <b>Browser</b>, zum Beispiel Edge oder Chrome.</p>
-      <ol class="lotse-liste"><li>Klicke unten beim Prompt auf <b>📋 Kopieren</b>.</li>
-      <li>Öffne Copilot und melde dich mit deinem <b>Schulkonto</b> an.</li>
-      <li>Klicke in das Eingabefeld, füge den Prompt mit <i>Strg + V</i> ein und drück <i>Enter</i>.</li>
-      <li>Warte, bis Copilot fertig ist. Du bekommst einen langen Kasten mit Code und darunter eine kurze Erklärung.</li></ol>
-      ${kopierKarte(G.prompt)}
-      <p class="lotse-tipp">💡 Lies den Prompt durch, bevor du ihn abschickst: Welcher Satz gibt vor, dass dein Spiel keine Daten speichern oder verschicken soll?</p>
-      <p class="lotse-tipp">🔍 Wenn das Spiel später läuft: Hat Copilot gebaut, was im Prompt steht? Oder hat es eigene Ideen dazugegeben?</p>`;
+      ${G.prompt ? `<h4 class="lotse-h">Vom Ei zum großen Rentier</h4>
+      <p>Ein <b>virtuelles Haustier</b> ist ein Tier, um das du dich im Spiel kümmerst. Am Anfang siehst du ein Ei. <b>Streichle es dreimal</b>, dann schlüpft dein Rentierbaby. Seine <b>Gedankenblase</b> zeigt dir, was es als Nächstes braucht.</p>
+      <figure class="tuer-illustration">
+      <img src="rentier-wachstum.webp?v=20261213-t23-spielregeln" width="2172" height="724" alt="Drei Entwicklungsstufen: Aus einem Ei schlüpft ein Rentierbaby. Das Baby denkt an eine Karotte. Nach der Pflege wächst es zu einem großen Rentier." loading="lazy">
+      <figcaption>Erzeugt mit ChatGPT.</figcaption>
+      </figure>
+      <p><b>Für das Wachstum</b> fütterst du das Baby bis „Satt“ bei 100 steht, streichelst es fünfmal, spielst zweimal mit ihm, machst zwei Haufen weg und legst es einmal schlafen. Sobald alle Aufgaben erledigt sind und die <b>Zufriedenheit 100</b> erreicht, wächst es.</p>`
+      : `<label class="lotse-h" for="lotse-eigene-regeln"><b>Deine Spielregeln</b></label>
+      <p id="lotse-regelhilfe">${G.regelhilfe} Du kannst einen KI-Chat bitten, deine Regeln auf Lücken zu prüfen.</p>
+      <textarea id="lotse-eigene-regeln" data-eigene-regeln aria-describedby="lotse-regelhilfe" rows="7" placeholder="Schreib hier deine Regeln und deine Gestaltungsidee auf.">${esc(eigeneRegeln[spiel])}</textarea>`}
+      <p>Klicke auf <b>Kopieren</b>. Füge die Anweisung mit <i>Strg + V</i> in Copilot oder einen für dich freigegebenen KI-Chat ein. Schicke sie ab und warte auf einen Codeblock mit der ganzen Datei.</p>
+      ${kopierKarte(startPrompt(), G.prompt ? "Masterprompt (fertige Anweisung für die KI)" : "Prompt aus deinen Spielregeln", "data-startprompt", !G.prompt && !eigeneRegeln[spiel].trim())}`;
     if (s === 1) return `<p>Jetzt machst du aus dem Code eine Datei, die dein Browser öffnen kann.</p>
       <ol class="lotse-liste">
       <li>Klicke bei Copilot beim Code-Kasten auf den Knopf zum <b>Kopieren</b>.</li>
@@ -1898,6 +1915,13 @@ function bauLotse(box) {
     box.querySelector("[data-weiter]").addEventListener("click", () => { if (s < ST.length - 1) geh(s + 1); });
     box.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.t, w = b.dataset.w === "1"; erg[i] = erg[i] === w ? null : w; zeige(); }));
     box.querySelectorAll("[data-was]").forEach(inp => inp.addEventListener("input", () => { const i = +inp.dataset.was; was[i] = inp.value; box.querySelector(`[data-fp="${i}"]`).textContent = fehlerPrompt(i); }));
+    const regelFeld = box.querySelector("[data-eigene-regeln]");
+    if (regelFeld) regelFeld.addEventListener("input", () => {
+      eigeneRegeln[spiel] = regelFeld.value;
+      const vorschau = box.querySelector("[data-startprompt]");
+      vorschau.textContent = startPrompt();
+      vorschau.closest(".lotse-prompt").querySelector("[data-kopie]").disabled = !regelFeld.value.trim();
+    });
     box.querySelectorAll("[data-idee]").forEach(b => b.addEventListener("click", () => {
       box.querySelectorAll("[data-idee]").forEach(x => x.classList.toggle("gewaehlt", x === b));
       box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + GANZ, "Nachricht an Copilot");
