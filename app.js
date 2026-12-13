@@ -1738,6 +1738,7 @@ function rechtCheck(box) {
 function bauLotse(box) {
   const RAHMEN = `Gib eine vollständige HTML-Datei ab, von <!doctype html> bis </html>, in einem einzigen HTML-Codeblock. Die Datei enthält HTML, CSS und JavaScript und muss nach einem Doppelklick offline im Browser funktionieren. Setze <html lang="de-AT"> und <meta charset="utf-8"> ein. Verwende keine externen Dateien, Bibliotheken, Netzwerkanfragen oder Datenspeicher. Zeig den Spielstand und das Ende auf der Seite an. Verwende gut lesbare Beschriftungen, passende Kontraste und Schaltflächen, die sich mit Maus, Touch und Tastatur bedienen lassen. Erkläre unter dem Codeblock in drei kurzen Sätzen, wofür HTML, CSS und JavaScript in diesem Spiel da sind.`;
   const GANZ = " Gib mir danach bitte die ganze Datei noch einmal, nicht nur die geänderten Zeilen.";
+  const GANZE_LOGIK = " Gib mir danach wieder den vollständigen JavaScript-Code mit der Funktion spielzug in einem einzigen JavaScript-Codeblock. Nutze dieselbe Schnittstelle zum Bau-Lotsen.";
   // Kartennummern 1–12 (oben links = 1, unten rechts = 12). Die Bilder liegen bei jedem Spiel woanders.
   const TESTS_MEM = [
     { name: "Karte aufdecken", klick: "1", soll: "Karte 1 dreht sich um, und ihr Bild ist zu sehen." },
@@ -1759,10 +1760,10 @@ function bauLotse(box) {
     ["Ich finde meine Datei nicht mehr.", "Speichere im Editor noch einmal mit <i>Datei → Speichern unter</i> und wähle links den <b>Desktop</b>. Dann findest du die Datei auf dem Startbildschirm."],
   ];
   const IDEEN_MEM = [
-    ["⏱️ Stoppuhr", "Zeig neben dem Zähler eine Stoppuhr, die beim ersten Klick startet und beim letzten Paar stehen bleibt. Bei „Neues Spiel“ steht sie wieder auf 0."],
-    ["🏆 Bestwert", "Merk dir, wie wenige Züge man bisher für ein ganzes Spiel gebraucht hat, und zeig diesen Bestwert an. Er gilt nur, solange die Seite offen ist. Speichere ihn nicht."],
-    ["🔄 Karten drehen sich", "Lass die Karten sich sichtbar umdrehen, wie echte Karten. Klicks während des Umdrehens dürfen nichts kaputt machen."],
-    ["👥 Zu zweit spielen", "Füge einen Modus für zwei Personen hinzu: 🎄 und ⛄ decken abwechselnd auf. Wer ein Paar findet, ist noch einmal dran. Zeig an, wie viele Paare jede Person hat und wer am Ende gewonnen hat."],
+    ["⏱️ Spielzeit", "Miss ab der ersten geöffneten Karte, wie lange die Runde dauert. Ergänze die Zeit in Sekunden in der Gewinnmeldung."],
+    ["🧮 Fehlversuche", "Zähle die Versuche mit zwei verschiedenen Motiven und ergänze die Zahl in der Gewinnmeldung."],
+    ["✨ Paare zählen", "Zeig nach jedem gefundenen Paar in der Meldung an, wie viele der sechs Paare schon gefunden sind."],
+    ["👥 Zu zweit spielen", "Ändere die Regeln für zwei Personen. Wer ein Paar findet, ist noch einmal dran. Nutze die Meldung für die Person am Zug, die Zahl der gefundenen Paare und das Ergebnis."],
   ];
   // Klickfolgen sind Spaltennummern 1–7 (links = 1), Person 1 beginnt
   const TESTS_VIER = [
@@ -1776,10 +1777,10 @@ function bauLotse(box) {
     { name: "Neues Spiel", klick: "1 → 2, dann „Neues Spiel“", soll: "Alle Felder sind wieder leer, und Person 1 ist dran." },
   ];
   const IDEEN_VIER = [
-    ["🏆 Punktestand", "Zeig über mehrere Runden an, wie oft jede Person gewonnen hat. Bei „Neues Spiel“ bleibt der Punktestand erhalten."],
-    ["✨ Gewinnreihe leuchtet", "Wenn jemand gewinnt, sollen die vier Felder der Gewinnreihe goldgelb aufleuchten."],
-    ["⬇️ Steine fallen sichtbar", "Lass jeden Stein sichtbar von oben in sein Feld fallen. Klicks während des Fallens dürfen nichts kaputt machen."],
-    ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer als Person 2 und wählt eine zufällige Spalte, die noch nicht voll ist."],
+    ["🏆 Punktestand", "Zähle die Siege beider Personen seit dem Öffnen der Datei und ergänze den Zwischenstand in der Meldung nach jedem Spiel. Speichere den Stand nur im Arbeitsspeicher."],
+    ["4️⃣ Richtung der Gewinnreihe", "Ergänze in der Gewinnmeldung, ob die Viererreihe waagrecht, senkrecht oder diagonal liegt."],
+    ["🚫 Volle Spalte", "Zeig beim Klick auf eine volle Spalte eine kurze Meldung mit der Nummer dieser Spalte. Die Person bleibt am Zug."],
+    ["🤖 Gegen den Computer", "Lass den Computer als Person 2 nach jedem gültigen Zug von Person 1 automatisch eine zufällige freie Spalte wählen, sofern das Spiel noch läuft."],
   ];
   const EI_AKTIONEN = [["🍲", "Füttern"], ["🛏️", "Schlafen"], ["🧸", "Spielen"], ["🤚", "Streicheln"], ["🧣", "Wärmen"]];
   const BABY_AKTIONEN = [["💩", "Putzen"], ["🛁", "Baden"], ["🥕", "Füttern"], ["🛏️", "Schlafen"], ["🧸", "Spielen"], ["🤚", "Streicheln"]];
@@ -1815,19 +1816,23 @@ function bauLotse(box) {
   const SPIELE = {
     mem: { knopf: "🃏 Memory", titel: "Dein Weihnachts-Memory", das: "das Memory", datei: "memory.html", tests: TESTS_MEM, ideen: IDEEN_MEM,
       pdf: "tuerchen-23-bildanleitung.pdf", startbild: "Du siehst zwölf verdeckte Karten. Ein Klick deckt genau eine Karte auf.",
-      gestaltung: "Ordne zwölf gleich große Karten in drei Reihen zu je vier Karten an. Jede verdeckte Karte hat dieselbe dunkelgrüne Rückseite mit einer kleinen Schneeflocke. Auf den hellen Vorderseiten stehen sechs verschiedene Weihnachtsmotive, jeweils zweimal. Wenn keine Motive vorgegeben sind, verwende 🎄, ⛄, 🎁, ⭐, 🔔 und 🦌. Ein gefundenes Paar bekommt einen gut sichtbaren Rahmen und ein Häkchen. Setze den Zugzähler über das Brett und den Knopf „Neues Spiel“ darunter. Halte die Karten auch auf schmalen Bildschirmen gut erkennbar. Wenn ich eigene Farben oder Motive angegeben habe, verwende sie.",
+      bild: "baulotse-memory.webp", bildAlt: "Zwölf aufgedeckte Karten in drei Reihen. Jedes Motiv kommt zweimal vor: Weihnachtsbaum, Weihnachtsmann, rotes Herz, rote Schleife, Geschenk und Stern.",
+      bildText: "Hier sind alle Karten aufgedeckt, damit du die sechs Paare siehst. Im Spiel liegen sie am Anfang verdeckt.",
+      gestaltung: "Ordne zwölf gleich große Karten in drei Reihen zu je vier Karten an. Jede verdeckte Karte hat dieselbe dunkelgrüne Rückseite mit einer kleinen Schneeflocke. Verwende auf den hellen Vorderseiten diese sechs Motive jeweils zweimal: Weihnachtsbaum 🎄, Weihnachtsmann 🎅, rotes Herz ❤️, rote Schleife 🎀, Geschenk 🎁 und Stern ⭐. Stelle die Schleife auch dann rot dar, wenn das Emoji auf dem Gerät rosa erscheint. Ein gefundenes Paar bekommt einen gut sichtbaren Rahmen und ein Häkchen. Setze den Zugzähler über das Brett und den Knopf „Neues Spiel“ darunter. Halte die Karten auch auf schmalen Bildschirmen gut erkennbar.",
       testhilfe: "So testest du deinen Aufbau: Starte mit „Karte aufdecken“. Bei beiden Klicks im Test „Dieselbe Karte zweimal“ ist genau dieselbe Karte gemeint. Der Zähler darf dadurch keinen Zug dazuzählen.",
-      regelhilfe: "Plane sechs Paare mit insgesamt zwölf Karten. Überleg dir die Motive. Wann zählt ein Zug? Was passiert bei einem Paar, bei zwei verschiedenen Karten und beim Neustart? Schau dir auch die Beispiele in Station 3 an.",
+      regelhilfe: "Plane mit den zwölf Karten und sechs Paaren aus dem Bild. Wann zählt ein Zug? Was passiert bei einem Paar, bei zwei verschiedenen Karten und beim Neustart? Schau dir auch die Beispiele in Station 3 an.",
       kopf: feldMEM, kopfText: "So sind die Karten <b>nummeriert</b>. Die Bilder liegen bei jedem Spiel woanders. Darum steht bei manchen Tests keine Nummer, sondern was du aufdecken sollst.",
       fehler: "Mein Memory hat einen Fehler. Die Karten liegen in 3 Reihen zu je 4 und sind von 1 (oben links) bis 12 (unten rechts) nummeriert. Ich habe Folgendes gemacht:" },
     vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "4 gewinnt", datei: "viergewinnt.html", tests: TESTS_VIER, ideen: IDEEN_VIER,
       pdf: "tuerchen-23-4-gewinnt-anleitung.pdf", startbild: "Du siehst sieben Spalten und sechs Reihen. Person 1 ist am Zug.",
-      gestaltung: "Zeige ein dunkelblaues Spielbrett mit sieben Spalten und sechs Reihen aus gleich großen runden Feldern. Nummeriere die Spalten oben von 1 bis 7. Leere Felder sind hell. Person 1 hat goldgelbe Steine mit der Zahl 1, Person 2 rote Steine mit der Zahl 2. Die beiden Sorten sind auch anhand ihrer Zeichen unterscheidbar. Über dem Brett steht, wer dran ist. Markiere bei einem Sieg die vier Steine mit einem gut sichtbaren Rahmen. Setze „Neues Spiel“ unter das Brett. Zeige das vollständige Raster auch auf schmalen Bildschirmen. Wenn ich eigene Farben oder Zeichen angegeben habe, verwende sie.",
+      bild: "baulotse-4-gewinnt.webp", bildAlt: "Dunkelblaues Spielfeld mit sieben nummerierten Spalten und sechs Reihen. In den beiden untersten Reihen liegen runde gelbe Steine mit der Zahl 1 und rote Steine mit der Zahl 2.",
+      bildText: "Beispiel nach sechs Zügen. Jeder Stein fällt in das unterste freie Feld seiner Spalte.",
+      gestaltung: "Zeige ein dunkelblaues Spielbrett mit sieben Spalten und sechs Reihen aus gleich großen runden Feldern. Nummeriere die Spalten oben von 1 bis 7. Leere Felder sind hell. Person 1 hat runde gelbe Steine mit der Zahl 1. Person 2 hat runde rote Steine mit der Zahl 2. Die Zahlen machen die Spielsteine auch ohne Farberkennung unterscheidbar. Über dem Brett steht, wer dran ist. Markiere bei einem Sieg die vier Steine mit einem gut sichtbaren Rahmen. Setze „Neues Spiel“ unter das Brett. Zeige das vollständige Raster auch auf schmalen Bildschirmen.",
       testhilfe: "Beim ersten schnellen Test klickst du in Spalte 4. Der Stein landet ganz unten. Für die längeren Tests steht jede Zahl für einen Klick und du startest jeweils mit einem leeren Brett.",
       regelhilfe: "Plane ein Spiel für zwei Personen mit sieben Spalten und sechs Reihen. Was passiert nach einem Klick? Wann wechselt der Zug? In welchen Richtungen kann man gewinnen? Was passiert bei einer vollen Spalte oder wenn niemand gewinnt?",
       kopf: feldVIER, kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). Person 1 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
       fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
-    tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein virtuelles Haustier", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
+    tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein Rentier Tamagotchi", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
       pdf: "tuerchen-23-rentier-anleitung.pdf", startbild: "Du siehst dein Ei mit seinem Namen, seiner ersten Gedankenblase und den Knöpfen für deine Schlüpf-Aktionen.",
       gestaltung: "Zeichne die Spielfigur direkt in der HTML-Datei mit CSS oder als eingebettete SVG-Zeichnung (eine Zeichnung aus Formen und Linien). Zeige zuerst ein helles, gesprenkeltes Ei. Das kleine braune Rentierbaby hat eine helle Schnauze, große Ohren und winzige Geweihansätze. Das erwachsene Rentier hat dieselben Fellfarben, steht auf längeren Beinen und trägt ein deutlich größeres Geweih. Zeige immer nur die aktuelle Spielfigur, mit ihrem Namen und einer gut lesbaren Gedankenblase daneben. Ordne die Pflegewerte und die Knöpfe mit Bildzeichen und Wort darunter an. Verwende für die Spielfigur keine Bilddatei aus dem Internet.",
       testhilfe: "Halte deine Aktionslisten bereit. Lass zuerst genau eine Aktion zum Schlüpfen offen. Kommt das Baby erst nach dem letzten Klick? Probier denselben Grenzfall beim Wachsen noch einmal aus.",
@@ -1836,6 +1841,7 @@ function bauLotse(box) {
   };
   let spiel = "mem", G = SPIELE.mem, TESTS = G.tests, IDEEN = G.ideen;
   const eigeneRegeln = { mem: "", vier: "" };
+  const eigenerCode = { mem: { erst: "", neu: "" }, vier: { erst: "", neu: "" } };
   const rentierPlan = { name: "", schlupf: "", pflege: "", eiSatz: "", babySatz: "", grossSatz: "" };
   const eigeneTests = Object.fromEntries(Object.keys(SPIELE).map(name => [name, { aktion: "", erwartet: "", beobachtet: "", geaendert: "" }]));
   const ST = [
@@ -1859,11 +1865,17 @@ function bauLotse(box) {
     return liste.map(([, anzahl], index) => ({ anzahl: Number(anzahl), aktion: namen[index] }));
   }
   function startEntwurf() {
-    const ausgabe = `So soll das Spiel aussehen:\n${G.gestaltung}\n\n${RAHMEN}`;
     if (!G.prompt) {
       const regeln = eigeneRegeln[spiel].trim();
-      return { bereit: Boolean(regeln), text: `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${regeln}\n\n${ausgabe}` };
+      return { bereit: Boolean(regeln), text: `Schreibe die Spiellogik für ${G.das} nach meinen Regeln. Der Bau-Lotse liefert das Aussehen und die Bedienung. Gib mir nur JavaScript in einem einzigen JavaScript-Codeblock. Verwende kein HTML, kein CSS, keine Zugriffe auf die Webseite (DOM), keine Netzwerkanfragen und keine Datenspeicher. Schreib unter den Codeblock zwei kurze Sätze, welche Regeln dein Code umsetzt.
+
+Meine Spielregeln:
+${regeln}
+
+Verbindung zur fertigen Spielvorlage:
+${BAULOTSE_SPIELVORLAGEN.vorlagen[spiel].schnittstelle}` };
     }
+    const ausgabe = `So soll das Spiel aussehen:\n${G.gestaltung}\n\n${RAHMEN}`;
     const plan = Object.fromEntries(Object.entries(rentierPlan).map(([feld, wert]) => [feld, wert.trim()]));
     if (Object.values(plan).some(wert => !wert)) return { bereit: false, text: "Ergänze die sechs Felder. Dann kannst du den fertigen Prompt kopieren." };
     const schlupf = leseAktionen(plan.schlupf, EI_AKTIONEN), pflege = leseAktionen(plan.pflege, BABY_AKTIONEN);
@@ -1871,7 +1883,14 @@ function bauLotse(box) {
     const vorgaben = { name: plan.name, schlupf, pflege, gedankenblase: { ei: plan.eiSatz, baby: plan.babySatz, gross: plan.grossSatz } };
     return { bereit: true, text: `${G.prompt}\n\nMeine Entscheidungen für das Spiel:\n${JSON.stringify(vorgaben, null, 2)}\n\n${ausgabe}` };
   }
-  const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
+  const antwortFormat = () => G.prompt ? GANZ : GANZE_LOGIK;
+  const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + antwortFormat();
+  function codeEingabe(version, datei) {
+    return `<label class="lotse-h" for="lotse-spielcode"><b>${version === "erst" ? "Füge den JavaScript-Code hier ein" : "Füge den verbesserten JavaScript-Code hier ein"}</b></label>
+      <textarea id="lotse-spielcode" data-spielcode="${version}" rows="6" spellcheck="false" placeholder="function spielzug(…) { … }">${esc(eigenerCode[spiel][version])}</textarea>
+      <button type="button" class="knopf" data-spieldatei="${datei}">${version === "erst" ? "Spiel als HTML-Datei herunterladen" : "Version 2 herunterladen"}</button>
+      <p role="status" data-code-status></p>`;
+  }
   function eigeneTestNotiz() {
     const test = eigeneTests[spiel];
     return `Mein Spiel: ${G.titel}\nMeine Idee und für wen ich sie umsetze: …\nIch mache: ${test.aktion.trim() || "…"}\nIch erwarte: ${test.erwartet.trim() || "…"}\nIch beobachte: ${test.beobachtet.trim() || "…"}\nWas nach dem Test besser wurde: ${test.geaendert.trim() || "…"}`;
@@ -1910,13 +1929,31 @@ function bauLotse(box) {
       <label for="lotse-grosssatz">Was sagt das große Rentier?</label>
       <input id="lotse-grosssatz" data-rentier-plan="grossSatz" type="text" maxlength="120" aria-describedby="lotse-satzhilfe" placeholder="z. B. Schau, wie groß ich geworden bin!" value="${esc(rentierPlan.grossSatz).replace(/"/g, "&quot;")}">
       </fieldset>`
-      : `<label class="lotse-h" for="lotse-eigene-regeln"><b>Deine Spielregeln</b></label>
+      : `<figure class="tuer-illustration">
+      <img src="${G.bild}" width="1440" height="1220" alt="${G.bildAlt}" loading="lazy">
+      <figcaption>${G.bildText}</figcaption>
+      </figure>
+      <label class="lotse-h" for="lotse-eigene-regeln"><b>Deine Spielregeln</b></label>
       <p id="lotse-regelhilfe">${G.regelhilfe} Du kannst einen KI-Chat bitten, deine Regeln auf Lücken zu prüfen.</p>
-      <textarea id="lotse-eigene-regeln" data-eigene-regeln aria-describedby="lotse-regelhilfe" rows="7" placeholder="Schreib hier deine Regeln und deine Gestaltungsidee auf.">${esc(eigeneRegeln[spiel])}</textarea>`}
+      <textarea id="lotse-eigene-regeln" data-eigene-regeln aria-describedby="lotse-regelhilfe" rows="7" placeholder="Schreib hier deine Spielregeln auf.">${esc(eigeneRegeln[spiel])}</textarea>`}
       <details class="lotse-hilfe"><summary>So soll dein Spiel aussehen</summary><p>${G.gestaltung}</p></details>
-      <p>Klicke auf <b>Kopieren</b>. Die Beschreibung des Aussehens kommt mit in den Prompt. Füge ihn im KI-Chat ein (<kbd>Strg</kbd> + <kbd>V</kbd>, am Mac <kbd>⌘</kbd> + <kbd>V</kbd>). Schicke ihn ab und warte auf einen Codeblock mit der ganzen Datei. Speichere deine Regeln oder den Rentierplan auch als eigene Notiz, falls du später weitermachst.</p>
+      ${G.prompt
+        ? `<p>Klicke auf <b>Kopieren</b>. Die Beschreibung des Aussehens kommt mit in den Prompt. Füge ihn im KI-Chat ein und warte auf einen Codeblock mit der ganzen Datei. Speichere deinen Rentierplan als Notiz, falls du später weitermachst.</p>`
+        : `<p>Kopiere den Prompt (die Anweisung an die KI) in den KI-Chat. Die KI schreibt <b>JavaScript</b>, also die Regeln, die bei einem Klick ausgeführt werden. Das Aussehen ist in der Spielvorlage vorbereitet.</p>`}
       ${kopierKarte(entwurf.text, G.prompt ? "Masterprompt (Vorlage mit deinen Ideen)" : "Prompt aus deinen Spielregeln", "data-startprompt", !entwurf.bereit)}`;
     }
+    if (s === 1 && !G.prompt) return `<ol class="lotse-liste">
+      <li>Klicke direkt am <b>JavaScript-Codeblock</b> im KI-Chat auf <b>Kopieren</b>.</li>
+      <li>Füge den Code unten ein (<kbd>Strg</kbd> + <kbd>V</kbd>, am Mac <kbd>⌘</kbd> + <kbd>V</kbd>). Der Bau-Lotse verbindet ihn mit der Spielvorlage.</li>
+      <li>Klicke auf <b>Spiel als HTML-Datei herunterladen</b>. Öffne <code>${G.datei}</code> im Ordner <b>Downloads</b> per Doppelklick. Das Spiel öffnet sich im Browser.</li>
+      </ol>
+      ${codeEingabe("erst", G.datei)}
+      <p class="lotse-tipp">${G.startbild}</p>
+      <details class="lotse-hilfe"><summary>Der Chat gibt mir HTML oder mehrere Codeblöcke</summary>
+      <p>Schick diese Nachricht im selben Chat und kopiere danach den JavaScript-Codeblock.</p>
+      ${kopierKarte("Bitte sende mir nur einen vollständigen JavaScript-Codeblock mit der Funktion spielzug für die Bau-Lotsen-Vorlage.", "Nachricht an den KI-Chat")}</details>
+      <details class="lotse-hilfe"><summary>Beim Klicken passiert im Spiel nichts</summary>
+      <p>Schreib auf, was du geklickt hast und was du erwartet hast. Kopiere in Station 5 die Nachricht zu deinem Testfall und schicke sie im selben KI-Chat ab.</p></details>`;
     if (s === 1) return `<p>Kopiere im KI-Chat den <b>ganzen Codeblock</b> über seinen Kopierknopf. Daraus machst du eine Datei, die dein Browser öffnen kann.</p>
       <details class="lotse-hilfe" open><summary>Unter Windows speichern</summary><ol class="lotse-liste">
       <li>Öffne den <b>Editor</b>: Klicke auf <i>Start</i>, tippe „Editor“ und öffne ihn. Füge den Code mit <i>Strg + V</i> ein.</li>
@@ -1965,9 +2002,11 @@ function bauLotse(box) {
         <div class="lotse-ideen">${IDEEN.map(([t], i) => `<button type="button" class="knopf zweit" data-idee="${i}">${t}</button>`).join("")}</div><div class="lotse-idee"></div>`)
         + `<h4 class="lotse-h">Dein eigener Testfall</h4>
         <p>Hast du beim eigenen Test einen Fehler gefunden? Deine drei Angaben aus Station 3 stehen in der Nachricht. Ersetze beim Einfügen in den KI-Chat die Auslassungspunkte, falls noch etwas fehlt.</p>
-        ${kopierKarte(`Mein eigener Test: ${test.aktion.trim() || "…"}\nErwartet: ${test.erwartet.trim() || "…"}\nTatsächlich: ${test.beobachtet.trim() || "…"}\nBehebe diesen Fehler.` + GANZ, "Nachricht zu deinem eigenen Testfall")}
+        ${kopierKarte(`Mein eigener Test: ${test.aktion.trim() || "…"}\nErwartet: ${test.erwartet.trim() || "…"}\nTatsächlich: ${test.beobachtet.trim() || "…"}\nBehebe diesen Fehler.` + antwortFormat(), "Nachricht zu deinem eigenen Testfall")}
         <h4 class="lotse-h">Speichere die überarbeitete Version</h4>
-        <p>Kopiere den neuen Codeblock. Füge ihn wie in Station 2 in einem neuen Textdokument ein. Speichere es als <code>${version2}</code> und öffne diese neue Datei im Browser. So hast du bei Bedarf deine erste Version noch.</p>
+        ${G.prompt
+          ? `<p>Kopiere den neuen Codeblock. Füge ihn wie in Station 2 in einem neuen Textdokument ein. Speichere es als <code>${version2}</code> und öffne diese neue Datei im Browser. So hast du bei Bedarf deine erste Version noch.</p>`
+          : `<p>Füge den neuen Codeblock ein und lade <code>${version2}</code> herunter. Öffne diese Datei im Browser.</p>${codeEingabe("neu", version2)}`}
         <p class="lotse-tipp">Teste zuerst den Fall, den du verbessert hast. Danach prüfst du auch die anderen Fälle. Wenn es immer noch hakt, beschreib die neue Beobachtung in derselben Nachricht an den KI-Chat.</p>
         <label for="lotse-test-geaendert"><b>Was hast du geändert oder beim zweiten Test beobachtet?</b></label>
         <textarea id="lotse-test-geaendert" data-eigener-test="geaendert" rows="2" maxlength="500">${esc(test.geaendert)}</textarea>
@@ -1979,8 +2018,8 @@ function bauLotse(box) {
       <li><b>Wie lang ist dein Code?</b> Klicke in den Code und drück <i>Strg + Ende</i>. Unten im Editor steht jetzt, in welcher Zeile du bist. Das ist die Zahl der Zeilen. Siehst du unten keine Leiste? Dann klicke auf <i>Ansicht → Statusleiste</i>.</li>
       <li><b>Ändere selbst etwas:</b> Drück <i>Strg + F</i> und such nach <code>Neues Spiel</code>. Ersetze nur diese beiden Wörter durch <code>Noch eine Runde</code>. Alles rundherum bleibt genau so. Kommt „Neues Spiel“ mehrmals vor? Mit <i>F3</i> springst du zur nächsten Stelle. Ändere alle. Speichere mit <i>Strg + S</i> und lade das Spiel im Browser mit <i>F5</i> neu. Steht jetzt „Noch eine Runde“ auf dem Knopf? Notiere, in welcher Zeile du das geändert hast.</li>
       <li><b>Für Mutige:</b> Such nach <code>background</code>. Dahinter steht eine Farbe, zum Beispiel <code>background: #0b3d2e;</code> oder <code>background: white;</code>. Ersetze nur die Farbe zwischen Doppelpunkt und Strichpunkt durch <code>darkred</code>. Speichern, neu laden, staunen.</li>
-      <li><b>Lies die Erklärung von Copilot</b>, also die drei Sätze unter dem Code. Findest du die Teile im Code wieder?</li></ol>
-      <p class="lotse-tipp">😬 Kaputt gemacht? Kein Problem: Kopier den Code noch einmal aus Copilot und ersetze alles (siehe Station 5).</p>
+      <li><b>Lies die Erklärung von Copilot</b> unter dem Code. Findest du die beschriebenen Teile in deiner Spieldatei wieder?</li></ol>
+      <p class="lotse-tipp">😬 Kaputt gemacht? ${G.prompt ? "Kopiere den gesamten Code noch einmal aus dem KI-Chat und speichere ihn wie in Station 2." : "Erstell mit deinem bisherigen KI-Code in Station 2 eine neue Spieldatei."}</p>
       <p class="lotse-tipp">🏁 Geschafft! Du hast beschrieben, generiert, getestet und verbessert. Wenn du schnell bist, bau ein zweites Spiel aus der Auswahl oben und überleg dir zuerst selbst drei fiese Testfälle.</p>`;
   }
   function zeige() {
@@ -2022,9 +2061,32 @@ function bauLotse(box) {
     }));
     box.querySelectorAll("[data-idee]").forEach(b => b.addEventListener("click", () => {
       box.querySelectorAll("[data-idee]").forEach(x => x.classList.toggle("gewaehlt", x === b));
-      box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + GANZ, "Nachricht an Copilot");
+      box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + antwortFormat(), "Nachricht an Copilot");
       binde();
     }));
+    const codeFeld = box.querySelector("[data-spielcode]");
+    if (codeFeld) {
+      codeFeld.addEventListener("input", () => { eigenerCode[spiel][codeFeld.dataset.spielcode] = codeFeld.value; });
+      const speichern = box.querySelector("[data-spieldatei]");
+      const status = box.querySelector("[data-code-status]");
+      speichern.addEventListener("click", () => {
+        try {
+          const datei = BAULOTSE_SPIELVORLAGEN.spieldatei(spiel, codeFeld.value);
+          const url = URL.createObjectURL(new Blob([datei], { type: "text/html;charset=utf-8" }));
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = speichern.dataset.spieldatei;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          status.textContent = "Öffne „" + link.download + "“ im Ordner Downloads.";
+        } catch (fehler) {
+          status.textContent = fehler.message;
+          codeFeld.focus();
+        }
+      });
+    }
     box.querySelectorAll("[data-spiel]").forEach(b => b.addEventListener("click", () => {
       if (b.dataset.spiel === spiel) return;
       spiel = b.dataset.spiel; G = SPIELE[spiel]; TESTS = G.tests; IDEEN = G.ideen;

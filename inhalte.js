@@ -3575,7 +3575,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Copilot Chat im Schulkonto</b> gibt es für Schüler:innen ab 13 Jahren, wenn die Schule es eingerichtet hat (Microsoft, 2025).</li>
 </ul>`,
   aufgabe: `
-<p><b>So spielst du kostenlos:</b> Lass dir von einem KI-Chat den Code geben. Speichere ihn im Editor als <code>.html</code>-Datei und öffne die Datei im Browser. Der Bau-Lotse zeigt dir jeden Schritt.</p>
+<p><b>So spielst du kostenlos:</b> Lass dir von einem KI-Chat den Code geben. Bei Memory und 4 gewinnt fügst du den JavaScript-Code im Bau-Lotsen ein. Er baut daraus deine fertige <code>.html</code>-Datei mit dem Aussehen aus der Vorschau. Beim Rentier speicherst du die vollständige <code>.html</code>-Datei mit einem Texteditor. Dann öffnest du deine Spieldatei im Browser.</p>
 <ul class="lotse-pdf-links">
 <li><a href="tuerchen-23-bildanleitung.pdf" download>Bildanleitung für Memory herunterladen (PDF)</a></li>
 <li><a href="tuerchen-23-4-gewinnt-anleitung.pdf" download>Bildanleitung für 4 gewinnt herunterladen (PDF)</a></li>
@@ -3586,12 +3586,12 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Schritt 1: Such dir ein Spiel aus.</b>
 <ul>
 <li>Wähle im <b>Bau-Lotsen</b> eines der drei Spiele.</li>
-<li>Wähle <b>eine</b> Gestaltungsidee, zum Beispiel eigene Weihnachtsbilder oder andere Farben. Ein KI-Chat kann dir beim Sammeln von Ideen helfen.</li>
+<li>Schau dir bei Memory und 4 gewinnt das Spielfeld in der Vorschau an. Beim Rentier entscheidest du, wie es schlüpft und was es sagt.</li>
 </ul></li>
 <li><b>Schritt 2: Planen.</b> Schreib selbst auf:
 <ul>
 <li><b>Für wen baust du das Spiel?</b> Schau in deine Podcast-Notizen und schreib einen Satz darüber, was diese Person beim Spielen braucht. Verwende einen erfundenen Namen oder beschreibe die Person ohne Namen.</li>
-<li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Regeln und deine Gestaltungsidee in das Feld in Station 1. Beim Rentier füllst du dort den Plan fürs Ei, die Pflege und die Gedankenblasen aus.</li>
+<li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Spielregeln in das Feld in Station 1. Beim Rentier füllst du dort den Plan fürs Ei, die Pflege und die Gedankenblasen aus.</li>
 <li><b>Deinen eigenen fiesen Testfall</b> mit allen drei Teilen:
 <ol>
 <li>Was mache ich?</li>
