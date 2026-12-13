@@ -3116,8 +3116,8 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Nicht alles auf einmal:</b> Lange Listen von Wünschen und jedes Körperteil im Detail verwirren die KI eher.</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="prompt-engineering.webp?v=20261213-t21-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
+<figcaption>Bauplan nach Dove (2024, S. 27). Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
 <p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
@@ -3128,8 +3128,11 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ol>
 <p class="zitat"><b>Beispiel für einen vollständigen Bild-Prompt</b><br>Fotorealistisches Reportagefoto einer etwa 60-jährigen Frau mit brauner Haut und kurzen grauen Locken. Sie wechselt in einer kleinen Fahrradwerkstatt einen Fahrradschlauch und trägt eine blaue Arbeitsschürze über einem langärmeligen Shirt. Das ausgebaute Laufrad liegt auf der Werkbank. Eine Hand hält die Reifenflanke offen, die andere zieht den schwarzen Schlauch ein Stück heraus. Natürliches Seitenlicht vom Werkstattfenster. Halbnahe Aufnahme auf Augenhöhe, in der ihr Gesicht und ihre Hände bei der Arbeit sichtbar sind.</p>
 <figure class="tuer-illustration">
+<div class="ki-bildrahmen">
 <img src="dove-fahrradwerkstatt.webp?v=20261213-t21-beispiel" width="1536" height="1024" alt="Fotorealistisches Beispielbild. Eine erfundene Frau mit brauner Haut, kurzen grauen Locken und blauer Arbeitsschürze zieht an einer Werkbank einen Fahrradschlauch aus dem Reifen eines ausgebauten Rades. Seitlich fällt Licht durch das Werkstattfenster." loading="lazy">
-<figcaption>Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
+<span class="ki-bildkennzeichnung" lang="en" aria-hidden="true">AI generated</span>
+</div>
+<figcaption><span lang="en">AI generated</span> (KI-generiert). Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
 </figure>
 <p><b>Prüf das Bild:</b> Erkennst du, was die Frau gerade tut? Welche Details aus dem Prompt siehst du wieder? Wenn dein eigenes Bild noch nicht zu deiner Idee passt, ändere gezielt eine Angabe und vergleich die beiden Ergebnisse (Dove, 2024, S. 22, 58).</p>
 <h3>Leitfragen: Prüf dein Bild</h3>
@@ -3221,8 +3224,8 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Nicht alles auf einmal:</b> Lange Wunschlisten verwirren die KI eher.</li>
 </ul>
 <figure class="tuer-illustration">
-<img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="prompt-engineering.webp?v=20261213-t21-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
+<figcaption>Bauplan nach Dove (2024, S. 27). Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
 <p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
@@ -3233,8 +3236,11 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ol>
 <p class="zitat"><b>Beispiel für einen vollständigen Bild-Prompt</b><br>Fotorealistisches Reportagefoto einer etwa 60-jährigen Frau mit brauner Haut und kurzen grauen Locken. Sie wechselt in einer kleinen Fahrradwerkstatt einen Fahrradschlauch und trägt eine blaue Arbeitsschürze über einem langärmeligen Shirt. Das ausgebaute Laufrad liegt auf der Werkbank. Eine Hand hält die Reifenflanke offen, die andere zieht den schwarzen Schlauch ein Stück heraus. Natürliches Seitenlicht vom Werkstattfenster. Halbnahe Aufnahme auf Augenhöhe, in der ihr Gesicht und ihre Hände bei der Arbeit sichtbar sind.</p>
 <figure class="tuer-illustration">
+<div class="ki-bildrahmen">
 <img src="dove-fahrradwerkstatt.webp?v=20261213-t21-beispiel" width="1536" height="1024" alt="Fotorealistisches Beispielbild. Eine erfundene Frau mit brauner Haut, kurzen grauen Locken und blauer Arbeitsschürze zieht an einer Werkbank einen Fahrradschlauch aus dem Reifen eines ausgebauten Rades. Seitlich fällt Licht durch das Werkstattfenster." loading="lazy">
-<figcaption>Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
+<span class="ki-bildkennzeichnung" lang="en" aria-hidden="true">AI generated</span>
+</div>
+<figcaption><span lang="en">AI generated</span> (KI-generiert). Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
 </figure>
 <p><b>Prüf das Bild:</b> Erkennst du, was die Frau gerade tut? Welche Details aus dem Prompt siehst du wieder? Wenn dein eigenes Bild noch nicht zu deiner Idee passt, ändere gezielt eine Angabe und vergleich die beiden Ergebnisse (Dove, 2024, S. 22, 58).</p>
 <h3>Leitfragen: Prüf dein Bild</h3>
