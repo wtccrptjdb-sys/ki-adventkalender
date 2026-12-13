@@ -427,10 +427,7 @@ function oeffne(nr, ausloeser) {
     const flocken = glitzerFlocken(90);
     $("#tuer-inhalt").insertAdjacentHTML("afterbegin", `<div class="lichterkette" aria-hidden="true">${kette}</div><div class="glitzerstaub" aria-hidden="true">${flocken}</div>`);
   }
-  if (t.spezial === "vibe") {
-    const sp = $("#spezial"); sp.innerHTML = '<div class="cc-teil"></div><div class="bl-teil"></div>';
-    codeCheck(sp.querySelector(".cc-teil")); bauLotse(sp.querySelector(".bl-teil"));
-  }
+  if (t.spezial === "vibe") bauLotse($("#spezial"));
   if (t.spezial === "regelgelernt") regelOderGelernt($("#spezial"));
   if (t.spezial === "wasweiss") wasWeissDasModell($("#spezial"));
   if (t.spezial === "probe") probeOderBauchgefuehl($("#spezial"));
@@ -1733,113 +1730,6 @@ function rechtCheck(box) {
       art = b.dataset.art; box.querySelectorAll("[data-art]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); zeichne();
     }));
     box.querySelector("[data-zurueck]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
-  }
-  zeige();
-}
-
-// ---------- Code-Check (Türchen 23): fehlerhafte Zeile finden und richtige Reparatur wählen
-function codeCheck(box) {
-  const ART = { bug: "🐞 Bug: Das Programm rechnet oder prüft falsch.", luecke: "🔓 Sicherheitslücke: Andere können das Programm ausnutzen." };
-  // Jede Codezeile: [Code, was die Zeile auf Deutsch bedeutet]. Jede Reparatur: [Beschreibung, Code oder ""]
-  const FAELLE = [
-    { werkzeug: "Notenrechner", art: "bug",
-      wissen: "Der Notenschnitt ist die Summe aller Noten geteilt durch die Anzahl der Noten. Für 1, 2, 2 und 3 also 8 : 4 = 2.",
-      code: [["const noten = [1, 2, 2, 3];", "Merke dir die Noten 1, 2, 2 und 3."],
-        ["let summe = 0;", "Die Summe ist am Anfang 0."],
-        ["for (const n of noten) summe += n;", "Zähle jede Note zur Summe dazu. Die Summe ist jetzt 8."],
-        ["const schnitt = summe / (noten.length + 1);", "Teile die Summe durch die Anzahl der Noten plus 1."],
-        ["zeige(\"Dein Schnitt: \" + schnitt);", "Zeig den Schnitt an."]],
-      z: 3, e: "Es gibt 4 Noten, aber hier wird durch 4 + 1 = 5 geteilt: 8 : 5 = 1,6 statt 8 : 4 = 2. Das Programm läuft ohne Fehlermeldung, nur das Ergebnis ist falsch. So einen Fehler findest du nur, wenn du ein Beispiel selbst nachrechnest.",
-      fix: [["Teile durch die Anzahl der Noten, zähle danach 1 dazu und runde.", "const schnitt = Math.round(summe / noten.length + 1);"],
-        ["Teile die Summe durch die Anzahl der Noten.", "const schnitt = summe / noten.length;"],
-        ["Zähle 1 zur Summe dazu und teile dann durch die Anzahl der Noten.", "const schnitt = (summe + 1) / noten.length;"]], r: 1,
-      fe: "Rechne nach: 8 : 4 + 1 = 3 und (8 + 1) : 4 = 2,25. Nur 8 : 4 = 2 stimmt." },
-    { werkzeug: "Weihnachts-Countdown", art: "bug",
-      wissen: "In JavaScript zählen die Monate ab 0: 0 ist Jänner, 1 ist Februar … 11 ist Dezember. Eine zu große Zahl rutscht ins nächste Jahr (Mozilla, o.&nbsp;J.-b).",
-      code: [["const heute = new Date();", "Nimm das heutige Datum."],
-        ["const weihnachten = new Date(2026, 12, 24);", "Leg ein Datum fest: Jahr 2026, Monat 12, Tag 24."],
-        ["const ms = weihnachten - heute;", "Rechne aus, wie viel Zeit bis dahin ist, in Millisekunden (Tausendstelsekunden)."],
-        ["const tage = Math.ceil(ms / 86400000);", "Rechne das in Tage um. Ein Tag hat 86&nbsp;400&nbsp;000 Millisekunden."],
-        ["zeige(\"Noch \" + tage + \" Tage bis Weihnachten\");", "Zeig an, wie viele Tage es noch sind."]],
-      z: 1, e: "Monat 12 gibt es in JavaScript nicht, denn Dezember ist 11. Die 12 rutscht ins nächste Jahr: Das Datum ist dann der 24. Jänner 2027 (Mozilla, o.&nbsp;J.-b). Der Countdown zeigt also rund einen Monat zu viel an.",
-      fix: [["Tag 23 statt 24 eintragen.", "const weihnachten = new Date(2026, 12, 23);"],
-        ["Jahr 2027 statt 2026 eintragen.", "const weihnachten = new Date(2027, 12, 24);"],
-        ["Monat 11 statt 12 eintragen.", "const weihnachten = new Date(2026, 11, 24);"]], r: 2,
-      fe: "Mit Monat 12 landest du immer im Jänner des Folgejahres, egal welchen Tag oder welches Jahr du einträgst. Nur Monat 11 ist Dezember." },
-    { werkzeug: "Vokabeltrainer", art: "bug",
-      wissen: "Teste im Kopf einen fiesen Fall: Was passiert, wenn jemand „La maison“ mit großem L eintippt?",
-      code: [["const vokabel = { frage: \"das Haus\", antwort: \"la maison\" };", "Die Frage ist „das Haus“, die richtige Antwort ist „la maison“."],
-        ["const eingabe = prompt(\"Französisch für \" + vokabel.frage + \"?\");", "Frag: „Französisch für das Haus?“ und merke dir, was eingetippt wird."],
-        ["if (eingabe === vokabel.antwort) {", "Wenn die Eingabe Zeichen für Zeichen genau gleich ist wie „la maison“, …"],
-        ["  zeige(\"Richtig! 🎉\");", "… dann zeig „Richtig! 🎉“."],
-        ["} else { zeige(\"Leider falsch.\"); }", "Sonst zeig „Leider falsch.“"]],
-      z: 2, e: "„La maison“ mit großem L oder mit einem Leerzeichen am Ende zählt hier als falsch, weil jedes Zeichen genau gleich sein muss. Die Antwort ist aber richtig. Ein typischer Fall für einen fiesen Testfall.",
-      fix: [["Entferne zuerst die Leerzeichen am Anfang und am Ende, mach alle Buchstaben klein und vergleiche dann.", "if (eingabe.trim().toLowerCase() === vokabel.antwort) {"],
-        ["Prüfe nur, ob irgendwo „maison“ vorkommt.", "if (eingabe.includes(\"maison\")) {"],
-        ["Vergleiche mit zwei statt mit drei Gleichheitszeichen.", "if (eingabe == vokabel.antwort) {"]], r: 0,
-      fe: "Wenn nur „maison“ vorkommen muss, gilt auch das falsche „le maison“ als richtig. Zwei Gleichheitszeichen ändern nichts an Groß- und Kleinschreibung. Leerzeichen entfernen und alles kleinschreiben löst das Problem." },
-    { werkzeug: "Lehrerbereich mit Passwort", art: "luecke",
-      wissen: "Den Code einer Webseite kann jede Person sehen, die die Seite öffnet. Probier es aus: Öffne irgendeine Webseite und drück Strg + U.",
-      code: [["const pw = prompt(\"Passwort für den Lehrerbereich:\");", "Frag nach dem Passwort und merke dir die Eingabe."],
-        ["if (pw === \"Linz2026!\") {", "Wenn die Eingabe genau „Linz2026!“ ist, …"],
-        ["  zeigeAlleNoten();", "… dann zeig alle Noten an."],
-        ["} else {", "Sonst …"],
-        ["  zeige(\"Falsches Passwort\");", "… zeig „Falsches Passwort“."],
-        ["}", "Ende der Prüfung."]],
-      z: 1, e: "Das Passwort steht direkt im Code, und den Code kann jede Person mit Strg + U lesen. Dazu kommt: Prüfungen, die nur im Browser stattfinden, lassen sich leicht umgehen. Sicherheitsprüfungen gehören deshalb auf einen <b>Server</b>, also einen Computer im Internet, in dessen Code die Besucher:innen der Seite nicht hineinschauen können (Mozilla, o.&nbsp;J.-a).",
-      fix: [["Ein längeres Passwort verwenden, zum Beispiel „Linz2026!Sicher#42“.", ""],
-        ["Ein Passwortfeld verwenden, das die Eingabe beim Tippen versteckt.", ""],
-        ["Passwort und Noten auf einen Server legen, der die Anmeldung prüft.", ""]], r: 2,
-      fe: "Ein längeres Passwort steht genauso im Code. Ein Passwortfeld versteckt nur die Eingabe beim Tippen (W3Schools, o.&nbsp;J.). Das Passwort im Code kann man trotzdem lesen." },
-    { werkzeug: "Klassen-Pinnwand", art: "luecke",
-      wissen: "Denk an Türchen 11, Prompt-Injection: Was passiert, wenn jemand statt einer Nachricht Befehle in das Feld tippt?",
-      code: [["const name = document.querySelector(\"#name\").value;", "Hol den Namen aus dem Eingabefeld."],
-        ["const text = document.querySelector(\"#text\").value;", "Hol die Nachricht aus dem Eingabefeld."],
-        ["const eintrag = document.createElement(\"li\");", "Mach einen neuen Eintrag für die Pinnwand."],
-        ["eintrag.innerHTML = \"<b>\" + name + \"</b>: \" + text;", "Schreib Name und Nachricht in den Eintrag. Mit innerHTML liest der Browser alles als HTML-Code, also als Bauplan für die Seite."],
-        ["liste.append(eintrag);", "Häng den Eintrag an die Pinnwand."]],
-      z: 3, e: "innerHTML liest die Eingabe als HTML-Code. Wer statt einer Nachricht Code eintippt, kann ihn so auf der Seite ausführen lassen. Das nennt man <b>Cross-Site-Scripting</b>. MDN warnt ausdrücklich davor und empfiehlt für reinen Text <code>textContent</code> (Mozilla, o.&nbsp;J.-c). Wie bei der Prompt-Injection in Türchen 11 wird Text zum Befehl.",
-      fix: [["Vorher die Leerzeichen am Rand entfernen.", "eintrag.innerHTML = \"<b>\" + name.trim() + \"</b>: \" + text.trim();"],
-        ["Name und Nachricht als reinen Text einsetzen, mit textContent.", "eintrag.textContent = name + \": \" + text;"],
-        ["Nur den Fettdruck weglassen.", "eintrag.innerHTML = name + \": \" + text;"]], r: 1,
-      fe: "Leerzeichen entfernen oder den Fettdruck weglassen ändert nichts: Mit innerHTML wird die Eingabe weiter als Code gelesen. textContent zeigt sie dagegen immer nur als Text an." },
-  ];
-  let nr = 0, punkte = 0;
-  const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt codecheck"><h3>🔍 ${t}</h3>${h}</div>`; };
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  function zeige() {
-    if (nr >= FAELLE.length) {
-      rahmen("Code-Check · Auswertung", `<p class="ergebnis">Du hast <b>${punkte} von ${FAELLE.length * 2}</b> Punkten.</p>
-        <div class="erklaerbox"><h4>Was du daraus mitnimmst</h4>
-        <p>Jedes dieser Programme <b>läuft</b>. Trotzdem rechnen oder prüfen drei davon falsch, und zwei sind unsicher. Bugs findest du mit <b>Testfällen</b>: Du probierst ein Beispiel aus und vergleichst mit dem, was herauskommen sollte. Sicherheitslücken findest du mit der Frage: <b>Was könnte jemand anderer damit anstellen?</b></p>
-        <p class="fazit">Den Code im Browser kann jede Person lesen. Passwörter und die Daten anderer Menschen haben dort nichts verloren.</p></div>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
-      box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; punkte = 0; zeige(); });
-      return;
-    }
-    const f = FAELLE[nr];
-    rahmen(`Code-Check · ${nr + 1} von ${FAELLE.length}: ${f.werkzeug}`, `<p class="anleitung">${nr === 0 ? "Diese kleinen Programme hat eine KI geschrieben. Du musst den Code nicht verstehen: Unter jeder Zeile steht auf Deutsch, was sie macht. " : ""}Das Programm läuft ohne Fehlermeldung. <b>Klicke auf die Zeile, in der das Problem steckt.</b></p>
-      <p class="cc-wissen">💡 <b>Gut zu wissen:</b> ${f.wissen}</p>
-      <ol class="code" start="1">${f.code.map(([c, d], i) => `<li><button type="button" data-z="${i}"><code>${esc(c)}</code><span class="cc-de">${d}</span></button></li>`).join("")}</ol>
-      <div class="auswertung" aria-live="polite"></div>`);
-    box.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
-      const ok = +b.dataset.z === f.z; if (ok) punkte++;
-      box.querySelectorAll("[data-z]").forEach(x => { x.disabled = true; if (+x.dataset.z === f.z) x.classList.add("loesung"); });
-      if (!ok) b.classList.add("falsch");
-      const aus = box.querySelector(".auswertung");
-      aus.innerHTML = `<p class="spiel-status">${ok ? "✔ Gefunden!" : `✘ Nicht ganz. Das Problem steckt in Zeile ${f.z + 1}.`} <b>${ART[f.art]}</b> ${f.e}</p>
-        <p class="anleitung"><b>Welche Reparatur behebt das Problem wirklich?</b></p>
-        <div class="fragen spalte">${f.fix.map(([d, c], i) => `<button class="knopf zweit" data-f="${i}">${d}${c ? `<code class="cc-fixcode">${esc(c)}</code>` : ""}</button>`).join("")}</div>
-        <div class="fix-auswertung" aria-live="polite"></div>`;
-      aus.querySelectorAll("[data-f]").forEach(k => k.addEventListener("click", () => {
-        const ok2 = +k.dataset.f === f.r; if (ok2) punkte++;
-        aus.querySelectorAll("[data-f]").forEach(x => { x.disabled = true; if (+x.dataset.f === f.r) x.classList.add("loesung"); });
-        if (!ok2) k.classList.add("falsch");
-        aus.querySelector(".fix-auswertung").innerHTML = `<p class="spiel-status">${ok2 ? "✔ Richtig repariert!" : "✘ Diese Reparatur hilft nicht."} ${f.fe}</p>
-          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < FAELLE.length - 1 ? "Nächstes Programm" : "Auswertung"}</button></div>`;
-        aus.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
-      }));
-    }));
   }
   zeige();
 }
