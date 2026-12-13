@@ -2302,8 +2302,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Drei Fragen, die gutes Feedback beantwortet</h3>
 <p>Die Bildungsforschenden John Hattie und Helen Timperley (2007) nennen drei Fragen: <b>Wo will ich hin?</b> (Ziel und Kriterien, Fachbegriff: Feed-up) · <b>Wo stehe ich?</b> (Was gelingt schon, was fehlt noch? Fachbegriff: Feedback) · <b>Wie geht es weiter?</b> (der nächste Schritt, Fachbegriff: Feed-forward).</p>
 <figure class="tuer-illustration">
-<img src="feedback-schritte.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Wo will ich hin? – Ziel und Kriterien“. Eine Karte „Erörterung: Kriterien“ mit vier Kästchen: These klar, Argument mit Beleg, Gegenargument, Schluss begründet. Unterschrift: „Feed-up: Woran wird mein Text gemessen?“ Mitte: „Wo stehe ich? – Rückmeldung mit Beleg“. Die KI schreibt: „Dein Argument zum Schlafrhythmus ist begründet: ‚… in der Pubertät nach hinten verschiebt‘. Es fehlt ein Beleg.“ Darunter: „Keine Note, kein Umschreiben“. Unterschrift: „Feedback: Was gelingt, was fehlt?“ Rechts: „Wie geht es weiter? – Der nächste Schritt“. Eine Schülerin sagt: „Ich suche selbst eine Quelle und baue den Beleg in meinen Absatz ein.“ Darunter: „Ich überarbeite. Es bleibt mein Text.“ Unterschrift: „Feed-forward: Was mache ich als Nächstes?“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="feedback-schritte.webp?v=20261213-t17-bild" width="2172" height="724" alt="Drei Fragen zur Rückmeldung. Wo will ich hin? Auf dem Klemmbrett steht das Kriterium „Argument mit Beleg“. Wo stehe ich? Die KI meldet: „Die Begründung ist klar. Ein Beleg fehlt.“ Wie geht es weiter? Im Heft steht: „Ich prüfe eine Quelle und ergänze den Beleg.“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Vier Ebenen: Worum geht es im Feedback?</h3>
 <p>Feedback kann sich auf vier verschiedene Dinge beziehen (Hattie &amp; Timperley, 2007). Beispiele zu einer Erörterung „Soll die Schule erst um 9 Uhr beginnen?“:</p>
@@ -2412,8 +2412,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li><b>Wie geht es weiter?</b> Was ist der nächste Schritt? (Fachbegriff: Feed-forward)</li>
 </ol>
 <figure class="tuer-illustration">
-<img src="feedback-schritte.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „Wo will ich hin? – Ziel und Kriterien“. Eine Karte „Erörterung: Kriterien“ mit vier Kästchen: These klar, Argument mit Beleg, Gegenargument, Schluss begründet. Unterschrift: „Feed-up: Woran wird mein Text gemessen?“ Mitte: „Wo stehe ich? – Rückmeldung mit Beleg“. Die KI schreibt: „Dein Argument zum Schlafrhythmus ist begründet: ‚… in der Pubertät nach hinten verschiebt‘. Es fehlt ein Beleg.“ Darunter: „Keine Note, kein Umschreiben“. Unterschrift: „Feedback: Was gelingt, was fehlt?“ Rechts: „Wie geht es weiter? – Der nächste Schritt“. Eine Schülerin sagt: „Ich suche selbst eine Quelle und baue den Beleg in meinen Absatz ein.“ Darunter: „Ich überarbeite. Es bleibt mein Text.“ Unterschrift: „Feed-forward: Was mache ich als Nächstes?“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="feedback-schritte.webp?v=20261213-t17-bild" width="2172" height="724" alt="Drei Fragen zur Rückmeldung. Wo will ich hin? Auf dem Klemmbrett steht das Kriterium „Argument mit Beleg“. Wo stehe ich? Die KI meldet: „Die Begründung ist klar. Ein Beleg fehlt.“ Wie geht es weiter? Im Heft steht: „Ich prüfe eine Quelle und ergänze den Beleg.“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Vier Ebenen von Feedback</h3>
 <p>Feedback kann sich auf vier Dinge beziehen. Die Beispiele gehören zur Erörterung „Soll die Schule erst um 9 Uhr beginnen?“:</p>
@@ -2536,6 +2536,10 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Wofür ein Chatbot gut sein kann</h3>
 <p>Ein Chatbot kann helfen, Gedanken zu ordnen oder ein schwieriges Gespräch vorzubereiten. 23&nbsp;% der befragten Jugendlichen in Österreich nutzen KI zumindest manchmal, um Gespräche mit anderen Menschen vorzubereiten und zu üben. In den Fokusgruppen der Studie nannten Jugendliche Beispiele: mit Lehrkräften über eine als unfair empfundene Bewertung sprechen, mit den Eltern über schlechte Noten oder mit Freund*innen über einen Konflikt (Saferinternet.at, 2026).</p>
 <p>Das Gespräch selbst führst du danach mit dem Menschen. Der Chatbot ist dabei das Übungsfeld, nicht das Ziel.</p>
+<figure class="tuer-illustration">
+<img src="chat-und-gespraech.webp?v=20261213-t18-bild" width="2172" height="724" alt="Vier Szenen. Auf der Klassenweihnachtsfeier unterbricht eine Jugendliche ihre Freundin bei einem Spielvorschlag. Abends rät der Chatbot: „Sprich aus deiner Sicht. Lass sie ausreden. Frag nach.“ Im Gespräch entschuldigt sich die Jugendliche und fragt, ob ihre Freundin enttäuscht war. Zum Abschluss schlägt die Freundin vor, das Spiel gemeinsam auszuprobieren." loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
+</figure>
 <h3>Wann du einen Menschen brauchst</h3>
 <p>Bei persönlichen oder psychischen Problemen kann ein Chatbot laut Rat auf Draht zunächst als Überbrückung dienen. Er stößt aber schnell an seine Grenzen und kann eine qualifizierte Beratung nicht ersetzen. Rat auf Draht beobachtet außerdem, dass Chatbots immer wieder Falschinformationen zu Beratungsstellen ausgeben (Saferinternet.at, 2026). Die Nummern unten sind deshalb geprüft.</p>
 <p>Sprich mit einer Person, der du vertraust, zum Beispiel mit Freund*innen, Eltern, einer Lehrkraft oder der Schulpsychologie, wenn …</p>
@@ -2617,6 +2621,10 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>mit Freund*innen über einen Streit reden.</li>
 </ul>
 <p>Das echte Gespräch führst du danach mit dem Menschen. Der Chatbot ist nur zum Üben.</p>
+<figure class="tuer-illustration">
+<img src="chat-und-gespraech.webp?v=20261213-t18-bild" width="2172" height="724" alt="Vier Szenen. Auf der Klassenweihnachtsfeier unterbricht eine Jugendliche ihre Freundin bei einem Spielvorschlag. Abends rät der Chatbot: „Sprich aus deiner Sicht. Lass sie ausreden. Frag nach.“ Im Gespräch entschuldigt sich die Jugendliche und fragt, ob ihre Freundin enttäuscht war. Zum Abschluss schlägt die Freundin vor, das Spiel gemeinsam auszuprobieren." loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
+</figure>
 <h3>Wann du einen Menschen brauchst</h3>
 <p>Rat auf Draht sagt: Bei persönlichen oder psychischen Problemen kann ein Chatbot nur kurz helfen. Er ersetzt keine echte Beratung. Und Chatbots geben manchmal falsche Infos zu Beratungsstellen. Die Nummern unten sind deshalb geprüft.</p>
 <p>Sprich mit einer Person, der du vertraust, zum Beispiel mit Freund*innen, Eltern, einer Lehrkraft oder der Schulpsychologie, wenn …</p>
@@ -2679,8 +2687,8 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <h3>Wo steckt die KI? Der Soll-Ist-Vergleich</h3>
 <p>Für das geplante Gebäude gibt es ein digitales 3D-Modell. Fachbegriff: <b>BIM</b> (<i>Building Information Modeling</i>, ein digitales Gebäudemodell mit allen Bauteilen). Software vergleicht die Punktwolke mit diesem Plan: Steht jede Wand dort, wo sie stehen soll? Schon 2010 wurde ein Verfahren vorgestellt, das Bauteile aus dem Modell in Laserscans automatisch wiederfindet (Bosché, 2010). Forschende der TU München kombinierten später Punktwolken, Gebäudemodell und <b>maschinelles Lernen</b> (ein Modell lernt aus Beispielen, Türchen 2): Ein trainiertes Modell erkennt Bauteile auf Fotos und prüft, ob die geplante Art von Bauteil gebaut wurde (Braun et al., 2020).</p>
 <figure class="tuer-illustration">
-<img src="roboterhund-scan.webp" width="2048" height="683" alt="Erklärgrafik: Wie ein Scan-Roboter eine Baustelle mit dem Plan vergleicht, in drei Schritten. Links: „1 · Scannen – Laser misst Entfernungen“. Ein gezeichneter Roboterhund mit Scanner auf dem Rücken sendet gestrichelte rote Laserstrahlen in alle Richtungen. Darüber die Formel: „Strecke = c · t : 2“. Unterschrift: „Licht hin und zurück: Die Laufzeit verrät die Entfernung.“ Mitte: „2 · Punktwolke – Sehr viele Messpunkte“. Ein Grundriss aus vielen schwarzen Punkten zeigt einen Raum mit einer Zwischenwand. Darunter: „Jede Wand wird zu einer Punktreihe“. Unterschrift: „Der Roboter weiß dabei, wo er selbst ist (SLAM).“ Rechts: „3 · Soll-Ist – KI vergleicht mit dem Plan“. Über den Punkten liegt der Plan in Grün. Die Zwischenwand aus roten Punkten steht links neben der geplanten grünen Linie, ein Pfeil zeigt die Verschiebung. Ein Hinweis: „Wand 40 cm versetzt!“. Darunter: „grün = Plan · Punkte = Scan“. Unterschrift: „Ein Mensch prüft: echter Fehler oder Scanfehler?“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="roboterhund-scan.webp?v=20261213-t19-bild" width="2172" height="724" alt="Ein Roboterhund misst mit einem Laserscanner den Hin- und Rückweg eines Lichtimpulses. Die Entfernung ist die Lichtgeschwindigkeit mal Laufzeit geteilt durch zwei. Aus den Messpunkten entsteht eine Punktwolke, während das System Position und Karte bestimmt. Im Vergleich markieren rote Punkte die gemessene Innenwand und eine grüne gestrichelte Linie ihre geplante Lage. Die gemessene Abweichung von 40 cm wird vor Ort geprüft." loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Wie lernt ein Modell, Bauteile zu erkennen? Neuronale Netze</h3>
 <p>Das trainierte Modell der TU München ist ein <b>neuronales Netz</b> (ein Rechenmodell aus vielen verbundenen Recheneinheiten). Es wurde mit über 5.000 Fotos von fünf Baustellen trainiert (Braun et al., 2020). So funktioniert ein neuronales Netz, stark vereinfacht (LeCun et al., 2015):</p>
@@ -2766,8 +2774,8 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <p>Für ein neues Gebäude gibt es einen digitalen 3D-Plan (Fachbegriff: <b>BIM</b>, ein digitales Gebäudemodell). Eine Software vergleicht den Scan mit dem Plan: Steht jede Wand dort, wo sie stehen soll? Das heißt <b>Soll-Ist-Vergleich</b>.</p>
 <p>Forschende der TU München haben dafür auch <b>maschinelles Lernen</b> genutzt (ein Modell lernt aus Beispielen, Türchen 2). Ein trainiertes Modell erkennt Bauteile auf Fotos. Es prüft: Wurde die richtige Art von Bauteil gebaut?</p>
 <figure class="tuer-illustration">
-<img src="roboterhund-scan.webp" width="2048" height="683" alt="Erklärgrafik: Wie ein Scan-Roboter eine Baustelle mit dem Plan vergleicht, in drei Schritten. Links: „1 · Scannen – Laser misst Entfernungen“. Ein gezeichneter Roboterhund mit Scanner auf dem Rücken sendet gestrichelte rote Laserstrahlen in alle Richtungen. Darüber die Formel: „Strecke = c · t : 2“. Unterschrift: „Licht hin und zurück: Die Laufzeit verrät die Entfernung.“ Mitte: „2 · Punktwolke – Sehr viele Messpunkte“. Ein Grundriss aus vielen schwarzen Punkten zeigt einen Raum mit einer Zwischenwand. Darunter: „Jede Wand wird zu einer Punktreihe“. Unterschrift: „Der Roboter weiß dabei, wo er selbst ist (SLAM).“ Rechts: „3 · Soll-Ist – KI vergleicht mit dem Plan“. Über den Punkten liegt der Plan in Grün. Die Zwischenwand aus roten Punkten steht links neben der geplanten grünen Linie, ein Pfeil zeigt die Verschiebung. Ein Hinweis: „Wand 40 cm versetzt!“. Darunter: „grün = Plan · Punkte = Scan“. Unterschrift: „Ein Mensch prüft: echter Fehler oder Scanfehler?“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="roboterhund-scan.webp?v=20261213-t19-bild" width="2172" height="724" alt="Ein Roboterhund misst mit einem Laserscanner den Hin- und Rückweg eines Lichtimpulses. Die Entfernung ist die Lichtgeschwindigkeit mal Laufzeit geteilt durch zwei. Aus den Messpunkten entsteht eine Punktwolke, während das System Position und Karte bestimmt. Im Vergleich markieren rote Punkte die gemessene Innenwand und eine grüne gestrichelte Linie ihre geplante Lage. Die gemessene Abweichung von 40 cm wird vor Ort geprüft." loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
 </figure>
 <h3>Wie lernt ein Modell, Bauteile zu erkennen?</h3>
 <p>Das Modell der TU München ist ein <b>neuronales Netz</b> (ein Rechenmodell aus vielen verbundenen Recheneinheiten). Es hat mit über 5.000 Fotos von fünf Baustellen gelernt. So funktioniert es, ganz einfach erklärt:</p>
@@ -2868,10 +2876,6 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Klang-Tokens:</b> Ein Programm zerlegt die Tonspur in kleine, durchnummerierte Klangbausteine. Das funktioniert ähnlich wie bei Text, der in Tokens zerlegt wird (Türchen 3).</li>
 <li><b>Vorhersage:</b> Ein Sprachmodell sagt Baustein für Baustein voraus, was als Nächstes kommt. Gesteuert wird es durch eine <b>Textbeschreibung</b>, also deinen Prompt. Am Ende wird aus den Bausteinen wieder hörbarer Klang (Copet et al., 2023).</li>
 </ul>
-<figure class="tuer-illustration">
-<img src="ki-song.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Training – Sehr viele Songs als Beispiele“. Drei Karten mit Tonspuren, darunter „Tonspur in kleine Klang-Bausteine“ und eine Reihe bunter Kästchen. Unterschrift: „Klang wird in Tokens zerlegt, wie Text in Türchen 3.“ Mitte: „2 · Prompt – Was gesungen wird und wie es klingt“. Eine Karte „Lyrics (Text)“ mit „[Chorus] Wir sind die 5C, wir halten zusammen …“ und eine Karte „Style (Klang)“ mit „indie folk, joyful, 100 BPM, female vocals, acoustic guitar, piano“. Unterschrift: „Du bestimmst Text und Wirkung, die KI den Klang.“ Rechts: „3 · Song – Baustein für Baustein vorhergesagt“. Eine Reihe bunter Kästchen endet mit einem Fragezeichen: „Welcher Baustein kommt als Nächstes?“. Darunter eine Tonspur: „Am Ende: eine neue Tonspur“. Unterschrift: „Aus den Bausteinen wird wieder Klang.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
 <h3>Prompten wie ein Musikproduzent</h3>
 <p>Im <b>Custom-Modus</b> von Suno gibst du getrennt ein: <b>Lyrics</b> (den Liedtext), <b>Styles</b> (wie es klingen soll) und einen <b>Titel</b>. Mit dem Schalter <b>Instrumental</b> entsteht ein Stück ohne Gesang (Suno, o.&nbsp;J.-a).</p>
 <p>Wer nur „Mach ein Lied über meine Klasse“ eintippt, überlässt alle Entscheidungen der KI. Eine Produzentin oder ein Produzent entscheidet dagegen bewusst:</p>
@@ -2924,7 +2928,12 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ul></li>
 <li>Schritt 3 <b>Herstellen und prüfen</b> (7 Minuten):
 <ul>
-<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Kopiere deinen Liedtext ins Lyrics-Feld und deinen Style ins Style-Feld, gib einen Titel ein und erzeuge den Song.</li>
+<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Kopiere deinen Liedtext ins Lyrics-Feld und deinen Style ins Style-Feld, gib einen Titel ein und erzeuge den Song.
+<figure class="tuer-illustration">
+<img src="ki-song.webp?v=20261213-t20-bild" width="2172" height="724" alt="Hörvergleich in drei Schritten. Auf einer Karte steht der Liedtext, auf einer zweiten die Klangangabe „Pop, Akustikgitarre, 90 BPM“. In Version B wird das gewünschte Tempo von 90 auf 120 Schläge pro Minute geändert. Liedtext und übrige Klangangaben bleiben gleich. Die Leitfragen lauten: „Bei welcher Version lädt der Refrain eher zum Mitsingen ein? Woran hörst du das?“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
+</figure>
+</li>
 <li><b>Hör-Check:</b> Hör dir den Song an und beantworte drei Fragen mit Ja oder Nein:
 <ol>
 <li>Wirkt er so, wie du es geplant hast?</li>
@@ -2973,10 +2982,6 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Vorhersage:</b> Ein Sprachmodell sagt Baustein für Baustein voraus, was als Nächstes kommt. Gesteuert wird es durch deinen <b>Prompt</b> (deine Eingabe an die KI).</li>
 <li>Am Ende wird aus den Bausteinen wieder Klang, den man hören kann.</li>
 </ol>
-<figure class="tuer-illustration">
-<img src="ki-song.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Training – Sehr viele Songs als Beispiele“. Drei Karten mit Tonspuren, darunter „Tonspur in kleine Klang-Bausteine“ und eine Reihe bunter Kästchen. Unterschrift: „Klang wird in Tokens zerlegt, wie Text in Türchen 3.“ Mitte: „2 · Prompt – Was gesungen wird und wie es klingt“. Eine Karte „Lyrics (Text)“ mit „[Chorus] Wir sind die 5C, wir halten zusammen …“ und eine Karte „Style (Klang)“ mit „indie folk, joyful, 100 BPM, female vocals, acoustic guitar, piano“. Unterschrift: „Du bestimmst Text und Wirkung, die KI den Klang.“ Rechts: „3 · Song – Baustein für Baustein vorhergesagt“. Eine Reihe bunter Kästchen endet mit einem Fragezeichen: „Welcher Baustein kommt als Nächstes?“. Darunter eine Tonspur: „Am Ende: eine neue Tonspur“. Unterschrift: „Aus den Bausteinen wird wieder Klang.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
-</figure>
 <h3>Prompten wie ein Musikproduzent</h3>
 <p>Im <b>Custom-Modus</b> von Suno gibst du drei Dinge getrennt ein:</p>
 <ul>
@@ -3036,7 +3041,12 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ul></li>
 <li><b>Schritt 3: Herstellen und prüfen</b> (7 Minuten).
 <ul>
-<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Liedtext ins Lyrics-Feld, Style ins Style-Feld, Titel eingeben, Song erzeugen.</li>
+<li><b>Erzeugen:</b> Öffne in Suno den <b>Custom-Modus</b>. Liedtext ins Lyrics-Feld, Style ins Style-Feld, Titel eingeben, Song erzeugen.
+<figure class="tuer-illustration">
+<img src="ki-song.webp?v=20261213-t20-bild" width="2172" height="724" alt="Hörvergleich in drei Schritten. Auf einer Karte steht der Liedtext, auf einer zweiten die Klangangabe „Pop, Akustikgitarre, 90 BPM“. In Version B wird das gewünschte Tempo von 90 auf 120 Schläge pro Minute geändert. Liedtext und übrige Klangangaben bleiben gleich. Die Leitfragen lauten: „Bei welcher Version lädt der Refrain eher zum Mitsingen ein? Woran hörst du das?“" loading="lazy">
+<figcaption>erzeugt mit ChatGPT.</figcaption>
+</figure>
+</li>
 <li><b>Hör-Check:</b> Hör dir den Song an. Antworte mit Ja oder Nein: Wirkt er so, wie du geplant hast? Hört man, wo der Refrain beginnt? Versteht man deinen Text?</li>
 <li><b>Verbessern:</b> Ändere <b>genau eine</b> Angabe im Style, die zu einem Nein passt, zum Beispiel das Tempo. Erzeuge den Song noch einmal. Vergleiche beide Versionen.</li>
 <li><b>Schreib für das Quiz auf:</b> deinen Wirkungs-Satz, was du geändert hast und warum, und was sich dadurch verändert hat.</li>
@@ -3081,7 +3091,7 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <p>Nach diesem Türchen kannst du …</p>
 <ul>
 <li>erklären, warum Bildgeneratoren Klischees zeigen, und dabei die Begriffe <b>Trainingsdaten</b>, <b>Bias</b> und <b>Prompt</b> richtig verwenden.</li>
-<li>einen Bild-Prompt nach dem Bauplan des Dove Real Beauty Prompt Playbook Schritt für Schritt verbessern und jede Änderung begründen.</li>
+<li>einen Bild-Prompt nach dem Bauplan des Dove Prompting Playbook Schritt für Schritt verbessern und jede Änderung begründen.</li>
 <li>KI-Bilder mit Leitfragen prüfen und beurteilen, wen sie zeigen und wen nicht.</li>
 </ul>
 <h3>Der „perfekte“ Körper laut KI</h3>
@@ -3093,8 +3103,9 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li><b>Bias</b> (Verzerrung): Wenn die Trainingsdaten ein Klischee öfter zeigen als die Wirklichkeit, übernimmt die KI diese Schieflage. Bloomberg kam zu dem Schluss, dass Stable Diffusion die Ungleichheiten sogar übertreibt (Nicoletti &amp; Bass, 2023).</li>
 <li><b>Lücken im Prompt:</b> Was du nicht angibst, entscheidet die KI. Laut Dove erzeugen allgemeine Prompts für eine Frau meist eine weiße Frau, während Behinderungen, verschiedene Hauttöne, Körperformen und Gesichtszüge fehlen (Dove, 2024).</li>
 </ul>
-<h3>Das Real Beauty Prompt Playbook</h3>
-<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 versprach Dove, in seiner Werbung keine KI zu verwenden, um echte Frauen darzustellen (Unilever, 2024). Gleichzeitig veröffentlichte Dove ein 72-seitiges Handbuch, das <b>Real Beauty Prompt Playbook</b>. Es zeigt, wie man mit Prompts Bilder erzeugt, die Menschen vielfältiger zeigen. Dove schreibt darin selbst: Die Vorurteile in den Daten kann man nicht ändern, das Ergebnis aber durch die Art, wie man promptet (Dove, 2024).</p>
+<h3>Das Dove Prompting Playbook</h3>
+<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 versprach Dove, in seiner Werbung keine KI zu verwenden, um echte Frauen darzustellen (Unilever, 2024). Gleichzeitig veröffentlichte Dove ein 72-seitiges Handbuch, das <b>Dove Prompting Playbook</b> (<i>Real Beauty Prompt Playbook</i>). Es zeigt, wie man mit Prompts Bilder erzeugt, die Menschen vielfältiger zeigen. Dove schreibt darin selbst: Die Vorurteile in den Daten kann man nicht ändern, das Ergebnis aber durch die Art, wie man promptet (Dove, 2024).</p>
+<p>Den Hintergrund zum Handbuch findest du auf <a href="https://www.dove.com/dach/stories/campaigns/keep-beauty-real.html" target="_blank" rel="noopener">Doves Projektseite „Keep Beauty Real“</a>.</p>
 <p>Einen Prompt gezielt Schritt für Schritt zu verbessern, nennt man <b>Prompt Engineering</b>. Die wichtigsten Tipps aus dem Playbook (Dove, 2024):</p>
 <ul>
 <li><b>Bauplan:</b> Foto von [wer] mit [Merkmal], [tut was] [wo], trägt [Kleidung].</li>
@@ -3108,6 +3119,19 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
+<h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
+<p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
+<ol>
+<li><b>Person:</b> Wähle wenige Merkmale, die für dein Bild wichtig sind. Im Beispiel sind das das ungefähre Alter, braune Haut und kurze graue Locken.</li>
+<li><b>Tätigkeit und Ort:</b> Zeig einen konkreten Moment. Beschreibe, was die Hände gerade tun, wo die Person ist und was sie dabei trägt.</li>
+<li><b>Aufnahme:</b> Ergänze Blickwinkel und Licht am Ende der Eingabe. Überleg, was gut zu sehen sein soll (Dove, 2024, S. 50).</li>
+</ol>
+<p class="zitat"><b>Beispiel für einen vollständigen Bild-Prompt</b><br>Fotorealistisches Reportagefoto einer etwa 60-jährigen Frau mit brauner Haut und kurzen grauen Locken. Sie wechselt in einer kleinen Fahrradwerkstatt einen Fahrradschlauch und trägt eine blaue Arbeitsschürze über einem langärmeligen Shirt. Das ausgebaute Laufrad liegt auf der Werkbank. Eine Hand hält die Reifenflanke offen, die andere zieht den schwarzen Schlauch ein Stück heraus. Natürliches Seitenlicht vom Werkstattfenster. Halbnahe Aufnahme auf Augenhöhe, in der ihr Gesicht und ihre Hände bei der Arbeit sichtbar sind.</p>
+<figure class="tuer-illustration">
+<img src="dove-fahrradwerkstatt.webp?v=20261213-t21-beispiel" width="1536" height="1024" alt="Fotorealistisches Beispielbild. Eine erfundene Frau mit brauner Haut, kurzen grauen Locken und blauer Arbeitsschürze zieht an einer Werkbank einen Fahrradschlauch aus dem Reifen eines ausgebauten Rades. Seitlich fällt Licht durch das Werkstattfenster." loading="lazy">
+<figcaption>Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
+</figure>
+<p><b>Prüf das Bild:</b> Erkennst du, was die Frau gerade tut? Welche Details aus dem Prompt siehst du wieder? Wenn dein eigenes Bild noch nicht zu deiner Idee passt, ändere gezielt eine Angabe und vergleich die beiden Ergebnisse (Dove, 2024, S. 22, 58).</p>
 <h3>Leitfragen: Prüf dein Bild</h3>
 <p>Das Playbook schlägt Fragen vor, mit denen du ein KI-Bild prüfen kannst (Dove, 2024). Ausgewählt und übersetzt:</p>
 <ul>
@@ -3130,6 +3154,7 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ul>`,
   aufgabe: `
 <ol>
+<li><a href="https://assets.unileversolutions.com/v1/125422237.pdf" target="_blank" rel="noopener"><b>Dove Prompting Playbook herunterladen (PDF)</b></a>. Falls sich das PDF in einem neuen Tab öffnet, speichere es über das Download-Symbol. Schau dir auf <b>Seite 27</b> den Bauplan für deinen eigenen Bild-Prompt an (Dove, 2024, S. 27).</li>
 <li>Löse unten das <b>Prompt-Labor</b>: Welche Prompt-Teile beschreiben, was man sieht, welche werten nur, und welche gehören gar nicht in einen Prompt?</li>
 <li><b>Vorbereitung:</b> Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und logge dich ein. Wenn du unter 18 bist, brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
 <li><b>Mini-Projekt „Eine Frau aus meinem Alltag“</b>, Schritt 1 <b>Ideen erzeugen</b> (5 Minuten):
@@ -3183,8 +3208,9 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Bias</b> (Verzerrung): Zeigen die Trainingsdaten ein Klischee öfter als die Wirklichkeit, übernimmt die KI diese Schieflage. Laut Bloomberg übertreibt Stable Diffusion die Ungleichheit sogar.</li>
 <li><b>Lücken im Prompt:</b> Was du nicht angibst, entscheidet die KI. Laut Dove entsteht bei „eine Frau“ meistens eine weiße Frau. Behinderungen, verschiedene Hauttöne, Körperformen und Gesichter fehlen.</li>
 </ol>
-<h3>Das Real Beauty Prompt Playbook</h3>
-<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 hat Dove versprochen: In der Werbung zeigen wir keine KI-Frauen. Gleichzeitig hat Dove ein Handbuch mit 72 Seiten veröffentlicht: das <b>Real Beauty Prompt Playbook</b>. Es zeigt, wie man mit Prompts Menschen vielfältiger darstellt. Dove schreibt selbst: Die Vorurteile in den Daten kann man nicht ändern. Das Ergebnis aber schon, durch den Prompt.</p>
+<h3>Das Dove Prompting Playbook</h3>
+<p>Die Körperpflegemarke <b>Dove</b> wirbt seit 20 Jahren mit „echter Schönheit“ (englisch <i>Real Beauty</i>). 2024 hat Dove versprochen: In der Werbung zeigen wir keine KI-Frauen. Gleichzeitig hat Dove ein Handbuch mit 72 Seiten veröffentlicht: das <b>Dove Prompting Playbook</b> (<i>Real Beauty Prompt Playbook</i>). Es zeigt, wie man mit Prompts Menschen vielfältiger darstellt. Dove schreibt selbst: Die Vorurteile in den Daten kann man nicht ändern. Das Ergebnis aber schon, durch den Prompt.</p>
+<p>Den Hintergrund zum Handbuch findest du auf <a href="https://www.dove.com/dach/stories/campaigns/keep-beauty-real.html" target="_blank" rel="noopener">Doves Projektseite „Keep Beauty Real“</a>.</p>
 <p>Einen Prompt Schritt für Schritt gezielt verbessern heißt <b>Prompt Engineering</b>. Die wichtigsten Tipps aus dem Playbook:</p>
 <ul>
 <li><b>Bauplan:</b> <code>Foto von [wer] mit [Merkmal], [tut was] [wo], trägt [Kleidung].</code></li>
@@ -3198,6 +3224,19 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <img src="prompt-engineering.webp" width="2048" height="683" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
 <figcaption>erstellt mit Claude.</figcaption>
 </figure>
+<h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
+<p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
+<ol>
+<li><b>Person:</b> Wähle wenige Merkmale, die für dein Bild wichtig sind. Im Beispiel sind das das ungefähre Alter, braune Haut und kurze graue Locken.</li>
+<li><b>Tätigkeit und Ort:</b> Zeig einen konkreten Moment. Beschreibe, was die Hände gerade tun, wo die Person ist und was sie dabei trägt.</li>
+<li><b>Aufnahme:</b> Ergänze Blickwinkel und Licht am Ende der Eingabe. Überleg, was gut zu sehen sein soll (Dove, 2024, S. 50).</li>
+</ol>
+<p class="zitat"><b>Beispiel für einen vollständigen Bild-Prompt</b><br>Fotorealistisches Reportagefoto einer etwa 60-jährigen Frau mit brauner Haut und kurzen grauen Locken. Sie wechselt in einer kleinen Fahrradwerkstatt einen Fahrradschlauch und trägt eine blaue Arbeitsschürze über einem langärmeligen Shirt. Das ausgebaute Laufrad liegt auf der Werkbank. Eine Hand hält die Reifenflanke offen, die andere zieht den schwarzen Schlauch ein Stück heraus. Natürliches Seitenlicht vom Werkstattfenster. Halbnahe Aufnahme auf Augenhöhe, in der ihr Gesicht und ihre Hände bei der Arbeit sichtbar sind.</p>
+<figure class="tuer-illustration">
+<img src="dove-fahrradwerkstatt.webp?v=20261213-t21-beispiel" width="1536" height="1024" alt="Fotorealistisches Beispielbild. Eine erfundene Frau mit brauner Haut, kurzen grauen Locken und blauer Arbeitsschürze zieht an einer Werkbank einen Fahrradschlauch aus dem Reifen eines ausgebauten Rades. Seitlich fällt Licht durch das Werkstattfenster." loading="lazy">
+<figcaption>Fotorealistisches Beispiel mit einer erfundenen Person, erzeugt mit ChatGPT.</figcaption>
+</figure>
+<p><b>Prüf das Bild:</b> Erkennst du, was die Frau gerade tut? Welche Details aus dem Prompt siehst du wieder? Wenn dein eigenes Bild noch nicht zu deiner Idee passt, ändere gezielt eine Angabe und vergleich die beiden Ergebnisse (Dove, 2024, S. 22, 58).</p>
 <h3>Leitfragen: Prüf dein Bild</h3>
 <ul>
 <li>Sieht die Person eher aus wie ein Model oder wie Menschen aus meinem Alltag?</li>
@@ -3226,6 +3265,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p class="zitat"><b>Merke:</b><br>Die KI zeigt, was in ihren Trainingsdaten oft vorkommt. Was du nicht sagst, entscheidet sie.<br>Beschreib, was man sehen kann, statt zu werten. Der Bias bleibt trotzdem im Modell.</p>`,
   einfachAufgabe: `
 <ol>
+<li><a href="https://assets.unileversolutions.com/v1/125422237.pdf" target="_blank" rel="noopener"><b>Dove Prompting Playbook herunterladen (PDF)</b></a>. Falls sich das PDF in einem neuen Tab öffnet, speichere es über das Download-Symbol. Schau dir auf <b>Seite 27</b> den Bauplan für deinen eigenen Bild-Prompt an (Dove, 2024, S. 27).</li>
 <li><b>Spiel unten:</b> „Prompt-Labor“. Welche Prompt-Teile beschreiben, was man sieht? Welche werten nur? Welche gehören gar nicht in einen Prompt?</li>
 <li><b>Vorbereitung:</b> Öffne <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> und melde dich an. Unter 18 brauchst du laut OpenAI die Erlaubnis deiner Eltern.</li>
 <li><b>Schritt 1: Ideen sammeln</b> (5 Minuten).
@@ -3264,7 +3304,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
 <p>Apple. (o.&nbsp;J.-a). <cite>Bildschirmfoto auf dem Mac aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102646" target="_blank" rel="noopener">https://support.apple.com/de-at/102646</a></p>
 <p>Apple. (o.&nbsp;J.-b). <cite>Bildschirmfoto auf dem iPad aufnehmen</cite>. Apple Support. Abgerufen am 6. Dezember 2026, von <a href="https://support.apple.com/de-at/102500" target="_blank" rel="noopener">https://support.apple.com/de-at/102500</a></p>
-<p>Dove. (2024). <cite>Real Beauty prompt playbook</cite> [PDF]. Abgerufen am 6. Dezember 2026, von <a href="https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html" target="_blank" rel="noopener">https://www.dove.com/us/en/stories/campaigns/keep-beauty-real.html</a></p>
+<p>Dove. (2024). <cite>Real Beauty prompt playbook</cite>. <a href="https://assets.unileversolutions.com/v1/125422237.pdf" target="_blank" rel="noopener">https://assets.unileversolutions.com/v1/125422237.pdf</a></p>
 <p>Engadget. (2025). <cite>OpenAI's built-in image generator for ChatGPT is now available to free users</cite>. <a href="https://www.engadget.com/ai/openais-built-in-image-generator-for-chatgpt-is-now-available-to-free-users-120003146.html" target="_blank" rel="noopener">https://www.engadget.com/ai/openais-built-in-image-generator-for-chatgpt-is-now-available-to-free-users-120003146.html</a></p>
 <p>Microsoft. (o.&nbsp;J.). <cite>How to use Snipping Tool on Windows: Screenshots, shortcuts and screen recordings</cite>. Windows Learning Center. Abgerufen am 6. Dezember 2026, von <a href="https://www.microsoft.com/windows/learning-center/how-to-use-snipping-tool-on-windows-screenshots-shortcuts-and-screen-recordings" target="_blank" rel="noopener">https://www.microsoft.com/windows/learning-center/how-to-use-snipping-tool-on-windows-screenshots-shortcuts-and-screen-recordings</a></p>
 <p>Nicoletti, L., &amp; Bass, D. (2023). <cite>Humans are biased. Generative AI is even worse</cite>. Bloomberg. <a href="https://www.bloomberg.com/graphics/2023-generative-ai-bias/" target="_blank" rel="noopener">https://www.bloomberg.com/graphics/2023-generative-ai-bias/</a></p>
