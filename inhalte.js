@@ -3513,12 +3513,15 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>für ein Spiel einen fiesen Testfall <b>formulieren</b>.</li>
 <li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
-<h3>Das Rentier hat 110 von 100 Punkten</h3>
-<p>In einem Beispielspiel ist dein Rentierbaby gerade geschlüpft. Du fütterst es dreimal. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel und prüfst solche Fälle.</p>
 <h3>Programmieren mit Worten</h3>
-<p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-c): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
+<p>Ein <b>Code</b> ist eine Anweisung oder eine Folge von Anweisungen für den Computer. Bei deinem Browserspiel arbeiten drei Teile zusammen (Mozilla, o.&nbsp;J.-c).</p>
+<ul>
+<li><b>HTML</b> legt fest, <b>was auf der Webseite ist</b>, zum Beispiel zwölf Karten und ein Knopf für ein neues Spiel.</li>
+<li><b>CSS</b> legt fest, <b>wie die Webseite aussieht</b>, zum Beispiel welche Farbe die Karten haben und wie sie angeordnet sind.</li>
+<li><b>JavaScript</b> legt fest, <b>was beim Spielen passiert</b>, zum Beispiel dass beim Klick eine Karte aufgedeckt wird.</li>
+</ul>
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
-<h3>Wie aus deinen Worten Code wird</h3>
+<h3>Wie aus deinen Worten ein Code wird</h3>
 <p>Du schreibst Copilot: „Der Wert ‚Satt‘ darf beim Füttern nie über 100 steigen.“ Copilot baut den Code aus kleinen Bausteinen auf. Sie heißen <b>Tokens</b> (zum Beispiel Wörter, Wortteile oder einzelne Zeichen). Bei jedem Schritt berechnet das Sprachmodell, welche Bausteine zu deinem Auftrag und zum bisherigen Code passen. Dabei nutzt es Muster, die es beim Training aus Codebeispielen gelernt hat (Chen et al., 2021).</p>
 <p>Beim Rentier kann die KI zum Beispiel Code schreiben, der bei jedem Klick 20 Punkte dazuzählt. Fehlt die Obergrenze, kann der Wert über 100 steigen. Mit einem Test prüfst du, ob das Spiel deine Regel einhält.</p>
 <h3>So testest und verbesserst du dein Spiel</h3>
