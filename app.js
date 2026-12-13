@@ -1815,18 +1815,21 @@ function bauLotse(box) {
   const SPIELE = {
     mem: { knopf: "🃏 Memory", titel: "Dein Weihnachts-Memory", das: "das Memory", datei: "memory.html", tests: TESTS_MEM, ideen: IDEEN_MEM,
       pdf: "tuerchen-23-bildanleitung.pdf", startbild: "Du siehst zwölf verdeckte Karten. Ein Klick deckt genau eine Karte auf.",
+      gestaltung: "Ordne zwölf gleich große Karten in drei Reihen zu je vier Karten an. Jede verdeckte Karte hat dieselbe dunkelgrüne Rückseite mit einer kleinen Schneeflocke. Auf den hellen Vorderseiten stehen sechs verschiedene Weihnachtsmotive, jeweils zweimal. Wenn keine Motive vorgegeben sind, verwende 🎄, ⛄, 🎁, ⭐, 🔔 und 🦌. Ein gefundenes Paar bekommt einen gut sichtbaren Rahmen und ein Häkchen. Setze den Zugzähler über das Brett und den Knopf „Neues Spiel“ darunter. Halte die Karten auch auf schmalen Bildschirmen gut erkennbar. Wenn ich eigene Farben oder Motive angegeben habe, verwende sie.",
       testhilfe: "So testest du deinen Aufbau: Starte mit „Karte aufdecken“. Bei beiden Klicks im Test „Dieselbe Karte zweimal“ ist genau dieselbe Karte gemeint. Der Zähler darf dadurch keinen Zug dazuzählen.",
       regelhilfe: "Plane sechs Paare mit insgesamt zwölf Karten. Überleg dir die Motive. Wann zählt ein Zug? Was passiert bei einem Paar, bei zwei verschiedenen Karten und beim Neustart? Schau dir auch die Beispiele in Station 3 an.",
       kopf: feldMEM, kopfText: "So sind die Karten <b>nummeriert</b>. Die Bilder liegen bei jedem Spiel woanders. Darum steht bei manchen Tests keine Nummer, sondern was du aufdecken sollst.",
       fehler: "Mein Memory hat einen Fehler. Die Karten liegen in 3 Reihen zu je 4 und sind von 1 (oben links) bis 12 (unten rechts) nummeriert. Ich habe Folgendes gemacht:" },
     vier: { knopf: "🎁 4 gewinnt", titel: "Dein Weihnachts-4-gewinnt", das: "4 gewinnt", datei: "viergewinnt.html", tests: TESTS_VIER, ideen: IDEEN_VIER,
       pdf: "tuerchen-23-4-gewinnt-anleitung.pdf", startbild: "Du siehst sieben Spalten und sechs Reihen. Person 1 ist am Zug.",
+      gestaltung: "Zeige ein dunkelblaues Spielbrett mit sieben Spalten und sechs Reihen aus gleich großen runden Feldern. Nummeriere die Spalten oben von 1 bis 7. Leere Felder sind hell. Person 1 hat goldgelbe Steine mit der Zahl 1, Person 2 rote Steine mit der Zahl 2. Die beiden Sorten sind auch anhand ihrer Zeichen unterscheidbar. Über dem Brett steht, wer dran ist. Markiere bei einem Sieg die vier Steine mit einem gut sichtbaren Rahmen. Setze „Neues Spiel“ unter das Brett. Zeige das vollständige Raster auch auf schmalen Bildschirmen. Wenn ich eigene Farben oder Zeichen angegeben habe, verwende sie.",
       testhilfe: "Beim ersten schnellen Test klickst du in Spalte 4. Der Stein landet ganz unten. Für die längeren Tests steht jede Zahl für einen Klick und du startest jeweils mit einem leeren Brett.",
       regelhilfe: "Plane ein Spiel für zwei Personen mit sieben Spalten und sechs Reihen. Was passiert nach einem Klick? Wann wechselt der Zug? In welchen Richtungen kann man gewinnen? Was passiert bei einer vollen Spalte oder wenn niemand gewinnt?",
       kopf: feldVIER, kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). Person 1 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
       fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
     tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein virtuelles Haustier", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
       pdf: "tuerchen-23-rentier-anleitung.pdf", startbild: "Du siehst dein Ei mit seinem Namen, seiner ersten Gedankenblase und den Knöpfen für deine Schlüpf-Aktionen.",
+      gestaltung: "Zeichne die Spielfigur direkt in der HTML-Datei mit CSS oder als eingebettete SVG-Zeichnung (eine Zeichnung aus Formen und Linien). Zeige zuerst ein helles, gesprenkeltes Ei. Das kleine braune Rentierbaby hat eine helle Schnauze, große Ohren und winzige Geweihansätze. Das erwachsene Rentier hat dieselben Fellfarben, steht auf längeren Beinen und trägt ein deutlich größeres Geweih. Zeige immer nur die aktuelle Spielfigur, mit ihrem Namen und einer gut lesbaren Gedankenblase daneben. Ordne die Pflegewerte und die Knöpfe mit Bildzeichen und Wort darunter an. Verwende für die Spielfigur keine Bilddatei aus dem Internet.",
       testhilfe: "Halte deine Aktionslisten bereit. Lass zuerst genau eine Aktion zum Schlüpfen offen. Kommt das Baby erst nach dem letzten Klick? Probier denselben Grenzfall beim Wachsen noch einmal aus.",
       kopf: "", kopfText: "Halte deinen Plan neben das Spiel. Lass das Ei für die Pflege-Tests nach deinen eigenen Regeln schlüpfen.",
       fehler: "Mein virtuelles Haustier hat einen Fehler. Ich habe Folgendes gemacht:" },
@@ -1856,16 +1859,17 @@ function bauLotse(box) {
     return liste.map(([, anzahl], index) => ({ anzahl: Number(anzahl), aktion: namen[index] }));
   }
   function startEntwurf() {
+    const ausgabe = `So soll das Spiel aussehen:\n${G.gestaltung}\n\n${RAHMEN}`;
     if (!G.prompt) {
       const regeln = eigeneRegeln[spiel].trim();
-      return { bereit: Boolean(regeln), text: `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${regeln}\n\n${RAHMEN}` };
+      return { bereit: Boolean(regeln), text: `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${regeln}\n\n${ausgabe}` };
     }
     const plan = Object.fromEntries(Object.entries(rentierPlan).map(([feld, wert]) => [feld, wert.trim()]));
     if (Object.values(plan).some(wert => !wert)) return { bereit: false, text: "Ergänze die sechs Felder. Dann kannst du den fertigen Prompt kopieren." };
     const schlupf = leseAktionen(plan.schlupf, EI_AKTIONEN), pflege = leseAktionen(plan.pflege, BABY_AKTIONEN);
     if (!schlupf || !pflege) return { bereit: false, text: "Prüfe die beiden Aktionslisten: zuerst die Anzahl von 1 bis 10, danach x und den Namen aus der passenden Liste. Schreib jede Aktion pro Feld nur einmal auf." };
     const vorgaben = { name: plan.name, schlupf, pflege, gedankenblase: { ei: plan.eiSatz, baby: plan.babySatz, gross: plan.grossSatz } };
-    return { bereit: true, text: `${G.prompt}\n\nMeine Entscheidungen für das Spiel:\n${JSON.stringify(vorgaben, null, 2)}\n\n${RAHMEN}` };
+    return { bereit: true, text: `${G.prompt}\n\nMeine Entscheidungen für das Spiel:\n${JSON.stringify(vorgaben, null, 2)}\n\n${ausgabe}` };
   }
   const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
   function eigeneTestNotiz() {
@@ -1909,7 +1913,8 @@ function bauLotse(box) {
       : `<label class="lotse-h" for="lotse-eigene-regeln"><b>Deine Spielregeln</b></label>
       <p id="lotse-regelhilfe">${G.regelhilfe} Du kannst einen KI-Chat bitten, deine Regeln auf Lücken zu prüfen.</p>
       <textarea id="lotse-eigene-regeln" data-eigene-regeln aria-describedby="lotse-regelhilfe" rows="7" placeholder="Schreib hier deine Regeln und deine Gestaltungsidee auf.">${esc(eigeneRegeln[spiel])}</textarea>`}
-      <p>Klicke auf <b>Kopieren</b>. Füge die Anweisung im KI-Chat ein (<kbd>Strg</kbd> + <kbd>V</kbd>, am Mac <kbd>⌘</kbd> + <kbd>V</kbd>). Schicke sie ab und warte auf einen Codeblock mit der ganzen Datei. Speichere deine Regeln oder den Rentierplan auch als eigene Notiz, falls du später weitermachst.</p>
+      <details class="lotse-hilfe"><summary>So soll dein Spiel aussehen</summary><p>${G.gestaltung}</p></details>
+      <p>Klicke auf <b>Kopieren</b>. Die Beschreibung des Aussehens kommt mit in den Prompt. Füge ihn im KI-Chat ein (<kbd>Strg</kbd> + <kbd>V</kbd>, am Mac <kbd>⌘</kbd> + <kbd>V</kbd>). Schicke ihn ab und warte auf einen Codeblock mit der ganzen Datei. Speichere deine Regeln oder den Rentierplan auch als eigene Notiz, falls du später weitermachst.</p>
       ${kopierKarte(entwurf.text, G.prompt ? "Masterprompt (Vorlage mit deinen Ideen)" : "Prompt aus deinen Spielregeln", "data-startprompt", !entwurf.bereit)}`;
     }
     if (s === 1) return `<p>Kopiere im KI-Chat den <b>ganzen Codeblock</b> über seinen Kopierknopf. Daraus machst du eine Datei, die dein Browser öffnen kann.</p>
