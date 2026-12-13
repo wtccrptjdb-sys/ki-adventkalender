@@ -3514,7 +3514,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
 <h3>Das Rentier hat 110 von 100 Punkten</h3>
-<p>Dein Rentierbaby ist gerade geschlüpft. Du fütterst es dreimal. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel und prüfst solche Fälle.</p>
+<p>In einem Beispielspiel ist dein Rentierbaby gerade geschlüpft. Du fütterst es dreimal. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel und prüfst solche Fälle.</p>
 <h3>Programmieren mit Worten</h3>
 <p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-c): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
@@ -3551,7 +3551,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <ul>
 <li><b>Memory:</b> Du schreibst die Regeln für sechs Paare mit Weihnachtsbildern.</li>
 <li><b>4 gewinnt:</b> Du schreibst die Regeln für zwei Personen an einem Gerät.</li>
-<li><b>Virtuelles Haustier:</b> Aus einem Ei schlüpft ein Rentierbaby, um das du dich im Spiel kümmerst. Seine Gedankenblase sagt dir, was es braucht. Dafür bekommst du einen fertigen Masterprompt (eine ausführliche Anweisung für die KI).</li>
+<li><b>Virtuelles Haustier:</b> Aus einem Ei schlüpft ein Rentierbaby, um das du dich im Spiel kümmerst. Du gibst dem Ei einen Namen und entscheidest, wie es schlüpft, wie das Rentier wächst und was es sagt. Die Technik steht im Masterprompt (einer ausführlichen Vorlage für die KI).</li>
 </ul>
 <p>Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ist KI-Code schneller und sicher?</summary>
@@ -3581,7 +3581,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul></li>
 <li><b>Schritt 2: Planen</b> (3 Minuten). Schreib selbst auf:
 <ul>
-<li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Regeln und deine Gestaltungsidee in das Feld in Station 1. Beim Rentier lies zuerst die Einführung und notiere, woran du erkennst, dass es bereit zum Wachsen ist.</li>
+<li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Regeln und deine Gestaltungsidee in das Feld in Station 1. Beim Rentier füllst du dort den Plan fürs Ei, die Pflege und die Gedankenblasen aus.</li>
 <li><b>Deinen eigenen fiesen Testfall</b> mit allen drei Teilen:
 <ol>
 <li>Was mache ich?</li>
@@ -3592,7 +3592,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Schritt 3: Herstellen und prüfen</b> (11 Minuten)
 <ul>
 <li>Geh im Bau-Lotsen durch die Stationen <b>1 Beschreiben</b>, <b>2 Speichern</b>, <b>3 Testen</b> und <b>5 Verbessern</b>.</li>
-<li>Kopiere in Station 1 die Anweisung für dein Spiel und schicke sie an den KI-Chat. Bei Memory und 4 gewinnt fügt der Bau-Lotse deine Regeln ein. Beim Rentier kopierst du den fertigen Masterprompt.</li>
+<li>Kopiere in Station 1 die Anweisung für dein Spiel mit deinen eigenen Angaben und schicke sie an den KI-Chat.</li>
 <li>Mach die vorgegebenen Testfälle und deinen eigenen.</li>
 <li><b>Beschreib den Fehler und teste erneut:</b> Nutze in Station 5 die fertige Nachricht für den vorgegebenen Test oder die Vorlage für deinen eigenen Testfall. Sobald du den geänderten Code gespeichert hast, führst du deinen Test und die vorgegebenen Tests noch einmal aus.</li>
 </ul></li>

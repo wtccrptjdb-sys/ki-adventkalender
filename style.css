@@ -455,6 +455,10 @@ kbd{font:inherit;font-size:.9em;font-weight:700;background:#fbf7ea;border:1.5px 
 .lotse label.lotse-h{display:block}
 .lotse textarea{display:block;width:100%;margin:.5rem 0 .85rem;padding:.55rem .65rem;font:inherit;color:inherit;background:#fff;border:2px solid #2b2622;border-radius:8px;resize:vertical}
 .lotse textarea:focus-visible{outline:2px solid #2b2622;outline-offset:2px}
+.lotse-rentier-plan{min-width:0;margin:1rem 0;padding:.75rem .9rem;border:2px solid #635640;border-radius:10px;background:#fff9ed}
+.lotse-rentier-plan label{display:block;font-weight:700;margin:.6rem 0 .25rem}
+.lotse-rentier-plan input{display:block;width:100%;margin-bottom:.7rem;padding:.5rem .65rem;font:inherit;color:inherit;background:#fff;border:2px solid #2b2622;border-radius:8px}
+.lotse-rentier-plan input:focus-visible{outline:2px solid #2b2622;outline-offset:2px}
 .lotse-hilfe{border:3px solid #151515;border-radius:12px;margin:.45rem 0;background:#fff}
 .lotse-hilfe summary{cursor:pointer;font-weight:700;padding:.5rem .8rem}
 .lotse-hilfe[open] summary{background:var(--h);border-bottom:3px solid #151515}

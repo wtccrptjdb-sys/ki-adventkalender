@@ -1780,22 +1780,20 @@ function bauLotse(box) {
     ["⬇️ Steine fallen sichtbar", "Lass jeden Stein sichtbar von oben in sein Feld fallen. Klicks während des Fallens dürfen nichts kaputt machen."],
     ["🤖 Gegen den Computer", "Füge einen Knopf „Gegen den Computer“ hinzu. Dann spielt der Computer als Person 2 und wählt eine zufällige Spalte, die noch nicht voll ist."],
   ];
-  const PROMPT_TIER = `Erstelle das Browserspiel „Mein Rentier wächst“. Zeige ein Ei, ein kleines Rentierbaby und später ein deutlich größeres Rentier mit eigener Gestaltung. Zeige in jeder Phase eine gut sichtbare Gedankenblase, die nach jeder Aktion aktualisiert wird.
+  const PROMPT_TIER = `Erstelle ein Browserspiel mit drei deutlich sichtbaren Stufen: Ei, Rentierbaby und großes Rentier. Unten stehen die Entscheidungen der Schülerin als Daten. Verwende den gewählten Namen als Namen des Eis und behalte ihn nach dem Schlüpfen bei. Behandle Namen und Texte als sichtbaren Text.
 
-1. Ei: Das Spiel beginnt mit einem Ei. Von den Pflegeknöpfen ist nur „Streicheln“ aktiv. Zeige in der Blase „Streichle mein Ei“ und den Fortschritt von 0/3 bis 2/3. Beim dritten Streicheln schlüpft sofort das Rentierbaby. Das Streicheln des Eis zählt nicht für die Babypflege.
-2. Baby: Zeige vier Balken mit Zahl: „Satt“, „Sauber“, „Fröhlich“ und „Ausgeschlafen“. Jeder beginnt bei 50, bleibt zwischen 0 und 100 und ändert sich durch Pflege oder neu entstehende Haufen. „Füttern“ erhöht Satt um 20, bis höchstens 100. Genau drei Fütterungen zählen: 50 → 70 → 90 → 100. Beim zweiten und dritten Füttern entsteht jeweils ein Haufen, der Sauber um 25 senkt. Zeige, wie viele Haufen gerade da sind. „Haufen wegmachen“ entfernt per Klick einen vorhandenen Haufen, erhöht Sauber um 50 (höchstens 100) und zählt eine erledigte Pflegeaktion. Am Ende sind zwei Haufen entfernt. „Streicheln“ zählt höchstens fünfmal, „Spielen“ höchstens zweimal. Beide erhöhen „Fröhlich“ pro erfolgreichem Klick um 10 (höchstens 100). Streicheln und Spielen zählen weiter bis zu ihren eigenen Vorgaben, auch wenn „Fröhlich“ bereits 100 zeigt. Zeige für jede Aufgabe ihren Fortschritt. Sperre erfüllte Pflegeknöpfe sowie „Haufen wegmachen“, wenn gerade kein Haufen da ist.
-3. Schlaf: „Schlafen legen“ startet einmalig zehn Sekunden Schlaf. Zeige 💤 und in der Gedankenblase „Ich schlafe gerade.“ Währenddessen sind die Pflegeknöpfe gesperrt. Erst beim Aufwachen erreicht „Ausgeschlafen“ 100 und der Schlaf zählt als erledigt.
-4. Zufriedenheit und Wachstum: Die Zufriedenheit beginnt beim Schlüpfen bei 0. Jede der drei Fütterungen bringt 10 Punkte, jedes der fünf Streicheln 4, jedes der zwei Spiele 10, jeder der zwei entfernten Haufen 10 und der abgeschlossene Schlaf 10. Das ergibt genau 100 Punkte. Jede Aktion zählt höchstens bis zu ihrer Vorgabe. Bei 100 und erst wenn alle Aufgaben erledigt sind, wächst das Baby sofort zu einem größeren Rentier. Zeige „Dein Rentier ist gewachsen!“ und lass die Zufriedenheit auf 100. Die Pflege endet, „Neues Spiel“ bleibt verfügbar.
-5. Gedankenblase: Beim Baby zeigt sie zuerst „Mach bitte meinen Haufen weg“, falls einer da ist. Bei Sauber 0 zeige dabei „Hilf mir bitte: Mach meine Haufen weg!“ Sonst zeigt sie die erste noch offene Aufgabe in dieser Reihenfolge: füttern, streicheln, spielen, schlafen legen. Während des Schlafs hat „Ich schlafe gerade“ Vorrang. Beim großen Rentier steht „Ich bin groß! Magst du mit einem neuen Ei beginnen?“
-6. Neustart: „Neues Spiel“ zeigt sofort wieder das Ei mit 0/3. Setze alle Werte, Zähler und Hinweise zurück und brich einen laufenden Schlaf ab. Eine alte Wartezeit darf in einer neuen Runde nichts ändern.`;
+1. Beginne beim Ei. Lege für diese Stufe einen Knopf und einen Fortschrittszähler pro vorgegebener Aktion an. Ein gültiger Klick erhöht nur seinen Zähler um eins. Ein erreichter Zähler bleibt auf seiner Obergrenze und sein Knopf ist gesperrt. Das Ei schlüpft automatisch nach der letzten nötigen Aktion. Die Zähler fürs Rentierbaby beginnen dann bei null, auch wenn zwei Aktionen denselben Namen haben.
+2. Beim Baby gelten ausschließlich die gewählten Pflegeaktionen und ihre Soll-Zahlen. Jede gültige Aktion zählt einmal, höchstens bis zur Soll-Zahl. Berechne die Zufriedenheit als den abgerundeten Wert von 100 × erledigte Pflegeaktionen / insgesamt nötige Pflegeaktionen. Zeige den Wert und die Zähler an. Sobald die letzte nötige Pflegeaktion erledigt ist, steht die Zufriedenheit auf 100 und das Baby wird sofort zu einem deutlich größeren Rentier. Sperre dann die Pflegeknöpfe.
+3. Zeige beim Rentier die vier Pflegebalken „Satt“, „Sauber“, „Fröhlich“ und „Ausgeschlafen“. Jeder beginnt bei 50 und bleibt zwischen 0 und 100. Wenn „Füttern“ gewählt wurde, steigt Satt je Aktion um 20. Streicheln oder Spielen hebt Fröhlich um 10. Bei einer gewählten Aktion „Schlafen legen“ dauert jede Runde Schlaf zehn Sekunden. Zeige 💤, sperre währenddessen alle Pflegeknöpfe und zähle den Schlaf erst beim Aufwachen. Dann steht Ausgeschlafen auf 100. Die Balken ändern sich durch Aktionen, auch wenn die Spielfigur wartet bleiben die Werte gleich. Volle Balken sperren keine Aktionen, deren Soll-Zahl noch offen ist.
+4. Falls „Haufen wegmachen“ zu den gewählten Pflegeaktionen gehört, erzeuge insgesamt genau so viele Haufen wie dafür angegeben sind. Bei jedem gewählten Füttern entsteht höchstens ein Haufen. Falls nach der letzten Fütterung noch Haufen fehlen, erscheinen die übrigen dann. Gehört Füttern nicht zu den Regeln, erscheinen alle vorgesehenen Haufen beim Schlüpfen. Zeige die Anzahl sichtbar an. Jeder neue Haufen senkt Sauber um 25. Ein Klick auf „Haufen wegmachen“ zählt nur bei einem vorhandenen Haufen, entfernt genau einen und hebt Sauber um 50. Ohne gewählte Haufen-Aktion erscheinen keine Haufen.
+5. Zeige in jeder Stufe eine Gedankenblase mit dem dafür gewählten Satz. Ersetze [Name] durch den Namen und [Aktion] durch die nächste offene Aktion, die gerade möglich ist, in der angegebenen Reihenfolge. Beim Baby hat ein vorhandener Haufen Vorrang, falls „Haufen wegmachen“ gewählt wurde. Empfehle diese Aktion erst, wenn ein Haufen da ist. Hat der Satz bei Ei oder Baby keinen Platzhalter [Aktion], ergänze die nächste Aktion in einer eigenen Zeile in der Blase. Beim Schlafen steht zusätzlich „Ich schlafe gerade.“ in der Blase. Aktualisiere die Blase nach jeder gültigen Aktion und beim Aufwachen.
+6. „Neues Spiel“ zeigt sofort wieder das benannte Ei. Setze alle Werte, Zähler und Hinweise zurück und brich einen laufenden Schlaf ab. Eine alte Wartezeit darf in einer neuen Runde nichts ändern.`;
   const TESTS_TIER = [
-    { name: "Schlüpfen", klick: "Streichle das Ei erst zweimal und dann ein drittes Mal.", soll: "Nach zwei Klicks siehst du noch das Ei. Nach dem dritten schlüpft das Baby. Es startet bei Satt 50 und 0/5 Streicheleinheiten. Die Blase bittet ums Füttern." },
-    { name: "Nicht über 100", fies: 1, klick: "Lass das Baby schlüpfen und füttere es dreimal. Versuch es ein viertes Mal.", soll: "Satt steigt von 50 auf 70, 90 und 100. Ein vierter Klick ändert weder Satt noch Zufriedenheit. Die Blase erinnert ans Wegmachen." },
-    { name: "Zwei Haufen wegmachen", klick: "Lass das Baby schlüpfen, füttere es dreimal und mache beide Haufen nacheinander weg.", soll: "Nach dem zweiten Füttern gibt es einen Haufen, nach dem dritten zwei, und Sauber steht bei 0. Jeder Klick macht einen Haufen weg und hebt Sauber um 50. Danach bittet die Blase ums Streicheln." },
-    { name: "Streicheln und spielen", klick: "Lass das Baby schlüpfen, streichle es fünfmal und spiel zweimal mit ihm. Versuche beides noch einmal.", soll: "Die Zähler bleiben bei 5/5 und 2/2. Die Zufriedenheit liegt bei 40. Das Baby darf noch nicht wachsen." },
-    { name: "Während des Schlafs", fies: 1, klick: "Lass das Baby schlüpfen. Lege es schlafen und versuche sofort, es zu füttern.", soll: "Die Blase zeigt „Ich schlafe gerade.“ Satt bleibt bei 50. Nach zehn Sekunden steht Ausgeschlafen bei 100 und die Zufriedenheit steigt auf 10." },
-    { name: "Wachsen bei 100", klick: "Lass das Baby schlüpfen. Füttere es dreimal, mache zwei Haufen weg, streichle es fünfmal und spiel zweimal. Lege es zum Schluss schlafen.", soll: "Vor dem Schlaf bleibt es bei 90 Zufriedenheit ein Baby. Erst beim Aufwachen erreicht es 100 und wird sichtbar größer." },
-    { name: "Neues Spiel während des Schlafs", fies: 1, klick: "Lass das Baby schlüpfen, lege es schlafen und klicke gleich auf „Neues Spiel“. Warte zehn Sekunden.", soll: "Das Ei bleibt sichtbar, der Fortschritt steht bei 0/3. Die alte Schlafzeit ändert nichts an der neuen Runde." },
+    { name: "Dein Ei und sein Name", klick: "Starte das Spiel und lies den Namen und die erste Gedankenblase.", soll: "Das Ei zeigt den Namen und den ersten Satz aus deinem Plan. Der Hinweis nennt eine Aktion, die zum Schlüpfen gehört." },
+    { name: "Genau bis zum Schlüpfen", fies: 1, klick: "Erledige die von dir gewählten Aktionen bis auf die letzte. Führe erst dann die letzte Aktion aus.", soll: "Bis zur letzten Aktion bleibt das Ei sichtbar. Dann schlüpft das Baby und seine Pflegezähler beginnen bei null." },
+    { name: "Die Gedankenblase wechselt", klick: "Lass das Baby schlüpfen und erledige die Aufgabe in seiner Gedankenblase.", soll: "Das Baby sagt den Satz aus deinem Plan und nennt eine passende noch offene Aktion. Ist eine Aufgabe fertig, rückt der nächste Hinweis nach." },
+    { name: "Wachsen bei 100", fies: 1, klick: "Lass eine nötige Pflegeaktion offen. Schau auf die Zufriedenheit. Erledige dann auch diese Aktion.", soll: "Solange eine Aktion fehlt, bleibt die Zufriedenheit unter 100 und das Tier ein Baby. Nach der letzten vollständigen Aktion erreicht es 100, wächst und zeigt deinen Abschlusssatz." },
+    { name: "Neues Spiel", klick: "Klicke nach einer Pflegeaktion auf „Neues Spiel“. Falls du Schlaf gewählt hast, probiere den Neustart auch während des Schlafs.", soll: "Das benannte Ei ist wieder da und alle Zähler beginnen von vorn. Eine alte Schlafzeit ändert nichts an der neuen Runde." },
   ];
   const IDEEN_TIER = [
     ["🏷️ Name geben", "Füge ein Eingabefeld hinzu, in dem man dem Rentier einen Namen gibt. Der Name steht über dem Rentier. Speichere ihn nicht."],
@@ -1814,11 +1812,12 @@ function bauLotse(box) {
       kopf: "", kopfText: "Die Zahlen sind die <b>Spalten</b> von 1 (links) bis 7 (rechts). Person 1 beginnt immer. Klicke die Spalten genau in der angegebenen Reihenfolge an.",
       fehler: "Mein 4 gewinnt hat einen Fehler. Die Spalten sind von 1 (links) bis 7 (rechts) nummeriert. Ich habe so geklickt:" },
     tier: { knopf: "🦌 Virtuelles Haustier", titel: "Dein virtuelles Haustier", das: "das virtuelle Haustier", datei: "haustier.html", prompt: PROMPT_TIER, tests: TESTS_TIER, ideen: IDEEN_TIER,
-      kopf: "", kopfText: "Nach „Neues Spiel“ erscheint wieder das Ei. Für die Pflege-Tests lässt du es jeweils durch dreimaliges Streicheln schlüpfen.",
+      kopf: "", kopfText: "Halte deinen Plan neben das Spiel. Lass das Ei für die Pflege-Tests nach deinen eigenen Regeln schlüpfen.",
       fehler: "Mein virtuelles Haustier hat einen Fehler. Ich habe Folgendes gemacht:" },
   };
   let spiel = "mem", G = SPIELE.mem, TESTS = G.tests, IDEEN = G.ideen;
   const eigeneRegeln = { mem: "", vier: "" };
+  const rentierPlan = { name: "", schlupf: "", pflege: "", eiSatz: "", babySatz: "", grossSatz: "" };
   const ST = [
     { t: "Beschreiben", f: "#f26d6f", h: "#fbd0d0", i: "💬" },
     { t: "Speichern", f: "#f5c341", h: "#fde7a6", i: "💾" },
@@ -1830,25 +1829,61 @@ function bauLotse(box) {
   let s = 0, erg = TESTS.map(() => null), was = TESTS.map(() => "");
   const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const kopierKarte = (txt, label = "Prompt", attr = "", deaktiviert = false) => `<div class="lotse-prompt"><div class="lp-kopf">${label}<button type="button" class="knopf lp-kopieren" data-kopie${deaktiviert ? " disabled" : ""}>📋 Kopieren</button></div><p ${attr}>${esc(txt)}</p></div>`;
-  const startPrompt = () => G.prompt
-    ? `${G.prompt}\n\n${RAHMEN}`
-    : `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${eigeneRegeln[spiel].trim()}\n\n${RAHMEN}`;
+  function leseAktionen(text) {
+    const zeilen = text.trim().split(/\r?\n/).map(zeile => zeile.trim()).filter(Boolean);
+    const liste = zeilen.map(zeile => /^(10|[1-9])(?:\s*[x×]\s*|\s+)(\S.{0,49})$/i.exec(zeile));
+    if (!liste.length || liste.some(treffer => !treffer)) return null;
+    const namen = liste.map(([, , aktion]) => aktion.toLocaleLowerCase("de-AT"));
+    if (new Set(namen).size !== namen.length) return null;
+    return liste.map(([, anzahl, aktion]) => ({ anzahl: Number(anzahl), aktion }));
+  }
+  function startEntwurf() {
+    if (!G.prompt) {
+      const regeln = eigeneRegeln[spiel].trim();
+      return { bereit: Boolean(regeln), text: `Erstelle ${G.das} nach meinen Spielregeln.\n\nMeine Spielregeln:\n${regeln}\n\n${RAHMEN}` };
+    }
+    const plan = Object.fromEntries(Object.entries(rentierPlan).map(([feld, wert]) => [feld, wert.trim()]));
+    if (Object.values(plan).some(wert => !wert)) return { bereit: false, text: "Ergänze die sechs Felder. Dann kannst du den fertigen Prompt kopieren." };
+    const schlupf = leseAktionen(plan.schlupf), pflege = leseAktionen(plan.pflege);
+    if (!schlupf || !pflege) return { bereit: false, text: "Prüfe die Aktionslisten. Schreib eine Aktion pro Zeile, jeweils mit einer Zahl von 1 bis 10. Jede Aktion darf pro Liste einmal vorkommen." };
+    const vorgaben = { name: plan.name, schlupf, pflege, gedankenblase: { ei: plan.eiSatz, baby: plan.babySatz, gross: plan.grossSatz } };
+    return { bereit: true, text: `${G.prompt}\n\nMeine Entscheidungen für das Spiel:\n${JSON.stringify(vorgaben, null, 2)}\n\n${RAHMEN}` };
+  }
   const fehlerPrompt = i => `${G.fehler} ${TESTS[i].klick}. Erwartet hätte ich: ${TESTS[i].soll} Passiert ist stattdessen: ${was[i].trim() || "…"} Bitte behebe nur diesen Fehler.` + GANZ;
   const ERSETZEN = `<ol class="lotse-liste"><li>Klicke bei Copilot beim neuen Code auf den Knopf zum <b>Kopieren</b>.</li><li>Klicke im Editor in deinen alten Code und drück <i>Strg + A</i>. Jetzt ist alles markiert.</li><li>Drück <i>Strg + V</i>. Der neue Code ersetzt den alten.</li><li>Speichere mit <i>Strg + S</i>.</li><li>Lade das Spiel im Browser neu: <i>F5</i>.</li></ol>`;
   function inhalt() {
-    if (s === 0) return `<p>Du brauchst: <b>Copilot</b> (mit deinem Schulkonto), den <b>Editor</b> von Windows und einen <b>Browser</b>, zum Beispiel Edge oder Chrome.</p>
+    if (s === 0) {
+      const entwurf = startEntwurf();
+      return `<p>Du brauchst: <b>Copilot</b> (mit deinem Schulkonto), den <b>Editor</b> von Windows und einen <b>Browser</b>, zum Beispiel Edge oder Chrome.</p>
       ${G.prompt ? `<h4 class="lotse-h">Vom Ei zum großen Rentier</h4>
-      <p>Ein <b>virtuelles Haustier</b> ist ein Tier, um das du dich im Spiel kümmerst. Am Anfang siehst du ein Ei. <b>Streichle es dreimal</b>, dann schlüpft dein Rentierbaby. Seine <b>Gedankenblase</b> zeigt dir, was es als Nächstes braucht.</p>
+      <p>Ein <b>virtuelles Haustier</b> ist ein Tier, um das du dich im Spiel kümmerst. Du gibst einem Ei einen Namen und entscheidest, wie es schlüpft. Danach pflegst du das Rentierbaby. Seine <b>Gedankenblase</b> zeigt dir, was es als Nächstes braucht. Sobald es alle gewählten Aufgaben geschafft hat, erreicht es 100 Zufriedenheit und wächst.</p>
       <figure class="tuer-illustration">
       <img src="rentier-wachstum.webp?v=20261213-t23-spielregeln" width="2172" height="724" alt="Drei Entwicklungsstufen: Aus einem Ei schlüpft ein Rentierbaby. Das Baby denkt an eine Karotte. Nach der Pflege wächst es zu einem großen Rentier." loading="lazy">
       <figcaption>Erzeugt mit ChatGPT.</figcaption>
       </figure>
-      <p><b>Für das Wachstum</b> fütterst du das Baby bis „Satt“ bei 100 steht, streichelst es fünfmal, spielst zweimal mit ihm, machst zwei Haufen weg und legst es einmal schlafen. Sobald alle Aufgaben erledigt sind und die <b>Zufriedenheit 100</b> erreicht, wächst es.</p>`
+      <fieldset class="lotse-rentier-plan">
+      <legend><b>Dein Plan fürs Rentier</b></legend>
+      <label for="lotse-einame">Name für dein Ei</label>
+      <input id="lotse-einame" data-rentier-plan="name" type="text" maxlength="40" placeholder="z. B. Flocke" value="${esc(rentierPlan.name).replace(/"/g, "&quot;")}">
+      <p id="lotse-aktionshilfe">Schreib pro Zeile die Anzahl (1 bis 10) und eine Aktion. Wähle pro Liste mindestens eine Aktion. Für die Pflege kannst du etwa füttern, spielen, streicheln, Haufen wegmachen oder schlafen legen. Du kannst dir auch eine eigene Aktion ausdenken.</p>
+      <label for="lotse-schlupf">Welche Aktionen lassen das Ei schlüpfen?</label>
+      <textarea id="lotse-schlupf" data-rentier-plan="schlupf" rows="3" maxlength="350" aria-describedby="lotse-aktionshilfe" placeholder="3 × Streicheln">${esc(rentierPlan.schlupf)}</textarea>
+      <label for="lotse-pflege">Welche Pflegeaktionen lassen das Baby wachsen?</label>
+      <textarea id="lotse-pflege" data-rentier-plan="pflege" rows="4" maxlength="350" aria-describedby="lotse-aktionshilfe" placeholder="3 × Füttern&#10;2 × Spielen">${esc(rentierPlan.pflege)}</textarea>
+      <p id="lotse-satzhilfe">Mit <code>[Name]</code> setzt das Spiel den Namen ein. Mit <code>[Aktion]</code> kannst du im Satz für Ei und Baby zeigen, was als Nächstes zu tun ist.</p>
+      <label for="lotse-eisatz">Was sagt das Ei?</label>
+      <input id="lotse-eisatz" data-rentier-plan="eiSatz" type="text" maxlength="120" aria-describedby="lotse-satzhilfe" placeholder="z. B. Ich bin [Name]. Kannst du mir helfen?" value="${esc(rentierPlan.eiSatz).replace(/"/g, "&quot;")}">
+      <label for="lotse-babysatz">Was sagt das Rentierbaby?</label>
+      <input id="lotse-babysatz" data-rentier-plan="babySatz" type="text" maxlength="120" aria-describedby="lotse-satzhilfe" placeholder="z. B. Ich brauche jetzt diese Hilfe: [Aktion]." value="${esc(rentierPlan.babySatz).replace(/"/g, "&quot;")}">
+      <label for="lotse-grosssatz">Was sagt das große Rentier?</label>
+      <input id="lotse-grosssatz" data-rentier-plan="grossSatz" type="text" maxlength="120" aria-describedby="lotse-satzhilfe" placeholder="z. B. Schau, wie groß ich geworden bin!" value="${esc(rentierPlan.grossSatz).replace(/"/g, "&quot;")}">
+      </fieldset>`
       : `<label class="lotse-h" for="lotse-eigene-regeln"><b>Deine Spielregeln</b></label>
       <p id="lotse-regelhilfe">${G.regelhilfe} Du kannst einen KI-Chat bitten, deine Regeln auf Lücken zu prüfen.</p>
       <textarea id="lotse-eigene-regeln" data-eigene-regeln aria-describedby="lotse-regelhilfe" rows="7" placeholder="Schreib hier deine Regeln und deine Gestaltungsidee auf.">${esc(eigeneRegeln[spiel])}</textarea>`}
       <p>Klicke auf <b>Kopieren</b>. Füge die Anweisung mit <i>Strg + V</i> in Copilot oder einen für dich freigegebenen KI-Chat ein. Schicke sie ab und warte auf einen Codeblock mit der ganzen Datei.</p>
-      ${kopierKarte(startPrompt(), G.prompt ? "Masterprompt (fertige Anweisung für die KI)" : "Prompt aus deinen Spielregeln", "data-startprompt", !G.prompt && !eigeneRegeln[spiel].trim())}`;
+      ${kopierKarte(entwurf.text, G.prompt ? "Masterprompt (Vorlage mit deinen Ideen)" : "Prompt aus deinen Spielregeln", "data-startprompt", !entwurf.bereit)}`;
+    }
     if (s === 1) return `<p>Jetzt machst du aus dem Code eine Datei, die dein Browser öffnen kann.</p>
       <ol class="lotse-liste">
       <li>Klicke bei Copilot beim Code-Kasten auf den Knopf zum <b>Kopieren</b>.</li>
@@ -1916,12 +1951,20 @@ function bauLotse(box) {
     box.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.t, w = b.dataset.w === "1"; erg[i] = erg[i] === w ? null : w; zeige(); }));
     box.querySelectorAll("[data-was]").forEach(inp => inp.addEventListener("input", () => { const i = +inp.dataset.was; was[i] = inp.value; box.querySelector(`[data-fp="${i}"]`).textContent = fehlerPrompt(i); }));
     const regelFeld = box.querySelector("[data-eigene-regeln]");
+    const aktualisiereStartEntwurf = () => {
+      const entwurf = startEntwurf();
+      const vorschau = box.querySelector("[data-startprompt]");
+      vorschau.textContent = entwurf.text;
+      vorschau.closest(".lotse-prompt").querySelector("[data-kopie]").disabled = !entwurf.bereit;
+    };
     if (regelFeld) regelFeld.addEventListener("input", () => {
       eigeneRegeln[spiel] = regelFeld.value;
-      const vorschau = box.querySelector("[data-startprompt]");
-      vorschau.textContent = startPrompt();
-      vorschau.closest(".lotse-prompt").querySelector("[data-kopie]").disabled = !regelFeld.value.trim();
+      aktualisiereStartEntwurf();
     });
+    box.querySelectorAll("[data-rentier-plan]").forEach(feld => feld.addEventListener("input", () => {
+      rentierPlan[feld.dataset.rentierPlan] = feld.value;
+      aktualisiereStartEntwurf();
+    }));
     box.querySelectorAll("[data-idee]").forEach(b => b.addEventListener("click", () => {
       box.querySelectorAll("[data-idee]").forEach(x => x.classList.toggle("gewaehlt", x === b));
       box.querySelector(".lotse-idee").innerHTML = kopierKarte(IDEEN[+b.dataset.idee][1] + GANZ, "Nachricht an Copilot");
