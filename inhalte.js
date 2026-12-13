@@ -3513,25 +3513,32 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>für ein Spiel einen fiesen Testfall <b>formulieren</b>.</li>
 <li>mit Copilot ein eigenes kleines Browserspiel <b>gestalten</b>.</li>
 </ul>
-<h3>Zum Einstieg: Programmieren ohne Programmieren?</h3>
-<p>Stell dir vor, du schreibst Copilot nur einen Satz: „Bau mir ein Weihnachts-Memory mit Christbaum, Schneemann und Rentier.“ Und wenige Sekunden später kannst du spielen. Was meinst du: Funktioniert dieses Spiel dann sicher richtig? Notiere deine Vermutung, bevor du weiterliest.</p>
+<h3>Das Rentier hat 110 von 100 Punkten</h3>
+<p>Du startest das Rentier-Spiel neu und klickst schnell dreimal auf <b>Füttern</b>. Laut Spielregel soll „Satt“ bei 100 aufhören. Auf dem Bildschirm steht aber 110. Damit hast du einen Fehler gefunden. Heute baust du mit Copilot dein eigenes Weihnachtsspiel, prüfst solche Fälle und lässt Fehler gezielt beheben.</p>
 <h3>Programmieren mit Worten</h3>
 <p><b>Code</b> sind Anweisungen, die einem Computer genau sagen, was er tun soll. Ein Spiel im Browser besteht meistens aus drei Teilen (Mozilla, o.&nbsp;J.-d): <b>HTML</b> legt fest, <b>was</b> auf der Seite ist, <b>CSS</b>, <b>wie es aussieht</b>, und <b>JavaScript</b>, <b>was passiert</b>, zum Beispiel bei einem Klick.</p>
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
 <h3>Wie aus deinen Worten Code wird</h3>
-<p>Aus Türchen 2 und 3 weißt du: Ein Sprachmodell schreibt Token für Token eine <b>wahrscheinliche</b> Fortsetzung. Für ein Sprachmodell ist Code auch nur Text. Das frühe Modell <b>Codex</b> aus dem Jahr 2021 wurde zusätzlich mit öffentlich geteiltem Code trainiert. In einem Test mit kleinen Programmieraufgaben löste es 28,8&nbsp;% richtig (Chen et al., 2021). Heutige Modelle sind besser, aber das Prinzip ist gleich: Die KI schreibt <b>wahrscheinlichen</b> Code. Ob er <b>richtig</b> ist, ist damit noch nicht gesagt.</p>
-<h3>Bauen in Runden</h3>
-<p>Darum arbeitest du in Runden: beschreiben, Code erzeugen lassen, testen, verbessern, und wieder von vorne. Fachleute nennen das <b>iterative Entwicklung</b> (Arbeitsschritte absichtlich wiederholen und dasselbe Produkt mehrmals verbessern; Agile Alliance, o.&nbsp;J.).</p>
+<p>Du schreibst Copilot: „Der Wert ‚Satt‘ darf beim Füttern nie über 100 steigen.“ Copilot baut den Code aus kleinen Bausteinen auf. Sie heißen <b>Tokens</b> (zum Beispiel Wörter, Wortteile oder einzelne Zeichen). Bei jedem Schritt berechnet das Sprachmodell, welche Bausteine zu deinem Auftrag und zum bisherigen Code passen. Dabei nutzt es Muster, die es beim Training aus Codebeispielen gelernt hat (Chen et al., 2021).</p>
+<p>Beim Rentier kann die KI zum Beispiel Code schreiben, der bei jedem Klick 20 Punkte dazuzählt. Fehlt die Obergrenze, kann der Wert über 100 steigen. Mit einem Test prüfst du, ob das Spiel deine Regel einhält.</p>
+<h3>So testest und verbesserst du dein Spiel</h3>
+<p>Du beschreibst die Spielregeln und lässt Copilot den Code schreiben. Dann öffnest du das Spiel im Browser und probierst eine Regel aus. Wenn du einen Fehler findest, beschreibst du ihn Copilot. Mit dem geänderten Code probierst du dasselbe noch einmal. Die Agile Alliance (o.&nbsp;J.) nennt diese Arbeitsweise <b>iterative Entwicklung</b> (ein Programm in mehreren Runden testen und verbessern).</p>
 <figure class="tuer-illustration">
-<img src="vibe-coding-kreislauf.webp" width="2048" height="930" alt="Erklärgrafik: Wie du mit KI in Runden ein Spiel baust. Vier farbige Karten nebeneinander, verbunden durch Pfeile. Darüber ein gelbes Band: „Du entscheidest: Läuft es? Funktioniert es richtig? Ist es sicher?“ Karte 1, rot, „Beschreiben“, mit Sprechblase: Sag der KI in Alltagssprache, was dein Spiel können soll, und was es nicht tun soll, zum Beispiel keine Daten speichern. Karte 2, gelb, „Generieren“, mit Code-Fenster: Die KI schreibt den Code Stück für Stück als wahrscheinlichste Fortsetzung. Sieht fertig aus, ist aber noch nicht geprüft. Karte 3, blau, „Testen“, mit Checkliste und Lupe: Spiel selbst und lass echte Menschen spielen. Fiese Testfälle: besetztes Feld, Sieg im letzten Zug, Neustart. Karte 4, grün, „Verbessern“, mit Werkzeug: Beschreib ein Problem genau: was du gemacht hast, was du erwartet hast und was passiert ist. Dann wieder testen, Runde für Runde. Ein gepunkteter Pfeil führt von Karte 4 zurück zu Karte 1: „Nächste Runde: Arbeitsschritte geplant wiederholen nennt man iterative Entwicklung.“" loading="lazy">
-<figcaption>erstellt mit Claude.</figcaption>
+<img src="vibe-coding-kreislauf.webp?v=20261213-t23-testen" width="2172" height="724" alt="Vier Schritte am Beispiel eines Rentier-Spiels. Beschreiben: Der Wert für „Satt“ darf höchstens 100 sein. Code erzeugen: Die KI schreibt das Spiel. Testen: Nach einem Neustart schnell dreimal füttern. Erwartet: Satt 100. Beobachtet: Satt 110. Verbessern: Nach der Korrektur zeigt ein neuer Test Satt 100. Ein Pfeil führt von der Verbesserung zurück zum Testen." loading="lazy">
+<figcaption>Testfall aus dem Bau-Lotsen. Erzeugt mit ChatGPT.</figcaption>
 </figure>
-<p>Das Wichtigste in jeder Runde ist das <b>Testen</b>. Ein <b>Testfall</b> hat drei Teile: Was mache ich? Was <i>sollte</i> passieren? Was passiert <i>wirklich</i>? Passen die letzten beiden nicht zusammen, hast du einen <b>Bug</b> gefunden (einen Fehler im Programm). Besonders wertvoll sind <b>fiese Testfälle</b>: Situationen, an die man beim Bauen leicht nicht denkt, zum Beispiel zwei Klicks hintereinander auf dieselbe Memory-Karte.</p>
+<p>So hältst du einen <b>Testfall</b> (einen gezielten Versuch) fest:</p>
+<ol>
+<li><b>Was mache ich?</b> Ich starte das Spiel neu und klicke schnell dreimal auf „Füttern“.</li>
+<li><b>Was sollte passieren?</b> Der Wert „Satt“ steigt auf 100, weil 100 die Obergrenze ist.</li>
+<li><b>Was passiert wirklich?</b> Im Beispiel zeigt das Spiel 110 an.</li>
+</ol>
+<p>Die 110 verraten einen <b>Bug</b> (Fehler im Programm). Beim schnellen Füttern prüfst du eine Situation, die du beim normalen Spielen leicht übersiehst. Einen solchen Versuch nennen wir einen <b>fiesen Testfall</b>. Du könntest auch testen, was passiert, wenn du das Rentier fütterst, während es schläft.</p>
 <h3>Läuft ≠ funktioniert richtig ≠ ist sicher</h3>
 <ul>
-<li><b>Läuft es?</b> Das Programm startet ohne Fehlermeldung.</li>
-<li><b>Funktioniert es richtig?</b> Es macht auch in fiesen Fällen, was es soll. Ein Beispiel: In JavaScript zählen die Monate ab 0, der Dezember ist Monat 11. Wer 12 schreibt, landet ohne Fehlermeldung im Jänner des nächsten Jahres (Mozilla, o.&nbsp;J.-b).</li>
-<li><b>Ist es sicher?</b> Niemand kann es ausnutzen, um an fremde Daten zu kommen oder Schaden anzurichten. Eine solche Schwachstelle heißt <b>Sicherheitslücke</b>. Prüfungen, die nur im Browser stattfinden, kann man leicht umgehen (Mozilla, o.&nbsp;J.-a).</li>
+<li><b>Läuft es?</b> Das Programm öffnet sich im Browser, und du kannst losspielen.</li>
+<li><b>Funktioniert es richtig?</b> Hält sich das Spiel an seine Regeln, auch in fiesen Testfällen? Die Tests zeigen dir, was in den geprüften Fällen passiert. Auch ein Programm, das startet, kann falsch rechnen. Gibst du in JavaScript den Monat als Zahl an <code>new Date()</code> weiter, steht 11 für Dezember. Mit 12 landest du im Jänner des nächsten Jahres (Mozilla, o.&nbsp;J.-b).</li>
+<li><b>Ist es sicher?</b> Dafür brauchst du eigene Prüfungen. Schau bei deinem Spiel zum Beispiel, ob es unerwartet persönliche Daten speichert oder verschickt. Eine <b>Sicherheitslücke</b> ist eine Schwachstelle, durch die etwa fremde Personen Zugriff auf Daten bekommen können. Wenn eine Website Eingaben an einen <b>Server</b> (einen Rechner, der die Eingaben verarbeitet) schickt, muss auch dieser die Eingaben prüfen (Mozilla, o.&nbsp;J.-a).</li>
 </ul>
 <h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
 <p>Heute baust du dein eigenes Spiel, wie in Türchen 19 in drei Schritten (Anderson &amp; Krathwohl, 2001):</p>
@@ -3548,17 +3555,11 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>
 <p>Der <b>Bau-Lotse</b> unten begleitet dich Schritt für Schritt. Die Anleitung steht bei der Aufgabe.</p>
 <details class="vertiefung"><summary>Zum Weiterlesen (freiwillig): Ist KI-Code schneller und sicher?</summary>
-<h4>Gefühlt schneller, gemessen langsamer</h4>
-<p>Macht KI das Programmieren schneller? Das Forschungsinstitut METR hat das 2025 überprüft. 16 erfahrene Programmierer:innen bearbeiteten 246 echte Aufgaben in großen Projekten, die sie seit Jahren kannten. Per Zufall wurde festgelegt, bei welchen Aufgaben sie KI benutzen durften und bei welchen nicht.</p>
 <ul>
-<li><b>Vorher</b> schätzten sie: Mit KI sind wir 24&nbsp;% schneller.</li>
-<li><b>Gemessen</b> brauchten sie mit KI aber <b>19&nbsp;% länger</b>.</li>
-<li><b>Danach</b> glaubten sie trotzdem noch, sie seien mit KI 20&nbsp;% schneller gewesen (Becker et al., 2025).</li>
+<li><b>Tempo:</b> 16 erfahrene Programmierer*innen brauchten 2025 mit KI im Schnitt <b>19&nbsp;% länger</b> für Aufgaben in ihren eigenen Projekten. Trotzdem schätzten sie sich hinterher als schneller ein (Becker et al., 2025).</li>
+<li><b>Sicherheit:</b> Die Sicherheitsfirma Veracode fand in einem Test mit gezielt ausgewählten Programmieraufgaben in <b>45&nbsp;%</b> der KI-Lösungen Sicherheitsprobleme (Veracode, 2025).</li>
+<li><b>Beispiel aus der Praxis:</b> Ein Sicherheitsforscher meldete 2026, dass in einer mit KI entwickelten App für Prüfungen Daten von rund <b>18&nbsp;700 Personen</b> ungeschützt waren (The Register, 2026).</li>
 </ul>
-<p>Die Forschenden sagen selbst: Das ist nur eine <b>Momentaufnahme</b>. Es ging um Profis in ihren eigenen, sehr großen Projekten, mit KI-Werkzeugen aus dem Frühjahr 2025. Für Anfänger:innen oder kleine Spiele sagt die Studie nichts aus. Eine Lehre gilt aber für alle: <b>Ein Gefühl ist kein Beweis.</b> Man muss nachmessen und nachprüfen.</p>
-<h4>Sicherheitslücken in KI-Code</h4>
-<p>Die Firma Veracode hat über 100 Sprachmodelle mit 80 Programmieraufgaben getestet. Bei diesen Aufgaben kann man leicht eine Sicherheitslücke einbauen. Laut Veracode schrieben die Modelle zwar Code, der funktionierte. In <b>45&nbsp;%</b> der Fälle wählten sie aber eine unsichere Lösung (Veracode, 2025). Bedenke dabei: Veracode ist selbst eine Firma für Software-Sicherheit. Solche Ergebnisse passen also zu ihrem Geschäft.</p>
-<p>Wie das in echt aussehen kann, zeigt ein Fall aus 2026. Mit der Vibe-Coding-Plattform Lovable wurde eine App gebaut, mit der man Prüfungsfragen erstellen und Noten ansehen konnte. Ein Sicherheitsforscher fand darin 16 Sicherheitslücken. Nach seinen Angaben waren die Daten von 18&nbsp;697 Nutzer:innen ungeschützt, darunter 4&nbsp;538 Konten von Schüler:innen und Studierenden. Fremde hätten ohne Anmeldung Konten löschen und Prüfungsabgaben bewerten können. Lovable erklärte, dass ein Teil des Codes nicht von Lovable stammte und dass die betroffenen Daten nicht bei Lovable gespeichert waren (The Register, 2026). Wer welchen Fehler gemacht hat, ist also nicht geklärt. Klar ist nur: Niemand hat gründlich genug geprüft, bevor echte Menschen ihre Daten eingegeben haben.</p>
 </details>
 <h3>Grenzen</h3>
 <ul>
@@ -3594,7 +3595,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>Geh im Bau-Lotsen durch die Stationen <b>1 Beschreiben</b>, <b>2 Speichern</b>, <b>3 Testen</b> und <b>5 Verbessern</b>.</li>
 <li>Ergänze den Prompt in Station 1 um deine Idee.</li>
 <li>Mach die vorgegebenen Testfälle und deinen eigenen.</li>
-<li>Klappt etwas nicht, nimm die fertige Nachricht an Copilot aus Station 5.</li>
+<li><b>Beschreib den Fehler und teste erneut:</b> Nutze in Station 5 die fertige Nachricht für den vorgegebenen Test oder die Vorlage für deinen eigenen Testfall. Sobald du den geänderten Code gespeichert hast, führst du deinen Test und die vorgegebenen Tests noch einmal aus.</li>
 </ul></li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort fügst du deinen Plan und dein Testergebnis ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>

@@ -1940,7 +1940,7 @@ function bauLotse(box) {
       <li>Klicke in das Eingabefeld, füge den Prompt mit <i>Strg + V</i> ein und drück <i>Enter</i>.</li>
       <li>Warte, bis Copilot fertig ist. Du bekommst einen langen Kasten mit Code und darunter eine kurze Erklärung.</li></ol>
       ${kopierKarte(G.prompt)}
-      <p class="lotse-tipp">💡 Lies den Prompt durch, bevor du ihn abschickst: Welcher Satz sorgt dafür, dass dein Spiel keine Daten speichert oder verschickt?</p>
+      <p class="lotse-tipp">💡 Lies den Prompt durch, bevor du ihn abschickst: Welcher Satz gibt vor, dass dein Spiel keine Daten speichern oder verschicken soll?</p>
       <p class="lotse-tipp">🔍 Wenn das Spiel später läuft: Hat Copilot gebaut, was im Prompt steht? Oder hat es eigene Ideen dazugegeben?</p>`;
     if (s === 1) return `<p>Jetzt machst du aus dem Code eine Datei, die dein Browser öffnen kann.</p>
       <ol class="lotse-liste">
@@ -1967,7 +1967,7 @@ function bauLotse(box) {
     if (s === 3) return `<p>Du kennst dein Spiel schon sehr gut. Darum fallen dir manche Dinge nicht mehr auf. Andere Menschen sehen sie sofort.</p>
       <div class="lotse-zwei"><div class="lotse-box"><h4>🧑 Echte Testperson</h4><p>Lass eine Person aus deiner Klasse dein Spiel spielen. <b>Erklär ihr nichts</b>, schau nur zu. Notiere:</p>
       <ul><li>Wo zögert sie, oder wo klickt sie daneben?</li><li>Was hat sie anders erwartet?</li><li>Was würde sie sich wünschen?</li></ul></div>
-      <div class="lotse-box"><h4>🤖 KI-Testperson</h4><p>Du kannst Copilot auch eine Rolle spielen lassen, so wie Kepler in Türchen 13. Aber Achtung: Copilot <b>spielt nicht wirklich</b>, es liest nur deinen Code und stellt sich das Spielen vor. Schick diese Nachricht im selben Chat:</p>
+      <div class="lotse-box"><h4>🤖 KI-Testperson</h4><p>Du kannst Copilot auch eine Rolle spielen lassen, so wie Kepler in Türchen 13. In diesem Rollenspiel beschreibt Copilot anhand des Codes, was einer Testperson beim Spielen auffallen könnte. Schick diese Nachricht im selben Chat:</p>
       ${kopierKarte(`Stell dir vor, du bist 12 Jahre alt und spielst ${G.das}, das du mir gerade geschrieben hast, zum ersten Mal. Beschreib in einfachen Worten Schritt für Schritt, was du machst und wo du hängen bleiben könntest. Nenne höchstens drei Probleme.`, "Nachricht an Copilot")}</div></div>
       <p class="lotse-tipp">⚖️ Vergleiche: Hat die KI-Testperson dasselbe bemerkt wie der echte Mensch? Was hat nur der Mensch bemerkt? Wem glaubst du mehr, und warum?</p>`;
     if (s === 4) {
@@ -1976,7 +1976,10 @@ function bauLotse(box) {
         ${nein.map(i => `<div class="lotse-fehler"><label for="lw${i}"><b>Test ${i + 1} (${TESTS[i].name}):</b> Was ist bei dir passiert?</label><input id="lw${i}" data-was="${i}" type="text" maxlength="200" placeholder="z. B. Es ist gar nichts passiert." value="${esc(was[i]).replace(/"/g, "&quot;")}">${kopierKarte(fehlerPrompt(i), `Nachricht an Copilot zu Test ${i + 1}`, `data-fp="${i}"`)}</div>`).join("")}`
         : `<p>${erg.every(x => x === true) ? "Alle Tests stimmen! 🎉" : "Du hast noch nicht alle Tests gemacht. Geh am besten zurück zu Station 3."} Wünsch dir <b>eine</b> Verbesserung. Klicke auf eine Idee, dann bekommst du die passende Nachricht an Copilot:</p>
         <div class="lotse-ideen">${IDEEN.map(([t], i) => `<button type="button" class="knopf zweit" data-idee="${i}">${t}</button>`).join("")}</div><div class="lotse-idee"></div>`)
-        + `<h4 class="lotse-h">So tauschst du den alten Code gegen den neuen aus:</h4>${ERSETZEN}
+        + `<h4 class="lotse-h">Dein eigener Testfall</h4>
+        <p>Hast du beim eigenen Test einen Fehler gefunden? Kopiere die Vorlage und ersetze die drei Auslassungspunkte durch deine Beobachtungen.</p>
+        ${kopierKarte("Ich habe … gemacht. Ich habe erwartet, dass … Tatsächlich ist … passiert. Bitte behebe diesen Fehler." + GANZ, "Nachricht zu deinem eigenen Testfall")}
+        <h4 class="lotse-h">So tauschst du den alten Code gegen den neuen aus:</h4>${ERSETZEN}
         <p class="lotse-tipp">🔁 Mach danach <b>alle Tests noch einmal</b>. Eine Änderung kann etwas kaputt machen, das vorher funktioniert hat.</p>
         <div class="spiel-knoepfe"><button type="button" class="knopf zweit" data-neutest>🔁 Testprotokoll leeren und neu testen</button></div>`;
     }
