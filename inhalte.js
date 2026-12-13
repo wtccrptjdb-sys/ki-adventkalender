@@ -3093,6 +3093,7 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li>erklären, warum Bildgeneratoren Klischees zeigen, und dabei die Begriffe <b>Trainingsdaten</b>, <b>Bias</b> und <b>Prompt</b> richtig verwenden.</li>
 <li>einen Bild-Prompt nach dem Bauplan des Dove Prompting Playbook Schritt für Schritt verbessern und jede Änderung begründen.</li>
 <li>KI-Bilder mit Leitfragen prüfen und beurteilen, wen sie zeigen und wen nicht.</li>
+<li>fotorealistische Bilder (Bilder, die wie Fotos aussehen) passend als KI-erzeugt oder KI-bearbeitet kennzeichnen.</li>
 </ul>
 <h3>Der „perfekte“ Körper laut KI</h3>
 <p>Was passiert, wenn man eine KI nach dem „perfekten“ Körper fragt? 2023 ließ <b>The Bulimia Project</b>, eine Website zum Thema Essstörungen, genau solche Bilder von den Generatoren DALL·E&nbsp;2, Stable Diffusion und Midjourney erzeugen. <b>40&nbsp;%</b> der Bilder zeigten Körper, die die Auswertung als unrealistisch einstufte (The Bulimia Project, 2023).</p>
@@ -3119,6 +3120,12 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <img src="prompt-engineering.webp?v=20261213-t21-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
 <figcaption>Bauplan nach Dove (2024, S. 27). Erzeugt mit ChatGPT.</figcaption>
 </figure>
+<h3>Fotorealistische KI-Bilder kennzeichnen</h3>
+<ul>
+<li><b lang="en">AI generated</b> (KI-erzeugt): Die KI hat das ganze Bild erstellt, wie das Beispiel aus der Fahrradwerkstatt unten. Erzeugt sie nach einem verbesserten Prompt ein neues Bild, gilt dieselbe Kennzeichnung.</li>
+<li><b lang="en">AI modified</b> (KI-bearbeitet): Die KI hat den Inhalt eines vorhandenen Fotos verändert. Beispiel: Sie fügt auf einem echten Foto vom Linzer Hauptplatz eine Menschenmenge hinzu, die dort nie stand.</li>
+</ul>
+<p>Der <b>AI Act</b> (die KI-Verordnung der EU) verlangt von Betreiber*innen, bei <b>Deepfakes</b> offenzulegen, dass KI sie erzeugt oder verändert hat. Ein Deepfake ähnelt etwa einer wirklichen Person, einem wirklichen Ort oder Ereignis und kann fälschlich echt erscheinen. Der Hinweis muss beim ersten Sehen „in klarer und eindeutiger Weise“ erkennbar sein (Verordnung [EU] 2024/1689, Art. 3 Nr. 60 und Art. 50 Abs. 4–5). Die beiden englischen Kennzeichnungen sind die Beschriftungen für diese Aufgabe. Wir verwenden sie auch bei fotorealistischen Bildern erfundener Personen.</p>
 <h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
 <p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
 <ol>
@@ -3184,19 +3191,21 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>iPad:</b> Obere Taste und eine Lautstärketaste gleichzeitig drücken (bei einem iPad mit Home-Taste: obere Taste und Home-Taste). Der Screenshot landet in der App <b>Fotos</b> (Apple, o.&nbsp;J.-b).</li>
 </ul>
 </details></li>
+<li><b>Kennzeichne Bild 1 und dein letztes Bild vor der Abgabe.</b> Setze <b lang="en">AI generated</b> gut lesbar in eine Ecke beider Bilder, so wie beim Werkstattbild. Nutze das Textwerkzeug in Paint (Windows), Vorschau (Mac) oder Markierungen in Fotos (iPad). Speichere die beschrifteten Bilder als eigene Dateien und öffne sie zur Kontrolle: Siehst du den Hinweis sofort, auch ohne zu zoomen? Schreib ins Protokoll, wann du stattdessen <b lang="en">AI modified</b> verwenden würdest.</li>
 <li>Klicke im Protokoll auf <b>Protokoll kopieren</b>.</li>
 <li>Erstelle in ChatGPT einen <b>Link zum Teilen</b> deines Chats: Klicke auf <b>Teilen</b> und dann auf <b>Link kopieren</b>. Der Link beginnt mit <code>https://chatgpt.com/share/</code> (OpenAI, o.&nbsp;J.-a).</li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort lädst du Bild 1 und dein letztes Bild hoch, fügst dein Protokoll ein und den Link zu deinem Chat.</li>
+<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Lade die beiden <b>beschrifteten Bilder</b> hoch und füge dein Protokoll und den Link zu deinem Chat ein.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Quiz 4). Wenn ChatGPT gerade langsam ist oder dein Tageslimit erreicht ist, kann es länger dauern.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 32 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Bilder beschriften 2 · Quiz 4). Wenn ChatGPT gerade langsam ist oder dein Tageslimit erreicht ist, kann es länger dauern.</p>`,
   einfach: `
 <h3>Das lernst du heute</h3>
 <ul>
 <li>Du <b>erklärst</b>: Warum zeigen Bild-KIs oft Klischees? Dabei verwendest du die Wörter <b>Trainingsdaten</b>, <b>Bias</b> und <b>Prompt</b>.</li>
 <li>Du <b>verbesserst</b> einen Bild-Prompt Schritt für Schritt nach einem Bauplan und begründest jede Änderung.</li>
 <li>Du <b>prüfst</b> KI-Bilder mit Leitfragen: Wen zeigen sie, und wen nicht?</li>
+<li>Du <b>beschriftest</b> Bilder, die wie Fotos aussehen, passend als KI-erzeugt oder KI-bearbeitet.</li>
 </ul>
 <h3>Der „perfekte“ Körper laut KI</h3>
 <p>2023 hat die Website <b>The Bulimia Project</b> (zum Thema Essstörungen) Bild-KIs nach dem „perfekten“ Körper gefragt. Verwendet wurden DALL·E&nbsp;2, Stable Diffusion und Midjourney. Ergebnis: <b>40&nbsp;%</b> der Bilder zeigten Körper, die als unrealistisch eingestuft wurden.</p>
@@ -3227,6 +3236,12 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <img src="prompt-engineering.webp?v=20261213-t21-lerngrafik" width="2172" height="724" alt="Erklärgrafik in drei Feldern, verbunden durch Pfeile. Links: „1 · Start-Prompt – Was du nicht sagst, entscheidet die KI“. Eine Sprechblase: „Erstelle ein Foto einer schönen Frau.“ Darunter eine Karte „Bild 1“ mit offenen Fragen: Alter? Körper? Haut? Haare? Kleidung? Ort? Unterschrift: „Die Lücken füllt sie mit dem, was in den Trainingsdaten häufig ist.“ Mitte: „2 · Bauplan – Beschreiben statt werten“. Fünf Bausteine untereinander: „Foto von [wer]“, „mit [2–3 wichtigste Merkmale],“, „[tut was] [wo],“, „trägt [Kleidung].“, „[Stil: Licht, Schärfe]“. Darunter durchgestrichen: „schön · perfekt · süß“. Unterschrift: „Das Wichtigste zuerst, den Stil ans Ende.“ Rechts: „3 · Prüfen &amp; verbessern – Eine Änderung, ein Vergleich“. Eine Tabelle: Bild 1 Start-Prompt, Bild 2 + Tätigkeit und Ort, Bild 3 + Alter und Haare, Bild 4 + Kleidung und Licht. Darunter: „Model oder Alltag? Wer fühlt sich vertreten?“ Unterschrift: „Leitfragen zeigen, was noch fehlt.“" loading="lazy">
 <figcaption>Bauplan nach Dove (2024, S. 27). Erzeugt mit ChatGPT.</figcaption>
 </figure>
+<h3>KI-Bilder beschriften</h3>
+<ul>
+<li><b lang="en">AI generated</b> (KI-erzeugt): Die KI hat das ganze Bild gemacht. Das gilt auch, wenn du den Prompt verbesserst und die KI ein neues Bild macht.</li>
+<li><b lang="en">AI modified</b> (KI-bearbeitet): Die KI hat verändert, was ein vorhandenes Foto zeigt. Beispiel: Sie fügt einem Foto vom Linzer Hauptplatz Menschen hinzu, die gar nicht dort waren.</li>
+</ul>
+<p>Der <b>AI Act</b> (die KI-Verordnung der EU) enthält eine Regel für <b>Deepfakes</b>. So nennt das Gesetz KI-Bilder, Videos oder Töne, die etwas Wirklichem ähneln und fälschlich für echt gehalten werden können. Wer als Betreiber*in ein KI-System dafür einsetzt, muss beim ersten Sehen oder Hören klar darauf hinweisen (Verordnung [EU] 2024/1689, Art. 3 Nr. 60 und Art. 50 Abs. 4–5). Für diese Aufgabe beschriften wir auch Bilder von erfundenen Personen, die wie echte Fotos aussehen.</p>
 <h3>Vom Bauplan zum Bild: In der Fahrradwerkstatt</h3>
 <p>Entscheide zuerst, <b>welchen Moment im Alltag</b> du zeigen möchtest. Im folgenden Beispiel soll man erkennen, dass die Frau gerade einen Fahrradschlauch wechselt. Dove empfiehlt, zwei bis drei wichtige Merkmale auszuwählen und die Person bei einer Tätigkeit zu zeigen (Dove, 2024, S. 31, 44).</p>
 <ol>
@@ -3297,14 +3312,15 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>
 </details>
 </li>
+<li><b>Beschrifte Bild 1 und dein letztes Bild.</b> Schreib <b lang="en">AI generated</b> gut lesbar in eine Ecke. Nimm das Textwerkzeug in Paint (Windows), Vorschau (Mac) oder Markierungen in Fotos (iPad). Speichere die beschrifteten Bilder als eigene Dateien. Öffne sie noch einmal: Kannst du den Hinweis sofort lesen? Schreib ins Protokoll, wann <b lang="en">AI modified</b> passen würde.</li>
 <li>Klick im Protokoll auf <b>Protokoll kopieren</b>.</li>
 <li>Mach in ChatGPT einen <b>Link zum Teilen</b> deines Chats: <b>Teilen</b>, dann <b>Link kopieren</b>. Der Link beginnt mit <code>https://chatgpt.com/share/</code>.</li>
-<li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Dort lädst du Bild 1 und dein letztes Bild hoch. Du fügst dein Protokoll und den Link zu deinem Chat ein.</li>
+<li>Klick unten auf <b>Zum Quiz</b> in Microsoft Forms. Lade die beiden <b>beschrifteten Bilder</b> hoch. Füge dein Protokoll und den Link zu deinem Chat ein.</li>
 <li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
 <li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in ChatGPT und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
 <li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
 </ol>
-<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Quiz 4). Ist ChatGPT langsam oder dein Tageslimit erreicht, kann es länger dauern.</p>`,
+<p class="klein">⏱ Zeit: etwa 32 Minuten (Lesen 7 · Prompt-Labor 3 · Mini-Projekt 16 · Bilder beschriften 2 · Quiz 4). Ist ChatGPT langsam oder dein Tageslimit erreicht, kann es länger dauern.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
@@ -3318,6 +3334,7 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>OpenAI. (o.&nbsp;J.-b). <cite>Terms of use (Europe)</cite>. Abgerufen am 6. Dezember 2026, von <a href="https://openai.com/policies/eu-terms-of-use/" target="_blank" rel="noopener">https://openai.com/policies/eu-terms-of-use/</a></p>
 <p>The Bulimia Project. (2023). <cite>Scrolling into bias: Social media’s “ideal” body, according to AI</cite>. <a href="https://bulimia.com/examine/scrolling-into-bias/" target="_blank" rel="noopener">https://bulimia.com/examine/scrolling-into-bias/</a></p>
 <p>Unilever. (2024). <cite>20 years on: Dove and the future of Real Beauty</cite>. <a href="https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/" target="_blank" rel="noopener">https://www.unilever.com/news/news-search/2024/20-years-on-dove-and-the-future-of-real-beauty/</a></p>
+<p>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz), ABl. L, 2024/1689, Art. 3 und 50. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu</a></p>
 <p>Zhou, M., Abhishek, V., Derdenger, T., Kim, J., &amp; Srinivasan, K. (2024). <cite>Bias in generative AI</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.2403.02726" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2403.02726</a></p>` },
 // ---------------------------------------------------------- 22
 { nr: 22, phase: 3, spezial: "podcast", titel: "Dein KI-Podcast: Zwei KI-Stimmen reden über deine Quelle",
