@@ -3523,12 +3523,12 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>Beim <b>Vibe Coding</b> beschreibst du in normaler Sprache, was dein Programm können soll, und eine KI schreibt den Code. Das Wörterbuch Collins hat „Vibe Coding“ zum <b>Wort des Jahres 2025</b> gewählt. Den Begriff prägte laut Collins der KI-Forscher Andrej Karpathy: sich ganz den „Vibes“ (englisch für Stimmung) hingeben und vergessen, dass es den Code gibt. Das IT-Magazin The Register meint dazu: Für Anfänger:innen ist das eher riskant (The Register, 2025). Darum machst du es heute anders: Du lässt die KI schreiben, aber du <b>prüfst genau</b>.</p>
 <h3>Wie aus deinen Worten ein Code wird</h3>
 <p>Du schreibst Copilot: „Der Wert ‚Satt‘ darf beim Füttern nie über 100 steigen.“ Copilot baut den Code aus kleinen Bausteinen auf. Sie heißen <b>Tokens</b> (zum Beispiel Wörter, Wortteile oder einzelne Zeichen). Bei jedem Schritt berechnet das Sprachmodell, welche Bausteine zu deinem Auftrag und zum bisherigen Code passen. Dabei nutzt es Muster, die es beim Training aus Codebeispielen gelernt hat (Chen et al., 2021).</p>
-<p>Beim Rentier kann die KI zum Beispiel Code schreiben, der bei jedem Klick 20 Punkte dazuzählt. Fehlt die Obergrenze, kann der Wert über 100 steigen. Mit einem Test prüfst du, ob das Spiel deine Regel einhält.</p>
+<p>In einem Beispielspiel kann die KI Code schreiben, der beim Füttern 20 Punkte zu „Satt“ dazuzählt. Fehlt die Obergrenze, kann der Wert über 100 steigen. Mit einem Test prüfst du, ob das Spiel seine Regel einhält.</p>
 <h3>So testest und verbesserst du dein Spiel</h3>
 <p>Du beschreibst die Spielregeln und lässt Copilot den Code schreiben. Dann öffnest du das Spiel im Browser und probierst eine Regel aus. Wenn du einen Fehler findest, beschreibst du ihn Copilot. Mit dem geänderten Code probierst du dasselbe noch einmal. Die Agile Alliance (o.&nbsp;J.) nennt diese Arbeitsweise <b>iterative Entwicklung</b> (ein Programm in mehreren Runden testen und verbessern).</p>
 <figure class="tuer-illustration">
 <img src="vibe-coding-kreislauf.webp?v=20261213-t23-testen" width="2172" height="724" alt="Vier Schritte am Beispiel eines Rentier-Spiels. Beschreiben: Der Wert für „Satt“ darf höchstens 100 sein. Code erzeugen: Die KI schreibt das Spiel. Testen: Das Rentierbaby nach dem Schlüpfen dreimal füttern. Erwartet: Satt 100. Beobachtet: Satt 110. Verbessern: Nach der Korrektur zeigt ein neuer Test Satt 100. Ein Pfeil führt von der Verbesserung zurück zum Testen." loading="lazy">
-<figcaption>Testfall aus dem Bau-Lotsen. Erzeugt mit ChatGPT.</figcaption>
+<figcaption>Testfall zum Beispielspiel. Erzeugt mit ChatGPT.</figcaption>
 </figure>
 <p>So hältst du einen <b>Testfall</b> (einen gezielten Versuch) fest:</p>
 <ol>
@@ -3544,7 +3544,9 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li><b>Ist es sicher?</b> Dafür brauchst du eigene Prüfungen. Schau bei deinem Spiel zum Beispiel, ob es unerwartet persönliche Daten speichert oder verschickt. Eine <b>Sicherheitslücke</b> ist eine Schwachstelle, durch die etwa fremde Personen Zugriff auf Daten bekommen können. Wenn eine Website Eingaben an einen <b>Server</b> (einen Rechner, der die Eingaben verarbeitet) schickt, muss auch dieser die Eingaben prüfen (Mozilla, o.&nbsp;J.-a).</li>
 </ul>
 <h3>Dein Mini-Projekt: Erschaffen in drei Schritten</h3>
-<p>Heute baust du dein eigenes Spiel, wie in Türchen 19 in drei Schritten (Anderson &amp; Krathwohl, 2001):</p>
+<p>Schau kurz in deine Notizen zum Podcast aus <a href="index.html#tuer-22" target="_blank" rel="noopener">Türchen 22</a>. Beim <b>Design Thinking</b> (einer Methode zum Entwickeln und Testen von Ideen) hast du mit zwei Fragen begonnen: <b>Für wen gestalte ich etwas?</b> und <b>Was braucht diese Person?</b> Danach hast du einen <b>Prototyp</b> (eine erste Version zum Ausprobieren) geplant (<cite>Vom Einfall zum Plan</cite>, o.&nbsp;J., S. 1–2, 5).</p>
+<p>Das ist <b>Digital Design</b> (das Gestalten digitaler Angebote) in der Praxis. Soll jemand dein Spiel in einer kurzen Pause spielen können? Dann braucht die Person kurze, verständliche Regeln. Mit Vibe Coding lässt du die KI deine Idee als Spiel umsetzen. Danach testest du, ob dein Entwurf hält, was du geplant hast.</p>
+<p>Du gehst in drei Schritten vor (Anderson &amp; Krathwohl, 2001):</p>
 <ol>
 <li><b>Ideen erzeugen:</b> mehrere Möglichkeiten sammeln, eine auswählen.</li>
 <li><b>Planen:</b> festlegen, was dein Spiel tun soll und wie du es testest.</li>
@@ -3574,16 +3576,21 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 </ul>`,
   aufgabe: `
 <p><b>So spielst du kostenlos:</b> Lass dir von einem KI-Chat den Code geben. Speichere ihn im Editor als <code>.html</code>-Datei und öffne die Datei im Browser. Der Bau-Lotse zeigt dir jeden Schritt.</p>
-<p><a href="tuerchen-23-bildanleitung.pdf" target="_blank" rel="noopener">Bebilderte Windows-Anleitung für Memory (PDF)</a></p>
-<p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
+<ul class="lotse-pdf-links">
+<li><a href="tuerchen-23-bildanleitung.pdf" download>Bildanleitung für Memory herunterladen (PDF)</a></li>
+<li><a href="tuerchen-23-4-gewinnt-anleitung.pdf" download>Bildanleitung für 4 gewinnt herunterladen (PDF)</a></li>
+<li><a href="tuerchen-23-rentier-anleitung.pdf" download>Bildanleitung für das Rentier herunterladen (PDF)</a></li>
+</ul>
+<p class="hinweis-ki"><b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Nimm einen für dich freigegebenen KI-Chat. Bei <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> brauchst du unter 18 die Erlaubnis deiner Eltern. Gib im KI-Chat keine persönlichen Daten ein.</p>
 <ol>
-<li><b>Mini-Projekt „Mein Weihnachtsspiel“, Schritt 1: Ideen erzeugen</b> (3 Minuten)
+<li><b>Schritt 1: Such dir ein Spiel aus.</b>
 <ul>
 <li>Wähle im <b>Bau-Lotsen</b> eines der drei Spiele.</li>
 <li>Wähle <b>eine</b> Gestaltungsidee, zum Beispiel eigene Weihnachtsbilder oder andere Farben. Ein KI-Chat kann dir beim Sammeln von Ideen helfen.</li>
 </ul></li>
-<li><b>Schritt 2: Planen</b> (3 Minuten). Schreib selbst auf:
+<li><b>Schritt 2: Planen.</b> Schreib selbst auf:
 <ul>
+<li><b>Für wen baust du das Spiel?</b> Schau in deine Podcast-Notizen und schreib einen Satz darüber, was diese Person beim Spielen braucht. Verwende einen erfundenen Namen oder beschreibe die Person ohne Namen.</li>
 <li><b>Was soll dein Spiel tun?</b> Schreib bei Memory oder 4 gewinnt deine Regeln und deine Gestaltungsidee in das Feld in Station 1. Beim Rentier füllst du dort den Plan fürs Ei, die Pflege und die Gedankenblasen aus.</li>
 <li><b>Deinen eigenen fiesen Testfall</b> mit allen drei Teilen:
 <ol>
@@ -3592,18 +3599,17 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <li>Was passiert wirklich? (Das füllst du erst nach dem Test aus.)</li>
 </ol></li>
 </ul></li>
-<li><b>Schritt 3: Herstellen und prüfen</b> (11 Minuten)
+<li><b>Schritt 3: Herstellen und prüfen.</b>
 <ul>
 <li>Geh im Bau-Lotsen durch die Stationen <b>1 Beschreiben</b>, <b>2 Speichern</b>, <b>3 Testen</b> und <b>5 Verbessern</b>.</li>
 <li>Kopiere in Station 1 die Anweisung für dein Spiel mit deinen eigenen Angaben und schicke sie an den KI-Chat.</li>
-<li>Mach die vorgegebenen Testfälle und deinen eigenen.</li>
+<li>Beginne mit dem ersten Test für dein Spiel. Wenn du das Ergebnis erklären kannst, arbeite die weiteren vorgegebenen Testfälle durch. Führe auch deinen eigenen Test aus und trage in Station 3 ein, was tatsächlich passiert.</li>
 <li><b>Beschreib den Fehler und teste erneut:</b> Nutze in Station 5 die fertige Nachricht für den vorgegebenen Test oder die Vorlage für deinen eigenen Testfall. Sobald du den geänderten Code gespeichert hast, führst du deinen Test und die vorgegebenen Tests noch einmal aus.</li>
 </ul></li>
-<li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Dort fügst du deinen Plan und dein Testergebnis ein.</li>
-<li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
+<li><b>Öffne den Link zum Quiz in Microsoft Forms</b> und melde dich <b>mit deiner Schul-E-Mailadresse</b> an. Füge dort deinen Plan und dein Testergebnis ein. Die Vorlage in Station 5 hilft dir beim Aufschreiben.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">Plane für deinen ersten Durchgang etwa eine Unterrichtsstunde ein. Die Stationen Testperson und Code-Lupe im Bau-Lotsen und der Abschnitt „Zum Weiterlesen“ sind freiwillig.</p>`,
+<p class="klein">Plane etwa eine Unterrichtsstunde für den ersten Durchgang ein. Wenn du später weitermachst, behalte deine HTML-Datei und speichere deine Regeln und Testergebnisse als Notiz. Die Stationen Testperson und Code-Lupe sind freiwillig.</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Anderson, L. W., &amp; Krathwohl, D. R. (Hrsg.). (2001). <cite>A taxonomy for learning, teaching, and assessing: A revision of Bloom’s taxonomy of educational objectives</cite>. Longman.</p>
@@ -3616,7 +3622,8 @@ Wähle <b>eine</b> Situation aus oder nimm eine eigene Idee. Trag sie im Protoko
 <p>Mozilla. (o.&nbsp;J.-c). <cite>What is JavaScript?</cite> MDN Web Docs. Abgerufen am 7. Dezember 2026, von <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript</a></p>
 <p>The Register. (2025, 6. November). <cite>'Vibe coding' named Word of the Year. Developers everywhere faceplant</cite>. <a href="https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/" target="_blank" rel="noopener">https://www.theregister.com/2025/11/06/vibe_coding_escape_the_clutches/</a></p>
 <p>The Register. (2026, 27. Februar). <cite>Lovable-hosted app littered with basic flaws exposed 18K users, researcher claims</cite>. <a href="https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities" target="_blank" rel="noopener">https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities</a></p>
-<p>Veracode. (2025, 30. Juli). <cite>AI-generated code poses major security risks in nearly half of all development tasks, Veracode research reveals</cite> [Pressemitteilung]. <a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" target="_blank" rel="noopener">https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/</a></p>` },
+<p>Veracode. (2025, 30. Juli). <cite>AI-generated code poses major security risks in nearly half of all development tasks, Veracode research reveals</cite> [Pressemitteilung]. <a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" target="_blank" rel="noopener">https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/</a></p>
+<p><cite>Vom Einfall zum Plan: Mit Design Thinking und KI kreative Ideen entwickeln, bauen und testen</cite>. (o.&nbsp;J.). KI-Adventkalender, BORG Linz. <a href="kreative-ideen-mit-ki.pdf" target="_blank" rel="noopener">Handout zu Türchen 22 (PDF)</a></p>` },
 // ---------------------------------------------------------- 24
 { nr: 24, phase: 0, spezial: "escape", titel: "Frohe Weihnachten! Das Finale im KI-Escape-Room",
 text: `
