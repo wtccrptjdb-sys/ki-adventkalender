@@ -240,6 +240,18 @@ footer a{color:inherit}
 .dosen-sogehts p,.dosen-legende p{margin:.2rem 0}
 .dosen-sogehts ol,.dosen-legende ul{margin:.3rem 0;padding-left:1.3rem}
 .dosen-legende{font-size:.88rem;color:#4a4436;margin:.4rem 0}
+.dosen-strategien{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}
+.dosen-strategie{background:#fff;border:2px solid #e6d3a3;border-radius:10px;padding:.5rem .8rem;font-size:.92rem}
+.dosen-strategie p{margin:.2rem 0}
+.dosen-strategie .ds-titel{font-size:1.05rem;font-weight:800}
+@media(max-width:560px){.dosen-strategien{grid-template-columns:1fr}}
+.dose.greift{transform:translateY(-6px);box-shadow:0 6px 14px rgba(0,0,0,.15);transition:transform .08s}
+.dose .lieb{color:#4c6b2a;font-weight:700}
+.dose .echt{margin-top:.3rem;line-height:1.5}
+.dosen-protokoll{font-size:.88rem;margin:.6rem 0}
+.dp-griffe{display:flex;flex-wrap:wrap;gap:3px}
+.dp-g{display:inline-block;min-width:2.6rem;text-align:center;border-radius:5px;padding:.05rem .2rem;font-weight:700;font-size:.8rem}
+.dp-g.d0{background:#f3d37e}.dp-g.d1{background:#e2a5a9}.dp-g.d2{background:#93b9b5}
 .dosen-ergebnis{background:#f3f6eb;border:2px solid #799054;border-radius:10px;padding:.6rem .9rem;margin:.8rem 0}
 .dosen-ergebnis p{margin:.3rem 0}
 .dosen-merke{font-weight:600}
