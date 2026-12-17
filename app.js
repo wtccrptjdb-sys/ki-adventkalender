@@ -466,6 +466,8 @@ function sprachWerkstatt(box) {
     ["Lebkuchen", ["Leb", "k", "uchen"]],
     ["Weihnachten", ["We", "ih", "nachten"]],
     ["Punsch", ["P", "unsch"]],
+    ["Wunsch", ["W", "unsch"]],
+    ["Haus", ["Haus"]],
     ["Ganzer Satz", ["Am", " Christ", "kind", "l", "markt", " trinken", " wir", " einen", " heißen", " P", "unsch", "."]],
   ];
   box.innerHTML = `<div class="spiel werkstatt">
@@ -473,7 +475,16 @@ function sprachWerkstatt(box) {
     <p>Ein Sprachmodell liest keine ganzen Wörter. Es zerlegt jeden Text zuerst in <b>Tokens</b> (Textbausteine). <b>Klicke auf ein Wort</b> und schau, in welche Bausteine es zerlegt wird. Jede Farbe ist ein Token.</p>
     <div class="spiel-knoepfe tok-wahl">${TOKENS.map(([w], i) => `<button type="button" class="knopf zweit" data-tok="${i}" aria-pressed="false">${w}</button>`).join("")}</div>
     <p class="tok-zeile" aria-live="polite"></p>
-    <p class="dosen-hinweis">So zerlegt der Tokenizer o200k_base von OpenAI (für GPT-4o) diese Wörter. ␣ steht für ein Leerzeichen: Es gehört meistens zum Token dahinter. Lange oder seltene Wörter werden in mehrere Teile zerlegt, häufige kurze Wörter wie „wir“ bleiben ganz.</p>
+    <div class="dosen-sogehts tok-warum">
+      <p><b>Warum wird „Punsch“ geteilt, obwohl es so kurz ist?</b></p>
+      <ul>
+        <li>Ein Tokenizer zerlegt nicht nach Silben und nicht nach der Länge eines Wortes.</li>
+        <li>Seine Bausteine hat er vorher aus sehr vielen Texten gelernt: Buchstabenfolgen, die dort oft vorkommen, werden zu einem eigenen Token (OpenAI, o.&nbsp;J.).</li>
+        <li>„Punsch“ hat kein eigenes Token. Darum setzt der Tokenizer es aus Teilen zusammen, die er kennt: „P“ und „unsch“. Den Baustein „unsch“ findest du auch in „Wunsch“.</li>
+        <li>Das kurze Wort „Haus“ ist dagegen ein einziges Token. Entscheidend ist also nicht, ob ein Wort kurz ist, sondern ob es als Ganzes ein eigener Baustein ist.</li>
+      </ul>
+      <p class="dosen-hinweis">So zerlegt der Tokenizer o200k_base von OpenAI (für GPT-4o) diese Wörter. ␣ steht für ein Leerzeichen: Es gehört meistens zum Token dahinter.</p>
+    </div>
 
     <h3>🌡️ Der Temperatur-Regler</h3>
     <div class="dosen-sogehts">
