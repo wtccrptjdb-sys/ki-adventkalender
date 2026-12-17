@@ -364,7 +364,7 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
   aufgabe: `
 <ol>
 <li><b>Keksdosen-Versuch:</b> Starte unten zuerst den Durchlauf ohne Erkunden und dann den Durchlauf mit 20 % Erkunden. Beide laufen über je 50 Runden mit denselben Dosen.</li>
-<li><b>Vergleiche:</b> Lies in der Tabelle ab, welche Dosen der Agent in den beiden Durchläufen ausprobiert hat. Wie oft hat er die Dose mit der höchsten Keks-Chance gewählt? <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
+<li><b>Vergleiche:</b> Lies im grünen Ergebnis-Kasten und in der Tabelle ab, welche Dosen der Agent in den beiden Durchläufen ausprobiert hat. Wie oft hat er die Dose mit der höchsten Keks-Chance gewählt? <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
 <li><b>Lernrate nachrechnen:</b> Öffne unten „Eigene Einstellungen ausprobieren“, klicke auf „Gleiche Dosen, neu starten“ und dann auf „1 Runde“. Rechne mit der Formel oben nach, ob die neue Schätzung stimmt.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b></li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -428,7 +428,7 @@ Ein Keks zählt als Ergebnis 100&nbsp;%, ein leerer Griff als 0&nbsp;%. Beispiel
 <ol>
 <li><b>Keksdosen, Teil 1:</b> Starte unten den Durchlauf <b>ohne Erkunden</b>.</li>
 <li><b>Keksdosen, Teil 2:</b> Starte dann den Durchlauf <b>mit 20 % Erkunden</b>. Beide Durchläufe haben 50 Runden und dieselben Dosen.</li>
-<li><b>Schau in die Tabelle:</b> Wie oft hat der Agent die beste Dose gewählt? Einmal ohne Erkunden, einmal mit Erkunden. <b>Schreib beide Zahlen auf.</b> Du brauchst sie im Quiz.</li>
+<li><b>Lies das Ergebnis im grünen Kasten:</b> Wie oft hat der Agent die beste Dose gewählt? Einmal ohne Erkunden, einmal mit Erkunden. <b>Schreib beide Zahlen auf.</b> Du brauchst sie im Quiz.</li>
 <li><b>Lernrate rechnen:</b> Öffne unten „Eigene Einstellungen ausprobieren“. Klick auf „Gleiche Dosen, neu starten“. Klick dann auf „1 Runde“. Rechne mit der Formel oben: Stimmt die neue Schätzung?</li>
 <li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms.</li>
 <li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
@@ -2676,6 +2676,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <li>Aufgaben für einen Scan-Roboter danach <b>auswählen</b>, ob ein Laserscanner sie erfüllen kann.</li>
 <li>für eine Route im Schulhaus mögliche Fehlalarme <b>begründen</b>.</li>
 <li>einen Einsatzplan von Copilot auf erfundene Fähigkeiten <b>prüfen</b>.</li>
+<li><b>erklären</b>, wie Datenaugmentierung ein Bildmodell robuster macht und warum gezielte Angriffe trotzdem gefährlich sind.</li>
 </ul>
 <h3>Zum Einstieg: Nachtschicht im BORG</h3>
 <p>Stell dir vor, nach Schulschluss läuft ein Roboter allein durch das BORG und vermisst mit einem Laser jeden Gang. Was könnte er dort sinnvoll prüfen? Notiere eine Idee, bevor du weiterliest. Am Ende dieses Türchens planst du genau so einen Einsatz.</p>
@@ -2700,6 +2701,15 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 </ol>
 <p><b>Training:</b> Das Netz bekommt sehr viele Beispiele, bei denen die richtige Antwort schon feststeht. Ein Programm misst, wie weit die Ausgabe des Netzes von der richtigen Antwort entfernt ist. Dann werden die Gewichte ein kleines Stück so verändert, dass dieser Fehler kleiner wird. Das wiederholt sich sehr oft. Große Netze haben Hunderte Millionen solcher Gewichte (LeCun et al., 2015). Diese Gewichte sind die <b>Parameter</b>, die du aus Türchen 2 kennst.</p>
 <p>Wichtig: Das Netz versteht nicht, was eine Wand ist. Es hat gelernt, welche Zahlenmuster in seinen Trainingsbeispielen zu „Wand“ gehörten. Ähnelt ein Bauteil keinem Trainingsbeispiel, kann es sich irren.</p>
+<h3>Wenn das Foto anders aussieht: Robustheit</h3>
+<p>Stell dir vor, ein Modell hat Wände nur auf hellen, scharfen Fotos kennengelernt. Auf der Baustelle ist es aber staubig, es dämmert, oder Regentropfen liegen auf der Linse. Erkennt das Netz die Wand trotzdem? Wie gut ein Modell auch bei veränderten oder gestörten Eingaben richtig liegt, nennt man <b>Robustheit</b> (Widerstandsfähigkeit).</p>
+<p>Forschende testen das gezielt. Die Testsammlung ImageNet-C verändert Fotos auf 15 verschiedene Arten, zum Beispiel mit Rauschen, Schnee, Nebel oder anderer Helligkeit. Menschen lassen sich von vielen solchen Störungen nicht verwirren. Bei heutigen Bilderkennungsnetzen ist das anders (Hendrycks &amp; Dietterich, 2019).</p>
+<h4>Üben mit veränderten Fotos: Datenaugmentierung</h4>
+<p>Damit ein Netz robuster wird, bekommt es schon im Training veränderte Fotos. Aus einem Foto macht ein Programm automatisch mehrere Varianten, zum Beispiel gespiegelt, zugeschnitten oder leicht gedreht. Das nennt man <b>Datenaugmentierung</b> (die Trainingsdaten mit veränderten Kopien vermehren). Spiegeln und Zuschneiden sind beim Training von Bilderkennung üblich. Das Verfahren AugMix mischt mehrere solche Veränderungen und macht Netze damit robuster gegen Störungen, die im Training gar nicht vorkamen (Hendrycks et al., 2019).</p>
+<h4>Absichtlich getäuscht: adversariale Angriffe</h4>
+<p>Manche Störungen baut jemand mit Absicht. Forschende zeigten: Eine winzige Änderung an einem Foto, die Menschen nicht bemerken, kann ein neuronales Netz zu einer falschen Antwort bringen (Szegedy et al., 2013). Das bekannteste Beispiel: Ein Bilderkennungsnetz hält ein Foto mit 57,7&nbsp;% Sicherheit für einen Panda. Nach einer unsichtbar kleinen Änderung der Pixel sagt es mit 99,3&nbsp;% Sicherheit „Gibbon“ (ein Menschenaffe; Goodfellow et al., 2014). Ein so verändertes Bild heißt <b>adversariales Beispiel</b> (von englisch adversarial, gegnerisch).</p>
+<p>Das klappt sogar in der echten Welt. Forschende klebten schwarze und weiße Sticker, die wie Graffiti aussahen, auf ein echtes Stoppschild. Ein Bilderkennungsnetz für Verkehrszeichen hielt es dann für ein Tempo-45-Schild: auf 100&nbsp;% der Fotos im Labor und auf 84,8&nbsp;% der Videobilder aus einem fahrenden Auto (Eykholt et al., 2017).</p>
+<p>Datenaugmentierung bereitet ein Netz auf Veränderungen vor, die auch in Wirklichkeit vorkommen. Angriffsbilder entstehen so aber kaum von selbst. Darum trainieren Fachleute ein Netz gegen Angriffe zusätzlich mit Angriffsbildern. Das nennt man <b>adversariales Training</b> (Goodfellow et al., 2014).</p>
 <h3>Wenn der Scan täuscht: Fehlalarme</h3>
 <p>Ein Laserscanner misst nur, was das Licht zurückwirft. Das führt zu typischen Fehlalarmen. Diese vier brauchst du für dein Projekt:</p>
 <ul>
@@ -2733,6 +2743,7 @@ Alle Änderungen habe ich mit meiner ursprünglichen Fassung verglichen, die Pla
 <ul>
 <li>Ein Laserscan erfasst nur, was der Laser trifft. Was verdeckt, durchsichtig oder spiegelnd ist, fehlt oder wird falsch gemessen.</li>
 <li>Ein trainiertes Modell erkennt nur Bauteile, die seinen Trainingsbeispielen ähneln (Türchen 2).</li>
+<li>Datenaugmentierung macht ein Modell robuster, aber nicht unfehlbar. Gezielte Angriffe sind eine eigene Gefahr.</li>
 <li>Ein Roboter, der scannt, erfasst auch Menschen. Wer die Daten sehen darf, muss vorher geregelt sein.</li>
 <li>Copilot kennt dein Schulhaus nicht. Was er über Räume und Technik schreibt, musst du selbst prüfen.</li>
 </ul>`,
@@ -2751,13 +2762,14 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
 <li><b>Notiere</b> dir <b>das Codewort</b> nach Absenden deiner Antworten. Du brauchst es für die letzte Türe am 24.12.</li>
 </ol>
-<p class="klein">⏱ Zeitbedarf: etwa 30 Minuten (Lesen 7 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4). Der Abschnitt „Zum Weiterlesen“ mit dem Video ist freiwillig.</p>`,
+<p class="klein">⏱ Zeitbedarf: etwa 33 Minuten (Lesen 10 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4). Der Abschnitt „Zum Weiterlesen“ mit dem Video ist freiwillig.</p>`,
   einfach: `
 <h3>Das lernst du heute</h3>
 <ul>
 <li>Du <b>wählst aus</b>: Welche Aufgaben kann ein Roboter mit Laserscanner erfüllen?</li>
 <li>Du <b>begründest</b>: Wo im Schulhaus kann es Fehlalarme geben, und warum?</li>
 <li>Du <b>prüfst</b>: Erfindet Copilot in einem Einsatzplan Fähigkeiten, die der Roboter gar nicht hat?</li>
+<li>Du <b>erklärst</b>: Wie wird ein Bildmodell robuster? Und wie kann man es absichtlich täuschen?</li>
 </ul>
 <p class="zitat"><b>Zum Start:</b> Stell dir vor: Nach Schulschluss geht ein Roboter allein durch das BORG. Er vermisst mit einem Laser jeden Gang. Was könnte er dort sinnvoll prüfen? Schreib eine Idee auf. Am Ende planst du genau so einen Einsatz.</p>
 <h3>Ein Roboterhund auf der Baustelle</h3>
@@ -2787,6 +2799,13 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 </ol>
 <p><b>Training:</b> Das Netz bekommt sehr viele Beispiele mit der richtigen Antwort. Ein Programm misst, wie falsch das Netz liegt. Dann werden die Gewichte ein kleines Stück verändert, damit der Fehler kleiner wird. Das passiert sehr oft. Große Netze haben Hunderte Millionen Gewichte. Das sind die <b>Parameter</b> aus Türchen 2.</p>
 <p><b>Aber:</b> Das Netz versteht nicht, was eine Wand ist. Es hat nur gelernt, welche Zahlenmuster zu „Wand“ passen. Sieht ein Bauteil anders aus als die Beispiele, kann es sich irren.</p>
+<h3>Wenn das Foto anders aussieht</h3>
+<ul>
+<li><b>Robustheit</b> (Widerstandsfähigkeit): Das Netz erkennt die Wand auch auf einem schlechten Foto. Zum Beispiel bei Staub, in der Dämmerung oder mit Regen auf der Linse.</li>
+<li><b>Datenaugmentierung</b> (mehr Übungsfotos durch veränderte Kopien): Im Training macht ein Programm aus einem Foto mehrere. Es spiegelt das Foto, schneidet es zu oder dreht es ein wenig. So wird das Netz robuster.</li>
+<li><b>Adversarialer Angriff</b> (absichtliche Täuschung): Jemand ändert ein Foto ganz wenig. Menschen sehen keinen Unterschied. Das Netz sagt aber plötzlich etwas Falsches. Beispiel: Ein Netz erkennt einen Panda. Nach der winzigen Änderung sagt es „Gibbon“, und zwar zu 99,3&nbsp;% sicher.</li>
+<li><b>Stoppschild:</b> Forschende klebten Sticker auf ein echtes Stoppschild. Ein Netz hielt es dann für ein Tempo-45-Schild.</li>
+</ul>
 <h3>Wenn der Scan täuscht: Fehlalarme</h3>
 <p>Der Laser misst nur, was das Licht zurückwirft. Diese vier Fehlalarme brauchst du für dein Projekt:</p>
 <ul>
@@ -2811,10 +2830,11 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <ul>
 <li>Der Laser erfasst nur, was er trifft. Verdecktes, Durchsichtiges oder Spiegelndes fehlt oder ist falsch.</li>
 <li>Ein trainiertes Modell erkennt nur Bauteile, die seinen Beispielen ähnlich sind.</li>
+<li>Üben mit veränderten Fotos hilft. Gegen absichtliche Täuschung braucht es extra Schutz.</li>
 <li>Ein Roboter, der scannt, erfasst auch Menschen. Wer die Daten sehen darf, muss vorher geregelt sein.</li>
 <li>Copilot kennt dein Schulhaus nicht. Was er über Räume und Technik schreibt, musst du selbst prüfen.</li>
 </ul>
-<p class="zitat"><b>Merke:</b><br>Ein Laserscanner misst nur Entfernungen. Schrift, Farben und Gesichter erkennt er nicht.<br>Die KI vergleicht Scan und Plan. Ob eine Meldung stimmt, entscheidet ein Mensch.</p>`,
+<p class="zitat"><b>Merke:</b><br>Ein Laserscanner misst nur Entfernungen. Schrift, Farben und Gesichter erkennt er nicht.<br>Die KI vergleicht Scan und Plan. Ob eine Meldung stimmt, entscheidet ein Mensch.<br>Ein Bildmodell kann man mit winzigen Änderungen täuschen.</p>`,
   einfachAufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
 <ol>
@@ -2835,7 +2855,7 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <li>Lies jede Frage genau. Ist eine Frage schwer? Kopiere sie in Copilot und schreib dazu: <code>Erkläre mir diese Frage in einfachen Worten. Sag mir nicht die Antwort.</code></li>
 <li>Am Ende bekommst du ein <b>Codewort</b>. Schreib es auf. Du brauchst es am 24. Dezember.</li>
 </ol>
-<p class="klein">⏱ Zeit: etwa 30 Minuten (Lesen 7 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4).</p>`,
+<p class="klein">⏱ Zeit: etwa 33 Minuten (Lesen 10 · Nachtschicht 4 · Mini-Projekt 15 · Quiz 4).</p>`,
   quellen: `
 <h3>Quellen nach APA 7</h3>
 <p>Adrian, N., &amp; Pham, Q.-C. (2019). <cite>Locating transparent objects to millimetre accuracy</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1903.02908" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1903.02908</a></p>
@@ -2847,13 +2867,18 @@ Prüfe die Tabelle: Verspricht Copilot etwas, das ein Laserscanner nicht kann, z
 <p>Drees &amp; Sommer. (o.&nbsp;J.). <cite>Expedition Baustelle</cite> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=IswmzD16rFQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=IswmzD16rFQ</a></p>
 <p>Drees &amp; Sommer. (2022, 5. August). <cite>Roboterhund digitalisiert Baustellen</cite> [Pressemitteilung]. <a href="https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf" target="_blank" rel="noopener">https://cdn.dreso.com/fileadmin/media/06_Presse/Presseinformationen/20220805_RoboDog_Spot/20220804_Pressemeldung_DreesSommer_Roboterhund_digitalisiert_Baustellen.pdf</a></p>
 <p>Durrant-Whyte, H., &amp; Bailey, T. (2006). Simultaneous localization and mapping: Part I. <cite>IEEE Robotics &amp; Automation Magazine, 13</cite>(2), 99–108. <a href="https://doi.org/10.1109/MRA.2006.1638022" target="_blank" rel="noopener">https://doi.org/10.1109/MRA.2006.1638022</a></p>
+<p>Eykholt, K., Evtimov, I., Fernandes, E., Li, B., Rahmati, A., Xiao, C., Prakash, A., Kohno, T., &amp; Song, D. (2017). <cite>Robust physical-world attacks on deep learning models</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1707.08945" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1707.08945</a></p>
 <p>Futurezone. (o.&nbsp;J.). [Artikel über den Roboterhund Spot auf Baustellen im Forschungsprojekt des VRVis]. Abgerufen am 7. Dezember 2026, von <a href="https://futurezone.at/science/roboterhund-spot-baustellen-vrvis-forschung-bim-boston-dynamics-3d-modell/401982578" target="_blank" rel="noopener">https://futurezone.at/science/roboterhund-spot-baustellen-vrvis-forschung-bim-boston-dynamics-3d-modell/401982578</a></p>
+<p>Goodfellow, I. J., Shlens, J., &amp; Szegedy, C. (2014). <cite>Explaining and harnessing adversarial examples</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1412.6572" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1412.6572</a></p>
+<p>Hendrycks, D., &amp; Dietterich, T. (2019). <cite>Benchmarking neural network robustness to common corruptions and perturbations</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1903.12261" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1903.12261</a></p>
+<p>Hendrycks, D., Mu, N., Cubuk, E. D., Zoph, B., Gilmer, J., &amp; Lakshminarayanan, B. (2019). <cite>AugMix: A simple data processing method to improve robustness and uncertainty</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1912.02781" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1912.02781</a></p>
 <p>Henley, C., Somasundaram, S., Hollmann, J., &amp; Raskar, R. (2023). Detection and mapping of specular surfaces using multibounce lidar returns. <cite>Optics Express, 31</cite>(4), 6370–6388. <a href="https://doi.org/10.1364/OE.479900" target="_blank" rel="noopener">https://doi.org/10.1364/OE.479900</a></p>
 <p>Johannes Kepler Universität Linz. (o.&nbsp;J.). <cite>Durchblick für Spot</cite>. Kepler Tribune. Abgerufen am 7. Dezember 2026, von <a href="https://www.jku.at/kepler-tribune/artikel/durchblick-fuer-spot/" target="_blank" rel="noopener">https://www.jku.at/kepler-tribune/artikel/durchblick-fuer-spot/</a></p>
 <p>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <cite>Nature, 521</cite>(7553), 436–444. <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener">https://doi.org/10.1038/nature14539</a></p>
 <p>Leica Geosystems. (o.&nbsp;J.). <cite>Introducing the Double Scan feature for ScanStation P-Series</cite>. Abgerufen am 7. Dezember 2026, von <a href="https://leica-geosystems.com/hu-HU/products/laser-scanners/scanners/leica-scanstation-p40--p30/double_scan_feature_for_scanstation_p-series" target="_blank" rel="noopener">https://leica-geosystems.com/hu-HU/products/laser-scanners/scanners/leica-scanstation-p40--p30/double_scan_feature_for_scanstation_p-series</a></p>
 <p>McKinsey Global Institute. (2017). <cite>Reinventing construction: A route to higher productivity</cite>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution" target="_blank" rel="noopener">https://www.mckinsey.com/industries/operations/our-insights/reinventing-construction-through-a-productivity-revolution</a></p>
-<p>National Oceanic and Atmospheric Administration. (o.&nbsp;J.). <cite>What is lidar?</cite> National Ocean Service. Abgerufen am 7. Dezember 2026, von <a href="https://oceanservice.noaa.gov/facts/lidar.html" target="_blank" rel="noopener">https://oceanservice.noaa.gov/facts/lidar.html</a></p>` },
+<p>National Oceanic and Atmospheric Administration. (o.&nbsp;J.). <cite>What is lidar?</cite> National Ocean Service. Abgerufen am 7. Dezember 2026, von <a href="https://oceanservice.noaa.gov/facts/lidar.html" target="_blank" rel="noopener">https://oceanservice.noaa.gov/facts/lidar.html</a></p>
+<p>Szegedy, C., Zaremba, W., Sutskever, I., Bruna, J., Erhan, D., Goodfellow, I., &amp; Fergus, R. (2013). <cite>Intriguing properties of neural networks</cite> [Preprint]. arXiv. <a href="https://doi.org/10.48550/arXiv.1312.6199" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.1312.6199</a></p>` },
 // ---------------------------------------------------------- 20
 { nr: 20, phase: 3, spezial: "musik", titel: "Dein Klassen-Soundtrack: Wie KI Musik macht und wem der Song gehört",
   text: `

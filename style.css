@@ -233,6 +233,13 @@ footer a{color:inherit}
 /* Keksdosen-Versuch (Türchen 4) */
 .spiel.dosen{background:#fffaf0}
 .dosen-hinweis{color:var(--grau);font-size:.9rem}
+.dosen-sogehts{background:#fff8e7;border:1px solid #e6d3a3;border-radius:10px;padding:.6rem .9rem;margin:.6rem 0}
+.dosen-sogehts p,.dosen-legende p{margin:.2rem 0}
+.dosen-sogehts ol,.dosen-legende ul{margin:.3rem 0;padding-left:1.3rem}
+.dosen-legende{font-size:.88rem;color:#4a4436;margin:.4rem 0}
+.dosen-ergebnis{background:#f3f6eb;border:2px solid #799054;border-radius:10px;padding:.6rem .9rem;margin:.8rem 0}
+.dosen-ergebnis p{margin:.3rem 0}
+.dosen-merke{font-weight:600}
 .dosen-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
 .dose{text-align:center;background:#fff;border:2px solid #ddd2bb;border-radius:12px;padding:.5rem .3rem}
 .dose.beste{border-color:#799054;background:#f3f6eb}
