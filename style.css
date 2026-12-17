@@ -225,6 +225,9 @@ footer a{color:inherit}
 .werkstatt .bahn{background:#fff;border:1.5px solid #3a3a3a;border-radius:5px;height:1rem;overflow:hidden}
 .werkstatt .bahn span{display:block;height:100%;background:#f4cf67;transition:width .3s}
 .werkstatt .gezogen{font-weight:600}
+.tok-zeile{text-align:center;font-size:1.15rem;line-height:2.4;margin:.6rem 0}
+.tok-chip{display:inline-block;padding:.1rem .35rem;margin:0 1px;border-radius:5px;font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.tok-chip.f0{background:#f8d9a0}.tok-chip.f1{background:#c9e2c0}.tok-chip.f2{background:#f3c1c4}.tok-chip.f3{background:#bfd8ee}
 .werkstatt .girlande{text-align:center;line-height:2.4;font-size:1.1rem}
 .werkstatt .tok{padding:.15rem .3rem;border-radius:6px;background:rgba(244,207,103,calc(var(--a)*1.8));box-shadow:0 0 calc(var(--a)*40px) rgba(244,190,60,calc(var(--a)*1.6))}
 .werkstatt .tok.sie{background:#cfe0b8;outline:2px solid #3a3a3a;font-weight:700}

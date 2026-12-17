@@ -457,20 +457,54 @@ function oeffne(nr, ausloeser) {
   dlg.querySelector("article").scrollTop = 0; dlg.scrollTop = 0;
 }
 
-// ---------- Sprachmodell-Werkstatt (Türchen 3): Temperatur und Aufmerksamkeit
+// ---------- Sprachmodell-Werkstatt (Türchen 3): Tokens, Temperatur und Aufmerksamkeit
 function sprachWerkstatt(box) {
   const BASIS = [["Punsch", .55], ["Kakao", .30], ["Tee", .12], ["Kinderpunsch", .025], ["Asphalt", .005]];
+  // Echte Zerlegungen mit dem Tokenizer o200k_base von OpenAI (für GPT-4o), offline mit js-tiktoken ermittelt
+  const TOKENS = [
+    ["Christkindlmarkt", ["Christ", "kind", "l", "markt"]],
+    ["Lebkuchen", ["Leb", "k", "uchen"]],
+    ["Weihnachten", ["We", "ih", "nachten"]],
+    ["Punsch", ["P", "unsch"]],
+    ["Ganzer Satz", ["Am", " Christ", "kind", "l", "markt", " trinken", " wir", " einen", " heißen", " P", "unsch", "."]],
+  ];
   box.innerHTML = `<div class="spiel werkstatt">
+    <h3>🧩 Der Token-Zerleger</h3>
+    <p>Ein Sprachmodell liest keine ganzen Wörter. Es zerlegt jeden Text zuerst in <b>Tokens</b> (Textbausteine). <b>Klicke auf ein Wort</b> und schau, in welche Bausteine es zerlegt wird. Jede Farbe ist ein Token.</p>
+    <div class="spiel-knoepfe tok-wahl">${TOKENS.map(([w], i) => `<button type="button" class="knopf zweit" data-tok="${i}" aria-pressed="false">${w}</button>`).join("")}</div>
+    <p class="tok-zeile" aria-live="polite"></p>
+    <p class="dosen-hinweis">So zerlegt der Tokenizer o200k_base von OpenAI (für GPT-4o) diese Wörter. ␣ steht für ein Leerzeichen: Es gehört meistens zum Token dahinter. Lange oder seltene Wörter werden in mehrere Teile zerlegt, häufige kurze Wörter wie „wir“ bleiben ganz.</p>
+
     <h3>🌡️ Der Temperatur-Regler</h3>
-    <p>Satzanfang: <b>„Am Christkindlmarkt trinken wir einen heißen …“</b><br>
-    Die Balken zeigen ausgedachte Wahrscheinlichkeiten für mögliche Fortsetzungen. In diesem Versuch zählt jede angezeigte Fortsetzung als ein Baustein. Stell die Temperatur ein und ziehe zehnmal aus derselben Auswahl.</p>
+    <div class="dosen-sogehts">
+      <p><b>Worum geht es?</b> Das Sprachmodell soll den Satz fortsetzen: <b>„Am Christkindlmarkt trinken wir einen heißen …“</b> Für jedes mögliche Wort hat es eine Wahrscheinlichkeit berechnet. Das zeigen die Balken. Dann wählt es per Zufall ein Wort aus, wie bei einem Glücksrad: Ein breiter Balken wird öfter gezogen als ein schmaler.</p>
+      <ol>
+        <li>Klicke auf <b>„❄️ Niedrige Temperatur“</b> und dann auf <b>„10-mal ziehen“</b>.</li>
+        <li>Klicke auf <b>„🔥 Hohe Temperatur“</b> und dann wieder auf <b>„10-mal ziehen“</b>.</li>
+        <li>Lies das <b>Ergebnis</b>: Wie oft kam „Punsch“? Schreib beide Zahlen auf.</li>
+      </ol>
+      <p class="dosen-hinweis">Die Zahlen in den Balken sind für diesen Versuch ausgedacht. Damit es übersichtlich bleibt, zählt hier jedes Wort als ein Baustein. Im Token-Zerleger oben siehst du: In Wirklichkeit ist „Punsch“ sogar zwei Tokens.</p>
+    </div>
+    <div class="spiel-knoepfe">
+      <button type="button" class="knopf zweit" data-t="0.2">❄️ Niedrige Temperatur (0,2)</button>
+      <button type="button" class="knopf zweit" data-t="1.8">🔥 Hohe Temperatur (1,8)</button>
+    </div>
     <label class="regler">Temperatur: <b class="tw"></b>
       <input type="range" min="0.1" max="2" step="0.1" value="1" aria-label="Temperatur"></label>
     <div class="balken"></div>
     <div class="spiel-knoepfe"><button class="knopf" data-a="ziehen">10-mal ziehen</button></div>
     <p class="spiel-status gezogen" aria-live="polite"></p>
+    <div class="dosen-ergebnis temp-ergebnis" aria-live="polite" hidden></div>
+
     <h3>🎄 Die Aufmerksamkeits-Girlande</h3>
-    <p>Worauf bezieht sich „sie“? Wähle das Satzende. Je kräftiger ein Wort leuchtet, desto wichtiger ist es in diesem Beispiel für die Antwort auf die Frage. Die Farben zeigen vereinfacht, welche Hinweise im vollständigen Satz helfen.</p>
+    <div class="dosen-sogehts">
+      <p><b>Worum geht es?</b> Im Satz unten steht „sie“. Meint „sie“ die Mütze oder die Schachtel? Das Modell achtet dafür auf die anderen Wörter im Satz.</p>
+      <ol>
+        <li>Klicke nacheinander auf <b>beide Satzenden</b>.</li>
+        <li>Vergleiche: Nur ein Wort im Satz ist anders. Welches?</li>
+        <li>Schau, welches Wort am kräftigsten leuchtet. Je kräftiger ein Wort leuchtet, desto wichtiger ist es in diesem vereinfachten Beispiel für die Frage, worauf sich „sie“ bezieht.</li>
+      </ol>
+    </div>
     <div class="spiel-knoepfe">
       <button class="knopf zweit" data-e="gross" aria-pressed="true">… weil sie zu groß ist.</button>
       <button class="knopf zweit" data-e="klein" aria-pressed="false">… weil sie zu klein ist.</button>
@@ -478,27 +512,52 @@ function sprachWerkstatt(box) {
     <p class="girlande" aria-live="polite"></p>
   </div>`;
   const regler = box.querySelector("input"), tw = box.querySelector(".tw"),
-        balken = box.querySelector(".balken"), gez = box.querySelector(".gezogen"), gir = box.querySelector(".girlande");
+        balken = box.querySelector(".balken"), gez = box.querySelector(".gezogen"), gir = box.querySelector(".girlande"),
+        tempErg = box.querySelector(".temp-ergebnis"), tokZeile = box.querySelector(".tok-zeile");
+  const punsch = {};
+  function zeigeTokens(i) {
+    const [w, teile] = TOKENS[i];
+    box.querySelectorAll("[data-tok]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tok === String(i)));
+    tokZeile.innerHTML = teile.map((t, k) => `<span class="tok-chip f${k % 4}">${t.replace(/^ /, "␣")}</span>`).join("")
+      + `<br><b>${w === "Ganzer Satz" ? "Der ganze Satz" : `„${w}“`} = ${teile.length} Tokens</b>`;
+  }
   const verteilung = T => {
     const roh = BASIS.map(([w, p]) => [w, Math.pow(p, 1 / T)]);
     const sum = roh.reduce((a, [, q]) => a + q, 0);
     return roh.map(([w, q]) => [w, q / sum]);
   };
   const prozent = q => q < .005 ? "unter 1 %" : Math.round(q * 100) + " %";
+  const stufe = T => T <= .3 ? "niedrig" : T >= 1.5 ? "hoch" : "mittel";
   function zeige() {
     const T = +regler.value;
-    tw.textContent = T.toFixed(1).replace(".", ",") + (T <= .3 ? " (niedrig)" : T >= 1.5 ? " (hoch)" : "");
+    tw.textContent = T.toFixed(1).replace(".", ",") + (stufe(T) === "mittel" ? "" : ` (${stufe(T)})`);
     balken.innerHTML = verteilung(T).map(([w, q]) => `<div class="zeile"><span>${w}</span>
       <span class="bahn"><span style="width:${Math.max(q * 100, .6)}%"></span></span><span>${prozent(q)}</span></div>`).join("");
   }
+  function ergebnis() {
+    const n = punsch.niedrig, h = punsch.hoch;
+    if (n === undefined && h === undefined) { tempErg.hidden = true; return; }
+    let t = "";
+    if (n !== undefined) t += `<p><b>Niedrige Temperatur:</b> „Punsch“ kam <b>${n}-mal</b> von 10.</p>`;
+    if (h !== undefined) t += `<p><b>Hohe Temperatur:</b> „Punsch“ kam <b>${h}-mal</b> von 10.</p>`;
+    if (n === undefined) t += `<p>👉 Probier jetzt auch die niedrige Temperatur.</p>`;
+    else if (h === undefined) t += `<p>👉 Probier jetzt auch die hohe Temperatur.</p>`;
+    else t += n > h
+      ? `<p class="dosen-merke">✅ Bei niedriger Temperatur wählt das Modell fast immer das wahrscheinlichste Wort. Bei hoher Temperatur bekommen seltene Wörter mehr Chancen. Darum gibt es mehr Abwechslung, aber auch mehr seltsame Wörter.</p>`
+      : `<p class="dosen-merke">🎲 Diesmal hat der Zufall mitgespielt. Zieh bei beiden Temperaturen noch einmal.</p>`;
+    tempErg.innerHTML = t; tempErg.hidden = false;
+  }
   function ziehen() {
-    const v = verteilung(+regler.value), erg = [];
+    const T = +regler.value, v = verteilung(T), erg = [];
     for (let i = 0; i < 10; i++) {
       let r = Math.random(), k = 0;
       while (k < v.length - 1 && (r -= v[k][1]) > 0) k++;
       erg.push(v[k][0]);
     }
-    gez.textContent = erg.join(" · ");
+    const anzahl = erg.filter(w => w === "Punsch").length;
+    gez.textContent = `Gezogen bei Temperatur ${T.toFixed(1).replace(".", ",")}: ${erg.join(" · ")} → „Punsch“ ${anzahl}-mal`;
+    if (stufe(T) !== "mittel") punsch[stufe(T)] = anzahl;
+    ergebnis();
   }
   const SATZ = ["Die", "Mütze", "passt", "nicht", "in", "die", "Schachtel", ",", "weil", "sie", "zu", "?", "ist", "."];
   const GEWICHT = {
@@ -515,9 +574,11 @@ function sprachWerkstatt(box) {
     }).join(" ").replace(/ (<span class="tok"[^>]*>[,.]<\/span>)/g, "$1") + `<br><small>„sie“ bezieht sich hier vermutlich auf <b>${e === "gross" ? "die Mütze" : "die Schachtel"}</b>.</small>`;
   }
   regler.addEventListener("input", zeige);
+  box.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { regler.value = b.dataset.t; zeige(); }));
+  box.querySelectorAll("[data-tok]").forEach(b => b.addEventListener("click", () => zeigeTokens(+b.dataset.tok)));
   box.querySelector("[data-a=ziehen]").addEventListener("click", ziehen);
   box.querySelectorAll("[data-e]").forEach(b => b.addEventListener("click", () => girlande(b.dataset.e)));
-  zeige(); girlande("gross");
+  zeige(); girlande("gross"); zeigeTokens(0);
 }
 
 // ---------- Keksdosen-Versuch (Türchen 4): Erkunden, Ausnutzen, Lernrate

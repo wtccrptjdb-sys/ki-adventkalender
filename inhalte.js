@@ -242,6 +242,7 @@ window.TUERCHEN = [
 <p class="zitat"><b>Zum Einstieg:</b> In Türchen 2 hast du gesehen: Ein Sprachmodell schreibt, was in seinen Trainingsdaten häufig vorkommt. Aber wie entsteht ein ganzer Satz? Ergänze im Kopf: „Am Christkindlmarkt trinke ich heißen …“ Welches Wort fällt dir zuerst ein? Genau so eine Vorhersage macht ein Sprachmodell, Baustein für Baustein.</p>
 <h3>Wie entsteht eine Antwort?</h3>
 <p>Ein <b>Token</b> (ein Textbaustein) kann ein ganzes Wort, ein Wortteil oder ein Satzzeichen sein. Es kann auch ein Leerzeichen enthalten. Wie der Text aufgeteilt wird, hängt vom <b>Tokenizer</b> (dem Programm zum Zerlegen des Textes) ab (Google, 2026b).</p>
+<p>Ein Beispiel: Der Tokenizer o200k_base, den OpenAI für GPT-4o verwendet, zerlegt „Christkindlmarkt“ in vier Tokens: „Christ“, „kind“, „l“ und „markt“. Das kurze, häufige Wort „wir“ bleibt dagegen ein einziges Token, zusammen mit dem Leerzeichen davor (OpenAI, o.&nbsp;J.). Im <b>Token-Zerleger</b> unten kannst du weitere Wörter ausprobieren.</p>
 <p>Ein Sprachmodell berechnet anhand deiner Eingabe und der bisherigen Antwort, welche Tokens als Nächstes wahrscheinlich sind. Ein Token wird ausgewählt und angehängt. Dann berechnet das Modell die Möglichkeiten für den nächsten Schritt. Nach „Am Christkindlmarkt trinke ich heißen …“ wäre „Tee“ eine mögliche Fortsetzung. Die Grafik zeigt vereinfacht, wie ein Stück Text dazukommt.</p>
 <figure class="tuer-illustration">
 <img src="naechstes-textstueck.webp" width="2172" height="724" alt="Links steht der Satzanfang ‚Am Christkindlmarkt trinke ich heißen …‘. Rechts wurde das Wort ‚Tee‘ angehängt und gelb hervorgehoben.">
@@ -255,7 +256,7 @@ window.TUERCHEN = [
   aufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot funktioniert mit deiner Schul-E-Mailadresse nicht?</b> Dann kannst du für alle Copilot-Aufgaben in diesem Türchen selbstverständlich auch <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> verwenden. Beachte die Altersgrenzen der Anbieter: Für ChatGPT brauchst du unter 18 die Erlaubnis deiner Eltern, Claude ist erst ab 18 erlaubt. Der Datenschutz für Schulen gilt dort nicht: Gib keine persönlichen Daten ein.</p>
 <ol>
-<li><b>Werkstatt unten:</b> Ziehe zehnmal mit niedriger und zehnmal mit hoher Temperatur. Zähle jeweils, wie oft „Punsch“ kommt. Probiere danach bei der Girlande beide Satzenden aus: Welches Wort entscheidet, worauf sich „sie“ bezieht?</li>
+<li><b>Werkstatt unten:</b> Probiere zuerst den Token-Zerleger aus. Klicke dann beim Temperatur-Regler auf „❄️ Niedrige Temperatur“ und ziehe zehnmal, danach auf „🔥 Hohe Temperatur“ und ziehe wieder zehnmal. Zähle jeweils, wie oft „Punsch“ kommt. Probiere danach bei der Girlande beide Satzenden aus: Welches Wort entscheidet, worauf sich „sie“ bezieht?</li>
 <li><b>Tokens sehen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a> und gib „Weihnachtsmarktstandl“ und „Christmas market“ einzeln ein. Verwende für beide denselben Tokenizer. <b>Notiere dir beide Zahlen</b>, du brauchst sie im Quiz.</li>
 <li><b>Öffne den Link unten zum Quiz zu Microsoft Forms.</b> Darin arbeitest du auch mit Copilot.</li>
 <li>Logge dich <b>mit deiner Schul-E-Mailadresse</b> ein.</li>
@@ -280,6 +281,7 @@ window.TUERCHEN = [
 <li>ein Satzzeichen, zum Beispiel ein Punkt.</li>
 </ul>
 <p>Das Programm, das den Text zerlegt, heißt <b>Tokenizer</b>. Jeder Tokenizer zerlegt ein bisschen anders.</p>
+<p>Ein Beispiel: Der Tokenizer von OpenAI für GPT-4o zerlegt „Christkindlmarkt“ in 4 Tokens: Christ | kind | l | markt. Das kurze Wort „wir“ ist nur 1 Token. Im <b>Token-Zerleger</b> unten probierst du weitere Wörter aus.</p>
 <h3>So schreibt ein Sprachmodell</h3>
 <ol>
 <li>Das Modell liest deine Frage und den Text bis jetzt.</li>
@@ -313,9 +315,10 @@ window.TUERCHEN = [
   einfachAufgabe: `
 <p class="hinweis-ki">💡 <b>Copilot geht mit deiner Schul-E-Mail nicht?</b> Dann nimm <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> oder <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>. ChatGPT: unter 18 nur mit Erlaubnis von deinen Eltern. Claude: erst ab 18. Schreib dort nichts Privates.</p>
 <ol>
-<li><b>Werkstatt unten, Teil 1:</b> Ziehe 10-mal mit niedriger Temperatur. Zähle: Wie oft kommt „Punsch“?</li>
-<li>Ziehe dann 10-mal mit hoher Temperatur. Zähle wieder: Wie oft kommt „Punsch“?</li>
-<li><b>Werkstatt unten, Teil 2:</b> Probiere bei der Girlande beide Satzenden aus. Welches Wort zeigt dir, worauf sich „sie“ bezieht?</li>
+<li><b>Werkstatt unten, Token-Zerleger:</b> Klicke auf die Wörter. Schau: In wie viele Tokens wird ein Wort zerlegt?</li>
+<li><b>Werkstatt unten, Temperatur:</b> Klicke auf „❄️ Niedrige Temperatur“ und dann auf „10-mal ziehen“. Wie oft kommt „Punsch“?</li>
+<li>Klicke auf „🔥 Hohe Temperatur“ und dann wieder auf „10-mal ziehen“. Wie oft kommt „Punsch“ jetzt? Der grüne Kasten zeigt dir beide Zahlen.</li>
+<li><b>Werkstatt unten, Girlande:</b> Probiere bei der Girlande beide Satzenden aus. Welches Wort zeigt dir, worauf sich „sie“ bezieht?</li>
 <li><b>Tokens zählen:</b> Öffne den <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Tokenizer von OpenAI</a>. Gib zuerst <code>Weihnachtsmarktstandl</code> ein. Gib dann <code>Christmas market</code> ein. <b>Schreib beide Zahlen auf.</b> Du brauchst sie im Quiz.</li>
 <li>Klick unten auf <b>Zum Quiz</b>. Das Quiz ist in Microsoft Forms. Im Quiz arbeitest du auch mit Copilot.</li>
 <li>Melde dich mit deiner <b>Schul-E-Mail</b> an.</li>
@@ -327,7 +330,8 @@ window.TUERCHEN = [
 <h3>Quellen nach APA 7</h3>
 <p>Google. (2026a, 2. Jänner). <cite>LLMs: What's a large language model?</cite> Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p>
 <p>Google. (2026b, 9. Jänner). <cite>Introduction to large language models</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/llm</a></p>
-<p>Google. (2026c, 13. April). <cite>Machine learning glossary: Generative AI</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/glossary/generative" target="_blank" rel="noopener">https://developers.google.com/machine-learning/glossary/generative</a></p>` },
+<p>Google. (2026c, 13. April). <cite>Machine learning glossary: Generative AI</cite>. Google for Developers. <a href="https://developers.google.com/machine-learning/glossary/generative" target="_blank" rel="noopener">https://developers.google.com/machine-learning/glossary/generative</a></p>
+<p>OpenAI. (o.&nbsp;J.). <cite>tiktoken</cite> [Software]. GitHub. Abgerufen am 17. Dezember 2026, von <a href="https://github.com/openai/tiktoken" target="_blank" rel="noopener">https://github.com/openai/tiktoken</a></p>` },
 // ---------------------------------------------------------- 4
 { nr: 4, phase: 1, spezial: "keksdosen", titel: "Lernen durch Belohnung",
   text: `
