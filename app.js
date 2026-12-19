@@ -1439,35 +1439,89 @@ function baustellenCheck(box) {
     { f: "Die Hallenwand ist <b>30 m</b> entfernt. Nach wie vielen Nanosekunden kommt der Impuls zurück?", einheit: "ns", l: 200,
       h: "Hin und zurück sind 60 m. Bei 0,3 m pro Nanosekunde braucht das Licht 60 : 0,3 Nanosekunden." }
   ];
-  const pts = (x1, y1, x2, y2, n, col = "#2b2622") => Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1), j = ((i * 37) % 7 - 3) * 0.6;
-    return `<circle cx="${(x1 + (x2 - x1) * t + j).toFixed(1)}" cy="${(y1 + (y2 - y1) * t - j).toFixed(1)}" r="2.3" fill="${col}"/>`;
+  // Grundriss im Stil der Lerngrafiken: cremefarbenes Papier, Pastell-Bögen, Tuschelinien, Grün = Plan, Punkte = Scan
+  const pts = (x1, y1, x2, y2, n, col = "#2b2622", r = 2.6) => Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1), j = ((i * 37) % 7 - 3) * 0.55;
+    return `<circle cx="${(x1 + (x2 - x1) * t + j).toFixed(1)}" cy="${(y1 + (y2 - y1) * t - j).toFixed(1)}" r="${r}" fill="${col}"/>`;
   }).join("");
-  const lbl = (x, y, s) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" fill="#8f2f2a" text-anchor="middle">${s}</text>`;
-  const PLAN = `<svg class="grundriss" viewBox="0 0 700 340" role="img" aria-label="Grundriss: grüne Linien zeigen den Plan, schwarze Punkte den Scan. Markiert sind W3, F2, P, M, G, T1, R1 und S1.">
-    <rect x="0" y="0" width="700" height="340" fill="#fbf7ea"/>
-    <g stroke="#7a9c5a" stroke-width="9" opacity=".45" fill="none">
-      <path d="M40,30 H580 V310 H40 Z"/><path d="M320,30 V210"/>
-      <path d="M440,30 H520" stroke="#5b8fd6" stroke-width="12"/>
-      <path d="M70,250 H290" stroke-dasharray="12 8" stroke-width="6"/>
-      <path d="M40,200 A50,50 0 0 1 90,250" stroke-width="4"/></g>
-    <rect x="34" y="84" width="12" height="12" fill="#7a9c5a" opacity=".6"/>
-    ${pts(40, 30, 440, 30, 50)}${pts(520, 30, 580, 30, 9)}${pts(40, 310, 440, 310, 50)}
-    ${pts(40, 30, 40, 200, 22)}${pts(40, 250, 40, 310, 8)}${pts(580, 30, 580, 310, 36)}
-    ${pts(280, 30, 280, 210, 24, "#d23c3c")}
-    ${pts(70, 246, 290, 246, 26)}
-    <rect x="34" y="60" width="12" height="12" fill="none" stroke="#d23c3c" stroke-width="3"/>
-    ${pts(445, 4, 515, 4, 9, "#999")}
-    <g fill="#2b2622">${[[175,140],[180,150],[170,152],[185,160],[178,170],[172,182],[184,182],[176,120],[182,128]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>
-    <rect x="566" y="110" width="10" height="60" fill="#b8c4cc" stroke="#2b2622"/>
-    ${pts(620, 60, 690, 60, 9, "#999")}${pts(620, 60, 620, 200, 15, "#999")}${pts(620, 200, 690, 200, 9, "#999")}
-    <rect x="440" y="230" width="120" height="60" fill="url(#geruest)" stroke="#2b2622" stroke-width="2"/>
-    <defs><pattern id="geruest" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0,12 L12,0" stroke="#2b2622" stroke-width="1.5"/></pattern></defs>
-    ${lbl(262, 125, "W3")}${lbl(480, 52, "F2")}${lbl(200, 115, "P")}${lbl(655, 135, "M")}${lbl(500, 225, "G")}${lbl(80, 212, "T1")}${lbl(180, 238, "R1")}${lbl(62, 70, "S1")}
-    <g font-size="13" fill="#2b2622"><rect x="40" y="318" width="22" height="7" fill="#7a9c5a" opacity=".5"/><text x="68" y="326">Plan</text>
-    <circle cx="120" cy="322" r="3"/><text x="128" y="326">Scan</text><circle cx="180" cy="322" r="3" fill="#999"/><text x="188" y="326">Scan außerhalb</text>
-    <rect x="290" y="317" width="18" height="10" fill="url(#geruest)" stroke="#2b2622"/><text x="314" y="326">Gerüst</text>
-    <rect x="370" y="317" width="7" height="12" fill="#b8c4cc" stroke="#2b2622"/><text x="383" y="326">Metallplatte</text></g></svg>`;
+  // [Ring x, Ring y, Etikett x, Etikett y]
+  const ORT = { W3: [292, 150, 240, 150], F2: [490, 50, 490, 86], P: [205, 178, 262, 178], M: [580, 160, 690, 160], G: [515, 333, 515, 298], T1: [92, 252, 142, 252], R1: [195, 297, 195, 327], S1: [92, 90, 140, 90] };
+  function plan(aktiv) {
+    const badge = id => { const [rx, ry, x, y] = ORT[id], an = id === aktiv;
+      return `<g class="gr-badge${an ? " an" : ""}">${an ? `<circle cx="${rx}" cy="${ry}" r="30" class="gr-ring"/>` : ""}
+        <path d="M${rx},${ry} L${x},${y}" stroke="#2b2622" stroke-width="1.2" stroke-dasharray="3 3" opacity="${an ? 1 : .45}"/>
+        <rect x="${x - 19}" y="${y - 13}" width="38" height="26" rx="13" fill="${an ? "#f4cf67" : "#fffdf7"}" stroke="#2b2622" stroke-width="2"/>
+        <text x="${x}" y="${y + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="#2b2622">${id}</text></g>`; };
+    return `<svg class="grundriss" viewBox="0 0 760 430" role="img" aria-label="Grundriss des Rohbaus. Grüne Linien zeigen den Plan, schwarze Punkte den Scan. Markiert sind W3, F2, P, M, G, T1, R1 und S1.${aktiv ? ` Gerade gefragt ist ${aktiv}.` : ""}">
+    <defs>
+      <filter id="gr-stift"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+      <filter id="gr-papier"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .35  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+      <pattern id="gr-geruest" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 L14,0 M-2,2 L2,-2 M12,16 L16,12" stroke="#6b5a45" stroke-width="1.6"/></pattern>
+      <linearGradient id="gr-metall" x1="0" x2="1"><stop offset="0" stop-color="#9aa7b0"/><stop offset=".5" stop-color="#eef3f6"/><stop offset="1" stop-color="#8b98a2"/></linearGradient>
+    </defs>
+    <rect width="760" height="430" fill="#fdfaf2"/><g transform="translate(0,16)">
+    <g opacity=".55"><path d="M10,378 V120 A80,80 0 0 1 170,120 V378 Z" fill="#93b9b5"/><path d="M610,378 V150 A70,70 0 0 1 750,150 V378 Z" fill="#f3d37e"/></g>
+    <rect x="40" y="28" width="580" height="350" rx="14" fill="#f8f1e1" stroke="#2b2622" stroke-width="2.5" filter="url(#gr-papier)"/>
+    <g filter="url(#gr-stift)">
+      <g stroke="#6f9a4c" stroke-width="5" stroke-dasharray="12 7" fill="none" stroke-linecap="round">
+        <path d="M70,50 H590 V350 H70 Z"/><path d="M330,50 V240"/><path d="M90,300 H300"/><path d="M70,230 A45,45 0 0 1 115,275"/></g>
+      <path d="M450,50 H530" stroke="#7fb6e0" stroke-width="10" stroke-linecap="round"/>
+      <rect x="86" y="104" width="12" height="12" fill="#6f9a4c"/>
+      ${pts(70, 50, 450, 50, 46)}${pts(530, 50, 590, 50, 8)}${pts(70, 350, 440, 350, 44)}
+      ${pts(70, 50, 70, 230, 22)}${pts(70, 275, 70, 350, 9)}${pts(590, 50, 590, 350, 36)}
+      ${pts(292, 50, 292, 240, 23, "#c8372d")}
+      ${pts(90, 295, 300, 295, 26)}
+      <rect x="86" y="74" width="12" height="12" fill="none" stroke="#c8372d" stroke-width="3"/>
+      ${pts(455, 12, 525, 12, 9, "#8d877c")}
+      <g fill="#2b2622">${[[205,146],[199,150],[211,150],[199,157],[211,157],[205,161],[205,170],[205,179],[205,188],[195,172],[187,180],[215,172],[223,180],[200,197],[196,206],[192,215],[210,197],[214,206],[218,215]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.8"/>`).join("")}</g>
+      <rect x="574" y="128" width="11" height="64" rx="2" fill="url(#gr-metall)" stroke="#2b2622" stroke-width="1.5"/>
+      ${pts(640, 80, 740, 80, 11, "#8d877c")}${pts(640, 80, 640, 240, 17, "#8d877c")}${pts(640, 240, 740, 240, 11, "#8d877c")}
+      <rect x="450" y="322" width="130" height="22" fill="url(#gr-geruest)" stroke="#6b5a45" stroke-width="2"/>
+    </g>
+    <g font-size="12" fill="#6b5a45" font-style="italic"><text x="560" y="16" text-anchor="middle">draußen</text><text x="690" y="70" text-anchor="middle">draußen</text></g>
+    ${Object.keys(ORT).map(badge).join("")}</g>
+    <g font-size="13" fill="#2b2622" transform="translate(30,422)">
+      <path d="M0,-4 H24" stroke="#6f9a4c" stroke-width="4" stroke-dasharray="7 4"/><text x="30" y="0">Plan</text>
+      <circle cx="78" cy="-4" r="3"/><circle cx="86" cy="-4" r="3"/><text x="94" y="0">Scan</text>
+      <circle cx="142" cy="-4" r="3" fill="#c8372d"/><circle cx="150" cy="-4" r="3" fill="#c8372d"/><text x="158" y="0">Scan an anderer Stelle</text>
+      <circle cx="318" cy="-4" r="3" fill="#8d877c"/><text x="326" y="0">Punkte draußen</text>
+      <path d="M440,-4 H462" stroke="#7fb6e0" stroke-width="7"/><text x="468" y="0">Glas</text>
+      <rect x="515" y="-11" width="7" height="14" fill="url(#gr-metall)" stroke="#2b2622"/><text x="528" y="0">Metall</text>
+      <rect x="584" y="-11" width="22" height="12" fill="url(#gr-geruest)" stroke="#6b5a45"/><text x="612" y="0">Gerüst</text></g>
+    </svg>`;
+  }
+  const KURZ = { echt: "Wirklich falsch gebaut. Muss repariert werden.", scan: "Richtig gebaut, aber der Laser hat sich getäuscht.",
+    schatten: "Der Laser kam nicht hin. Ein Mensch muss nachschauen.", ok: "Die Abweichung ist erlaubt oder noch nicht fällig." };
+  const TIPP = { W3: "Vergleiche die grüne Linie (Plan) mit den roten Punkten (Scan). Bilden die Punkte eine saubere, gerade Wand?",
+    F2: "Was ist an dieser Stelle laut Plan? Hellblau bedeutet Glas. Was macht Laserlicht bei Glas?",
+    P: "Schau dir die Form der Punktgruppe genau an. Woran erinnert sie dich?",
+    M: "Was lehnt innen an der rechten Wand? Es glänzt. Was macht eine spiegelnde Fläche mit Licht?",
+    G: "Was steht vor dieser Wand? Kommt der Laser durch das Gerüst hindurch?",
+    T1: "Lies die Klammer in der Meldung: Wann werden die Türen eingebaut?",
+    R1: "Vergleiche die Abweichung mit der erlaubten Abweichung in der Klammer.",
+    S1: "Vergleiche die Abweichung mit der erlaubten Abweichung in der Klammer." };
+  MELD.forEach(f => { f.t = TIPP[f.id]; });
+  const EINF = `<div class="dosen-sogehts">
+      <p><b>Die Geschichte:</b> Es ist Nacht auf einer Baustelle. Der Roboterhund läuft allein durch den Rohbau und misst mit seinem Laser jede Wand. Am Morgen vergleicht eine Software seine Messpunkte mit dem Bauplan. Überall, wo etwas nicht zusammenpasst, schreibt sie eine <b>Meldung</b>. Heute sind es 8 Meldungen.</p>
+      <p><b>Du bist die Bauleitung.</b> Du entscheidest, was hinter jeder Meldung steckt. Das Beispiel ist erfunden.</p>
+    </div>
+    <div class="dosen-strategien gr-lesen">
+      <div class="dosen-strategie"><p class="ds-titel">🗺️ So liest du den Plan</p><ul>
+        <li><b>Grüne Striche</b> = der Bauplan: So soll es gebaut werden.</li>
+        <li><b>Schwarze Punkte</b> = der Scan: Hier hat der Laser etwas gemessen.</li>
+        <li><b>Rote Punkte</b> = Scan an einer anderen Stelle als im Plan.</li>
+        <li><b>Graue Punkte</b> liegen draußen, außerhalb des Gebäudes.</li></ul></div>
+      <div class="dosen-strategie"><p class="ds-titel">🧭 So gehst du vor</p><ol>
+        <li>Lies die Meldung der Software.</li>
+        <li>Such die <b>gelbe Markierung</b> im Plan.</li>
+        <li>Wähle eine der vier Antworten. Wenn du nicht weiterweißt, klick auf „💡 Tipp“.</li>
+        <li>Lies die Erklärung und geh zur nächsten Meldung.</li></ol></div>
+    </div>
+    <div class="dosen-legende"><p><b>Die vier Antworten:</b></p><ul>
+      <li><b>🔴 Echte Abweichung:</b> Es wurde wirklich falsch gebaut. Das muss repariert werden.</li>
+      <li><b>👻 Fehlalarm:</b> Es ist richtig gebaut, aber der Laser hat sich getäuscht, zum Beispiel durch Glas, Spiegel oder eine Person, die vorbeigeht.</li>
+      <li><b>🕳️ Nicht prüfbar:</b> Etwas hat die Stelle verdeckt, der Laser kam nicht hin. Ein Mensch muss nachschauen.</li>
+      <li><b>👌 Im Rahmen:</b> Die Abweichung ist so klein, dass sie erlaubt ist, oder das Bauteil ist laut Zeitplan noch gar nicht fällig.</li></ul></div>`;
   let runde = 1, nr = 0, richtig = 0, rn = 0, rok = 0, versuch = 0, zeigeHilfe = false, geloest = false;
   const rahmen = (t, h) => { box.innerHTML = `<div class="spiel werkstatt baustelle"><h3>🦮 ${t}</h3>${h}</div>`; };
   function zeige() {
@@ -1476,24 +1530,30 @@ function baustellenCheck(box) {
         <div class="erklaerbox"><h4>Was die Bauleitung am Morgen wissen muss</h4>
         <p>Von 8 Meldungen der Software waren nur <b>2 echte Baufehler</b>. Drei waren Fehlalarme durch den Scan, einmal fehlten die Daten, und zweimal war alles in Ordnung. Die Software prüft jeden gemessenen Punkt, meldet in diesem Beispiel aber viel zu viel.</p>
         <p class="fazit">Darum gilt: Die KI findet Auffälligkeiten, ein Mensch mit Fachwissen entscheidet, was davon ein Problem ist.</p></div>
-        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button></div>`);
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-nochmal>Noch einmal</button><button class="knopf zweit" data-rechner>Bonus: Laser-Rechner (freiwillig)</button></div>`);
       box.querySelector("[data-nochmal]").addEventListener("click", () => { nr = 0; richtig = 0; zeige(); });
+      box.querySelector("[data-rechner]").addEventListener("click", () => { runde = 2; rn = 0; rok = 0; versuch = 0; zeigeHilfe = false; geloest = false; zeige(); });
       return;
     }
     if (runde === 1) {
       const f = MELD[nr];
-      rahmen(`Nachtschicht · Meldung ${nr + 1} von ${MELD.length}`, `<p class="anleitung">Erfundenes Beispiel: Spot hat in der Nacht einen Rohbau gescannt. Die Software hat Scan und Plan verglichen und meldet Abweichungen. Du bist die Bauleitung: Was steckt hinter jeder Meldung?</p>
-        ${PLAN}
-        <div class="ki-antwort"><b>🤖 Meldung ${f.id}:</b> ${f.m}</div>
-        <div class="fragen">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}</button>`).join("")}</div>
+      rahmen(`Nachtschicht · Meldung ${nr + 1} von ${MELD.length}`, `${nr === 0 ? EINF : ""}
+        <div class="gr-fortschritt" aria-label="Meldung ${nr + 1} von ${MELD.length}">${MELD.map((_, i) => `<span class="${i < nr ? "fertig" : i === nr ? "jetzt" : ""}"></span>`).join("")}</div>
+        ${plan(f.id)}
+        <div class="ki-antwort"><b>🤖 Meldung ${f.id}:</b> ${f.m}<br><small>Die gelbe Markierung im Plan zeigt dir, wo das ist.</small></div>
+        <p class="gr-frage">Was steckt dahinter? Wähle eine Antwort:</p>
+        <div class="fragen gr-antworten">${Object.entries(ART).map(([k, l]) => `<button class="knopf zweit" data-u="${k}">${l}<small>${KURZ[k]}</small></button>`).join("")}</div>
+        <div class="spiel-knoepfe"><button class="knopf zweit" data-tipp>💡 Tipp</button></div>
+        <p class="gr-tipp" hidden>💡 ${f.t}</p>
         <div class="auswertung" aria-live="polite"></div>`);
+      box.querySelector("[data-tipp]").addEventListener("click", e => { box.querySelector(".gr-tipp").hidden = false; e.target.disabled = true; });
       box.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => {
         const ok = b.dataset.u === f.u; if (ok) richtig++;
         box.querySelectorAll("[data-u]").forEach(x => { x.disabled = true; if (x.dataset.u === f.u) x.classList.add("loesung"); });
         if (!ok) b.classList.add("falsch");
         box.querySelector(".auswertung").innerHTML = `<p class="spiel-status">${ok ? "✔ Richtig!" : `✘ Nicht ganz. Richtig ist: <b>${ART[f.u]}</b>.`} ${f.e}</p>
-          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < MELD.length - 1 ? "Nächste Meldung" : "Auswertung"}</button></div>`;
-        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); });
+          <div class="spiel-knoepfe"><button class="knopf" data-weiter>${nr < MELD.length - 1 ? "Nächste Meldung →" : "Zur Auswertung →"}</button></div>`;
+        box.querySelector("[data-weiter]").addEventListener("click", () => { nr++; zeige(); box.scrollIntoView({ block: "start", behavior: "smooth" }); });
       }));
       return;
     }
